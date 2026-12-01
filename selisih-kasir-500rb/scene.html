@@ -834,27 +834,43 @@ const REK = (() => { const box = mk('div', '', $('#stage')); box.style.cssText =
   }});
 }
 
-/* ---- 11 · CTA (52–59) · gaya versi pertama: navy + glow, logo, HP laporan shift ---- */
+/* teks yang muncul per kata, tepat saat kata itu diucapkan di VO */
+const kataT = (kalimat, mulai) => { let p = mulai; return kalimat.split(' ').map(w => { const t0 = Tk(w.toLowerCase().replace(/[^a-z0-9]/g, ''), p); p = t0 + .01; return t0; }); };
+function blokVO(baris, mulai, ukuran, top, warna = '#FFFFFF', tebal = 600) {
+  const flat = baris.flat(), ts = kataT(flat.map(x => x[0]).join(' '), mulai); let i = 0;
+  const html = baris.map(b => b.map(([w, c]) => `<span class="w" style="${c ? `color:${c};font-weight:800` : ''}">${w}</span>`).join(' ')).join('<br>');
+  const e = teks(`<div style="font-size:${ukuran}px;line-height:1.18;font-weight:${tebal};color:${warna}">${html}</div>`, `top:${top}px`); e._t = ts; return e;
+}
+function animBlokVO(e, t, b = 1e9) {
+  e.style.opacity = t >= e._t[0] - .1 && t < b + .3 ? 1 : 0;
+  [...e.querySelectorAll('.w')].forEach((w, i) => { const t0 = e._t[i] - .06, k = E.back(seg(t, t0, t0 + .3));
+    w.style.opacity = clamp(seg(t, t0, t0 + .12)) * (1 - seg(t, b, b + .25)); w.style.transform = `translateY(${(1 - k) * 40}px) scale(${.85 + .15 * k})`; });
+}
+/* ---- 11 · CTA · gaya versi pertama (navy + glow, logo, HP); teks mengikuti VO kata per kata ---- */
 const W_ = s => s.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 {
   const logo = mk('div', 'card', TX, `<img src="assets/gambar/logo-apotek-digital.png" style="position:absolute;left:50%;top:50%;width:560px;transform:translate(-50%,-50%)">`);
   logo.style.cssText += `left:190px;top:330px;width:700px;height:270px;background:#fff;opacity:0`;
-  const tag = teks(`<div class="sb" style="font-size:60px;line-height:1.2">${W_('Cegah')} <span class="w" style="color:${P.teal};font-weight:800">kebocoran</span><br>${W_('di apotekmu')}</div>`, `top:650px`);
+  const s11 = WAKTU.s11, tYuk = Tk('yuk', s11) - .1, tKlik = Tk('sekarang', s11) + .1; WAKTU.ev.tKlik = tKlik;
+  const tLogo = Tk('apotek', Tk('pakai', s11)) - .15;
+  const v1 = blokVO([[['Apoteknya'], ['pakai']]], s11, 46, 252, '#B9C8DA');
+  const v2 = blokVO([[['Aplikasi'], ['apotek'], ['yang'], ['lengkap', P.teal]], [['dengan'], ['fitur'], ['untuk']], [['mencegah', P.teal], ['kebocoran.', P.teal]]], tLogo, 56, 640);
+  const v3 = blokVO([[['Yuk,'], ['coba'], ['free', P.teal], ['trialnya', P.teal]], [['sekarang!']]], tYuk - .05, 74, 650, '#FFFFFF', 800);
   const btn = mk('div', 'btn', TX, 'Coba Free Trial'); btn.style.cssText += `left:190px;top:1366px;width:700px;height:124px;font-size:56px;background:${P.biru};opacity:0`;
   const ring = mk('div', 'btn', TX, ''); ring.style.cssText += `left:190px;top:1366px;width:700px;height:124px;border:6px solid ${P.teal};opacity:0`;
   const kursor = mk('div', '', TX, `<svg width="70" height="86" viewBox="0 0 70 86"><path d="M8,4 L8,64 L24,50 L36,78 L48,72 L36,46 L58,46 Z" fill="#fff" stroke="${P.navy}" stroke-width="5" stroke-linejoin="round"/></svg>`);
   kursor.style.cssText = 'position:absolute;left:0;top:0;opacity:0';
-  ADEGAN.push({a: WAKTU.s11, b: WAKTU.akhir + 1, el: [logo, tag, btn, ring, kursor], gambar(t) {
-    const a = WAKTU.s11, lk = E.back(seg(t, a + .2, a + .75));
-    logo.style.opacity = clamp(seg(t, a + .2, a + .35));
+  ADEGAN.push({a: WAKTU.s11, b: WAKTU.akhir + 1, el: [logo, v1, v2, v3, btn, ring, kursor], gambar(t) {
+    const a = WAKTU.s11, lk = E.back(seg(t, tLogo, tLogo + .55));
+    logo.style.opacity = clamp(seg(t, tLogo, tLogo + .15));
     logo.style.transform = `scale(${.6 + .4 * lk})`;
     logo.style.boxShadow = `0 0 ${60 + 30 * Math.sin(t * 2.4)}px ${10 + 6 * Math.sin(t * 2.4)}px rgba(48,100,209,.75)`;
-    stagger(tag.firstChild, t, a + .9, .1); tag.style.opacity = 1;
-    const bk = E.back(seg(t, a + 1.8, a + 2.2)), klik = seg(t, a + 3.4, a + 3.55) * (1 - seg(t, a + 3.55, a + 3.8));
+    animBlokVO(v1, t); animBlokVO(v2, t, tYuk - .3); animBlokVO(v3, t);
+    const bk = E.back(seg(t, a + 1.8, a + 2.2)), klik = seg(t, tKlik, tKlik + .15) * (1 - seg(t, tKlik + .15, tKlik + .4));
     const pulse = 1 + .04 * Math.max(0, Math.sin((t - a) * 5.2)) * seg(t, a + 2.2, a + 2.5);
     btn.style.opacity = clamp(seg(t, a + 1.8, a + 1.95)); btn.style.transform = `scale(${bk * pulse * (1 - .06 * klik)})`;
     const rp_ = ((t - a) * 5.2 / (2 * Math.PI)) % 1; ring.style.opacity = (1 - rp_) * .8 * seg(t, a + 2.3, a + 2.5); ring.style.transform = `scale(${1 + rp_ * .14},${1 + rp_ * .5})`;
-    const kk = E.io(seg(t, a + 2.6, a + 3.4)); kursor.style.opacity = clamp(seg(t, a + 2.6, a + 2.8));
+    const kk = E.io(seg(t, tYuk + .2, tKlik)); kursor.style.opacity = clamp(seg(t, tYuk + .2, tYuk + .4));
     kursor.style.transform = `translate(${lerp(980, 700, kk)}px,${lerp(1660, 1430, kk)}px) scale(${1 - .12 * klik})`;
     FX.style.background = 'transparent';
     /* dunia: latar navy + pola siluet rak + glow + HP + karakter jempol */
@@ -868,7 +884,7 @@ const W_ = s => s.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
     back += `<circle cx="540" cy="470" r="${520 + 20 * Math.sin(t * 1.5)}" fill="url(#glowB)"/>`;
     /* HP: laporan shift mini */
     const hp = E.back(seg(t, a + 1.2, a + 1.7)), fl = Math.sin(t * 1.6) * 8;
-    let mid = `<g transform="translate(330 ${990 + fl + (1 - hp) * 300}) rotate(-7) scale(${hp * .82})">
+    let mid = `<g transform="translate(330 ${1060 + fl + (1 - hp) * 300}) rotate(-7) scale(${hp * .72})">
 <rect x="-150" y="-250" width="300" height="520" rx="40" fill="#0F1A26"/><rect x="-136" y="-236" width="272" height="492" rx="30" fill="#F5F8FD"/>
 <rect x="-136" y="-236" width="272" height="70" rx="30" fill="${P.biru}"/><rect x="-136" y="-190" width="272" height="24" fill="${P.biru}"/>
 ${txt(-112, -192, 'Laporan Shift', 22, '#fff', 800)}`;

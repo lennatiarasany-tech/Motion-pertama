@@ -282,7 +282,7 @@ for x in EV['tL9']:
     taruh(sfx, ting(), x, .55)
 taruh(sfx, chime(), WK['s10'] + .9, .8)
 taruh(sfx, sting(), WK['s11'] + .2, .8)
-taruh(sfx, ui_klik(), WK['s11'] + 3.45, .9)
+taruh(sfx, ui_klik(), EV['tKlik'], .9)
 # transisi
 for T, j in [(WK['s2'], 'whip'), (WK['s3'], 'wipe'), (WK['s4'], 'zoom'), (WK['s5'], 'wipe'), (WK['s6'], 'wipe'), (WK['s8'], 'zoom'), (WK['s9'], 'wipe'), (WK['s10'], 'whip'), (WK['s11'], 'wipe')]:
     taruh(sfx, whoosh(.4, .55 if j != 'zoom' else .45, 1.2), T - .22, pan=(.3 if j == 'wipe' else -.2))
