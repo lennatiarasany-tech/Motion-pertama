@@ -1,112 +1,97 @@
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {BRAND, FONT, SCENES, VIDEO} from '../config';
+import {AbsoluteFill, Img, interpolate, Loop, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+import {BACKGROUND, BRAND, FONT, SCENES, VIDEO} from '../config';
 import {ease, pop, smooth, starWords} from '../anim';
 import {useTimeline} from '../timeline';
 
 /* ---------------------------------------------------------------
- * Latar: abu sangat muda + gradasi bergeser + bentuk geometris
+ * Latar: video gradasi navy→biru + grid (dari brand), diulang
  * ------------------------------------------------------------- */
-export const Background: React.FC = () => {
+export const Background: React.FC<{hasVideo: boolean}> = ({hasVideo}) => {
   const f = useCurrentFrame();
   const t = f / VIDEO.fps;
-  const gx = 50 + Math.sin(t * 0.35) * 20;
-  const gy = 30 + Math.cos(t * 0.28) * 15;
-  const shapes = [
-    {type: 'ring', x: 140, y: 420, r: 90, c: BRAND.green, sp: 0.5, ph: 0},
-    {type: 'ring', x: 960, y: 1180, r: 130, c: BRAND.blue, sp: 0.4, ph: 1.4},
-    {type: 'tri', x: 930, y: 380, r: 60, c: BRAND.blue, sp: 0.6, ph: 2.2},
-    {type: 'tri', x: 120, y: 1500, r: 50, c: BRAND.green, sp: 0.55, ph: 0.7},
-    {type: 'dot', x: 820, y: 1560, r: 18, c: BRAND.green, sp: 0.8, ph: 1.1},
-    {type: 'dot', x: 240, y: 980, r: 14, c: BRAND.blue, sp: 0.7, ph: 2.9},
-    {type: 'plus', x: 980, y: 760, r: 26, c: BRAND.green, sp: 0.65, ph: 0.3},
-    {type: 'plus', x: 90, y: 720, r: 22, c: BRAND.blue, sp: 0.5, ph: 1.9},
-  ];
   return (
-    <AbsoluteFill style={{background: BRAND.bg, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: `linear-gradient(180deg, ${BACKGROUND.top} 0%, ${BACKGROUND.mid} 50%, ${BACKGROUND.bottom} 100%)`, overflow: 'hidden'}}>
+      {hasVideo ? (
+        <Loop durationInFrames={BACKGROUND.videoFrames}>
+          <OffthreadVideo src={staticFile(BACKGROUND.video)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        </Loop>
+      ) : (
+        <AbsoluteFill
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.12) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.12) 1.5px, transparent 1.5px)',
+            backgroundSize: '140px 140px',
+            backgroundPosition: `0 ${(t * 8) % 140}px`,
+          }}
+        />
+      )}
+      {/* cahaya lembut hijau & biru yang bergeser pelan */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at ${gx}% ${gy}%, ${BRAND.greenSoft} 0%, rgba(247,249,252,0) 45%),
-                       radial-gradient(circle at ${100 - gx}% ${100 - gy * 0.6}%, ${BRAND.blueSoft} 0%, rgba(247,249,252,0) 50%)`,
+          background: `radial-gradient(circle at ${30 + Math.sin(t * 0.3) * 15}% ${70 + Math.cos(t * 0.25) * 10}%, rgba(59,169,75,0.16) 0%, transparent 40%),
+                       radial-gradient(circle at ${75 + Math.cos(t * 0.35) * 12}% ${30 + Math.sin(t * 0.3) * 10}%, rgba(90,130,255,0.18) 0%, transparent 45%)`,
         }}
       />
-      {/* grid titik halus */}
-      <AbsoluteFill
-        style={{
-          backgroundImage: `radial-gradient(${BRAND.blue}22 2px, transparent 2px)`,
-          backgroundSize: '48px 48px',
-          backgroundPosition: `${(t * 6) % 48}px ${(t * 10) % 48}px`,
-          opacity: 0.5,
-          maskImage: 'linear-gradient(180deg, transparent 0%, black 30%, black 70%, transparent 100%)',
-        }}
-      />
-      <svg width={VIDEO.width} height={VIDEO.height} style={{position: 'absolute'}}>
-        {shapes.map((s, i) => {
-          const dx = Math.sin(t * s.sp + s.ph) * 22;
-          const dy = Math.cos(t * s.sp * 0.8 + s.ph) * 30;
-          const rot = t * 12 * (i % 2 ? 1 : -1);
-          const tr = `translate(${s.x + dx} ${s.y + dy}) rotate(${rot})`;
-          if (s.type === 'ring')
-            return <circle key={i} transform={tr} r={s.r} fill="none" stroke={s.c} strokeOpacity={0.18} strokeWidth={10} />;
-          if (s.type === 'dot') return <circle key={i} transform={tr} r={s.r} fill={s.c} fillOpacity={0.25} />;
-          if (s.type === 'tri')
-            return (
-              <polygon
-                key={i}
-                transform={tr}
-                points={`0,${-s.r} ${s.r * 0.87},${s.r / 2} ${-s.r * 0.87},${s.r / 2}`}
-                fill="none"
-                stroke={s.c}
-                strokeOpacity={0.2}
-                strokeWidth={8}
-                strokeLinejoin="round"
-              />
-            );
-          return (
-            <g key={i} transform={tr} stroke={s.c} strokeOpacity={0.25} strokeWidth={8} strokeLinecap="round">
-              <line x1={-s.r} x2={s.r} y1={0} y2={0} />
-              <line y1={-s.r} y2={s.r} x1={0} x2={0} />
-            </g>
-          );
-        })}
-      </svg>
     </AbsoluteFill>
   );
 };
 
 /* ---------------------------------------------------------------
- * Logo kecil kiri atas
+ * Logo
  * ------------------------------------------------------------- */
-export const LogoPair: React.FC<{height?: number; gap?: number; vertical?: boolean}> = ({height = 64, gap = 18, vertical = false}) => (
+export const LogoPair: React.FC<{height?: number; gap?: number; vertical?: boolean; sep?: boolean}> = ({height = 64, gap = 18, vertical = false, sep = true}) => (
   <div style={{display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: 'center', gap}}>
     <Img src={staticFile('logo-apotek-digital.png')} style={{height}} />
-    <span style={{fontFamily: FONT.family, fontWeight: 700, fontSize: height * 0.55, color: BRAND.muted}}>×</span>
+    {sep && <span style={{fontFamily: FONT.family, fontWeight: 700, fontSize: height * 0.55, color: BRAND.muted}}>×</span>}
     <Img src={staticFile('logo-digikes.png')} style={{height}} />
   </div>
 );
 
-export const CornerLogo: React.FC = () => {
+/** Identitas brand: pil putih berisi 2 logo, di tengah atas sepanjang video */
+export const IdentityBar: React.FC = () => {
   const f = useCurrentFrame();
-  const tl = useTimeline();
-  const endCardStart = tl.at('cta', 0.62);
-  const inP = smooth(f, 4, 20);
-  const outP = ease(f, [endCardStart, endCardStart + 10], [1, 0]);
+  const inP = smooth(f, 0, 16);
+  const shine = ((f % 150) / 150) * 1.6 - 0.3;
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 48,
-        top: 168,
-        opacity: inP * outP,
-        transform: `translateX(${(1 - inP) * -40}px)`,
-        padding: '10px 20px',
-        background: 'rgba(255,255,255,0.85)',
-        borderRadius: 18,
-        boxShadow: '0 6px 20px rgba(30,30,47,0.08)',
-      }}
-    >
-      <LogoPair height={46} gap={10} />
+    <div style={{position: 'absolute', top: 160, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: inP, transform: `translateY(${(1 - inP) * -30}px)`}}>
+      <div
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          padding: '14px 34px',
+          background: BRAND.white,
+          borderRadius: 60,
+          boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
+        }}
+      >
+        <LogoPair height={58} gap={30} sep={false} />
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            width: 120,
+            left: `${shine * 100}%`,
+            background: 'linear-gradient(100deg, transparent, rgba(255,255,255,0.7), transparent)',
+          }}
+        />
+      </div>
     </div>
+  );
+};
+
+/** Watermark logo samar di tengah layar (supaya video tidak mudah dipotong) */
+export const Watermark: React.FC<{opacity?: number}> = ({opacity = 0.13}) => {
+  const tl = useTimeline();
+  const f = useCurrentFrame();
+  const endCard = tl.at('cta', 0.62);
+  if (f >= endCard + 10) return null;
+  return (
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', opacity}}>
+      <div style={{transform: 'translateY(-160px) rotate(-14deg)', filter: 'grayscale(0.2)'}}>
+        <LogoPair height={92} gap={40} sep={false} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -196,18 +181,16 @@ export const Subtitles: React.FC = () => {
         position: 'absolute',
         left: 60,
         right: 60,
-        bottom: VIDEO.safeBottom + 30,
+        bottom: VIDEO.safeBottom + 6,
         display: 'flex',
         justifyContent: 'center',
       }}
     >
       <div
         style={{
-          background: 'rgba(30,30,47,0.88)',
-          borderRadius: 26,
-          padding: '20px 34px',
+          padding: '6px 10px',
           fontFamily: FONT.family,
-          fontWeight: 600,
+          fontWeight: 700,
           fontSize: 50,
           lineHeight: 1.25,
           textAlign: 'center',
@@ -218,13 +201,13 @@ export const Subtitles: React.FC = () => {
           color: 'rgba(255,255,255,0.55)',
           transform: `translateY(${(1 - appear) * 24}px) scale(${0.94 + appear * 0.06})`,
           opacity: appear,
-          boxShadow: '0 12px 30px rgba(30,30,47,0.25)',
+          textShadow: '0 3px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,10,0.9)',
         }}
       >
         {active.map((w, i) => {
           const on = f >= w.start;
           const now = f >= w.start && f < w.end;
-          const c = on ? (w.key ? '#7DDB89' : BRAND.white) : 'rgba(255,255,255,0.45)';
+          const c = on ? (w.key ? BRAND.stabilo : BRAND.white) : 'rgba(255,255,255,0.5)';
           return (
             <span key={i} style={{color: c, display: 'inline-block', transform: `scale(${now ? 1.06 : 1})`}}>
               {w.w}

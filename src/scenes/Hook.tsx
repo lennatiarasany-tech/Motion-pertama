@@ -99,16 +99,16 @@ export const Hook: React.FC = () => {
 
   return (
     <AbsoluteFill style={{transform: `scale(${1 + out * 0.15})`, filter: out > 0 ? `blur(${out * 10}px)` : undefined, opacity: 1 - out * 0.6}}>
-      <div style={{position: 'absolute', top: 300, left: 70, right: 70}}>
-        {f < swap + 10 && <KineticTitle text={HOOK.line1} start={s + 4} size={84} exitAt={swap} />}
+      <div style={{position: 'absolute', top: 1150, left: 60, right: 60}}>
+        {f < swap + 10 && <KineticTitle text={HOOK.line1} start={s + 4} size={84} exitAt={swap} color={BRAND.white} keyColor={BRAND.greenLight} />}
       </div>
-      <div style={{position: 'absolute', top: 300, left: 70, right: 70, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20}}>
+      <div style={{position: 'absolute', top: 1150, left: 60, right: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20}}>
         {f >= swap + 4 && (
           <>
-            <KineticTitle text={HOOK.line2} start={swap + 4} size={84} keyColor={BRAND.blue} />
+            <KineticTitle text={HOOK.line2} start={swap + 4} size={84} color={BRAND.white} keyColor={BRAND.greenLight} />
             <CheckCircle2
               size={96}
-              color={BRAND.green}
+              color={BRAND.greenLight}
               strokeWidth={2.6}
               style={{transform: `scale(${pop(f, swap + 18, {damping: 8, stiffness: 180})}) rotate(${(1 - pop(f, swap + 18)) * -90}deg)`}}
             />
@@ -120,7 +120,7 @@ export const Hook: React.FC = () => {
           position: 'absolute',
           left: 190,
           width: 700,
-          top: 620,
+          top: 330,
           transform: `translateY(${(1 - enter) * 500 + float}px) rotate(${shake}deg) scale(${0.6 + enter * 0.4})`,
         }}
       >
@@ -136,10 +136,10 @@ export const Hook: React.FC = () => {
               <line
                 key={i}
                 x1={160 - Math.cos(rad) * 0}
-                y1={980 + Math.sin(rad) * 0 + i * 60}
+                y1={690 + i * 60}
                 x2={160 - Math.cos(rad) * len}
-                y2={980 + Math.sin(rad) * len + i * 60}
-                stroke={BRAND.red}
+                y2={690 + Math.sin(rad) * len + i * 60}
+                stroke={BRAND.stabilo}
                 strokeWidth={10}
                 strokeLinecap="round"
               />
@@ -150,8 +150,8 @@ export const Hook: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          left: 760,
-          top: 600,
+          left: 820,
+          top: 310,
           transform: `scale(${face * faceOut}) rotate(${Math.sin(r / 4) * 10}deg)`,
         }}
       >

@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
-import {Background, CornerLogo, ProgressBar, Subtitles, Wipe} from './components/Common';
+import {Background, IdentityBar, ProgressBar, Subtitles, Watermark, Wipe} from './components/Common';
 import {buildTimeline, TimelineProvider} from './timeline';
 import {Hook} from './scenes/Hook';
 import {Steps} from './scenes/Steps';
-import {TableStage} from './scenes/TableStage';
+import {ComputerStage} from './scenes/Computer';
 import {SoundTrack} from './Sound';
 import {fontsReady} from './fonts';
 
@@ -13,6 +13,7 @@ export type CapaProps = {
   durations: number[];
   hasVo: boolean;
   hasMusic: boolean;
+  hasBgVideo: boolean;
 };
 
 const useFonts = () => {
@@ -22,7 +23,7 @@ const useFonts = () => {
   }, [handle]);
 };
 
-export const CapaTutorial: React.FC<CapaProps> = ({durations, hasVo, hasMusic}) => {
+export const CapaTutorial: React.FC<CapaProps> = ({durations, hasVo, hasMusic, hasBgVideo}) => {
   useFonts();
   const f = useCurrentFrame();
   const tl = React.useMemo(() => buildTimeline(durations), [durations]);
@@ -30,13 +31,14 @@ export const CapaTutorial: React.FC<CapaProps> = ({durations, hasVo, hasMusic}) 
   const stepsEnd = tl.start('temuan');
   return (
     <TimelineProvider value={tl}>
-      <AbsoluteFill style={{background: '#F7F9FC'}}>
-        <Background />
+      <AbsoluteFill style={{background: '#000002'}}>
+        <Background hasVideo={hasBgVideo} />
         {f < hookEnd + 6 && <Hook />}
         {f >= hookEnd - 6 && f < stepsEnd + 8 && <Steps />}
-        {f >= stepsEnd - 14 && <TableStage />}
+        {f >= stepsEnd - 14 && <ComputerStage />}
         <Wipe at={hookEnd} />
-        <CornerLogo />
+        <Watermark />
+        <IdentityBar />
         <Subtitles />
         <ProgressBar />
         <SoundTrack tl={tl} hasVo={hasVo} hasMusic={hasMusic} />

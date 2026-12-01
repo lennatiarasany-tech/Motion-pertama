@@ -2,7 +2,7 @@ import React from 'react';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {getAudioDurationInSeconds} from '@remotion/media-utils';
 import {CapaTutorial, CapaProps} from './CapaTutorial';
-import {AUDIO, SCENES, VIDEO} from './config';
+import {AUDIO, BACKGROUND, SCENES, VIDEO} from './config';
 
 const exists = async (file: string) => {
   try {
@@ -23,6 +23,7 @@ const calculateMetadata: CalculateMetadataFunction<CapaProps> = async () => {
   const defaults = SCENES.map((s) => s.dur);
   const hasVo = await exists(AUDIO.voFile);
   const hasMusic = await exists(AUDIO.musicFile);
+  const hasBgVideo = await exists(BACKGROUND.video);
   let durations = defaults;
   if (hasVo) {
     const voLen = await getAudioDurationInSeconds(staticFile(AUDIO.voFile));
@@ -36,7 +37,7 @@ const calculateMetadata: CalculateMetadataFunction<CapaProps> = async () => {
     }
   }
   const total = durations.reduce((a, b) => a + Math.max(1, Math.round(b * VIDEO.fps)), 0);
-  return {durationInFrames: total, props: {durations, hasVo, hasMusic}};
+  return {durationInFrames: total, props: {durations, hasVo, hasMusic, hasBgVideo}};
 };
 
 export const RemotionRoot: React.FC = () => (
@@ -47,7 +48,7 @@ export const RemotionRoot: React.FC = () => (
     height={VIDEO.height}
     fps={VIDEO.fps}
     durationInFrames={SCENES.reduce((a, s) => a + s.dur, 0) * VIDEO.fps}
-    defaultProps={{durations: SCENES.map((s) => s.dur), hasVo: false, hasMusic: false}}
+    defaultProps={{durations: SCENES.map((s) => s.dur), hasVo: false, hasMusic: false, hasBgVideo: true}}
     calculateMetadata={calculateMetadata}
   />
 );

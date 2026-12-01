@@ -30,8 +30,8 @@ export const Steps: React.FC = () => {
         opacity: 1 - out,
       }}
     >
-      <div style={{position: 'absolute', top: 300, left: 60, right: 60}}>
-        <KineticTitle text="*4 Langkah* membuat CAPA" start={s + 4} size={80} keyColor={BRAND.green} stabilo />
+      <div style={{position: 'absolute', top: 290, left: 60, right: 60}}>
+        <KineticTitle text="*4 Langkah* membuat CAPA" start={s + 4} size={80} color={BRAND.white} keyColor={BRAND.greenLight} />
       </div>
       {STEPS.map((step, i) => {
         const a = tl.at('steps', STEP_FRACS[i]);

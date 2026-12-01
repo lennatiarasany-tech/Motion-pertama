@@ -6,8 +6,8 @@
  *  - Durasi tiap scene    → SCENES[].dur (detik)
  *  - Naskah VO / subtitle → SCENES[].vo
  *  - Kata yang diwarnai   → SCENES[].keywords
- *  - Judul di atas tabel  → SCENES[].title (kata di dalam *bintang* = diwarnai)
- *  - Isi tabel CAPA       → COLUMNS
+ *  - Isi tabel CAPA       → DOC_COLUMNS (isi sel, keterangan di bawah layar)
+ *  - Kop dokumen          → DOC
  *  - Volume audio         → AUDIO
  */
 
@@ -24,6 +24,19 @@ export const BRAND = {
   red: '#E5484D', // dipakai hanya untuk "Faktanya"
   redSoft: '#FDECEC',
   stabilo: '#FFE45C', // efek stabilo kuning
+  navy: '#1B3A6B', // warna teks logo
+  blueLight: '#8FB0FF', // kata kunci di atas latar gelap
+  greenLight: '#6FE07F', // kata kunci di atas latar gelap
+};
+
+/** Latar video (gradasi navy→biru + grid bergerak). Kalau file tidak ada, dipakai gradasi CSS ini. */
+export const BACKGROUND = {
+  video: 'bg.mp4',
+  /** panjang video latar dalam frame (untuk diulang/loop) */
+  videoFrames: 909,
+  top: '#000002',
+  mid: '#0C185C',
+  bottom: '#1832B9',
 };
 
 export const FONT = {
@@ -78,10 +91,8 @@ export type SceneDef = {
   dur: number;
   /** naskah voice over (juga jadi subtitle) */
   vo: string;
-  /** kata di subtitle yang diwarnai hijau */
+  /** kata di subtitle yang diwarnai kuning */
   keywords?: string[];
-  /** judul kinetik di atas tabel (scene 3–10). *kata* = diwarnai */
-  title?: string;
 };
 
 export const SCENES: SceneDef[] = [
@@ -102,56 +113,48 @@ export const SCENES: SceneDef[] = [
     dur: 5,
     vo: 'Sekarang cara mengisi laporannya. Satu, tulis temuan persis seperti di surat.',
     keywords: ['temuan', 'persis'],
-    title: 'Tulis *persis* seperti di surat',
   },
   {
     id: 'klasifikasi',
     dur: 3,
     vo: 'Dua, klasifikasinya: minor, mayor, atau kritis.',
     keywords: ['minor', 'mayor', 'kritis'],
-    title: 'Minor · *Mayor* · Kritis',
   },
   {
     id: 'analisis',
     dur: 5,
     vo: 'Tiga, analisis: bandingkan aturan yang seharusnya dengan kondisi di apotek.',
     keywords: ['seharusnya', 'kondisi'],
-    title: '*Seharusnya* vs *Faktanya*',
   },
   {
     id: 'penyebab',
     dur: 3,
     vo: 'Empat, penyebab: kenapa ini bisa terjadi?',
     keywords: ['penyebab', 'kenapa'],
-    title: '*Kenapa* bisa terjadi?',
   },
   {
     id: 'perbaikan',
     dur: 4,
     vo: 'Lima, perbaikan: apa yang sudah kamu lakukan untuk membereskannya.',
     keywords: ['perbaikan', 'membereskannya'],
-    title: 'Yang sudah *dibereskan*',
   },
   {
     id: 'pencegahan',
     dur: 5,
     vo: 'Enam, pencegahan: biasanya membuat SOP dan sosialisasi ke karyawan.',
     keywords: ['pencegahan', 'SOP', 'sosialisasi'],
-    title: 'Supaya *tidak terulang*',
   },
   {
     id: 'timeline-pic',
     dur: 5,
     vo: 'Tujuh, target tanggal selesai. Delapan, siapa penanggung jawabnya.',
     keywords: ['tanggal', 'selesai', 'penanggung', 'jawabnya'],
-    title: '*Kapan* selesai & *siapa* PIC?',
   },
   {
     id: 'bukti',
     dur: 4,
     vo: 'Sembilan, lampirkan bukti: foto dan dokumen pendukung.',
     keywords: ['bukti', 'foto', 'dokumen'],
-    title: 'Lampirkan *bukti*',
   },
   {
     id: 'cta',
@@ -175,18 +178,96 @@ export const STEPS = [
   {title: 'Bukti Dukung', en: 'Evidence'},
 ];
 
-/** Isi tabel CAPA (9 kolom). Urutan = urutan muncul. */
-export const COLUMNS = {
-  temuan: {label: 'Temuan', value: 'Obat disimpan tidak sesuai suhu penyimpanan', highlight: 'tidak sesuai suhu'},
-  klasifikasi: {label: 'Klasifikasi', options: ['Minor', 'Mayor', 'Kritis'], selected: 'Mayor', note: 'Ikuti yang tertulis di surat'},
-  analisis: {label: 'Analisis', should: 'Disimpan sesuai suhu di label', fact: 'Disimpan di rak biasa'},
-  penyebab: {label: 'Penyebab', value: 'Belum ada SOP penyimpanan, karyawan belum paham', highlight: 'Belum ada SOP'},
-  perbaikan: {label: 'Perbaikan', value: 'Obat dipindah ke tempat sesuai suhu'},
-  pencegahan: {label: 'Pencegahan', value: 'SOP penyimpanan + cek suhu harian', checklist: ['Buat SOP penyimpanan', 'Sosialisasi karyawan', 'Cek suhu harian']},
-  timeline: {label: 'Timeline', value: '15 Januari', day: '15', month: 'JAN'},
-  pic: {label: 'PIC', value: 'Apoteker Penanggung Jawab'},
-  bukti: {label: 'Bukti', value: 'Foto + SOP + kartu suhu', thumbs: ['Foto', 'SOP', 'Kartu suhu']},
+/** Kop dokumen CAPA (format BPOM) yang tampil di layar komputer */
+export const DOC = {
+  fileName: 'Laporan-CAPA-Apotek.docx',
+  title: 'LAPORAN CAPA',
+  subtitle: 'Corrective Action & Preventive Action',
+  fields: [
+    ['Nama Sarana', 'Apotek ……………………'],
+    ['Alamat', '……………………………………'],
+    ['Tujuan Inspeksi', '……………………………………'],
+    ['Tanggal Inspeksi', '……………………'],
+  ] as [string, string][],
 };
+
+export type DocColumn = {
+  key: string;
+  /** judul kolom di tabel (sesuai format) */
+  header: string;
+  /** nomor kolom di format CAPA */
+  kolom: number;
+  /** lebar kolom di dokumen (px dokumen) */
+  width: number;
+  /** isi sel yang diketik. Baris baru = \n. "Label: isi" → label ditebalkan */
+  value: string;
+  /** bagian isi yang distabilo setelah diketik */
+  highlight?: string;
+  /** judul pendek di panel keterangan bawah */
+  name?: string;
+  /** keterangan di panel bawah */
+  desc?: string;
+  /** tips di panel bawah (*kata* = diwarnai) */
+  tip?: string;
+  /** pilihan dropdown (kolom klasifikasi) */
+  options?: string[];
+  /** file lampiran (kolom bukti) */
+  files?: string[];
+};
+
+/** 11 kolom sesuai format CAPA. Kolom dengan `desc` = dibahas di video (urut). */
+export const DOC_COLUMNS: DocColumn[] = [
+  {key: 'no', header: 'No', kolom: 1, width: 64, value: '1'},
+  {
+    key: 'temuan', header: 'Temuan', kolom: 2, width: 210,
+    value: 'Obat disimpan tidak sesuai suhu penyimpanan', highlight: 'tidak sesuai suhu',
+    name: 'Temuan', desc: 'Diisi dengan temuan sesuai pemeriksaan', tip: 'Tulis *persis* seperti di surat',
+  },
+  {
+    key: 'klasifikasi', header: 'Klasifikasi Temuan', kolom: 3, width: 165,
+    value: 'Mayor', options: ['Minor', 'Mayor', 'Kritis'],
+    name: 'Klasifikasi', desc: 'Diisi dengan kriteria pelanggaran', tip: 'Minor / *Mayor* / Kritis — ikuti surat',
+  },
+  {
+    key: 'gap', header: 'GAP Analysis', kolom: 4, width: 270,
+    value: 'Seharusnya: obat disimpan sesuai suhu pada label.\nFaktanya: obat disimpan di rak biasa.',
+    name: 'Analisis', desc: 'Diisi dengan analisis masalah', tip: 'Bandingkan *seharusnya* vs *faktanya*',
+  },
+  {
+    key: 'penyebab', header: 'Penyebab', kolom: 5, width: 200,
+    value: 'Belum ada SOP penyimpanan; karyawan belum paham.', highlight: 'Belum ada SOP',
+    name: 'Penyebab', desc: 'Diisi dengan penyebab terjadinya masalah', tip: '*Kenapa* ini bisa terjadi?',
+  },
+  {
+    key: 'perbaikan', header: 'Corrective Action (Perbaikan)', kolom: 6, width: 220,
+    value: 'Obat dipindahkan ke tempat penyimpanan sesuai suhu.',
+    name: 'Perbaikan', desc: 'Diisi dengan tindakan perbaikan yang dilakukan', tip: 'Apa yang sudah *dibereskan*',
+  },
+  {
+    key: 'pencegahan', header: 'Preventive Action (Pencegahan)', kolom: 7, width: 240,
+    value: 'Membuat SOP penyimpanan, sosialisasi ke karyawan, dan cek suhu harian.',
+    name: 'Pencegahan', desc: 'Diisi dengan tindakan pencegahan yang dilakukan', tip: 'Supaya *tidak terulang*',
+  },
+  {
+    key: 'timeline', header: 'Time Line', kolom: 8, width: 135,
+    value: '15 Januari',
+    name: 'Time Line', desc: 'Diisi dengan waktu penyelesaian', tip: 'Target *tanggal selesai*',
+  },
+  {
+    key: 'pic', header: 'PIC (Person in Charge)', kolom: 9, width: 175,
+    value: 'Apoteker Penanggung Jawab',
+    name: 'PIC', desc: 'Diisi dengan personil yang bertanggung jawab', tip: '*Siapa* penanggung jawabnya',
+  },
+  {
+    key: 'bukti', header: 'Bukti Perbaikan', kolom: 10, width: 200,
+    value: 'Foto, SOP, kartu suhu (terlampir)', files: ['Foto.jpg', 'SOP.pdf', 'Kartu-suhu.pdf'],
+    name: 'Bukti', desc: 'Diisi dengan bukti perbaikan (lampiran)', tip: 'Lampirkan *foto & dokumen*',
+  },
+  {key: 'evaluasi', header: 'Evaluasi (Open/Close)', kolom: 11, width: 121, value: ''},
+];
+
+/** Panel keterangan saat pembuka scene 3 */
+export const DOC_INTRO = {name: 'Contoh Pengisian CAPA', desc: 'Format laporan CAPA: 11 kolom', tip: 'Kita isi *satu per satu*'};
 
 export const CTA = {
   text: '*Simpan* sebelum sidak berikutnya!',

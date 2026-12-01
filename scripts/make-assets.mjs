@@ -1,6 +1,6 @@
 // Membuat aset placeholder di /public kalau belum ada:
 //  - logo-apotek-digital.png, logo-digikes.png (ganti dengan logo asli!)
-//  - sfx/whoosh.mp3, pop.mp3, ding.mp3, shutter.mp3 (disintesis dengan ffmpeg)
+//  - sfx/whoosh.mp3, pop.mp3, ding.mp3, click.mp3, typing.mp3 (disintesis dengan ffmpeg)
 // Jalankan: npm run assets
 import fs from 'fs';
 import path from 'path';
@@ -48,8 +48,10 @@ const sfx = {
   pop: ['-f', 'lavfi', '-i', "aevalsrc='0.8*sin(2*PI*(380*t+900*(1-exp(-t*40))/40))*exp(-t*28)':d=0.18"],
   // ding: lonceng kecil
   ding: ['-f', 'lavfi', '-i', "aevalsrc='0.45*(sin(2*PI*1318*t)+0.5*sin(2*PI*2636*t)+0.25*sin(2*PI*1976*t))*exp(-t*5)':d=1.1"],
-  // jepret kamera: dua klik noise
-  shutter: ['-f', 'lavfi', '-i', "aevalsrc='(random(0)*2-1)*(if(lt(t,0.025),1,0)+if(between(t,0.07,0.1),0.7,0))*0.9':d=0.2", '-af', 'highpass=f=1200'],
+  // klik mouse
+  click: ['-f', 'lavfi', '-i', "aevalsrc='(random(0)*2-1)*(if(lt(t,0.012),1,0)+if(between(t,0.05,0.06),0.6,0))':d=0.12", '-af', 'highpass=f=1800,lowpass=f=7000'],
+  // ketikan keyboard: klik acak berulang 2 detik
+  typing: ['-f', 'lavfi', '-i', "aevalsrc='(random(0)*2-1)*0.8*if(lt(mod(t+0.013*sin(t*37),0.085),0.012),1,0)*(0.6+0.4*sin(t*23)^2)':d=2", '-af', 'highpass=f=1500,lowpass=f=6500'],
 };
 for (const [name, args] of Object.entries(sfx)) {
   const out = path.join(pub, 'sfx', `${name}.mp3`);

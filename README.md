@@ -16,20 +16,21 @@ npm run assets      # buat ulang logo/efek suara placeholder yang hilang
 
 ```
 public/
-  logo-apotek-digital.png   ← placeholder, timpa dengan logo asli (PNG transparan)
-  logo-digikes.png          ← placeholder, timpa dengan logo asli
+  logo-apotek-digital.png   ← logo asli (PNG transparan)
+  logo-digikes.png          ← logo asli (PNG transparan)
+  bg.mp4                    ← video latar brand (gradasi navy→biru + grid), diulang otomatis
   vo.mp3                    ← (opsional) voice over
   music.mp3                 ← (opsional) backsound, otomatis volume 15%
-  sfx/                      ← whoosh, pop, ding, shutter (bisa ditimpa file sendiri)
+  sfx/                      ← whoosh, pop, ding, click, typing (bisa ditimpa file sendiri)
   fonts/                    ← Poppins
 src/
   config.ts                 ← ★ SEMUA teks, durasi, warna, volume ada di sini
   CapaTutorial.tsx          ← susunan layer video
   scenes/Hook.tsx           ← scene 1 (amplop surat)
   scenes/Steps.tsx          ← scene 2 (4 langkah)
-  scenes/TableStage.tsx     ← scene 3–11 (tabel CAPA + kamera + CTA + end card)
-  scenes/cells.tsx          ← isi & animasi tiap kolom tabel
-  components/Common.tsx     ← latar, logo pojok, progress bar, subtitle, judul kinetik
+  scenes/Computer.tsx       ← scene 3–11 (monitor + dokumen CAPA format BPOM, kursor,
+                               efek ketik, zoom per kolom, panel keterangan, CTA, end card)
+  components/Common.tsx     ← latar video, logo identitas + watermark, progress bar, subtitle
   Sound.tsx                 ← jadwal efek suara
 ```
 
@@ -38,12 +39,16 @@ src/
 Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsung memperbarui pratinjau.
 
 ### Mengganti teks
-- **Naskah VO / subtitle**: `SCENES[].vo`. Kata yang diwarnai hijau di subtitle: `SCENES[].keywords`.
-- **Judul besar di atas tabel**: `SCENES[].title`. Kata di antara `*bintang*` akan berwarna + bergaris bawah.
-- **Teks hook** (scene 1): `HOOK.line1`, `HOOK.line2`, `HOOK.letterTitle`.
+- **Naskah VO / subtitle**: `SCENES[].vo`. Kata yang diwarnai kuning di subtitle: `SCENES[].keywords`.
+- **Teks hook** (scene 1): `HOOK.line1`, `HOOK.line2`, `HOOK.letterTitle`. Kata di antara `*bintang*` berwarna.
 - **4 langkah** (scene 2): `STEPS`.
-- **Isi tabel CAPA**: `COLUMNS` (mis. `COLUMNS.timeline.value`, `.day`, `.month`;
-  `COLUMNS.temuan.highlight` = bagian teks yang distabilo kuning).
+- **Kop dokumen** (nama file, judul, Nama Sarana, Alamat, dst.): `DOC`.
+- **Isi tabel CAPA** (11 kolom format BPOM): `DOC_COLUMNS`.
+  - `value` = isi sel yang diketik (`\n` = baris baru, `Label:` di awal baris ditebalkan),
+  - `highlight` = bagian yang distabilo kuning,
+  - `name`, `desc`, `tip` = isi panel keterangan di bawah layar (`*kata*` di `tip` = berwarna),
+  - `header`, `width` = judul & lebar kolom di dokumen.
+- **Panel pembuka tabel**: `DOC_INTRO`.
 - **CTA & end card**: `CTA`.
 
 ### Mengganti durasi
@@ -52,11 +57,16 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
   - tanpa cue → durasi default diskalakan supaya total = panjang VO + `AUDIO.tail`;
   - supaya pas per kalimat, isi `AUDIO.voCues` dengan detik mulai tiap scene di file VO (11 angka),
     contoh `[0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2]`.
-- Pada scene 9, kolom PIC mulai di tengah scene — ubah angka `0.5` di `columnTimes()` (`src/scenes/TableStage.tsx`) kalau perlu.
+- Pada scene 9, kolom PIC mulai di tengah scene — ubah angka `0.5` di `computerTimes()` (`src/scenes/Computer.tsx`) kalau perlu.
 
-### Mengganti warna & font
-- `BRAND` di `config.ts`: `green`, `blue`, `dark`, `bg`, versi lembutnya (`greenSoft`, `blueSoft`),
-  `stabilo` (kuning stabilo), `red` (khusus kartu "Faktanya").
+### Mengganti warna, latar & logo
+- `BRAND` di `config.ts`: `green`, `blue`, `navy`, `dark`, versi lembut (`greenSoft`, `blueSoft`),
+  `greenLight`/`blueLight` (kata kunci di atas latar gelap), `stabilo`, `red` ("Faktanya").
+- Latar: ganti `public/bg.mp4` (atur `BACKGROUND.videoFrames` = jumlah frame video).
+  Kalau file dihapus, otomatis pakai gradasi `BACKGROUND.top/mid/bottom` + grid CSS.
+- Logo: timpa `public/logo-apotek-digital.png` & `public/logo-digikes.png`. Logo tampil di pil identitas
+  atas (sepanjang video), watermark samar di tengah, kop dokumen, title bar aplikasi, dan end card.
+  Kekuatan watermark: prop `opacity` di `<Watermark />` (`src/CapaTutorial.tsx`, default 0.13).
 - Font Poppins dimuat dari `public/fonts` (`src/fonts.ts`).
 
 ### Audio
