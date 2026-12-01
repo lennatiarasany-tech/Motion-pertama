@@ -792,6 +792,34 @@ const sel = (c, i) => c === 'A' ? 'saturate(.62) brightness(.99)' : 'none';
   }});
 }
 
+/* == TABLET: screenshot aplikasi asli di dalam mockup tablet, dengan zoom & sorot di dalam layar == */
+const SS = {W: 2304, H: 1270};
+function buatTablet(src) {
+  const box = mk('div', '', $('#stage')); box.style.cssText = 'position:absolute;left:0;top:0;z-index:17;overflow:hidden;opacity:0;border-radius:14px;background:#fff';
+  const inner = mk('div', '', box); inner.style.cssText = `position:absolute;left:0;top:0;width:${SS.W}px;height:${SS.H}px;transform-origin:0 0`;
+  const img = mk('img', '', inner); img.src = src; img.style.cssText = `position:absolute;left:0;top:0;width:${SS.W}px;height:${SS.H}px`;
+  const hl = [0, 1, 2].map(() => { const d = mk('div', '', inner); d.style.cssText = 'position:absolute;border-radius:14px;opacity:0;box-sizing:border-box'; return d; });
+  return {box, img, hl,
+    /* rect = layar di koordinat dunia; z = zoom dalam layar; fx,fy = titik fokus (px screenshot) */
+    atur(cam, rect, pop, z, fx, fy, sorot = []) {
+      const [x1, y1] = keLayar(cam, rect.x, rect.y), [x2, y2] = keLayar(cam, rect.x + rect.w, rect.y + rect.h), cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+      const w = (x2 - x1) * pop, h = (y2 - y1) * pop;
+      box.style.opacity = pop > .02 ? 1 : 0; box.style.left = (cx - w / 2) + 'px'; box.style.top = (cy - h / 2) + 'px'; box.style.width = w + 'px'; box.style.height = h + 'px';
+      const s = w / SS.W * z; let tx = w / 2 - fx * s, ty = h / 2 - fy * s;
+      tx = clamp(tx, w - SS.W * s, 0); ty = clamp(ty, Math.min(0, h - SS.H * s), 0);
+      inner.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+      hl.forEach((d, i) => { const o = sorot[i]; if (!o) { d.style.opacity = 0; return; }
+        d.style.left = o.x + 'px'; d.style.top = o.y + 'px'; d.style.width = (o.w * (o.lebar ?? 1)) + 'px'; d.style.height = o.h + 'px';
+        d.style.opacity = o.o; d.style.border = `${o.garis || 6}px solid ${o.warna}`; d.style.background = o.isi || 'transparent'; });
+    }, siap() { return img.complete ? Promise.resolve() : img.decode().catch(() => {}); }};
+}
+/* bingkai tablet (SVG, di lapisan UI) */
+function bingkaiTablet(x, y, w, h, pop) {
+  return `<g transform="translate(${x + w / 2} ${y + h / 2}) scale(${pop}) translate(${-x - w / 2} ${-y - h / 2})"><rect x="${x - 8}" y="${y + 14}" width="${w + 16}" height="${h + 10}" rx="44" fill="#1B2B3B" opacity=".14"/>
+<rect x="${x - 22}" y="${y - 22}" width="${w + 44}" height="${h + 44}" rx="40" fill="#0F1A26"/><circle cx="${x + w + 11}" cy="${y + h / 2}" r="5" fill="#2F3740"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff"/></g>`;
+}
+const TAB8 = buatTablet('assets/rekaman/daftar-penjualan.jpg'), TAB9 = buatTablet('assets/rekaman/daftar-shift.jpg');
+
 /* ---- 8 · FITUR · HP berisi rekaman layar asli (masuk shift) untuk poin 1–2, mockup untuk poin 3–4 ---- */
 const REK = (() => { const box = mk('div', '', $('#stage')); box.style.cssText = 'position:absolute;left:0;top:0;z-index:17;overflow:hidden;opacity:0;border-radius:18px;background:#1261D8';
   const img = mk('img', '', box); img.style.cssText = 'position:absolute;left:0;top:0;width:100%;display:block'; let cur = '';
@@ -799,25 +827,27 @@ const REK = (() => { const box = mk('div', '', $('#stage')); box.style.cssText =
 {
   const tg = [WAKTU.c1, WAKTU.c2, WAKTU.c3, WAKTU.c4];
   const j = judul(250, 'Pakai Apotek Digital', `${KW('Semua')} ${KW('tercatat.', P.biru)}`, {u: 96, kc: P.biru});
-  const ps = [['Akun', ' per kasir'], ['Cash', ' dicatat saat serah terima shift'], ['Pengeluaran', ' langsung diinput'], ['Transaksi batal', ' tetap terekam']]
+  const ps = [['Akun', ' per kasir'], ['Cash', ' dicatat saat serah terima shift'], ['Pengeluaran', ' langsung diinput'], ['Transaksi batal', ' tetap terekam · tidak bisa dihapus 🔒']]
     .map(([k, r]) => pil(`<b style="color:${P.biru};font-weight:800">${k}</b>${r}`, '✓', P.hijau));
-  ps.forEach(e => { e.style.whiteSpace = 'normal'; e.style.width = '420px'; e.style.fontSize = '30px'; e.style.lineHeight = '1.2'; e.style.borderRadius = '40px'; });
+  ps.forEach(e => { e.style.whiteSpace = 'normal'; e.style.width = e.textContent.includes('dihapus') ? '560px' : '420px'; e.style.fontSize = '30px'; e.style.lineHeight = '1.2'; e.style.borderRadius = '40px'; });
   /* rekaman: 0–1 dtk sapaan "Halo, ..." (akun sendiri) → 1–10,6 dtk isi uang kasir & Mulai Shift */
   const rekT = t => t < tg[1] ? lerp(0, 1.0, seg(t, WAKTU.s8, tg[1])) : lerp(1.0, 10.6, seg(t, tg[1], tg[2] - .3));
-  ADEGAN.push({a: WAKTU.s8, b: WAKTU.s9, el: [j, ...ps, REK.box], gambar(t) {
+  const tbl = WAKTU.c4 - .05;
+  ADEGAN.push({a: WAKTU.s8, b: WAKTU.s9, el: [j, ...ps, REK.box, TAB8.box], gambar(t) {
     animJudul(j, t, WAKTU.s8, 1e9, .12);
     let aktif = 0;
     ps.forEach((e, i) => { const m = tg[i]; if (t >= m) aktif = i;
-      e.style.left = '520px'; e.style.top = (470 + i * 124) + 'px';
-      e.style.opacity = clamp(seg(t, m, m + .18)); e.style.transform = `translateX(${(1 - E.out(seg(t, m, m + .45))) * 80}px)`;
+      const tb = E.io(seg(t, tbl, tbl + .4));
+      e.style.left = i === 3 ? lerp(520, 70, tb) + 'px' : '520px'; e.style.top = (i === 3 ? lerp(470 + 3 * 124, 1020, tb) : 470 + i * 124) + 'px';
+      e.style.opacity = clamp(seg(t, m, m + .18)) * (i < 3 ? 1 - tb : 1); e.style.transform = `translateX(${(1 - E.out(seg(t, m, m + .45))) * 80}px)`;
       const ic = e.firstChild, pk = E.back(seg(t, m + .15, m + .45)); ic.style.transform = `scale(${pk}) rotate(${(1 - pk) * -90}deg)`;
       ic.style.boxShadow = `0 0 0 ${12 * seg(t, m + .2, m + .7) * (1 - seg(t, m + .5, m + .8))}px rgba(91,172,114,.35)`; });
     const langkah = tg.reduce((acc, m) => acc + E.io(seg(t, m - .1, m + .5)), 0);
     const cam = {z: 1 + .012 * langkah + .005 * Math.sin(t * .8), fx: 540, fy: 960, sx: nz(t * .5, 8) * 3};
     /* HP */
-    const hk = E.back(seg(t, WAKTU.s8 + .1, WAKTU.s8 + .5)), X0 = 70, Y0 = 450, PW = 420, PH = 760;
+    const hk = E.back(seg(t, WAKTU.s8 + .1, WAKTU.s8 + .5)) * (1 - E.in(seg(t, tbl - .1, tbl + .2))), X0 = 70, Y0 = 450, PW = 420, PH = 760;
     const sx = X0 + 14, sy = Y0 + 14, sw = PW - 28, sh = PH - 28;
-    let ui = `<g transform="translate(${X0 + PW / 2} ${Y0 + PH / 2}) scale(${.7 + .3 * hk}) translate(${-X0 - PW / 2} ${-Y0 - PH / 2})">
+    let ui = `<g opacity="${clamp(hk * 3)}" transform="translate(${X0 + PW / 2} ${Y0 + PH / 2}) scale(${.7 + .3 * hk}) translate(${-X0 - PW / 2} ${-Y0 - PH / 2})">
 <rect x="${X0 - 6}" y="${Y0 + 10}" width="${PW + 12}" height="${PH}" rx="54" fill="#1B2B3B" opacity=".12"/><rect x="${X0}" y="${Y0}" width="${PW}" height="${PH}" rx="50" fill="#0F1A26"/>
 <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="38" fill="#F5F8FD"/>`;
     const pakaiRekaman = t < tg[2];
@@ -830,6 +860,12 @@ const REK = (() => { const box = mk('div', '', $('#stage')); box.style.cssText =
       REK.box.style.opacity = hk > .02 ? 1 : 0; REK.box.style.left = (cx - w / 2) + 'px'; REK.box.style.top = (cy - h / 2) + 'px'; REK.box.style.width = w + 'px'; REK.box.style.height = h + 'px';
       const n = clamp(Math.round(rekT(t) * 30) + 1, 1, 449); REK.set(`assets/rekaman/masuk-shift/f${String(n).padStart(4, '0')}.jpg`);
     } else REK.box.style.opacity = 0;
+    /* tablet: muncul → zoom ke baris transaksi dibatalkan (dicoret + keterangan) → sorot */
+    const tp = E.back(seg(t, tbl + .1, tbl + .5)), zi = E.io(seg(t, tbl + .7, tbl + 1.3)), so = seg(t, tbl + 1.3, tbl + 1.6);
+    const TR = {x: 90, y: 470, w: 900, h: 496};
+    if (t >= tbl) ui += bingkaiTablet(TR.x, TR.y, TR.w, TR.h, tp);
+    TAB8.atur(cam, TR, t >= tbl ? tp : 0, lerp(1, 2.5, zi), lerp(1152, 980, zi), lerp(635, 415, zi),
+      [{x: 440, y: 322, w: 1830, h: 186, warna: P.merah, garis: 7, isi: 'rgba(229,72,77,.07)', o: so, lebar: E.out(so)}, {x: 676, y: 330, w: 352, h: 170, warna: P.merah, garis: 5, o: seg(t, tbl + 1.6, tbl + 1.8) * .9}]);
     const angguk = Math.sin(clamp(seg(t, tg[aktif] + .2, tg[aktif] + .8)) * Math.PI * 2) * 4;
     const front = tokoh('kasir', {x: 760, y: FL, s: SK, t, seed: 2, arah: -1, tilt: angguk - 2,
       e: kunciEx(t, [[0, 'pede'], [WAKTU.c1 + .1, 'senyum'], [WAKTU.c1 + 1.2, {...EX.pede, look: 1}], [WAKTU.c2 + .1, 'senyum'], [WAKTU.c3, {...EX.pede, look: 1}], [WAKTU.c4 + .2, 'senang']]),
@@ -838,35 +874,40 @@ const REK = (() => { const box = mk('div', '', $('#stage')); box.style.cssText =
   }});
 }
 
-/* ---- 9 · LAPORAN SHIFT (42–49) ---- */
+/* ---- 9 · LAPORAN SHIFT · tablet berisi screenshot asli "Daftar Shift/Sesi" (kolom Selisih Kasir) ---- */
 {
-  const a = WAKTU.s9, tP = a + 1.0, tH = a + 2.4, tL = [Tk('mana', a) - .35, Tk('berapa', a) - .1, Tk('siapa', a) - .1], tK = a + .2; WAKTU.ev.tL9 = tL; WAKTU.ev.tP9 = tP;
+  const a = WAKTU.s9, tP = a + .6, tH = a + 1.6, tL = [Tk('mana', a) - .35, Tk('berapa', a) - .1, Tk('siapa', a) - .1], tK = a + .2; WAKTU.ev.tL9 = tL; WAKTU.ev.tP9 = tP;
   const qs = [['Shift mana?', P.navy], ['Berapa?', P.navy], ['Siapa?', P.biru]].map(([s, c], i) => teks(`<div class="hd" style="font-size:86px;color:${c}">${s}</div>`, `top:${250 + i * 88}px`));
   const lk = judul(250, 'Pakai Apotek Digital', `${KW('Langsung')}<br>${KW('ketahuan.', P.biru)}`, {u: 100, kc: P.biru});
-  const chip = [['Shift', 'Siang'], ['Nominal selisih', '−Rp500.000'], ['Petugas', 'Dodi']].map(([l, v], i) =>
+  const chip = [['Shift', '261111-01 (Pagi)'], ['Selisih', 'Kurang Rp107.800'], ['Petugas', 'Ferraniy, helphelp']].map(([l, v], i) =>
     pil(`<span style="color:#7D8DA6">${l}:</span> <b style="color:${i === 1 ? P.merah : P.navy};font-weight:800">${v}</b>`, ['🕑', 'Rp', '👤'][i], [P.biru, P.merah, P.teal][i]));
-  ADEGAN.push({a, b: WAKTU.s10, el: [...qs, lk, ...chip], gambar(t) {
+  /* sel di screenshot (px) untuk baris 21 */
+  const BAR = {y: 534, h: 88}, SEL = [{x: 440, w: 380}, {x: 1395, w: 190}, {x: 1590, w: 245}];
+  ADEGAN.push({a, b: WAKTU.s10, el: [...qs, lk, ...chip, TAB9.box], gambar(t) {
     qs.forEach((q, i) => { const k = E.back(seg(t, tL[i] - .2, tL[i] + .1)); q.style.opacity = clamp(seg(t, tL[i] - .2, tL[i] - .1)); q.style.transform = `scale(${1.4 - .4 * k})`; });
     animJudul(lk, t, tK, tL[0] - .35, .12);
-    const pi = E.out(seg(t, tP, tP + .25)), zr = E.io(seg(t, tH, tH + .6)), po = E.io(seg(t, tL[2] + .6, tL[2] + 1.1));
-    const zz = 1 + (.07 * pi + .04 * zr) * (1 - po), cam = {z: zz, fx: 540, fy: lerp(960, 820, pi * (1 - po)), sx: nz(t * .5, 9) * 4};
-    const [, cyB] = keLayar(cam, 540, 1050);
-    /* kartu laporan shift (mockup) */
-    const rows = [['Pagi', 'Rina', 0], ['Siang', 'Dodi', 500000], ['Malam', 'Sari', 0]];
-    let ui = `<g transform="translate(140 560)"><rect x="0" y="10" width="800" height="500" rx="22" fill="#1B2B3B" opacity=".07"/><rect x="0" y="0" width="800" height="490" rx="22" fill="#FFFFFF"/>
-<path d="M0,22 Q0,0 22,0 L778,0 Q800,0 800,22 L800,92 L0,92 Z" fill="${P.biru}"/>${txt(36, 60, 'Laporan Shift', 36, '#fff', 800)}${txt(764, 60, 'Selasa, 18 Nov', 24, '#DCE6FA', 600, 'end')}
-${txt(36, 136, 'SHIFT', 22, '#7D8DA6', 800)}${txt(330, 136, 'PETUGAS', 22, '#7D8DA6', 800)}${txt(764, 136, 'SELISIH', 22, '#7D8DA6', 800, 'end')}`;
-    rows.forEach(([s, n, v], i) => { const y = 160 + i * 106, h = i === 1;
-      if (h) ui += `<rect x="16" y="${y}" width="${768 * E.io(seg(t, tH, tH + .45))}" height="94" rx="14" fill="#DDF1EE"/><rect x="16" y="${y}" width="768" height="94" rx="14" fill="none" stroke="${P.teal}" stroke-width="${6 * seg(t, tH + .3, tH + .5)}"/>`;
-      else ui += `<rect x="16" y="${y + 93}" width="768" height="2" fill="#EEF2F7"/>`;
-      ui += txt(36, y + 58, 'Shift ' + s, 32, P.navy, 800) + txt(330, y + 58, n, 30, '#5C6773', 600) + txt(764, y + 58, v ? '−' + rp(v) : 'Rp0', 32, v ? P.merah : P.hijau, 800, 'end'); });
-    ui += `</g>`;
-    chip.forEach((c, i) => { const k = E.back(seg(t, tL[i], tL[i] + .35));
-      c.style.left = '340px'; c.style.top = (cyB + 18 + i * 98) + 'px'; c.style.opacity = clamp(seg(t, tL[i], tL[i] + .1)) * (1 - po); c.style.transform = `scale(${k})`; c.style.transformOrigin = '0 50%'; });
+    const tp = E.back(seg(t, tP, tP + .4)), zr = E.io(seg(t, tH, tH + .6)), po = E.io(seg(t, tL[2] + .6, tL[2] + 1.1));
+    const cam = {z: 1 + .03 * tp * (1 - po), fx: 540, fy: 960, sx: nz(t * .5, 9) * 3};
+    /* zoom di dalam layar: penuh → baris 21 → sel Kode Shift → Selisih → Anggota → mundur */
+    const fxs = [630, 1490, 1710], k = tL.map(x => E.io(seg(t, x - .15, x + .35)));
+    let fx = lerp(1152, 1150, zr), z = lerp(1, 1.7, zr), fy = lerp(635, BAR.y + BAR.h / 2, zr);
+    if (k[0] > 0) { fx = lerp(fx, fxs[0], k[0]); z = lerp(z, 2.6, k[0]); }
+    if (k[1] > 0) fx = lerp(fx, fxs[1], k[1]);
+    if (k[2] > 0) fx = lerp(fx, fxs[2], k[2]);
+    z = lerp(z, 1.4, po); fx = lerp(fx, 1150, po);
+    const TR = {x: 130, y: 562, w: 820, h: 452};
+    const sorot = [{x: 432, y: BAR.y, w: 1826, h: BAR.h, warna: P.teal, garis: 6, isi: 'rgba(75,162,153,.12)', o: seg(t, tH + .3, tH + .6), lebar: E.out(seg(t, tH + .3, tH + .7))}];
+    SEL.forEach((c, i) => { if (t > tL[i]) sorot.push({x: c.x, y: BAR.y + 6, w: c.w, h: BAR.h - 12, warna: i === 1 ? P.merah : P.biru, garis: 6, o: seg(t, tL[i], tL[i] + .2)}); });
+    while (sorot.length > 3) sorot.splice(1, 1);
+    TAB9.atur(cam, TR, tp, z, fx, fy, sorot);
+    const ui = bingkaiTablet(TR.x, TR.y, TR.w, TR.h, tp);
+    const [, cyB] = keLayar(cam, 540, TR.y + TR.h + 22);
+    chip.forEach((c, i) => { const kk = E.back(seg(t, tL[i], tL[i] + .35));
+      c.style.left = '330px'; c.style.top = (cyB + 26 + i * 98) + 'px'; c.style.opacity = clamp(seg(t, tL[i], tL[i] + .1)); c.style.transform = `scale(${kk})`; c.style.transformOrigin = '0 50%'; });
     const front = tokoh('owner', {x: 190, y: FL, s: SK, t, seed: 1,
-      e: kunciEx(t, [[0, {...EX.fokus, lookY: 1}], [tH, {...EX.fokus, look: 1}], [tL[2] + 1.1, {...EX.lega, happy: 0, browY: -7, mouth: 1.3}]]), pose: kunciPose(t, [[0, 'ketik'], [tL[2] + 1.1, 'jempol']]), tR: 'jempol'});
-    const hp = `<g transform="translate(250 1300) rotate(-12)"><rect x="-34" y="-58" width="68" height="116" rx="12" fill="${P.navy}"/><rect x="-28" y="-50" width="56" height="96" rx="6" fill="${P.biru}"/></g>`;
-    return {back: toko('B', t), mid: (t < tL[2] + 1.1 ? hp : ''), ui, front, cam, filter: 'none', haze: 'B', blur: 7 * (seg(t, tP, tP + .1) * (1 - seg(t, tP + .1, tP + .25)))};
+      e: kunciEx(t, [[0, {...EX.fokus, look: 1}], [tH, {...EX.fokus, look: 1, lookY: -1}], [tL[2] + .9, {...EX.lega, happy: 0, browY: -7, mouth: 1.3}]]),
+      pose: kunciPose(t, [[0, 'diri'], [tH, 'tunjukKanan'], [tL[2] + .9, 'jempol']]), tR: t > tL[2] + .9 ? 'jempol' : 'tunjuk'});
+    return {back: toko('B', t, {polos: true}), mid: '', ui, front, cam, filter: 'none', haze: 'B'};
   }});
 }
 
@@ -977,7 +1018,7 @@ const SCENE = {
   sub: {gaya: 'pil', font: "600 42px 'Plus Jakarta Sans'", warna: '#FFFFFF', aksen: '#F2C94C', maks: 6, y: 1792 / 1920,
     kunci: ['selisih', 'ganti', 'sama', 'ramai', '500', 'ribu', 'mutasi', 'nihil', 'patungan', 'curiga', 'beda', 'sebelah', 'akun', 'sendiri', 'cash', 'pengeluaran', 'terekam', 'laporan', 'ketahuan', '10', 'menit', 'transparan', 'kebocoran', 'free', 'trialnya']},
   audio: {vo: [], sfx: [], music: null},
-  siap: () => REK.siap(),
+  siap: () => Promise.all([REK.siap(), TAB8.siap(), TAB9.siap()]),
   frame(t) {
     const ad = ADEGAN.find(d => t >= d.a && t < d.b);
     ADEGAN.forEach(d => { if (d !== ad) d.el.forEach(e => e.style.opacity = 0); });
