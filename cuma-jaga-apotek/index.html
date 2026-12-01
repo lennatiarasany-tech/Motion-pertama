@@ -16,7 +16,7 @@
 #cap{position:absolute;left:50px;right:120px;top:1440px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center;
   font:900 52px/1.22 'Nunito',sans-serif;color:#fff;z-index:60;
   text-shadow:0 0 6px #1E1E24,0 3px 0 #1E1E24,3px 0 0 #1E1E24,-3px 0 0 #1E1E24,0 -3px 0 #1E1E24,0 6px 18px rgba(0,0,0,.7)}
-#cap em{font-style:normal;color:#FFD23F}#capIn{width:100%}
+#cap em{font-style:normal;color:#1E1E24;background:#FFD23F;border-radius:14px;padding:0 .22em;text-shadow:none;box-shadow:0 4px 0 #1E1E24}#capIn{width:100%}
 #pre{position:absolute;opacity:0;font:800 20px 'Baloo 2'}#pre2{position:absolute;opacity:0;font:900 20px 'Nunito'}
 </style>
 <style>
@@ -181,118 +181,133 @@ function bayang(x, y, w) { c.fillStyle = 'rgba(30,30,36,.18)'; c.beginPath(); c.
 /* ---------- STICK FIGURE ----------
    o = {x,y (tanah), s, f (1 kanan / -1 kiri), pose:{ll,rl,la,ra:[atas,bawah] sudut dari bawah, lean, tilt, lift},
         wajah:{mata, alis, mulut, buka, pipi, air}, baju, rambut, alat:{kiri,kanan}} → titik tangan */
-const RAD = 55, PAHA = 78, BETIS = 74, BADAN = 132, LENGAN = 66, ULU = 62;
+const RAD = 66, PAHA = 72, BETIS = 66, BADAN = 122, LENGAN = 64, ULU = 58, KULIT = '#F6D5BA', LW = 6;
 const dari = (p, a, L) => [p[0] + Math.sin(a) * L, p[1] + Math.cos(a) * L];
+/* lemari pakaian tiap jenis baju: atas (blok badan), bawah ('celana' | 'rok' panjang), warna */
+const BAJU = {
+  jas: {atas: '#FFFFFF', dalam: '#7CC6A4', bawah: 'celana', bw: '#4A5A7A'},
+  kaos: {atas: '#5DA9E9', bawah: 'celana', bw: '#3E4A63'},
+  koko: {atas: '#E9DFC9', bawah: 'celana', bw: '#5B4636', kancing: true},
+  daster: {atas: '#F29BB5', bawah: 'rok', bw: '#F29BB5', bunga: true},
+  kebaya: {atas: '#D29A78', bawah: 'rok', bw: '#8E5A3C', batik: true},
+  gamis: {atas: '#6FB89A', bawah: 'rok', bw: '#6FB89A'},
+};
+function garisTebal(pts, w, col) { line(pts, w + 10, INK); line(pts, w, col); }
 function fig(o) {
-  const s = o.s || 1, f = o.f || 1, P = Object.assign({ll: [-.14, -.04], rl: [.14, .04], la: [-.3, -.15], ra: [.3, .15], lean: 0, tilt: 0, lift: 0}, o.pose || {});
+  const s = o.s || 1, f = o.f || 1, P = Object.assign({ll: [-.1, -.03], rl: [.1, .03], la: [-.35, -.15], ra: [.35, .15], lean: 0, tilt: 0, lift: 0}, o.pose || {});
+  const B = Object.assign({}, BAJU[o.baju] || BAJU.kaos); if (o.kaosWarna) B.atas = o.kaosWarna;
+  if (o.baju === 'sarung') { B.atas = o.kaosWarna || '#5DA9E9'; B.bawah = 'rok'; B.bw = '#3E8E5A'; B.kotak = true; }
   c.save(); c.translate(o.x, o.y); c.scale(s, s);
-  if (!o.tanpaBayang) bayang(0, 0, 70);
-  // kaki: pinggul diletakkan supaya kaki terendah menyentuh tanah
+  if (!o.tanpaBayang) bayang(0, 0, 80);
   const lk = dari([0, 0], P.ll[0], PAHA), lt = dari(lk, P.ll[1], BETIS), rk = dari([0, 0], P.rl[0], PAHA), rt = dari(rk, P.rl[1], BETIS);
-  const hipY = -Math.max(lt[1], rt[1]) - P.lift;
-  const hip = [0, hipY];
-  const L1 = [hip[0] + lk[0], hip[1] + lk[1]], L2 = [hip[0] + lt[0], hip[1] + lt[1]], R1 = [hip[0] + rk[0], hip[1] + rk[1]], R2 = [hip[0] + rt[0], hip[1] + rt[1]];
+  const hipY = -Math.max(lt[1], rt[1]) - P.lift - 8;
+  const hip = [0, hipY], hl = [-15, hipY], hr = [15, hipY];
+  const L1 = [hl[0] + lk[0], hl[1] + lk[1]], L2 = [hl[0] + lt[0], hl[1] + lt[1]], R1 = [hr[0] + rk[0], hr[1] + rk[1]], R2 = [hr[0] + rt[0], hr[1] + rt[1]];
   const neck = [hip[0] + Math.sin(P.lean) * BADAN, hip[1] - Math.cos(P.lean) * BADAN];
-  const bahu = [lerp(neck[0], hip[0], .12), lerp(neck[1], hip[1], .12)];
+  const ux = Math.cos(P.lean), uy = Math.sin(P.lean);            /* arah melintang badan */
+  const lebarA = 46, lebarB = 48;
+  const bahuK = [neck[0] - ux * lebarA + uy * 14, neck[1] - uy * lebarA + 14 * ux * 0 + 14], bahuR = [neck[0] + ux * lebarA + uy * 14, neck[1] + uy * lebarA + 14];
   const head = [neck[0] + Math.sin(P.lean + P.tilt) * ULU, neck[1] - Math.cos(P.lean + P.tilt) * ULU];
-  const la1 = dari(bahu, P.la[0], LENGAN), la2 = dari(la1, P.la[1], LENGAN), ra1 = dari(bahu, P.ra[0], LENGAN), ra2 = dari(ra1, P.ra[1], LENGAN);
-  const kaki = o.kakiWarna;
-  // bawahan (sarung / rok panjang) di belakang kaki
-  if (o.baju === 'daster' || o.baju === 'kebaya' || o.baju === 'gamis') {
-    const col = o.baju === 'daster' ? '#FF8FB1' : o.baju === 'kebaya' ? '#9C5B3B' : '#58B88B';
-    poly([[neck[0] - 20, neck[1] + 20], [neck[0] + 20, neck[1] + 20], [hip[0] + 62, hip[1] + 120], [hip[0] - 62, hip[1] + 120]], col);
-    if (o.baju === 'daster') for (let i = 0; i < 9; i++) { const k = hash(i + 3); circ(lerp(hip[0] - 40, hip[0] + 40, k), lerp(neck[1] + 40, hip[1] + 100, hash(i + 11)), 7, i % 2 ? '#fff' : KUNING, null); }
-    if (o.baju === 'kebaya') { for (let i = 0; i < 4; i++) line([[hip[0] - 52 + i * 6, hip[1] + 30 + i * 22], [hip[0] + 52 - i * 6, hip[1] + 30 + i * 22]], 4, '#5E331E'); }
+  const la1 = dari(bahuK, P.la[0], LENGAN), la2 = dari(la1, P.la[1], LENGAN), ra1 = dari(bahuR, P.ra[0], LENGAN), ra2 = dari(ra1, P.ra[1], LENGAN);
+  // kaki tipis + sepatu
+  line([hl, L1, L2], LW); line([hr, R1, R2], LW);
+  const sep = o.kakiWarna || [INK, INK];
+  for (const [p, col] of [[L2, sep[0]], [R2, sep[1]]]) { c.beginPath(); c.ellipse(p[0] + 9 * f, p[1] - 2, 17, 9, 0, 0, 7); c.fillStyle = col; c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(); }
+  // rok panjang / sarung: pita tebal mengikuti paha & betis
+  if (B.bawah === 'rok') {
+    const kn = [(L1[0] + R1[0]) / 2, (L1[1] + R1[1]) / 2], an = [(L2[0] + R2[0]) / 2, (L2[1] + R2[1]) / 2];
+    const ujung = B.kotak ? kn : [lerp(kn[0], an[0], .72), lerp(kn[1], an[1], .72)];
+    const pts = [hip, kn, ujung], wd = B.kotak ? [50, 52, 52] : [50, 56, 62];
+    const nrm = i => { const A = pts[Math.max(0, i - 1)], Bq = pts[Math.min(2, i + 1)]; const dx = Bq[0] - A[0], dy = Bq[1] - A[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; };
+    const kiri = pts.map((p, i) => [p[0] + nrm(i)[0] * wd[i], p[1] + nrm(i)[1] * wd[i]]), kanan = pts.map((p, i) => [p[0] - nrm(i)[0] * wd[i], p[1] - nrm(i)[1] * wd[i]]);
+    poly(kiri.concat(kanan.reverse()), B.bw, INK, 5);
+    if (B.batik || B.kotak) { for (let i = 1; i < 4; i++) { const k = i / 4, p = [lerp(hip[0], kn[0], k), lerp(hip[1], kn[1], k)]; line([[p[0] - 40, p[1]], [p[0] + 40, p[1]]], 4, B.kotak ? '#2C6A42' : '#5E331E'); } }
   }
-  line([hip, L1, L2], 11); line([hip, R1, R2], 11);
-  if (kaki) { circ(L2[0] + 8 * f, L2[1], 11, kaki[0], INK, 4); circ(R2[0] + 8 * f, R2[1], 11, kaki[1], INK, 4); }
-  if (o.baju === 'sarung') { poly([[hip[0] - 40, hip[1] - 10], [hip[0] + 40, hip[1] - 10], [hip[0] + 52, hip[1] + 90], [hip[0] - 52, hip[1] + 90]], '#3E8E5A');
-    for (let i = 0; i < 4; i++) line([[hip[0] - 44 + i * 26, hip[1] - 6], [hip[0] - 50 + i * 30, hip[1] + 86]], 4, '#2C6A42'); }
-  line([hip, neck], 11);
-  // atasan
-  if (o.baju === 'jas') {
-    poly([[neck[0] - 24, neck[1] + 10], [neck[0] + 24, neck[1] + 10], [hip[0] + 38, hip[1] + 46], [hip[0] - 38, hip[1] + 46]], '#FFFFFF');
-    line([[neck[0] - 14, neck[1] + 14], [lerp(neck[0], hip[0], .45), lerp(neck[1], hip[1], .45)], [neck[0] + 14, neck[1] + 14]], 4);
-    rrect(lerp(neck[0], hip[0], .35) + 6 * f - 9, lerp(neck[1], hip[1], .35), 18, 12, 3, HIJAU, INK, 3);
-  } else if (o.baju === 'kaos' || o.baju === 'koko') {
-    poly([[neck[0] - 24, neck[1] + 8], [neck[0] + 24, neck[1] + 8], [hip[0] + 30, hip[1] + 8], [hip[0] - 30, hip[1] + 8]], o.baju === 'koko' ? '#E8F0FF' : (o.kaosWarna || '#5DA9E9'));
-  }
-  // lengan
-  line([bahu, la1, la2], 11); line([bahu, ra1, ra2], 11);
-  circ(la2[0], la2[1], 9, INK, null); circ(ra2[0], ra2[1], 9, INK, null);
+  // blok badan (baju)
+  const quad = (wA, wB, ext) => [[neck[0] - ux * wA, neck[1] - uy * wA], [neck[0] + ux * wA, neck[1] + uy * wA], [hip[0] + ux * wB, hip[1] + uy * wB + ext], [hip[0] - ux * wB, hip[1] - uy * wB + ext]];
+  if (B.bawah === 'celana') { poly(quad(lebarB - 2, lebarB, 26).slice(0), B.bw, INK, 5); }
+  const badan = quad(lebarA, lebarB, B.bawah === 'celana' ? 4 : 18);
+  c.beginPath(); badan.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+  c.fillStyle = B.atas; c.fill(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 5; c.stroke();
+  if (B.dalam) { poly([[neck[0] - 14, neck[1] + 2], [neck[0] + 14, neck[1] + 2], [hip[0] + 10, hip[1] + 4], [hip[0] - 10, hip[1] + 4]], B.dalam, INK, 4);
+    rrect(neck[0] + 22 * f - 10, lerp(neck[1], hip[1], .3), 20, 14, 3, HIJAU, INK, 3); }
+  if (B.kancing) for (let i = 1; i < 4; i++) circ(lerp(neck[0], hip[0], i / 4), lerp(neck[1], hip[1], i / 4), 4, '#8E7A5A', null);
+  if (B.bunga) for (let i = 0; i < 6; i++) circ(lerp(-30, 30, hash(i + 3)), lerp(neck[1] + 20, hip[1], hash(i + 11)), 6, i % 2 ? '#fff' : KUNING, null);
+  // lengan tipis + tangan bulat putih
+  line([bahuK, la1, la2], LW); line([bahuR, ra1, ra2], LW);
+  circ(la2[0], la2[1], 10, '#FFFFFF', INK, 4); circ(ra2[0], ra2[1], 10, '#FFFFFF', INK, 4);
   // kepala
-  c.save(); c.translate(head[0], head[1]); c.rotate(P.lean + P.tilt);
-  kepala(o, f);
-  c.restore();
+  c.save(); c.translate(head[0], head[1]); c.rotate(P.lean + P.tilt); kepala(o, f); c.restore();
   c.restore();
   const keDunia = p => [o.x + p[0] * s, o.y + p[1] * s];
-  return {tKiri: keDunia(la2), tKanan: keDunia(ra2), kepala: keDunia(head), atas: keDunia([head[0], head[1] - RAD - 20]), dada: keDunia(bahu), pinggul: keDunia(hip)};
+  return {tKiri: keDunia(la2), tKanan: keDunia(ra2), kepala: keDunia(head), atas: keDunia([head[0], head[1] - RAD - 18]), dada: keDunia([neck[0], neck[1] + 20]), pinggul: keDunia(hip)};
 }
 
 function kepala(o, f) {
   const r = RAD, rb = o.rambut;
-  // rambut belakang
-  if (rb === 'kuncir') { circ(-f * 50, -24, 22, INK, null); circ(-f * 66, -6, 14, INK, null); }
-  if (rb === 'sanggul') circ(-f * 44, -34, 24, '#9A9AA5', INK, 5);
-  if (rb === 'kerudung') { poly([[-r - 14, -6], [r + 14, -6], [r + 34, r + 40], [-r - 34, r + 40]], '#FF8C42'); circ(0, 0, r + 14, '#FF8C42'); }
-  circ(0, 0, r, '#FFFFFF', INK, 7);
-  // rambut depan (dikliping ke kepala)
-  if (rb && rb !== 'kerudung') {
-    c.save(); c.beginPath(); c.arc(0, 0, r - 3, 0, 7); c.clip();
-    const col = rb === 'sanggul' || rb === 'uban' ? '#9A9AA5' : rb === 'ikal' ? '#5A3A2A' : INK;
-    c.fillStyle = col; c.beginPath(); c.moveTo(-r, -r * .25);
-    if (rb === 'kuncir') { c.quadraticCurveTo(f * r * .2, -r * .05, f * r * .45, -r * .45); c.quadraticCurveTo(f * r * .7, -r * .15, r * f, -r * .2); }
-    else c.quadraticCurveTo(0, -r * .5, r, -r * .25);
-    c.lineTo(r, -r); c.lineTo(-r, -r); c.closePath(); c.fill(); c.restore();
-    circ(0, 0, r, null, INK, 7);
+  const warnaRambut = rb === 'sanggul' || rb === 'uban' ? '#A9A9B3' : rb === 'ikal' ? '#6B4630' : '#2A2A30';
+  if (rb === 'kuncir') { c.beginPath(); c.ellipse(-f * 62, -8, 20, 40, -f * .5, 0, 7); c.fillStyle = warnaRambut; c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(); }
+  if (rb === 'sanggul') circ(-f * 50, -44, 26, warnaRambut, INK, 4);
+  if (rb === 'kerudung') {
+    const hj = '#E8925A';
+    c.beginPath(); c.moveTo(-r - 18, 8); c.quadraticCurveTo(-r - 22, -r - 24, 0, -r - 22); c.quadraticCurveTo(r + 22, -r - 24, r + 18, 8);
+    c.lineTo(r + 30, r + 52); c.lineTo(-r - 30, r + 52); c.closePath(); c.fillStyle = hj; c.fill(); c.strokeStyle = INK; c.lineWidth = 5; c.stroke();
+    c.beginPath(); c.ellipse(f * 4, 6, r * .8, r * .86, 0, 0, 7); c.fillStyle = KULIT; c.fill(); c.strokeStyle = INK; c.lineWidth = 5; c.stroke();
+  } else {
+    circ(0, 0, r, KULIT, INK, 5);
+    if (rb) {
+      c.save(); c.beginPath(); c.arc(0, 0, r - 2.5, 0, 7); c.clip(); c.fillStyle = warnaRambut; c.beginPath();
+      if (rb === 'kuncir') { c.moveTo(-r, -r * .05); c.quadraticCurveTo(-r * .55, -r * .6, f * r * .25, -r * .5); c.quadraticCurveTo(f * r * .7, -r * .45, f * r, -r * .05); }
+      else if (rb === 'uban') { c.moveTo(-r, -r * .3); c.quadraticCurveTo(0, -r * .62, r, -r * .3); }
+      else { c.moveTo(-r, -r * .1); c.quadraticCurveTo(0, -r * .62, r, -r * .1); }
+      c.lineTo(r, -r); c.lineTo(-r, -r); c.closePath(); c.fill(); c.restore();
+      c.beginPath(); c.arc(0, 0, r, 0, 7); c.strokeStyle = INK; c.lineWidth = 5; c.stroke();
+    }
   }
-  if (rb === 'ikal') { for (let i = 0; i < 4; i++) { const x0 = -36 + i * 24; rrect(x0 - 10, -r - 16 + (i % 2) * 4, 20, 30, 8, ['#FF8FB1', '#8EC5FF', '#FFD23F', '#B7F0AD'][i], INK, 4); } }
-  if (rb === 'kerudung') { c.save(); c.beginPath(); c.ellipse(0, 6, r * .78, r * .86, 0, 0, 7); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#E06D22'; c.lineWidth = 4; c.stroke(); c.restore(); }
-  // topi
-  if (o.topi === 'kopiah') { rrect(-40, -r - 22, 80, 40, 8, '#1E1E24', INK, 4); }
-  if (o.topi === 'caping') poly([[-r - 40, -r * .45], [r + 40, -r * .45], [0, -r - 40]], '#E2C17A');
+  if (rb === 'ikal') { for (let i = 0; i < 4; i++) { const x0 = -42 + i * 28; rrect(x0 - 12, -r - 16 + (i % 2) * 5, 24, 34, 9, ['#FF8FB1', '#8EC5FF', '#FFD23F', '#B7F0AD'][i], INK, 4); } }
+  if (o.topi === 'kopiah') { rrect(-46, -r - 20, 92, 42, 8, '#2A2A30', INK, 4); }
+  if (o.topi === 'caping') poly([[-r - 46, -r * .4], [r + 46, -r * .4], [0, -r - 46]], '#E2C17A');
   wajah(o.wajah || {}, f);
-  if (o.kacamata) { circ(f * 10 - 20, -2, 15, 'rgba(255,255,255,.2)', INK, 4); circ(f * 10 + 20, -2, 15, 'rgba(255,255,255,.2)', INK, 4); line([[f * 10 - 5, -2], [f * 10 + 5, -2]], 4); }
-  if (o.telinga) { const k = o.telinga; poly([[-r + 4, -4], [-r - 30 * k, -20 - 40 * k], [-r + 8, -30]], '#fff', INK, 5); poly([[r - 4, -4], [r + 30 * k, -20 - 40 * k], [r - 8, -30]], '#fff', INK, 5); }
+  if (o.kacamata) { circ(f * 8 - 22, 2, 16, 'rgba(255,255,255,.25)', INK, 4); circ(f * 8 + 22, 2, 16, 'rgba(255,255,255,.25)', INK, 4); line([[f * 8 - 6, 2], [f * 8 + 6, 2]], 4); }
+  if (o.telinga) { const k = o.telinga; poly([[-r + 4, -4], [-r - 30 * k, -20 - 40 * k], [-r + 8, -30]], KULIT, INK, 5); poly([[r - 4, -4], [r + 30 * k, -20 - 40 * k], [r - 8, -30]], KULIT, INK, 5); }
 }
 
 function wajah(w, f) {
-  const ox = f * 12, ey = -4, sp = 19, m = w.mata || 'normal';
-  // alis
+  const ox = f * 8, ey = 2, sp = 22, m = w.mata || 'normal';
   const alis = w.alis;
   if (alis) {
     /* [luar, dalam] offset vertikal: negatif = naik */
-    const d = {naik: [-6, -6], kaget: [-10, -10], marah: [-4, 6], sedih: [4, -8], licik: [0, 4]}[alis] || [0, 0];
+    const d = {naik: [-6, -6], kaget: [-11, -11], marah: [-6, 8], sedih: [6, -8], licik: [0, 5]}[alis] || [0, 0];
     const y0 = ey - 26;
-    line([[ox - sp - 11, y0 + d[0]], [ox - sp + 9, y0 + d[1]]], 5);
-    line([[ox + sp - 9, y0 + (alis === 'licik' ? -6 : d[1])], [ox + sp + 11, y0 + (alis === 'licik' ? -8 : d[0])]], 5);
+    line([[ox - sp - 12, y0 + d[0]], [ox - sp + 10, y0 + d[1]]], 7);
+    line([[ox + sp - 10, y0 + (alis === 'licik' ? -7 : d[1])], [ox + sp + 12, y0 + (alis === 'licik' ? -9 : d[0])]], 7);
   }
   c.fillStyle = INK;
   for (const sx of [-1, 1]) {
     const x = ox + sx * sp, y = ey;
-    if (m === 'normal' || m === 'sedih') { c.beginPath(); c.ellipse(x, y, 7.5, 10, 0, 0, 7); c.fill(); circ(x + 2.5, y - 4, 2.6, '#fff', null); }
-    else if (m === 'lebar') { circ(x, y, 13, '#fff', INK, 4); circ(x + f * 2, y + 1, 5.5, INK, null); }
-    else if (m === 'senang') { line([[x - 9, y + 3], [x, y - 6], [x + 9, y + 3]], 5); }
-    else if (m === 'pejam') { line([[x - 9, y + 1], [x + 9, y + 1]], 5); }
-    else if (m === 'lembut') { c.beginPath(); c.arc(x, y - 2, 8, 0.15 * Math.PI, 0.85 * Math.PI); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(); }
-    else if (m === 'licik') { c.beginPath(); c.ellipse(x, y + 2, 7.5, 7, 0, 0, 7); c.fill(); line([[x - 11, y - 3], [x + 11, y - 3]], 5); }
-    else if (m === 'bintang') { bintang(x, y, 14, KUNING); }
-    else if (m === 'lirik') { c.beginPath(); c.ellipse(x - f * 3, y, 7, 9, 0, 0, 7); c.fill(); }
-    c.fillStyle = INK;
+    if (m === 'normal' || m === 'sedih') circ(x, y, 7, INK, null);
+    else if (m === 'lebar') { circ(x, y, 14, '#fff', INK, 4); circ(x + f * 2, y + 1, 6, INK, null); }
+    else if (m === 'senang') line([[x - 10, y + 4], [x, y - 6], [x + 10, y + 4]], 5);
+    else if (m === 'pejam') line([[x - 10, y + 1], [x + 10, y + 1]], 5);
+    else if (m === 'lembut') { c.beginPath(); c.arc(x, y - 3, 9, 0.15 * Math.PI, 0.85 * Math.PI); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(); }
+    else if (m === 'licik') { circ(x, y + 2, 7, INK, null); line([[x - 12, y - 3], [x + 12, y - 3]], 5); }
+    else if (m === 'bintang') bintang(x, y, 15, KUNING);
+    else if (m === 'lirik') circ(x - f * 4, y, 7, INK, null);
   }
-  if (w.air) { for (const sx of [-1, 1]) { const x = ox + sx * sp + sx * 4, y = ey + 14 + (w.airK || 0) * 22; c.fillStyle = '#5EC8FF'; c.beginPath(); c.moveTo(x, y - 8); c.quadraticCurveTo(x + 7, y + 4, x, y + 8); c.quadraticCurveTo(x - 7, y + 4, x, y - 8); c.fill(); } }
-  if (w.pipi) { c.fillStyle = 'rgba(255,110,140,.45)'; c.beginPath(); c.ellipse(ox - 30, 14, 10, 6, 0, 0, 7); c.ellipse(ox + 30, 14, 10, 6, 0, 0, 7); c.fill(); }
-  const my = 24, mu = w.mulut || 'senyum', b = w.buka ?? .6;
+  if (w.air) { for (const sx of [-1, 1]) { const x = ox + sx * sp + sx * 4, y = ey + 16 + (w.airK || 0) * 22; c.fillStyle = '#5EC8FF'; c.beginPath(); c.moveTo(x, y - 8); c.quadraticCurveTo(x + 7, y + 4, x, y + 8); c.quadraticCurveTo(x - 7, y + 4, x, y - 8); c.fill(); } }
+  if (w.pipi) { c.fillStyle = 'rgba(240,110,120,.38)'; c.beginPath(); c.ellipse(ox - 36, 22, 12, 7, 0, 0, 7); c.ellipse(ox + 36, 22, 12, 7, 0, 0, 7); c.fill(); }
+  const my = 32, mu = w.mulut || 'senyum', b = w.buka ?? .6;
   c.strokeStyle = INK; c.lineWidth = 5; c.lineCap = 'round';
-  if (mu === 'senyum') { c.beginPath(); c.arc(ox, my - 10, 14, .2 * Math.PI, .8 * Math.PI); c.stroke(); }
-  else if (mu === 'tipis') { c.beginPath(); c.arc(ox, my - 18, 18, .35 * Math.PI, .65 * Math.PI); c.stroke(); }
-  else if (mu === 'lebar') { c.beginPath(); c.arc(ox, my - 6, 17, 0, Math.PI); c.closePath(); c.fillStyle = '#7A2234'; c.fill(); c.stroke(); }
-  else if (mu === 'datar') { line([[ox - 10, my], [ox + 10, my]], 5); }
+  const merah = '#7A3A2E';
+  if (mu === 'senyum') { c.beginPath(); c.arc(ox, my - 12, 15, .2 * Math.PI, .8 * Math.PI); c.stroke(); }
+  else if (mu === 'tipis') { c.beginPath(); c.arc(ox, my - 20, 20, .36 * Math.PI, .64 * Math.PI); c.stroke(); }
+  else if (mu === 'lebar') { c.beginPath(); c.moveTo(ox - 18, my - 6); c.lineTo(ox + 18, my - 6); c.quadraticCurveTo(ox + 16, my + 16, ox, my + 16); c.quadraticCurveTo(ox - 16, my + 16, ox - 18, my - 6); c.fillStyle = merah; c.fill(); c.stroke(); }
+  else if (mu === 'datar') line([[ox - 11, my], [ox + 11, my]], 5);
   else if (mu === 'sedih') { c.beginPath(); c.arc(ox, my + 12, 13, 1.2 * Math.PI, 1.8 * Math.PI); c.stroke(); }
-  else if (mu === 'o') { c.beginPath(); c.ellipse(ox, my, 7, 9, 0, 0, 7); c.fillStyle = '#7A2234'; c.fill(); c.stroke(); }
-  else if (mu === 'seringai') { c.beginPath(); c.moveTo(ox - 13, my - 2); c.quadraticCurveTo(ox + 2, my + 6, ox + 14, my - 8); c.stroke(); }
-  else if (mu === 'bicara') { c.beginPath(); c.ellipse(ox, my, 11, 2 + 11 * b, 0, 0, 7); c.fillStyle = '#7A2234'; c.fill(); c.stroke(); }
-  else if (mu === 'gemetar') { c.beginPath(); c.moveTo(ox - 14, my + 2); for (let i = 1; i <= 6; i++) c.lineTo(ox - 14 + i * 4.7, my + 2 + (i % 2 ? -4 : 4)); c.stroke(); }
+  else if (mu === 'o') { c.beginPath(); c.ellipse(ox, my, 8, 10, 0, 0, 7); c.fillStyle = merah; c.fill(); c.stroke(); }
+  else if (mu === 'seringai') { c.beginPath(); c.moveTo(ox - 14, my - 2); c.quadraticCurveTo(ox + 2, my + 6, ox + 15, my - 9); c.stroke(); }
+  else if (mu === 'bicara') { const h = 4 + 14 * b; c.beginPath(); c.moveTo(ox - 13, my - h / 2); c.lineTo(ox + 13, my - h / 2); c.lineTo(ox + 9, my + h / 2); c.lineTo(ox - 9, my + h / 2); c.closePath(); c.fillStyle = merah; c.fill(); c.stroke(); }
+  else if (mu === 'gemetar') { c.beginPath(); c.moveTo(ox - 15, my + 2); for (let i = 1; i <= 6; i++) c.lineTo(ox - 15 + i * 5, my + 2 + (i % 2 ? -4 : 4)); c.stroke(); }
 }
 function bintang(x, y, r, col) {
   c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
@@ -367,18 +382,18 @@ const BTG = Array.from({length: 120}, () => ({x: R() * 1600 - 260, y: R() * 1000
 const KUNANG = Array.from({length: 26}, () => ({x: R() * 1080, y: 1100 + R() * 600, f: R() * 6}));
 function awan(t) { AWAN.forEach(a => { const x = ((a.x + t * a.v) % 1600) - 250; c.fillStyle = 'rgba(255,255,255,.92)'; for (let j = 0; j < 3; j++) { c.beginPath(); c.ellipse(x + j * a.w * .35, a.y - (j === 1 ? 22 : 0), a.w * .32, 40, 0, 0, 7); c.fill(); } }); }
 function rumahJauh(y, malam) {
-  const warna = malam ? ['#2B3157', '#323A66', '#283052', '#363F70'] : ['#F7B267', '#9AD1D4', '#F4845F', '#B8E0A0', '#C3B1E1'];
+  const warna = malam ? ['#2B3157', '#323A66', '#283052', '#363F70'] : ['#E8B88A', '#A9CFD6', '#E39C82', '#BCD9A8', '#C8BADB'];
   let x = -260; let i = 0;
   while (x < 1340) { const w = 170 + hash(i) * 110, h = 130 + hash(i + 9) * 90;
     rrect(x, y - h, w, h, 6, warna[i % warna.length], malam ? '#141833' : INK, 4);
-    poly([[x - 14, y - h], [x + w + 14, y - h], [x + w / 2, y - h - 70]], malam ? '#1B2045' : ['#C8553D', '#3A6EA5', '#7A4E9E'][i % 3], malam ? '#141833' : INK, 4);
+    poly([[x - 14, y - h], [x + w + 14, y - h], [x + w / 2, y - h - 70]], malam ? '#1B2045' : ['#B9735F', '#5D7FA3', '#8A6A9E'][i % 3], malam ? '#141833' : INK, 4);
     rrect(x + w * .3, y - h * .62, 36, 40, 4, malam ? (hash(i + 4) > .5 ? '#FFD98A' : '#1B2045') : '#DFF4FF', malam ? '#141833' : INK, 3);
     if (hash(i + 2) > .45) { circ(x + w + 26, y - 70, 56, malam ? '#1C3A2E' : '#5DBB63', malam ? '#141833' : INK, 4); line([[x + w + 26, y - 20], [x + w + 26, y]], 10, malam ? '#141833' : INK); }
     x += w + 40; i++; }
 }
 function apotek(malam, tutup = 0) {
   // bangunan apotek (x 520..1060, dasar 1240)
-  rrect(520, 640, 540, 600, 8, malam ? '#C9CCE0' : '#FDFDFD', INK, 7);
+  rrect(520, 640, 540, 600, 8, malam ? '#C9CCE0' : '#F6EBDA', INK, 7);
   rrect(500, 620, 580, 70, 10, HIJAU, INK, 7);
   rrect(560, 712, 460, 96, 14, '#FFFFFF', INK, 6);
   rrect(580, 728, 64, 64, 10, HIJAU, null); c.fillStyle = '#fff'; c.fillRect(604, 738, 16, 44); c.fillRect(590, 752, 44, 16);
@@ -395,9 +410,9 @@ function apotek(malam, tutup = 0) {
   if (malam) { const g = c.createRadialGradient(870, 1050, 20, 870, 1050, 520); g.addColorStop(0, 'rgba(255,217,138,.45)'); g.addColorStop(1, 'rgba(255,217,138,0)'); c.fillStyle = g; c.fillRect(300, 600, 1100, 1100); }
 }
 function jalanTanah(malam) {
-  c.fillStyle = malam ? '#3A3F5C' : '#E9E3D3'; c.fillRect(-1200, 1240, 3500, 80);
-  c.fillStyle = malam ? '#2A2E48' : '#F0D9A8'; c.fillRect(-1200, 1320, 3500, 1400);
-  for (let i = 0; i < 40; i++) { circ(hash(i) * 1300 - 100, 1360 + hash(i + 5) * 560, 4 + hash(i + 7) * 6, malam ? '#353A58' : '#DCC08A', null); }
+  c.fillStyle = malam ? '#3A3F5C' : '#9CC47F'; c.fillRect(-1200, 1240, 3500, 80);
+  c.fillStyle = malam ? '#2A2E48' : '#DCC7A0'; c.fillRect(-1200, 1320, 3500, 1400);
+  for (let i = 0; i < 40; i++) { circ(hash(i) * 1300 - 100, 1360 + hash(i + 5) * 560, 4 + hash(i + 7) * 6, malam ? '#353A58' : '#C9B183', null); }
   line([[-1200, 1320], [2300, 1320]], 6, malam ? '#141833' : INK);
 }
 function gerobak(t) {
@@ -424,7 +439,7 @@ function sapu(tangan, ujung) {
 
 /* ---------- ADEGAN 1–2: pagi, gosip di gerobak sayur ---------- */
 function duniaPagi(t, lt, s2) {
-  langit('#7EC8F7', '#DDF3FF');
+  langit('#8CC6EA', '#E3F3FA');
   circ(930, 300, 74, '#FFE27A', null); c.fillStyle = 'rgba(255,226,122,.25)'; c.beginPath(); c.arc(930, 300, 140, 0, 7); c.fill();
   awan(t); rumahJauh(1240, false); apotek(false); jalanTanah(false);
   // Nara menyapu (berhenti di adegan 2)
@@ -462,6 +477,22 @@ function duniaPagi(t, lt, s2) {
     for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i * .33) % 1; c.globalAlpha = (1 - ph) * .9; teks('psst', 300 + i * 30 + ph * 60, 1270 - ph * 120 - i * 26, `800 ${34 + i * 4}px ${FB}`, '#fff', INK, 7); c.globalAlpha = 1; }
   }
   return {nara, ratmi, sri};
+}
+
+function gelembungPikir(lt) {
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  [[3.0, 230, 560, 'obat'], [3.3, 540, 400, 'rumah'], [3.6, 850, 560, 'hati']].forEach(([a, x, y, ik]) => {
+    if (lt < a || lt > 4.85) return; const k = E.back(seg(lt, a, a + .3)), h = 1 - seg(lt, 4.6, 4.85);
+    c.globalAlpha = h; c.save(); c.translate(x, y + Math.sin(lt * 3 + x) * 6); c.scale(k, k);
+    circ(0, 0, 112, '#FFFFFF', INK, 7);
+    if (ik === 'obat') { c.save(); c.rotate(-.6); rrect(-62, -26, 62, 52, [26, 0, 0, 26], '#F29BB5', INK, 6); rrect(0, -26, 62, 52, [0, 26, 26, 0], '#FFFFFF', INK, 6); c.restore(); }
+    if (ik === 'rumah') { poly([[-64, -6], [0, -62], [64, -6]], '#B9735F', INK, 6); rrect(-46, -8, 92, 70, 6, '#F6EBDA', INK, 6); rrect(-14, 22, 28, 40, 4, '#8E5A3C', INK, 4); }
+    if (ik === 'hati') { heart(0, 6, 54, '#FF6F91'); c.beginPath(); c.moveTo(0, 6 + 48); c.bezierCurveTo(-86, -10, -32, -70, 0, -22); c.bezierCurveTo(32, -70, 86, -10, 0, 54); c.strokeStyle = INK; c.lineWidth = 6; c.stroke(); }
+    c.restore();
+    // ekor gelembung ke kepala Nara
+    const dx = 540 - x, dy = 930 - y; for (let i = 1; i <= 2; i++) circ(x + dx * (.42 + i * .14), y + dy * (.42 + i * .14), 20 - i * 6, '#FFFFFF', INK, 5);
+  });
+  c.restore();
 }
 
 /* ---------- ADEGAN 3: flashback ---------- */
@@ -594,6 +625,7 @@ const ADEGAN = [
     const [cx, cy, z] = camLerp([540, 1080, 1.06], [860, 1010, 2.7], k);
     cam(cx, cy, z + .15 * seg(lt, 2.4, 5), 0, t);
     duniaPagi(t, lt, true);
+    gelembungPikir(lt);
     // vinyet hening
     c.setTransform(1, 0, 0, 1, 0, 0); const v = c.createRadialGradient(540, 860, 300, 540, 960, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(10,10,20,${.55 * E.out(seg(lt, 0, 1))})`); c.fillStyle = v; c.fillRect(0, 0, W, H);
     if (lt > 4.6) { c.fillStyle = `rgba(0,0,0,${seg(lt, 4.6, 5)})`; c.fillRect(0, 0, W, H); }
