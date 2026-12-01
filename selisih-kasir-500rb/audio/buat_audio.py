@@ -17,7 +17,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # waktu kejadian dari scene.html (WAKTU + kata), lihat audio/waktu.json
 W = json.loads((ROOT / 'audio' / 'waktu.json').read_text())
-WK = W['W']
+WK = W['W']; EV = WK['ev']
 
 
 def hz(n):  # nomor MIDI -> Hz
@@ -100,28 +100,30 @@ mus = np.zeros((N, 2))
 # Bagian 1 (0–15): tegang — denyut bas A minor + motif piano staccato + pad gelap
 bpm = 96; b = 60 / bpm
 pola = [45, 45, 45, 48, 45, 45, 44, 43]
-for i in range(int(15 / (b / 2))):
+for i in range(int(WK['s4'] / (b / 2))):
     t0 = i * b / 2
     taruh(mus, bas(pola[i % 8] - 12 + 12, .3, .55), t0)
 for bar, ch in enumerate([[57, 60, 64], [57, 60, 65], [55, 59, 62], [56, 59, 64]] * 2):
     t0 = bar * b * 4
-    if t0 > 15:
+    if t0 > WK['s4']:
         break
     taruh(mus, pad([c - 12 for c in ch], b * 4 + .4, .55), t0)
     for k, n in enumerate([ch[0] + 12, ch[2] + 12, ch[1] + 12]):
         taruh(mus, piano(n, .5, .25), t0 + k * b * 1.33 + b * .5, pan=(-.3 if k % 2 else .3))
 # Bagian 2 (15–25): makin sendu, lebih jarang
 for bar, ch in enumerate([[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]]):
-    t0 = 15 + bar * 2.5
+    t0 = WK['s4'] + bar * 2.5
+    if t0 > WK['s6'] - 1:
+        break
     taruh(mus, pad([c - 12 for c in ch], 2.9, .5), t0)
     for k, n in enumerate([ch[0], ch[1], ch[2], ch[1] + 12]):
         taruh(mus, piano(n + 12, 1.4, .3), t0 + k * .55, pan=(-.25 if k % 2 else .25))
 # Bagian 3 (25.3–29): piano minor pelan (hening 0,3 dtk di 25)
 for k, (n, d) in enumerate([(69, 1), (72, 1), (76, 1.4), (65, 1), (69, 1.6)]):
-    taruh(mus, piano(n, 2.2, .35), 25.3 + k * .72)
-taruh(mus, pad([45, 52, 57], 3.6, .35, 1.2), 25.3)
+    taruh(mus, piano(n, 2.2, .35), WK['s6'] + .3 + k * .72)
+taruh(mus, pad([45, 52, 57], 3.6, .35, 1.2), WK['s6'] + .3)
 # Bagian 4 (29.3–59): cerah & optimis — C mayor I–V–vi–IV, 112 bpm
-bpm = 112; b = 60 / bpm; t0 = 29.3
+bpm = 112; b = 60 / bpm; t0 = WK['s7'] + .25
 prog = [[48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48]]
 bar = 0
 while t0 + bar * 4 * b < 58.2:
@@ -145,7 +147,7 @@ for k, n in enumerate([72, 76, 79, 84]):
 tg = np.arange(N) / SR
 g = np.ones(N)
 g *= np.clip((DUR - tg) / 1.2, 0, 1)
-g *= np.where((tg > 24.85) & (tg < 25.3), .05, 1)
+g *= np.where((tg > WK['s6'] - .15) & (tg < WK['s6'] + .3), .05, 1)
 mus *= g[:, None]
 
 # ---------------------------------------------------------------- SFX
@@ -251,36 +253,36 @@ def sting():
 taruh(sfx, bass_hit(), 0.0, 1.0)
 taruh(sfx, glitch(.5), 0.05, .5)
 taruh(sfx, glitch(.25), .6, .35)
-for x in np.arange(4.5, 8.7, .19):  # klik keyboard
+for x in np.arange(WK['s2'] + .5, WK['s3'] - .3, .19):  # klik keyboard
     if rng.random() < .8:
         taruh(sfx, klik(), x + rng.uniform(0, .07), .45, pan=-.3)
-taruh(sfx, keramaian(3.2), 9.0, .55)
+taruh(sfx, keramaian(EV['tP3'] - WK['s3']), WK['s3'], .55)
 for k in range(28):  # ticker jam (timelapse)
-    taruh(sfx, detik(), 9.2 + k * .085, .25 + .1 * (k % 2), pan=.3)
-taruh(sfx, whoosh(.35, .7), 12.15)
-taruh(sfx, lonceng([880, 932]), 13.75, .7)  # "ding" sumbang
-taruh(sfx, glitch(.3), 13.8, .3)
-for k, m in enumerate([15.5, 17.4, 19.3]):
+    taruh(sfx, detik(), WK['s3'] + .2 + k * .085, .25 + .1 * (k % 2), pan=.3)
+taruh(sfx, whoosh(.35, .7), EV['tP3'] - .15)
+taruh(sfx, lonceng([880, 932]), EV['tS3'], .7)  # "ding" sumbang
+taruh(sfx, glitch(.3), EV['tS3'] + .05, .3)
+for k, m in enumerate(EV['tg4']):
     taruh(sfx, whoosh(.3, .5), m - .05, pan=-.2)
     taruh(sfx, buzzer(), m + 1.1, .6)
 for k in range(18):
-    taruh(sfx, detik(), 21.05 + k * .1, .3)
-taruh(sfx, stamp(), 23.0, 1.0)
-taruh(sfx, whoosh(.9, .4), 25.3)  # angin pelan
+    taruh(sfx, detik(), WK['s5'] + .05 + k * .1, .3)
+taruh(sfx, stamp(), EV['tS5'], 1.0)
+taruh(sfx, whoosh(.9, .4), WK['s6'] + .3)  # angin pelan
 for k in range(4):  # tangan menaruh uang (kertas)
-    taruh(sfx, lp(noise(.12), 3) * np.exp(-tt(.12) * 25) * .4, 25.55 + k * .4, pan=(-.4 if k % 2 == 0 else .4))
-taruh(sfx, riser(1.1), 28.15, .7)
-taruh(sfx, whoosh(.6, 1.2, 1.4), 29.05)  # whoosh besar
+    taruh(sfx, lp(noise(.12), 3) * np.exp(-tt(.12) * 25) * .4, WK['s6'] + .55 + k * .4, pan=(-.4 if k % 2 == 0 else .4))
+taruh(sfx, riser(1.1), WK['s7'] - .85, .7)
+taruh(sfx, whoosh(.6, 1.2, 1.4), WK['s7'] + .05)  # whoosh besar
 for c in ('c1', 'c2', 'c3', 'c4'):
     taruh(sfx, ting(), WK[c] + .15, .7)
-taruh(sfx, ui_klik(), 43.0, .8)
+taruh(sfx, ui_klik(), EV['tP9'], .8)
 for k in range(5):  # scroll
-    taruh(sfx, detik() * .6, 43.6 + k * .07, .3)
-for x in (W['sh'], W['be'], W['si']):
+    taruh(sfx, detik() * .6, EV['tP9'] + .6 + k * .07, .3)
+for x in EV['tL9']:
     taruh(sfx, ting(), x, .55)
-taruh(sfx, chime(), 49.9, .8)
-taruh(sfx, sting(), 52.8, .8)
-taruh(sfx, ui_klik(), 55.45, .9)
+taruh(sfx, chime(), WK['s10'] + .9, .8)
+taruh(sfx, sting(), WK['s11'] + .2, .8)
+taruh(sfx, ui_klik(), WK['s11'] + 3.45, .9)
 # transisi
 for T, j in [(WK['s2'], 'whip'), (WK['s3'], 'wipe'), (WK['s4'], 'zoom'), (WK['s5'], 'wipe'), (WK['s6'], 'wipe'), (WK['s8'], 'zoom'), (WK['s9'], 'wipe'), (WK['s10'], 'whip'), (WK['s11'], 'wipe')]:
     taruh(sfx, whoosh(.4, .55 if j != 'zoom' else .45, 1.2), T - .22, pan=(.3 if j == 'wipe' else -.2))
@@ -309,6 +311,12 @@ peak = float([l for l in r.splitlines() if 'max_volume' in l][0].split(':')[1].s
 subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(OUT / '.sfx-tmp.wav'), '-af', f'volume={-11 - peak}dB', str(OUT / 'sfx.wav')], check=True)
 subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(OUT / 'musik.wav'), '-i', str(OUT / 'sfx.wav'), '-filter_complex',
                 'amix=inputs=2:normalize=0,alimiter=limit=0.89', '-t', str(DUR), str(OUT / 'mix.wav')], check=True)
+VO = OUT / 'vo.wav'
+if VO.exists():
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(OUT / 'musik.wav'), '-i', str(OUT / 'sfx.wav'), '-i', str(VO), '-filter_complex',
+                    '[2:a]asplit=2[vo][sc];[0:a]volume=-6dB[m];[m][sc]sidechaincompress=threshold=0.02:ratio=4:attack=20:release=350[md];'
+                    '[md][1:a][vo]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), '-t', str(DUR), str(OUT / 'mix-vo.wav')], check=True)
+    print('selesai ->', OUT / 'mix-vo.wav')
 for f in ('.musik-mentah.wav', '.sfx-mentah.wav', '.sfx-tmp.wav'):
     (OUT / f).unlink()
 print('selesai ->', OUT / 'mix.wav')
