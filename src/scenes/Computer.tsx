@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {Bookmark, CheckCircle2, FileImage, FileText, Paperclip, Share2} from 'lucide-react';
+import {Bookmark, CheckCircle2, FileImage, FileText, Lightbulb, Paperclip, Share2} from 'lucide-react';
 import {BRAND, CTA, DOC, DOC_COLUMNS, DOC_INTRO, DocColumn, FONT} from '../config';
 import {ease, pop, smooth} from '../anim';
 import {KineticTitle, LogoPair} from '../components/Common';
@@ -15,11 +15,11 @@ import {Timeline, useTimeline} from '../timeline';
 const SW = 2100; // lebar layar (px dokumen)
 const SH = 1312;
 const K = 0.46; // skala layar → monitor
-const BEZEL = 20;
+const BEZEL = 0;
 const MON_W = SW * K + BEZEL * 2;
 const MON_H = SH * K + BEZEL * 2;
-const VIEW = {x: 30, y: 290, w: 1020, h: 910}; // jendela kamera di layar video
-const PANEL = {x: 44, y: 1220, w: 992, h: 262}; // panel keterangan
+const VIEW = {x: 20, y: 520, w: 1040, h: 712}; // jendela kamera di layar video
+const PANEL = {x: 44, y: 1252, w: 992, h: 186}; // panel keterangan
 
 const TABLE_X = 60;
 const T_NUM = 480; // baris nomor kolom
@@ -441,17 +441,8 @@ const Screen: React.FC<{times: ColTime[]; f: number; inCta: boolean}> = ({times,
 
 /* ================= monitor ================= */
 const Monitor: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{position: 'absolute', left: 0, top: 0, width: MON_W, height: MON_H + 150}}>
-    {/* kaki */}
-    <div style={{position: 'absolute', left: MON_W / 2 - 70, top: MON_H - 4, width: 140, height: 110, background: 'linear-gradient(90deg,#9AA3B5,#C9D0DC,#9AA3B5)'}} />
-    <div style={{position: 'absolute', left: MON_W / 2 - 220, top: MON_H + 100, width: 440, height: 34, borderRadius: 20, background: 'linear-gradient(180deg,#D4DAE4,#9AA3B5)'}} />
-    {/* bodi */}
-    <div style={{position: 'absolute', left: 0, top: 0, width: MON_W, height: MON_H, borderRadius: 26, background: '#14161D', boxShadow: '0 30px 70px rgba(0,0,0,0.5)'}} />
-    <div style={{position: 'absolute', left: BEZEL, top: BEZEL, width: SW * K, height: SH * K, overflow: 'hidden', borderRadius: 6}}>
-      <div style={{transform: `scale(${K})`, transformOrigin: '0 0'}}>{children}</div>
-    </div>
-    {/* kilap kaca */}
-    <div style={{position: 'absolute', left: BEZEL, top: BEZEL, width: SW * K, height: SH * K, background: 'linear-gradient(120deg, rgba(255,255,255,0.08) 0%, transparent 35%)', pointerEvents: 'none'}} />
+  <div style={{position: 'absolute', left: 0, top: 0, width: MON_W, height: MON_H, borderRadius: 24, overflow: 'hidden', boxShadow: '0 40px 80px rgba(0,0,20,0.55), 0 0 0 2px rgba(255,255,255,0.25)'}}>
+    <div style={{transform: `scale(${K})`, transformOrigin: '0 0'}}>{children}</div>
   </div>
 );
 
@@ -461,64 +452,60 @@ const Panel: React.FC<{f: number; times: ColTime[]; introStart: number; ctaStart
   const inCta = f >= ctaStart - 4;
   const key = inCta ? 'cta' : active ? active.col.key : 'intro';
   const since = inCta ? ctaStart - 4 : active ? active.act - 4 : introStart;
-  const enter = pop(f, since, {damping: 14, stiffness: 160});
-  const panelIn = smooth(f, introStart, 16) * (1 - ease(f, [endCard - 2, endCard + 8], [0, 1]));
-  const name = active ? active.col.name : DOC_INTRO.name;
+  const enter = smooth(f, since, 14);
+  const panelIn = smooth(f, introStart + 6, 18) * (1 - ease(f, [endCard - 2, endCard + 8], [0, 1]));
   const desc = active ? active.col.desc : DOC_INTRO.desc;
   const tip = active ? active.col.tip : DOC_INTRO.tip;
-  const kolom = active ? active.col.kolom : null;
   const line = ease(f, [since + 10, since + 26], [0, 1]);
   return (
     <div
       style={{
         position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h,
-        background: 'rgba(255,255,255,0.97)', borderRadius: 34, boxShadow: '0 18px 40px rgba(0,0,0,0.35)',
-        overflow: 'hidden', opacity: panelIn, transform: `translateY(${(1 - panelIn) * 80}px)`,
+        background: 'rgba(255,255,255,0.96)', borderRadius: 32, boxShadow: '0 24px 50px rgba(0,0,20,0.4)',
+        overflow: 'hidden', opacity: panelIn, transform: `translateY(${(1 - panelIn) * 60}px)`,
+        filter: panelIn < 1 ? `blur(${(1 - panelIn) * 10}px)` : undefined,
         fontFamily: FONT.family,
       }}
     >
-      <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 14, background: `linear-gradient(180deg, ${BRAND.green}, ${BRAND.blue})`}} />
-      <div key={key} style={{position: 'absolute', left: 50, right: 36, top: 28, opacity: Math.min(1, enter * 1.3), transform: `translateY(${(1 - enter) * 40}px)`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 12, background: `linear-gradient(180deg, ${BRAND.green}, ${BRAND.blue})`}} />
+      <div
+        key={key}
+        style={{
+          position: 'absolute', left: 48, right: 36, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center',
+          opacity: enter, transform: `translateY(${(1 - enter) * 24}px)`, filter: enter < 1 ? `blur(${(1 - enter) * 8}px)` : undefined,
+        }}
+      >
         {key === 'cta' ? (
-          <>
-            <KineticTitle text={CTA.text} start={ctaStart + 4} size={50} stabilo keyColor={BRAND.dark} align="left" />
-            <div style={{display: 'flex', gap: 24, marginTop: 14}}>
-              {[
-                {I: Bookmark, c: BRAND.green, label: 'Simpan'},
-                {I: Share2, c: BRAND.blue, label: 'Share ke rekan'},
-              ].map(({I, c, label}, i) => {
-                const p = pop(f, ctaStart + 14 + i * 6, {damping: 9, stiffness: 160});
-                const beat = ((f - ctaStart + i * 10) % 24) / 24;
-                return (
-                  <div
-                    key={label}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 14, background: c, color: '#fff', borderRadius: 40, padding: '8px 24px 8px 14px',
-                      fontWeight: 700, fontSize: 32, transform: `scale(${p * (1 + Math.sin(beat * Math.PI) * 0.06)})`, boxShadow: `0 0 0 ${beat * 14}px ${c}${Math.round((1 - beat) * 80).toString(16).padStart(2, '0')}`,
-                    }}
-                  >
-                    <I size={34} strokeWidth={2.6} fill={i === 0 ? '#fff' : 'none'} /> {label}
-                  </div>
-                );
-              })}
-            </div>
-          </>
+          <div style={{display: 'flex', gap: 24, justifyContent: 'center'}}>
+            {[
+              {I: Bookmark, c: BRAND.green, label: 'Simpan'},
+              {I: Share2, c: BRAND.blue, label: 'Share ke rekan'},
+            ].map(({I, c, label}, i) => {
+              const p = pop(f, ctaStart + 14 + i * 6, {damping: 9, stiffness: 160});
+              const beat = ((f - ctaStart + i * 10) % 24) / 24;
+              return (
+                <div
+                  key={label}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 14, background: c, color: '#fff', borderRadius: 50, padding: '18px 34px 18px 24px',
+                    fontWeight: 800, fontSize: 40, letterSpacing: -0.5, transform: `scale(${p * (1 + Math.sin(beat * Math.PI) * 0.05)})`,
+                    boxShadow: `0 0 0 ${beat * 16}px ${c}${Math.round((1 - beat) * 90).toString(16).padStart(2, '0')}`,
+                  }}
+                >
+                  <I size={44} strokeWidth={2.6} fill={i === 0 ? '#fff' : 'none'} /> {label}
+                </div>
+              );
+            })}
+          </div>
         ) : (
           <>
-            <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
-              {kolom !== null && (
-                <div style={{background: BRAND.green, color: '#fff', borderRadius: 16, padding: '6px 18px', fontWeight: 800, fontSize: 32, transform: `scale(${pop(f, since + 2, {damping: 8, stiffness: 200})})`}}>
-                  Kolom {kolom}
-                </div>
-              )}
-              <div style={{fontWeight: 800, fontSize: 46, color: BRAND.navy}}>{name}</div>
-            </div>
-            <div style={{position: 'relative', display: 'inline-block', marginTop: 8, fontWeight: 500, fontSize: 34, color: BRAND.dark}}>
+            <div style={{position: 'relative', alignSelf: 'flex-start', fontWeight: 700, fontSize: 36, letterSpacing: -0.5, color: BRAND.dark}}>
               {desc}
-              <div style={{position: 'absolute', left: 0, bottom: -4, height: 5, width: `${line * 100}%`, background: BRAND.green, borderRadius: 4}} />
+              <div style={{position: 'absolute', left: 0, bottom: -6, height: 6, width: `${line * 100}%`, background: BRAND.green, borderRadius: 4}} />
             </div>
-            <div style={{marginTop: 16}}>
-              <KineticTitle text={tip ?? ''} start={since + 12} size={38} stagger={2} keyColor={BRAND.blue} align="left" underline={false} />
+            <div style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: 18}}>
+              <Lightbulb size={36} color={BRAND.blue} strokeWidth={2.4} style={{flexShrink: 0}} />
+              <KineticTitle text={tip ?? ''} start={since + 12} size={36} stagger={2} color={BRAND.muted} keyColor={BRAND.blue} align="left" underline={false} />
             </div>
           </>
         )}
@@ -538,12 +525,12 @@ export const ComputerStage: React.FC = () => {
   const inCta = f >= ctaStart;
 
   /* kamera: titik fokus (px dokumen) + zoom */
-  const overview = {gx: MON_W / 2, gy: (MON_H + 134) / 2, s: 0.98};
-  const focus = (t: ColTime) => ({gx: BEZEL + (colX[t.idx] + t.col.width / 2) * K, gy: BEZEL + ((T_NUM + T_ROW2) / 2 + 6) * K, s: 1.84 / K});
+  const overview = {gx: MON_W / 2, gy: MON_H / 2, s: 1};
+  const focus = (t: ColTime) => ({gx: BEZEL + (colX[t.idx] + t.col.width / 2) * K, gy: BEZEL + ((T_HEAD + T_ROW1 + 230) / 2) * K, s: 1.84 / K});
   const keys: {t: number; v: {gx: number; gy: number; s: number}; dur: number; pan: boolean}[] = [
     {t: -1e9, v: overview, dur: 1, pan: false},
     ...times.map((t, k) => ({t: t.act - 6, v: focus(t), dur: k === 0 ? 30 : 22, pan: k > 0})),
-    {t: ctaStart, v: {...overview, s: 0.9}, dur: 30, pan: false},
+    {t: ctaStart, v: {...overview, s: 0.92}, dur: 30, pan: false},
   ];
   let cam = keys[0].v;
   let dip = 0;
@@ -556,6 +543,9 @@ export const ComputerStage: React.FC = () => {
   const active = times.find((t) => f >= t.act && f < t.end);
   const push = active && !inCta ? ease(f, [active.act, active.end], [0, 0.04]) : 0;
   const S = cam.s * (1 + push) * (1 - dip * 0.14);
+  // miring 3D lembut saat tampilan utuh, rata saat zoom
+  const zoomP = Math.max(0, Math.min(1, (cam.s - 1) / (1.84 / K - 1)));
+  const tilt = (1 - zoomP) * (1 - ease(f, [ctaStart + 10, ctaStart + 40], [0, 0.5]));
   const tx = VIEW.w / 2 - cam.gx * S;
   const ty = VIEW.h / 2 - cam.gy * S;
 
@@ -572,13 +562,17 @@ export const ComputerStage: React.FC = () => {
           opacity: enter, transform: `scale(${0.8 + enter * 0.2})`, filter: enter < 1 ? `blur(${(1 - enter) * 14}px)` : undefined,
         }}
       >
+        <div style={{position: 'absolute', inset: 0, perspective: 1800, perspectiveOrigin: '50% 40%'}}>
+        <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 50%', transform: `rotateX(${tilt * 14}deg) rotateY(${tilt * -10}deg) rotateZ(${tilt * 2}deg)`}}>
         <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})`}}>
           <Monitor>
             <Screen times={times} f={f} inCta={inCta} />
           </Monitor>
         </div>
+        </div>
+        </div>
         {/* bingkai tipis saat zoom */}
-        <div style={{position: 'absolute', inset: 0, borderRadius: 30, border: `3px solid rgba(255,255,255,${0.35 * Math.min(1, (S - 1) / 2)})`, pointerEvents: 'none'}} />
+        <div style={{position: 'absolute', inset: 0, borderRadius: 30, border: `3px solid rgba(255,255,255,${0.3 * zoomP})`, pointerEvents: 'none'}} />
         {/* stempel LENGKAP */}
         {inCta && (
           <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: -80}}>

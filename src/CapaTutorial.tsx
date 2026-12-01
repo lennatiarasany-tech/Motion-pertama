@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, continueRender, delayRender, useCurrentFrame} from 'remotion';
-import {Background, IdentityBar, ProgressBar, Subtitles, Watermark, Wipe} from './components/Common';
+import {Background, IdentityBar, Subtitles, Watermark} from './components/Common';
+import {Header, SegmentBar} from './components/Header';
 import {buildTimeline, TimelineProvider} from './timeline';
 import {Hook} from './scenes/Hook';
 import {Steps} from './scenes/Steps';
@@ -36,11 +37,11 @@ export const CapaTutorial: React.FC<CapaProps> = ({durations, hasVo, hasMusic, h
         {f < hookEnd + 6 && <Hook />}
         {f >= hookEnd - 6 && f < stepsEnd + 8 && <Steps />}
         {f >= stepsEnd - 14 && <ComputerStage />}
-        <Wipe at={hookEnd} />
+        <Header />
         <Watermark />
         <IdentityBar />
         <Subtitles />
-        <ProgressBar />
+        <SegmentBar />
         <SoundTrack tl={tl} hasVo={hasVo} hasMusic={hasMusic} />
       </AbsoluteFill>
     </TimelineProvider>

@@ -166,10 +166,14 @@ export const SCENES: SceneDef[] = [
 
 /** Teks hook & langkah */
 export const HOOK = {
+  eyebrow: 'TUTORIAL CAPA UNTUK APOTEK',
   line1: 'Habis *disidak,* dapat surat ini?',
   line2: 'Ini cara membuat *CAPA*',
   letterTitle: 'SURAT TINDAK LANJUT',
 };
+
+/** Judul besar scene 2 */
+export const STEPS_HEAD = {eyebrow: 'SEBELUM MULAI', headline: '*4 langkah* membuat CAPA'};
 
 export const STEPS = [
   {title: 'Analisis Akar Masalah', en: 'Root Cause Analysis'},
@@ -203,8 +207,10 @@ export type DocColumn = {
   value: string;
   /** bagian isi yang distabilo setelah diketik */
   highlight?: string;
-  /** judul pendek di panel keterangan bawah */
+  /** judul pendek (dipakai di label) */
   name?: string;
+  /** judul besar di atas layar saat kolom ini dibahas (*kata* = diwarnai) */
+  headline?: string;
   /** keterangan di panel bawah */
   desc?: string;
   /** tips di panel bawah (*kata* = diwarnai) */
@@ -219,47 +225,47 @@ export type DocColumn = {
 export const DOC_COLUMNS: DocColumn[] = [
   {key: 'no', header: 'No', kolom: 1, width: 64, value: '1'},
   {
-    key: 'temuan', header: 'Temuan', kolom: 2, width: 210,
+    key: 'temuan', headline: 'Tulis *temuan*', header: 'Temuan', kolom: 2, width: 210,
     value: 'Obat disimpan tidak sesuai suhu penyimpanan', highlight: 'tidak sesuai suhu',
     name: 'Temuan', desc: 'Diisi dengan temuan sesuai pemeriksaan', tip: 'Tulis *persis* seperti di surat',
   },
   {
-    key: 'klasifikasi', header: 'Klasifikasi Temuan', kolom: 3, width: 165,
+    key: 'klasifikasi', headline: 'Pilih *klasifikasi*', header: 'Klasifikasi Temuan', kolom: 3, width: 165,
     value: 'Mayor', options: ['Minor', 'Mayor', 'Kritis'],
     name: 'Klasifikasi', desc: 'Diisi dengan kriteria pelanggaran', tip: 'Minor / *Mayor* / Kritis — ikuti surat',
   },
   {
-    key: 'gap', header: 'GAP Analysis', kolom: 4, width: 270,
+    key: 'gap', headline: 'Buat *GAP analysis*', header: 'GAP Analysis', kolom: 4, width: 270,
     value: 'Seharusnya: obat disimpan sesuai suhu pada label.\nFaktanya: obat disimpan di rak biasa.',
     name: 'Analisis', desc: 'Diisi dengan analisis masalah', tip: 'Bandingkan *seharusnya* vs *faktanya*',
   },
   {
-    key: 'penyebab', header: 'Penyebab', kolom: 5, width: 200,
+    key: 'penyebab', headline: 'Cari *penyebab*', header: 'Penyebab', kolom: 5, width: 200,
     value: 'Belum ada SOP penyimpanan; karyawan belum paham.', highlight: 'Belum ada SOP',
     name: 'Penyebab', desc: 'Diisi dengan penyebab terjadinya masalah', tip: '*Kenapa* ini bisa terjadi?',
   },
   {
-    key: 'perbaikan', header: 'Corrective Action (Perbaikan)', kolom: 6, width: 220,
+    key: 'perbaikan', headline: 'Isi *perbaikan*', header: 'Corrective Action (Perbaikan)', kolom: 6, width: 220,
     value: 'Obat dipindahkan ke tempat penyimpanan sesuai suhu.',
     name: 'Perbaikan', desc: 'Diisi dengan tindakan perbaikan yang dilakukan', tip: 'Apa yang sudah *dibereskan*',
   },
   {
-    key: 'pencegahan', header: 'Preventive Action (Pencegahan)', kolom: 7, width: 240,
+    key: 'pencegahan', headline: 'Isi *pencegahan*', header: 'Preventive Action (Pencegahan)', kolom: 7, width: 240,
     value: 'Membuat SOP penyimpanan, sosialisasi ke karyawan, dan cek suhu harian.',
     name: 'Pencegahan', desc: 'Diisi dengan tindakan pencegahan yang dilakukan', tip: 'Supaya *tidak terulang*',
   },
   {
-    key: 'timeline', header: 'Time Line', kolom: 8, width: 135,
+    key: 'timeline', headline: 'Tentukan *time line*', header: 'Time Line', kolom: 8, width: 135,
     value: '15 Januari',
     name: 'Time Line', desc: 'Diisi dengan waktu penyelesaian', tip: 'Target *tanggal selesai*',
   },
   {
-    key: 'pic', header: 'PIC (Person in Charge)', kolom: 9, width: 175,
+    key: 'pic', headline: 'Tentukan *PIC*', header: 'PIC (Person in Charge)', kolom: 9, width: 175,
     value: 'Apoteker Penanggung Jawab',
     name: 'PIC', desc: 'Diisi dengan personil yang bertanggung jawab', tip: '*Siapa* penanggung jawabnya',
   },
   {
-    key: 'bukti', header: 'Bukti Perbaikan', kolom: 10, width: 200,
+    key: 'bukti', headline: 'Lampirkan *bukti*', header: 'Bukti Perbaikan', kolom: 10, width: 200,
     value: 'Foto, SOP, kartu suhu (terlampir)', files: ['Foto.jpg', 'SOP.pdf', 'Kartu-suhu.pdf'],
     name: 'Bukti', desc: 'Diisi dengan bukti perbaikan (lampiran)', tip: 'Lampirkan *foto & dokumen*',
   },
@@ -267,9 +273,10 @@ export const DOC_COLUMNS: DocColumn[] = [
 ];
 
 /** Panel keterangan saat pembuka scene 3 */
-export const DOC_INTRO = {name: 'Contoh Pengisian CAPA', desc: 'Format laporan CAPA: 11 kolom', tip: 'Kita isi *satu per satu*'};
+export const DOC_INTRO = {eyebrow: 'FORMAT CAPA · 11 KOLOM', headline: 'Cara isi *laporan CAPA*', name: 'Contoh Pengisian CAPA', desc: 'Format laporan CAPA: 11 kolom', tip: 'Kita isi *satu per satu*'};
 
 export const CTA = {
+  eyebrow: 'SELESAI',
   text: '*Simpan* sebelum sidak berikutnya!',
   share: 'Share ke rekan apoteker',
   endTagline: 'Siap menghadapi sidak berikutnya',

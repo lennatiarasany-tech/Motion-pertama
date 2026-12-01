@@ -30,7 +30,9 @@ src/
   scenes/Steps.tsx          ← scene 2 (4 langkah)
   scenes/Computer.tsx       ← scene 3–11 (monitor + dokumen CAPA format BPOM, kursor,
                                efek ketik, zoom per kolom, panel keterangan, CTA, end card)
-  components/Common.tsx     ← latar video, logo identitas + watermark, progress bar, subtitle
+                               — jendela dokumen melayang dengan miring 3D lembut
+  components/Common.tsx     ← latar video, logo identitas + watermark, subtitle
+  components/Header.tsx     ← progress bersegmen + label kecil + judul besar (berganti per langkah)
   Sound.tsx                 ← jadwal efek suara
 ```
 
@@ -40,7 +42,10 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
 
 ### Mengganti teks
 - **Naskah VO / subtitle**: `SCENES[].vo`. Kata yang diwarnai kuning di subtitle: `SCENES[].keywords`.
-- **Teks hook** (scene 1): `HOOK.line1`, `HOOK.line2`, `HOOK.letterTitle`. Kata di antara `*bintang*` berwarna.
+- **Judul besar + label kecil di atas** (gaya editorial): `HOOK.eyebrow` + `HOOK.line1/line2` (scene 1),
+  `STEPS_HEAD` (scene 2), `DOC_INTRO.eyebrow/headline` (pembuka tabel), `DOC_COLUMNS[].headline` (tiap kolom),
+  `CTA.eyebrow` + `CTA.text` (akhir). Kata di antara `*bintang*` berwarna hijau.
+- **Teks surat** (scene 1): `HOOK.letterTitle`.
 - **4 langkah** (scene 2): `STEPS`.
 - **Kop dokumen** (nama file, judul, Nama Sarana, Alamat, dst.): `DOC`.
 - **Isi tabel CAPA** (11 kolom format BPOM): `DOC_COLUMNS`.

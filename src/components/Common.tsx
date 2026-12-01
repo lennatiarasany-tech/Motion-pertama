@@ -53,18 +53,18 @@ export const IdentityBar: React.FC = () => {
   const inP = smooth(f, 0, 16);
   const shine = ((f % 150) / 150) * 1.6 - 0.3;
   return (
-    <div style={{position: 'absolute', top: 160, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: inP, transform: `translateY(${(1 - inP) * -30}px)`}}>
+    <div style={{position: 'absolute', top: 156, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: inP, transform: `translateY(${(1 - inP) * -30}px)`}}>
       <div
         style={{
           position: 'relative',
           overflow: 'hidden',
-          padding: '14px 34px',
+          padding: '12px 30px',
           background: BRAND.white,
           borderRadius: 60,
           boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
         }}
       >
-        <LogoPair height={58} gap={30} sep={false} />
+        <LogoPair height={50} gap={26} sep={false} />
         <div
           style={{
             position: 'absolute',
@@ -174,7 +174,7 @@ export const Subtitles: React.FC = () => {
     }
   }
   if (!active) return null;
-  const appear = pop(f, active[0].start - 2, {damping: 16, stiffness: 220});
+  const appear = smooth(f, active[0].start - 4, 6);
   return (
     <div
       style={{
@@ -191,25 +191,25 @@ export const Subtitles: React.FC = () => {
           padding: '6px 10px',
           fontFamily: FONT.family,
           fontWeight: 700,
-          fontSize: 50,
-          lineHeight: 1.25,
+          fontSize: 54,
+          letterSpacing: -1,
+          lineHeight: 1.22,
           textAlign: 'center',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
           columnGap: 14,
           color: 'rgba(255,255,255,0.55)',
-          transform: `translateY(${(1 - appear) * 24}px) scale(${0.94 + appear * 0.06})`,
+          transform: `translateY(${(1 - appear) * 12}px)`,
           opacity: appear,
-          textShadow: '0 3px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,10,0.9)',
+          textShadow: '0 4px 18px rgba(0,0,20,0.75)',
         }}
       >
         {active.map((w, i) => {
-          const on = f >= w.start;
-          const now = f >= w.start && f < w.end;
-          const c = on ? (w.key ? BRAND.stabilo : BRAND.white) : 'rgba(255,255,255,0.5)';
+          const p = smooth(f, w.start - 4, 8);
+          const c = w.key ? BRAND.greenLight : BRAND.white;
           return (
-            <span key={i} style={{color: c, display: 'inline-block', transform: `scale(${now ? 1.06 : 1})`}}>
+            <span key={i} style={{color: c, display: 'inline-block', opacity: p, filter: p < 1 ? `blur(${(1 - p) * 10}px)` : undefined, transform: `translateY(${(1 - p) * 10}px)`}}>
               {w.w}
             </span>
           );

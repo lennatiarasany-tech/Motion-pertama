@@ -83,7 +83,7 @@ export const Hook: React.FC = () => {
   const swap = tl.at('hook', 0.5);
   const end = s + tl.dur('hook');
 
-  const enter = pop(f, s, {damping: 11, stiffness: 120});
+  const enter = pop(f, s, {damping: 14, stiffness: 110});
   const shakeAmt = r < 44 ? Math.max(0, 1 - r / 44) : 0;
   const shake = Math.sin(r * 2.4) * 7 * shakeAmt;
   const open = smooth(f, s + 40, 16);
@@ -98,30 +98,15 @@ export const Hook: React.FC = () => {
   const out = ease(f, [end - 10, end + 4], [0, 1]);
 
   return (
-    <AbsoluteFill style={{transform: `scale(${1 + out * 0.15})`, filter: out > 0 ? `blur(${out * 10}px)` : undefined, opacity: 1 - out * 0.6}}>
-      <div style={{position: 'absolute', top: 1150, left: 60, right: 60}}>
-        {f < swap + 10 && <KineticTitle text={HOOK.line1} start={s + 4} size={84} exitAt={swap} color={BRAND.white} keyColor={BRAND.greenLight} />}
-      </div>
-      <div style={{position: 'absolute', top: 1150, left: 60, right: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20}}>
-        {f >= swap + 4 && (
-          <>
-            <KineticTitle text={HOOK.line2} start={swap + 4} size={84} color={BRAND.white} keyColor={BRAND.greenLight} />
-            <CheckCircle2
-              size={96}
-              color={BRAND.greenLight}
-              strokeWidth={2.6}
-              style={{transform: `scale(${pop(f, swap + 18, {damping: 8, stiffness: 180})}) rotate(${(1 - pop(f, swap + 18)) * -90}deg)`}}
-            />
-          </>
-        )}
-      </div>
+    <AbsoluteFill style={{transform: `scale(${1 - out * 0.05})`, filter: out > 0 ? `blur(${out * 14}px)` : undefined, opacity: 1 - out}}>
       <div
         style={{
           position: 'absolute',
-          left: 190,
-          width: 700,
-          top: 330,
-          transform: `translateY(${(1 - enter) * 500 + float}px) rotate(${shake}deg) scale(${0.6 + enter * 0.4})`,
+          left: 170,
+          width: 740,
+          top: 540,
+          transform: `perspective(1600px) rotateX(${(1 - enter) * 30}deg) rotateY(${Math.sin(r / 30) * 6}deg) translateY(${(1 - enter) * 300 + float}px) rotate(${shake}deg) scale(${0.7 + enter * 0.3})`,
+          filter: `drop-shadow(0 40px 50px rgba(0,0,20,0.45))`,
         }}
       >
         <Envelope open={open} letter={letter} stamp={stamp} check={check} />
@@ -135,10 +120,10 @@ export const Hook: React.FC = () => {
             return (
               <line
                 key={i}
-                x1={160 - Math.cos(rad) * 0}
-                y1={690 + i * 60}
-                x2={160 - Math.cos(rad) * len}
-                y2={690 + Math.sin(rad) * len + i * 60}
+                x1={190}
+                y1={900 + i * 60}
+                x2={190 - Math.cos(rad) * len}
+                y2={900 + Math.sin(rad) * len + i * 60}
                 stroke={BRAND.stabilo}
                 strokeWidth={10}
                 strokeLinecap="round"
@@ -150,8 +135,8 @@ export const Hook: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          left: 820,
-          top: 310,
+          left: 790,
+          top: 520,
           transform: `scale(${face * faceOut}) rotate(${Math.sin(r / 4) * 10}deg)`,
         }}
       >
