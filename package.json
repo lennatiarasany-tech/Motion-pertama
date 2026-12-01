@@ -1,0 +1,28 @@
+{
+  "name": "capa-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video tutorial CAPA vertikal (Reels/TikTok) - Apotek Digital x Digikes",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render CapaTutorial out/capa-tutorial.mp4 --codec h264",
+    "still": "remotion still CapaTutorial out/still.png",
+    "assets": "node scripts/make-assets.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.0",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}

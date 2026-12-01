@@ -1,0 +1,4 @@
+node_modules
+out/*
+!out/capa-tutorial.mp4
+.DS_Store
