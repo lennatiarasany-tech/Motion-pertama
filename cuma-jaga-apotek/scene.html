@@ -23,7 +23,39 @@ const INK = '#1E1E24', HIJAU = '#1FAE72', KUNING = '#FFD23F', PINK = '#FF5C8A';
 const FB = "'Baloo 2'", FN = "'Nunito'";
 
 /* ---------- WAKTU (detik) ---------- */
-const WAKTU = {s1: 0, s2: 5, s3: 10, s4: 18, s5: 26, s6: 36, s7: 46, s8: 52, akhir: 66};
+const WAKTU = {s1: 0, s2: 10.0, s3: 17.6, s4: 33.0, s5: 47.6, s6: 66.8, s7: 84.0, s8: 91.5, akhir: 106.7};
+/* ---------- VO: [file, mulai (dtk), teks diucapkan] ---------- */
+const VO = {
+  d01: [0.5, 'Eh, itu anaknya Pak Harjo, kan? Yang lulusan apoteker...'],
+  d02: [4.3, 'Sayang ya... kuliah mahal-mahal, ujungnya CUMA jaga apotek di kampung.'],
+  v03: [10.9, 'Mereka benar. Aku memang cuma jaga apotek. Tapi... apa salahnya?'],
+  v04: [17.9, 'Tiga tahun lalu, waktu baru lulus, aku melamar ke mana-mana. Panggilan interview datang satu per satu.'],
+  v05: [25.2, 'Sampai akhirnya... aku diterima di rumah sakit besar di Jakarta! Tapi... aku menolaknya.'],
+  d06: [33.5, 'Kalau mau ke Jakarta, berangkat saja, Nduk. Bapak sama Ibu bisa sendiri, kok.'],
+  d07: [39.0, 'Iya... Ibu nggak apa-apa.'],
+  v08: [41.7, 'Mereka selalu bilang nggak apa-apa. Padahal Jakarta... dua belas jam dari rumah.'],
+  v09: [47.8, 'Jadi aku memilih yang dekat. Buatku sekarang, kesehatan mereka yang paling penting.'],
+  d10: [53.95, 'Yang pink sesudah makan ya, Bu.'],
+  d11: [55.95, 'Siap, Bu Apoteker!'],
+  d12: [59.5, 'Seratus tiga puluh per delapan puluh. Bagus, Pak!'],
+  v13: [62.7, 'Apotek ini lima menit dari rumah. Itu alasanku di sini.'],
+  d14: [69.8, 'Mbak! Mbak Nara... suami saya sesak, nggak bisa napas... anak-anak saya semua di luar kota...'],
+  d15: [77.2, 'Ayo, Bu!'],
+  d16: [80.4, 'Pak, tarik napas pelan-pelan... ikuti saya, ya.'],
+  d17: [84.4, 'Maaf ya, Mbak... yang tadi pagi... dan terima kasih.'],
+  d18: [88.3, 'Nggak apa-apa, Bu. Semoga Bapak cepat sehat.'],
+  v19: [92.5, 'Ternyata, cuma jaga apotek... cukup untuk menjaga orang-orang yang paling aku sayang.'],
+  v20: [97.7, 'Tidak semua yang terlihat cuma itu kecil. Ada yang memilih tinggal dekat... karena waktu bersama orang tua, tidak bisa diulang.'],
+};
+const NAMA = {d01: 'ratmi', d02: 'sri', d06: 'bapak', d07: 'ibu', d11: 'ibu', d14: 'sri', d17: 'sri'};
+const fileVO = k => `assets/audio/${k}-${NAMA[k] || 'nara'}.mp3`;
+/* rentang bicara tiap klip dari kata.js (dibuat mf.py kata) */
+const KATA_ = window.KATA || [];
+function rentang(k) { const a = VO[k][0], n = VO[k][1].split(/\s+/).length; const ws = KATA_.filter(w => w.t0 >= a - .05).slice(0, n); return ws.length ? [ws[0].t0, ws[ws.length - 1].t1] : [a, a + 2]; }
+const bicaraVO = (t, k) => { const [a, b] = rentang(k); return bicara(t, a, b); };
+function kataT(k, w) { const [a, b] = rentang(k); const x = KATA_.find(z => z.t0 >= a - .01 && z.t0 <= b && z.w.replace(/[^\p{L}]/gu, '').toLowerCase() === w); return x ? x.t0 : a; }
+/* peta waktu: waktu adegan nyata -> waktu rancangan lama (piecewise linear) */
+function petaWaktu(P, x) { if (x <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (x <= P[i][0]) { const [a0, b0] = P[i - 1], [a1, b1] = P[i]; return b0 + (b1 - b0) * (x - a0) / Math.max(1e-6, a1 - a0); } return P[P.length - 1][1]; }
 
 /* ---------- kamera ---------- */
 const CAM = {cx: W / 2, cy: H / 2, z: 1, sx: 0, sy: 0};
@@ -240,17 +272,7 @@ function pop(s, x, y, t, a, b, o = {}) {
 function chip(s, x, y, warna = HIJAU) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.font = `800 38px ${FB}`; const w = c.measureText(s).width + 50; rrect(x, y, w, 64, 32, warna, INK, 5); teks(s, x + w / 2, y + 34, `800 38px ${FB}`, '#fff', null); c.restore(); }
 
 /* ---------- teks bawah (narasi, maks 2 baris) ---------- */
-const CAP = [
-  [5.7, 8.0, 'Mereka benar.<br>Aku memang <em>cuma</em> jaga apotek.'], [8.0, 9.9, 'Tapi… apa salahnya?'],
-  [10.3, 13.0, 'Lulus kuliah, aku melamar<br>ke mana-mana.'],
-  [15.2, 17.9, '3 tahun lalu, aku menolak<br>tawaran kerja di <em>kota besar</em>.'],
-  [23.6, 24.9, 'Mereka selalu bilang<br>“nggak apa-apa”.'], [24.9, 25.9, 'Padahal Jakarta…<br><em>12 jam</em> dari rumah.'],
-  [26.1, 28.4, 'Jadi aku memilih yang dekat.'], [28.6, 30.9, 'Kesehatan mereka<br>yang paling penting.'],
-  [33.6, 35.9, 'Apotek ini <em>5 menit</em> dari rumah.<br>Itu alasanku di sini.'],
-  [52.6, 56.8, 'Ternyata, “cuma” jaga apotek…<br>cukup untuk menjaga mereka.'],
-  [57.0, 60.0, 'Tidak semua yang terlihat <em>“cuma”</em><br>itu kecil.'],
-  [60.0, 63.0, 'Ada yang memilih tinggal dekat,<br>karena waktu bersama orang tua'], [63.0, 65.8, '<em>tidak bisa diulang.</em>'],
-];
+const CAP = [];
 const capEl = $('#cap'), capIn = $('#capIn'); let capNow = -1;
 function capFrame(t) {
   const i = CAP.findIndex(x => t >= x[0] && t < x[1]);
@@ -343,7 +365,7 @@ function duniaPagi(t, lt, s2) {
     pose: {la: [-.4, .9], ra: [.5, -.6]}, wajah: {mata: kup > .5 ? 'lirik' : 'normal', mulut: kup > .5 ? 'o' : 'senyum', alis: kup > .5 ? 'naik' : null}});
   gerobakDepan();
   // Bu Ratmi & Bu Sri berbisik
-  const ngR = bicara(t, .6, 2.4), ngS = bicara(t, 2.5, 4.8);
+  const ngR = bicaraVO(t, 'd01'), ngS = bicaraVO(t, 'd02');
   const ratmi = fig({x: 175, y: 1760, s: 1.28, f: 1, rambut: 'kerudung', baju: 'gamis',
     pose: {la: [-.2, -.1], ra: [-2.4, -3.0], lean: .1, tilt: .12},
     wajah: {mata: s2 ? 'licik' : (lt < 2.4 ? 'licik' : 'lirik'), alis: 'licik', mulut: ngR > 0 ? 'bicara' : 'seringai', buka: ngR}});
@@ -493,7 +515,7 @@ function ruangMalam(t, ambulans = 0) {
 
 /* ================= ADEGAN ================= */
 const ADEGAN = [
-  {a: WAKTU.s1, b: WAKTU.s2, gambar(lt, t) {
+  {a: WAKTU.s1, b: WAKTU.s2, peta: () => [[0, 0], [.5, .6], [4.1, 2.45], [4.3, 2.5], [kataT('d02', 'cuma'), 3.55], [9.6, 4.9], [10, 5]], gambar(lt, t) {
     const k = E.io(seg(lt, 0, 1.4));
     const [cx, cy, z] = camLerp([450, 1330, 2.5], [540, 1080, 1.02], k);
     const goyang = seg(lt, 3.55, 3.6) * (1 - seg(lt, 3.6, 4.1));
@@ -503,7 +525,7 @@ const ADEGAN = [
     balon(T.sri.atas[0] - 20, T.sri.atas[1], 'Sayang ya… kuliah mahal-mahal, ujungnya CUMA jaga apotek di kampung.', {t: lt, a: 2.5, b: 5.0, nama: 'Bu Sri', warnaNama: PINK, kunci: 'CUMA', geser: -80});
     pop('CUMA', 540, 640, lt, 3.55, 5.0, {fs: 250});
   }},
-  {a: WAKTU.s2, b: WAKTU.s3, gambar(lt, t) {
+  {a: WAKTU.s2, b: WAKTU.s3, peta: () => [[0, 0], [2.4, 2.4], [4.2, 3.0], [7.0, 4.6], [7.6, 5.0]], gambar(lt, t) {
     const k = E.io(seg(lt, .2, 2.4));
     const [cx, cy, z] = camLerp([540, 1080, 1.06], [860, 1010, 2.7], k);
     cam(cx, cy, z + .15 * seg(lt, 2.4, 5), 0, t);
@@ -513,7 +535,7 @@ const ADEGAN = [
     c.setTransform(1, 0, 0, 1, 0, 0); const v = c.createRadialGradient(540, 860, 300, 540, 960, 1150); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(10,10,20,${.55 * E.out(seg(lt, 0, 1))})`); c.fillStyle = v; c.fillRect(0, 0, W, H);
     if (lt > 4.6) { c.fillStyle = `rgba(0,0,0,${seg(lt, 4.6, 5)})`; c.fillRect(0, 0, W, H); }
   }},
-  {a: WAKTU.s3, b: WAKTU.s4, gambar(lt, t) {
+  {a: WAKTU.s3, b: WAKTU.s4, peta: () => [[0, 0], [4.0, .9], [7.5, 3.0], [10.6, 4.55], [11.3, 5.25], [11.9, 5.9], [12.8, 6.8], [14.8, 7.8], [15.4, 8.0]], gambar(lt, t) {
     // kamera: kamar → zoom ke foto → zoom ke laptop
     let C = [540, 1100, 1.05];
     if (lt > 5.9) C = camLerp(C, [610, 1170, 2.4], E.io(seg(lt, 5.9, 6.4)));
@@ -545,14 +567,14 @@ const ADEGAN = [
     c.setTransform(1, 0, 0, 1, 0, 0);
     cv.style.filter = 'sepia(.55) saturate(.75) contrast(.95)';
   }},
-  {a: WAKTU.s4, b: WAKTU.s5, gambar(lt, t) {
+  {a: WAKTU.s4, b: WAKTU.s5, peta: () => [[0, 0], [.5, .5], [5.7, 3.35], [6.0, 3.5], [8.3, 5.25], [8.7, 5.3], [10.8, 6.2], [11.1, 6.5], [12.0, 7.3], [14.6, 8.0]], gambar(lt, t) {
     let C = camLerp([560, 1250, 1.35], [580, 1300, 1.18], E.out(seg(lt, 0, 1)));
     if (lt > 5.3) C = camLerp(C, [655, 1330, 2.3], E.io(seg(lt, 5.3, 6.2)));
     if (lt > 6.5) C = camLerp([655, 1330, 2.3], [580, 1300, 1.18], E.io(seg(lt, 6.5, 7.2)));
     cam(C[0], C[1], C[2], 0, t);
     ruangTamu(t);
     kursiKayu(300, 1650, 220); kursiKayu(640, 1650, 220);
-    const bkB = bicara(t, WAKTU.s4 + .5, WAKTU.s4 + 3.3), bkI = bicara(t, WAKTU.s4 + 3.5, WAKTU.s4 + 5.1);
+    const bkB = bicaraVO(t, 'd06'), bkI = bicaraVO(t, 'd07');
     const batuk = lt > .1 && lt < .5;
     const bapak = fig({x: 300, y: 1650, s: 1.2, f: 1, rambut: 'uban', topi: 'kopiah', kacamata: true, baju: 'koko',
       pose: {ll: [1.45, 0], rl: [1.3, .05], la: [.9, 1.2], ra: [.4, .1], lean: batuk ? .15 : .04},
@@ -574,8 +596,11 @@ const ADEGAN = [
     petaJakarta(lt);
   }},
   {a: WAKTU.s5, b: WAKTU.s6, gambar(lt, t) {
-    const cut = Math.min(3, Math.floor(lt / 2.5)), ct = lt - cut * 2.5;
-    const punch = 1 + .16 * (1 - E.out(seg(ct, 0, .35)));
+    const DUR5 = [6.2, 4.9, 3.8, 4.3], URUT = [2, 0, 1, 3];
+    const PETA5 = {2: [[0, 0], [6.2, 2.5]], 0: [[0, 0], [.15, .1], [2.0, 1.3], [4.6, 2.5], [4.9, 2.5]], 1: [[0, 0], [.7, 1.1], [.8, 1.2], [2.9, 1.4], [3.8, 2.5]], 3: [[0, 0], [4.3, 2.5]]};
+    let k5 = 0, acc = 0; while (k5 < 3 && lt >= acc + DUR5[k5]) { acc += DUR5[k5]; k5++; }
+    const cut = URUT[k5], ctR = lt - acc, ct = petaWaktu(PETA5[cut], ctR);
+    const punch = 1 + .16 * (1 - E.out(seg(ctR, 0, .35)));
     if (cut === 0) {
       cam(540, 1250, punch * 1.12, 0, t); dapur();
       const ibu = fig({x: 800, y: 1560, s: 1.2, f: -1, rambut: 'sanggul', baju: 'kebaya', pose: ct > 1.25 ? {ra: [-2.6, -2.2], la: [.3, .1]} : {},
@@ -613,7 +638,6 @@ const ADEGAN = [
       const lx = lerp(ibu.tKiri[0], 600, pindah), ly = lerp(ibu.tKiri[1], 1330, pindah) - Math.sin(pindah * Math.PI) * 80;
       circ(lx, ly, 22, '#C8553D', INK, 4);
       if (ct > 1.8) for (let i = 0; i < 3; i++) { const ph = (ct - 1.8) * .9 + i * .2; heart(400 + i * 140, 900 - ph * 160, 22, `rgba(255,92,138,${1 - ph})`); }
-      chip('Siang', 90, 210, '#FF5C8A');
     } else {
       cam(540, 960, punch * 1.0, 0, t);
       c.fillStyle = '#BFE6A8'; c.fillRect(-600, -600, 2300, 3200);
@@ -633,9 +657,9 @@ const ADEGAN = [
       teks('5 menit jalan kaki', 790, 1080, `800 40px ${FB}`, INK, null);
     }
     c.setTransform(1, 0, 0, 1, 0, 0);
-    if (ct < .12 && cut > 0) { c.fillStyle = `rgba(20,20,30,${1 - ct / .12})`; c.fillRect(0, 0, W, H); }
+    if (ctR < .12 && k5 > 0) { c.fillStyle = `rgba(20,20,30,${1 - ctR / .12})`; c.fillRect(0, 0, W, H); }
   }},
-  {a: WAKTU.s6, b: WAKTU.s7, gambar(lt, t) {
+  {a: WAKTU.s6, b: WAKTU.s7, peta: () => [[0, 0], [3.0, 3.0], [10.1, 5.4], [10.4, 5.75], [11.6, 6.5], [13.2, 8.0], [13.5, 8.2], [16.9, 10.0], [17.2, 10.0]], gambar(lt, t) {
     if (lt < 6.5) {
       const dok = [1.6, 2.0, 2.4];
       const goyang = dok.reduce((m, d) => Math.max(m, 1 - seg(lt, d, d + .25)) * (lt >= dok[0] ? 1 : 0), 0) * (lt < 2.7 ? 1 : 0);
@@ -650,7 +674,7 @@ const ADEGAN = [
       const masuk = E.out(seg(lt, 1.2, 2.6));
       const sri = fig({x: lerp(-200, 330, masuk), y: 1380, s: 1.15, f: 1, rambut: 'ikal', baju: 'daster', kakiWarna: ['#E2304F', '#3A6EA5'],
         pose: masuk < 1 ? jalan(lt, 16, .8) : {la: [2.3, 2.7], ra: [1.6, 2.6], lean: .08},
-        wajah: {mata: 'lebar', alis: 'sedih', mulut: bicara(t, WAKTU.s6 + 3.0, WAKTU.s6 + 5.4) > 0 ? 'bicara' : 'gemetar', buka: bicara(t, WAKTU.s6 + 3.0, WAKTU.s6 + 5.4), air: true, airK: (lt * 1.4) % 1}});
+        wajah: {mata: 'lebar', alis: 'sedih', mulut: bicaraVO(t, 'd14') > 0 ? 'bicara' : 'gemetar', buka: bicaraVO(t, 'd14'), air: true, airK: (lt * 1.4) % 1}});
       if (masuk < 1) for (let i = 0; i < 4; i++) line([[sri.pinggul[0] - 120 - i * 30, sri.pinggul[1] - 60 + i * 40], [sri.pinggul[0] - 220 - i * 30, sri.pinggul[1] - 60 + i * 40]], 6, 'rgba(255,255,255,.6)');
       pop('DOK!', 300, 560, lt, 1.6, 2.1, {fs: 150, rot: -.15, warna: '#FFD98A'});
       pop('DOK!', 720, 700, lt, 2.0, 2.5, {fs: 170, rot: .1, warna: '#FFD98A'});
@@ -688,13 +712,13 @@ const ADEGAN = [
       for (let i = 0; i < 2; i++) { c.beginPath(); c.arc(darto.dada[0] + 20, darto.dada[1] + 40, 70 + i * 26 + napas * 8, -.6, .6); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 5; c.stroke(); }
       fig({x: 110, y: 1720, s: 1.1, f: 1, rambut: 'ikal', baju: 'daster', pose: {la: [1.9, 2.6], ra: [1.6, 2.5]}, wajah: {mata: 'lebar', alis: 'sedih', mulut: 'gemetar', air: true, airK: (lt * 1.4) % 1}});
       const nara = fig({x: 660, y: 1720, s: 1.2, f: -1, rambut: 'kuncir', baju: 'jas',
-        pose: {ll: [-1.5, .1], rl: [-.3, 1.4], la: [-1.4, -1.6], ra: [-2.8, -2.2]}, wajah: {mata: 'normal', alis: 'marah', mulut: bicara(t, WAKTU.s6 + 8.2, WAKTU.s6 + 9.9) > 0 ? 'bicara' : 'datar', buka: bicara(t, WAKTU.s6 + 8.2, WAKTU.s6 + 9.9)}});
+        pose: {ll: [-1.5, .1], rl: [-.3, 1.4], la: [-1.4, -1.6], ra: [-2.8, -2.2]}, wajah: {mata: 'normal', alis: 'marah', mulut: bicaraVO(t, 'd16') > 0 ? 'bicara' : 'datar', buka: bicaraVO(t, 'd16')}});
       rrect(nara.tKanan[0] - 15, nara.tKanan[1] - 36, 30, 60, 8, INK, INK, 3);
       tensimeter(560, 1680, '♥', .6);
       balon(nara.atas[0], nara.atas[1], 'Pak, tarik napas pelan-pelan… ikuti saya, ya.', {t: lr, a: .2, b: 2.0, nama: 'Nara', warnaNama: HIJAU});
     }
   }},
-  {a: WAKTU.s7, b: WAKTU.s8, gambar(lt, t) {
+  {a: WAKTU.s7, b: WAKTU.s8, peta: () => [[0, 0], [.4, .4], [4.0, 3.4], [4.3, 3.5], [6.9, 5.9], [7.5, 6.0]], gambar(lt, t) {
     let C = camLerp([540, 1200, 1.0], [540, 1330, 2.0], E.io(seg(lt, .4, 1.8)));
     if (lt > 2.6) C = camLerp([540, 1330, 2.0], [560, 1150, 1.25], E.io(seg(lt, 2.6, 3.4)));
     cam(C[0], C[1], C[2], 0, t); ruangMalam(t, 1 - seg(lt, 0, 3));
@@ -702,9 +726,9 @@ const ADEGAN = [
     fig({x: 180, y: 1700, s: 1.05, f: 1, rambut: 'uban', baju: 'kaos', kaosWarna: '#5DA9E9', pose: {ll: [1.45, 0], rl: [1.3, .05], la: [.8, 1.6], ra: [.6, 1.5]}, wajah: {mata: 'pejam', mulut: 'senyum'}});
     const geleng = lt > 3.5 && lt < 4.7 ? Math.sin((lt - 3.5) * 10) * .12 : 0;
     const sri = fig({x: 420, y: 1720, s: 1.2, f: 1, rambut: 'ikal', baju: 'daster', pose: {la: [1.2, 1.7], ra: [1.0, 1.6], lean: .1, tilt: .32},
-      wajah: {mata: 'sedih', alis: 'sedih', mulut: bicara(t, WAKTU.s7 + .4, WAKTU.s7 + 3.3) > 0 ? 'bicara' : 'sedih', buka: bicara(t, WAKTU.s7 + .4, WAKTU.s7 + 3.3) * .6, air: lt < 3.4, airK: (lt * .9) % 1}});
+      wajah: {mata: 'sedih', alis: 'sedih', mulut: bicaraVO(t, 'd17') > 0 ? 'bicara' : 'sedih', buka: bicaraVO(t, 'd17') * .6, air: lt < 3.4, airK: (lt * .9) % 1}});
     const nara = fig({x: 680, y: 1720, s: 1.2, f: -1, rambut: 'kuncir', baju: 'jas', pose: {la: [-1.2, -1.6], ra: [-1.0, -1.55], tilt: geleng},
-      wajah: {mata: 'lembut', mulut: bicara(t, WAKTU.s7 + 3.5, WAKTU.s7 + 5.6) > 0 ? 'bicara' : 'tipis', buka: bicara(t, WAKTU.s7 + 3.5, WAKTU.s7 + 5.6) * .5, pipi: true}});
+      wajah: {mata: 'lembut', mulut: bicaraVO(t, 'd18') > 0 ? 'bicara' : 'tipis', buka: bicaraVO(t, 'd18') * .5, pipi: true}});
     circ((sri.tKiri[0] + nara.tKiri[0]) / 2, (sri.tKiri[1] + nara.tKiri[1]) / 2, 20, INK, null);
     if (lt > .8 && lt < 2.6) heart(540, 1250 - seg(lt, .8, 2.6) * 60, 18, `rgba(255,92,138,${1 - seg(lt, 2, 2.6)})`);
     balon(sri.atas[0], sri.atas[1], 'Maaf ya, Mbak… yang tadi pagi… dan terima kasih.', {t: lt, a: .4, b: 3.4, nama: 'Bu Sri', warnaNama: PINK, geser: 60});
@@ -737,7 +761,7 @@ const ADEGAN = [
       pose: henti ? {la: [-.15, 0], ra: [.15, 0], tilt: -.05} : jalan(lt, 9), wajah: henti ? {mata: lt > 3 ? 'lembut' : 'normal', mulut: 'tipis', pipi: true, air: lt > 3.2 && lt < 5.5, airK: .2} : {mata: 'normal', mulut: 'senyum'}});
     KUNANG.forEach(k => { const a = .3 + .7 * Math.abs(Math.sin(t * 2 + k.f)); circ(k.x + Math.sin(t * .7 + k.f) * 30, k.y + Math.cos(t * .5 + k.f) * 20, 5, `rgba(255,230,140,${a})`, null); });
     // judul akhir
-    if (lt > 12.6) { c.setTransform(1, 0, 0, 1, 0, 0); const k = E.back(seg(lt, 12.6, 13.1));
+    if (lt > 12.9) { c.setTransform(1, 0, 0, 1, 0, 0); const k = E.back(seg(lt, 12.9, 13.4));
       c.save(); c.translate(540, 520); c.scale(k, k); teks('Cuma Jaga Apotek', 0, 0, `800 104px ${FB}`, '#fff', INK, 18); heart(0, 110, 30, PINK); c.restore(); }
   }},
 ];
@@ -746,13 +770,22 @@ function heart(x, y, r, col) { c.save(); c.translate(x, y); c.beginPath(); c.mov
 const SCENE = {
   dur: WAKTU.akhir,
   muat: () => Promise.all([document.fonts.load(`800 60px ${FB}`), document.fonts.load(`700 40px ${FB}`), document.fonts.load(`900 40px ${FN}`)]),
-  sub: {gaya: 'mati'},
-  audio: {vo: [], sfx: [], music: null},
+  /* subtitle per kata hanya untuk narasi (v..); dialog tampil di balon */
+  kata: KATA_.filter(w => Object.keys(VO).some(k => k[0] === 'v' && w.t0 >= VO[k][0] - .05 && w.t0 <= rentang(k)[1] + .05)),
+  sub: {gaya: 'polos', font: `900 60px ${FN}`, warna: '#FFFFFF', aksen: '#FFD23F', maks: 4, y: .8,
+        kunci: ['cuma', 'Jakarta', 'menolaknya.', 'dekat.', 'lima', 'menit', 'dua', 'belas', 'jam', 'penting.', 'sayang.', 'kecil.', 'diulang.', 'Tapi...']},
+  audio: {vo: Object.keys(VO).map(k => ({src: fileVO(k), at: VO[k][0], teks: VO[k][1]})), sfx: [
+    ['berhenti', 9.95, .35], ['ting', kataT('d02', 'cuma'), .55], ['notif', 21.6, .4], ['notif', 22.6, .4], ['notif', 23.6, .4], ['sukses', 25.1, .4],
+    ['ketik', 28.9, .35], ['ketik', 31.0, .35], ['ketik', 31.8, .35], ['pop', 53.8, .25], ['pop', 58.7, .25], ['pop', 62.5, .25],
+    ['ketuk', 68.4, .9], ['ketuk', 68.8, .9], ['ketuk', 69.2, .95], ['lari', 78.4, .5]].map(([n, at, vol]) => ({src: `assets/audio/sfx-${n}.wav`, at, vol})),
+    music: {src: 'assets/audio/musik-piano.wav', at: 17.4, vol: .3},
+    loops: [{src: 'assets/audio/musik-pizzicato.wav', a: 0, b: 10.0, vol: .22}]},
   frame(t) {
     cv.style.filter = 'none';
     c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#0d0d12'; c.fillRect(0, 0, W, H);
     const A = ADEGAN.find(a => t >= a.a && t < a.b) || ADEGAN[ADEGAN.length - 1];
-    A.gambar(t - A.a, t);
+    const ltN = t - A.a; A._p = A._p || (A.peta ? A.peta() : null);
+    A.gambar(A._p ? petaWaktu(A._p, ltN) : ltN, t);
     c.setTransform(1, 0, 0, 1, 0, 0);
     // potongan antar babak: gelap singkat (bukan kilat putih)
     for (const b of [WAKTU.s3, WAKTU.s4, WAKTU.s6, WAKTU.s8]) { const d = Math.abs(t - b); if (d < .18) { c.fillStyle = `rgba(8,8,14,${1 - d / .18})`; c.fillRect(0, 0, W, H); } }
