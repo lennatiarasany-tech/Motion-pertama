@@ -1,0 +1,1 @@
+sebelum tablet zoom sebagai objek + blur latar
