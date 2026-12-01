@@ -60,6 +60,14 @@ export const THEME =
     ? {text: '#13294B', key: '#1F65C2', eyebrow: '#3BA94B', muted: '#6B7086', track: 'rgba(30,30,47,0.10)', subShadow: '0 2px 12px rgba(255,255,255,0.9)', spark: '#E5484D'}
     : {text: '#FFFFFF', key: '#6FE07F', eyebrow: '#6FE07F', muted: 'rgba(255,255,255,0.7)', track: 'rgba(255,255,255,0.18)', subShadow: '0 4px 18px rgba(0,0,20,0.75)', spark: '#FFE45C'};
 
+/** Elemen tampilan yang bisa dinyalakan/dimatikan */
+export const LAYOUT = {
+  /** label kecil kapital di atas judul (mis. "LANGKAH 1 · KOLOM 2") */
+  showEyebrow: false,
+  /** garis progress bersegmen di atas judul */
+  showSegmentBar: false,
+};
+
 export const FONT = {
   family: 'Poppins, sans-serif',
   bold: 700,

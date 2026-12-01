@@ -19,7 +19,7 @@ export const Steps: React.FC = () => {
 
   const cardH = 150;
   const gap = 34;
-  const top = 580;
+  const top = 650;
 
   return (
     <AbsoluteFill
@@ -117,7 +117,7 @@ export const Steps: React.FC = () => {
         return (
           <div
             style={{
-              position: 'absolute', left: 870, top: 392, width: 150, height: 150, borderRadius: 100,
+              position: 'absolute', left: 870, top: 470, width: 150, height: 150, borderRadius: 100,
               background: BRAND.green, color: '#fff', fontFamily: FONT.family, display: 'flex', flexDirection: 'column',
               alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 40px rgba(20,40,90,0.25)', border: '6px solid #fff',
               transform: `scale(${b}) rotate(${-12 + Math.sin(t * 2) * 4}deg)`, zIndex: 5,

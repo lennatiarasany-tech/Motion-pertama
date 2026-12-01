@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {ArrowRight, Check, MessageCircle} from 'lucide-react';
+import {ArrowRight, Check} from 'lucide-react';
 import {BRAND, CTA, FONT, PROMO} from '../config';
 import {ease, pop, smooth} from '../anim';
 import {useTimeline} from '../timeline';
@@ -41,7 +41,7 @@ export const Promo: React.FC = () => {
         {/* kartu foto HP */}
         <div
           style={{
-            position: 'absolute', left: 250, top: 540, width: 580, height: 522, borderRadius: 44, overflow: 'hidden',
+            position: 'absolute', left: 250, top: 560, width: 580, height: 522, borderRadius: 44, overflow: 'hidden',
             boxShadow: '0 40px 80px rgba(20,60,140,0.30), 0 0 0 6px #fff',
             opacity: Math.min(1, card * 1.4),
             transform: `perspective(1600px) rotateX(${(1 - card) * 35}deg) rotateY(${Math.sin(t * 0.9) * 5}deg) translateY(${(1 - card) * 260 + Math.sin(t * 1.4) * 8}px) scale(${0.85 + card * 0.15})`,
@@ -54,7 +54,7 @@ export const Promo: React.FC = () => {
         {/* stiker best seller */}
         <div
           style={{
-            position: 'absolute', left: 150, top: 486, width: 176, height: 176, borderRadius: '50%', overflow: 'hidden',
+            position: 'absolute', left: 150, top: 506, width: 176, height: 176, borderRadius: '50%', overflow: 'hidden',
             background: '#fff', border: '6px solid #fff', boxShadow: '0 16px 34px rgba(20,60,140,0.30)',
             transform: `scale(${sticker}) rotate(${-14 + Math.sin(t * 2) * 5}deg)`,
           }}
@@ -63,7 +63,7 @@ export const Promo: React.FC = () => {
         </div>
 
         {/* fitur bercentang */}
-        <div style={{position: 'absolute', left: 50, right: 50, top: 1090, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12}}>
+        <div style={{position: 'absolute', left: 50, right: 50, top: 1112, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12}}>
           {PROMO.features.map((feat, i) => {
             const p = pop(f, T.features[i], {damping: 12, stiffness: 170});
             return (
@@ -86,7 +86,7 @@ export const Promo: React.FC = () => {
         </div>
 
         {/* tombol CTA */}
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1300, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1380, display: 'flex', justifyContent: 'center'}}>
           <div style={{position: 'relative', transform: `scale(${btn * (pressed ? 0.94 : 1 + Math.sin(beat * Math.PI) * 0.03)})`}}>
             <div style={{position: 'absolute', inset: 0, borderRadius: 60, boxShadow: `0 0 0 ${beat * 22}px rgba(34,111,218,${0.35 * (1 - beat)})`}} />
             <div
@@ -121,18 +121,6 @@ export const Promo: React.FC = () => {
           </div>
         </div>
 
-        {/* badge toko aplikasi + kontak */}
-        <div
-          style={{
-            position: 'absolute', left: 0, right: 0, top: 1425, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26,
-            opacity: smooth(f, T.button + 8, 14), transform: `translateY(${(1 - smooth(f, T.button + 8, 14)) * 20}px)`,
-          }}
-        >
-          <Img src={staticFile('cta/stores.jpg')} style={{height: 58, borderRadius: 8}} />
-          <div style={{display: 'flex', alignItems: 'center', gap: 8, fontFamily: FONT.family, fontWeight: 700, fontSize: 28, color: BRAND.navy}}>
-            <MessageCircle size={30} color={BRAND.green} strokeWidth={2.6} /> {PROMO.contact.replace('WhatsApp ', '')}
-          </div>
-        </div>
       </AbsoluteFill>
 
       {/* end card */}

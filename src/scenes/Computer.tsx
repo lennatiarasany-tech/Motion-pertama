@@ -21,8 +21,8 @@ const MON_W = SW * K + BEZEL * 2;
 const MON_H = SH * K + BEZEL + CHIN;
 /** titik tengah kamera di layar video (antara judul atas & panel bawah) */
 const CAM_X = 540;
-const CAM_Y = 880;
-const PANEL = {x: 44, y: 1252, w: 992, h: 186}; // panel keterangan
+const CAM_Y = 930;
+const PANEL = {x: 44, y: 1305, w: 992, h: 180}; // panel keterangan
 
 const TABLE_X = 60;
 const T_NUM = 480; // baris nomor kolom
@@ -577,7 +577,7 @@ export const ComputerStage: React.FC = () => {
   const ty = CAM_Y - cam.gy * S + lift;
 
   const stampP = pop(f, ctaStart + 30, {damping: 9, stiffness: 150});
-  const fadeMask = 'linear-gradient(180deg, transparent 0px, transparent 455px, #000 550px, #000 1212px, transparent 1300px)';
+  const fadeMask = 'linear-gradient(180deg, transparent 0px, transparent 430px, #000 530px, #000 1265px, transparent 1328px)';
 
   return (
     <AbsoluteFill style={{opacity: 1 - out, filter: out > 0 ? `blur(${out * 14}px)` : undefined, transform: `scale(${1 - out * 0.06})`}}>

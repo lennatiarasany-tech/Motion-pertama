@@ -43,7 +43,7 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
 
 ### Mengganti teks
 - **Naskah VO / subtitle**: `SCENES[].vo`. Kata yang diwarnai kuning di subtitle: `SCENES[].keywords`.
-- **Judul besar + label kecil di atas** (gaya editorial): `HOOK.eyebrow` + `HOOK.line1/line2` (scene 1),
+- **Judul besar di atas** (gaya editorial; label kecil & garis progress bisa dinyalakan lagi lewat `LAYOUT` di `config.ts`): `HOOK.eyebrow` + `HOOK.line1/line2` (scene 1),
   `STEPS_HEAD` (scene 2), `DOC_INTRO.eyebrow/headline` (pembuka tabel), `DOC_COLUMNS[].headline` (tiap kolom),
   `CTA.eyebrow` + `CTA.text` (akhir). Kata di antara `*bintang*` berwarna hijau.
 - **Teks surat** (scene 1): `HOOK.letterTitle`.

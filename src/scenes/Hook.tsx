@@ -102,7 +102,7 @@ export const Hook: React.FC = () => {
           position: 'absolute',
           left: 170,
           width: 740,
-          top: 540,
+          top: 610,
           transform: `perspective(1600px) rotateX(${(1 - enter) * 30}deg) rotateY(${Math.sin(r / 30) * 6}deg) translateY(${(1 - enter) * 300 + float}px) rotate(${shake}deg) scale(${0.7 + enter * 0.3})`,
           filter: `drop-shadow(0 40px 50px rgba(20,40,90,0.25))`,
         }}
@@ -119,9 +119,9 @@ export const Hook: React.FC = () => {
               <line
                 key={i}
                 x1={190}
-                y1={900 + i * 60}
+                y1={970 + i * 60}
                 x2={190 - Math.cos(rad) * len}
-                y2={900 + Math.sin(rad) * len + i * 60}
+                y2={970 + Math.sin(rad) * len + i * 60}
                 stroke={THEME.spark}
                 strokeWidth={10}
                 strokeLinecap="round"
@@ -134,7 +134,7 @@ export const Hook: React.FC = () => {
         style={{
           position: 'absolute',
           left: 790,
-          top: 520,
+          top: 580,
           transform: `scale(${face * faceOut}) rotate(${Math.sin(r / 4) * 10}deg)`,
         }}
       >

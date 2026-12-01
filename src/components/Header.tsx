@@ -4,12 +4,12 @@
  */
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {BRAND, CTA, DOC_INTRO, FONT, HOOK, PROMO, SCENES, STEPS_HEAD, THEME} from '../config';
+import {BRAND, CTA, DOC_INTRO, FONT, HOOK, LAYOUT, PROMO, SCENES, STEPS_HEAD, THEME} from '../config';
 import {ease, smooth, starWords} from '../anim';
 import {useTimeline} from '../timeline';
 import {computerTimes} from '../scenes/Computer';
 
-export const HEADER_TOP = 282;
+export const HEADER_TOP = LAYOUT.showEyebrow ? 282 : 268;
 
 type Item = {from: number; eyebrow: string; headline: string; align: 'left' | 'center'; size: number};
 
@@ -50,6 +50,7 @@ const Headline: React.FC<{item: Item; f: number; exit: number}> = ({item, f, exi
         filter: exit > 0 ? `blur(${exit * 10}px)` : undefined,
       }}
     >
+      {LAYOUT.showEyebrow && (
       <div
         style={{
           fontFamily: FONT.family,
@@ -64,6 +65,7 @@ const Headline: React.FC<{item: Item; f: number; exit: number}> = ({item, f, exi
       >
         {item.eyebrow}
       </div>
+      )}
       <div
         style={{
           display: 'flex',
@@ -103,6 +105,7 @@ const Headline: React.FC<{item: Item; f: number; exit: number}> = ({item, f, exi
 /** Progress bersegmen: satu segmen per scene */
 export const SegmentBar: React.FC = () => {
   const f = useCurrentFrame();
+  if (!LAYOUT.showSegmentBar) return null;
   const tl = useTimeline();
   const n = SCENES.length;
   const gap = 10;
