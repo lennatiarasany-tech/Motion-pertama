@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, Loop, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
-import {BACKGROUND, BRAND, FONT, SCENES, VIDEO} from '../config';
+import {BACKGROUND, BRAND, FONT, SCENES, THEME, VIDEO} from '../config';
 import {ease, pop, smooth, starWords} from '../anim';
 import {useTimeline} from '../timeline';
 
@@ -10,6 +10,28 @@ import {useTimeline} from '../timeline';
 export const Background: React.FC<{hasVideo: boolean}> = ({hasVideo}) => {
   const f = useCurrentFrame();
   const t = f / VIDEO.fps;
+  if (BACKGROUND.mode === 'soft') {
+    const blob = (x: number, y: number, r: number, c: string) => (
+      <div style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%', background: c, filter: 'blur(90px)'}} />
+    );
+    return (
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${BACKGROUND.softTop} 0%, ${BACKGROUND.softMid} 55%, ${BACKGROUND.softBottom} 100%)`, overflow: 'hidden'}}>
+        {blob(200 + Math.sin(t * 0.3) * 120, 380 + Math.cos(t * 0.25) * 80, 340, 'rgba(59,169,75,0.20)')}
+        {blob(900 + Math.cos(t * 0.28) * 120, 900 + Math.sin(t * 0.22) * 120, 380, 'rgba(43,89,217,0.18)')}
+        {blob(300 + Math.cos(t * 0.2) * 100, 1550 + Math.sin(t * 0.3) * 80, 360, 'rgba(59,169,75,0.16)')}
+        {blob(850 + Math.sin(t * 0.26) * 90, 1750, 260, 'rgba(43,89,217,0.12)')}
+        {/* grid halus */}
+        <AbsoluteFill
+          style={{
+            backgroundImage: 'linear-gradient(rgba(43,89,217,0.07) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(43,89,217,0.07) 1.5px, transparent 1.5px)',
+            backgroundSize: '120px 120px',
+            backgroundPosition: `0 ${(t * 10) % 120}px`,
+            maskImage: 'radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%)',
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${BACKGROUND.top} 0%, ${BACKGROUND.mid} 50%, ${BACKGROUND.bottom} 100%)`, overflow: 'hidden'}}>
       {hasVideo ? (
@@ -25,7 +47,6 @@ export const Background: React.FC<{hasVideo: boolean}> = ({hasVideo}) => {
           }}
         />
       )}
-      {/* cahaya lembut hijau & biru yang bergeser pelan */}
       <AbsoluteFill
         style={{
           background: `radial-gradient(circle at ${30 + Math.sin(t * 0.3) * 15}% ${70 + Math.cos(t * 0.25) * 10}%, rgba(59,169,75,0.16) 0%, transparent 40%),
@@ -61,7 +82,7 @@ export const IdentityBar: React.FC = () => {
           padding: '12px 30px',
           background: BRAND.white,
           borderRadius: 60,
-          boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
+          boxShadow: BACKGROUND.mode === 'soft' ? '0 10px 30px rgba(30,40,80,0.12)' : '0 10px 30px rgba(0,0,0,0.35)',
         }}
       >
         <LogoPair height={50} gap={26} sep={false} />
@@ -202,12 +223,12 @@ export const Subtitles: React.FC = () => {
           color: 'rgba(255,255,255,0.55)',
           transform: `translateY(${(1 - appear) * 12}px)`,
           opacity: appear,
-          textShadow: '0 4px 18px rgba(0,0,20,0.75)',
+          textShadow: THEME.subShadow,
         }}
       >
         {active.map((w, i) => {
           const p = smooth(f, w.start - 4, 8);
-          const c = w.key ? BRAND.greenLight : BRAND.white;
+          const c = w.key ? THEME.key : THEME.text;
           return (
             <span key={i} style={{color: c, display: 'inline-block', opacity: p, filter: p < 1 ? `blur(${(1 - p) * 10}px)` : undefined, transform: `translateY(${(1 - p) * 10}px)`}}>
               {w.w}

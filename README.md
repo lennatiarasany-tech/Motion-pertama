@@ -30,7 +30,7 @@ src/
   scenes/Steps.tsx          ← scene 2 (4 langkah)
   scenes/Computer.tsx       ← scene 3–11 (monitor + dokumen CAPA format BPOM, kursor,
                                efek ketik, zoom per kolom, panel keterangan, CTA, end card)
-                               — jendela dokumen melayang dengan miring 3D lembut
+                               — komputer 3D yang maju, bergeser & berputar mengikuti tiap kolom
   components/Common.tsx     ← latar video, logo identitas + watermark, subtitle
   components/Header.tsx     ← progress bersegmen + label kecil + judul besar (berganti per langkah)
   Sound.tsx                 ← jadwal efek suara
@@ -67,8 +67,10 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
 ### Mengganti warna, latar & logo
 - `BRAND` di `config.ts`: `green`, `blue`, `navy`, `dark`, versi lembut (`greenSoft`, `blueSoft`),
   `greenLight`/`blueLight` (kata kunci di atas latar gelap), `stabilo`, `red` ("Faktanya").
-- Latar: ganti `public/bg.mp4` (atur `BACKGROUND.videoFrames` = jumlah frame video).
-  Kalau file dihapus, otomatis pakai gradasi `BACKGROUND.top/mid/bottom` + grid CSS.
+- Latar: `BACKGROUND.mode` di `config.ts`.
+  - `'soft'` (sekarang): latar terang lembut. Warna: `softTop`, `softMid`, `softBottom`; cahaya hijau/biru bergerak + grid halus.
+  - `'video'`: kembali ke video navy (`public/bg.mp4`, atur `BACKGROUND.videoFrames`).
+  Warna teks judul/subtitle otomatis menyesuaikan lewat `THEME`.
 - Logo: timpa `public/logo-apotek-digital.png` & `public/logo-digikes.png`. Logo tampil di pil identitas
   atas (sepanjang video), watermark samar di tengah, kop dokumen, title bar aplikasi, dan end card.
   Kekuatan watermark: prop `opacity` di `<Watermark />` (`src/CapaTutorial.tsx`, default 0.13).

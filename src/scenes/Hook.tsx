@@ -1,9 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {CheckCircle2} from 'lucide-react';
-import {BRAND, FONT, HOOK} from '../config';
+import {BRAND, FONT, HOOK, THEME} from '../config';
 import {ease, pop, smooth} from '../anim';
-import {KineticTitle} from '../components/Common';
 import {useTimeline} from '../timeline';
 
 /** Wajah kaget (pengganti emoji 😱 supaya tampil sama di semua komputer) */
@@ -106,7 +104,7 @@ export const Hook: React.FC = () => {
           width: 740,
           top: 540,
           transform: `perspective(1600px) rotateX(${(1 - enter) * 30}deg) rotateY(${Math.sin(r / 30) * 6}deg) translateY(${(1 - enter) * 300 + float}px) rotate(${shake}deg) scale(${0.7 + enter * 0.3})`,
-          filter: `drop-shadow(0 40px 50px rgba(0,0,20,0.45))`,
+          filter: `drop-shadow(0 40px 50px rgba(20,40,90,0.25))`,
         }}
       >
         <Envelope open={open} letter={letter} stamp={stamp} check={check} />
@@ -124,7 +122,7 @@ export const Hook: React.FC = () => {
                 y1={900 + i * 60}
                 x2={190 - Math.cos(rad) * len}
                 y2={900 + Math.sin(rad) * len + i * 60}
-                stroke={BRAND.stabilo}
+                stroke={THEME.spark}
                 strokeWidth={10}
                 strokeLinecap="round"
               />

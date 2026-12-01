@@ -46,7 +46,7 @@ export const Steps: React.FC = () => {
               height: cardH,
               background: BRAND.white,
               borderRadius: 32,
-              boxShadow: '0 24px 50px rgba(0,0,20,0.35)',
+              boxShadow: '0 20px 44px rgba(20,40,90,0.14)',
               display: 'flex',
               alignItems: 'center',
               padding: '0 34px',
@@ -119,7 +119,7 @@ export const Steps: React.FC = () => {
             style={{
               position: 'absolute', left: 870, top: 392, width: 150, height: 150, borderRadius: 100,
               background: BRAND.green, color: '#fff', fontFamily: FONT.family, display: 'flex', flexDirection: 'column',
-              alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 40px rgba(0,0,20,0.45)', border: '6px solid #fff',
+              alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 40px rgba(20,40,90,0.25)', border: '6px solid #fff',
               transform: `scale(${b}) rotate(${-12 + Math.sin(t * 2) * 4}deg)`, zIndex: 5,
             }}
           >

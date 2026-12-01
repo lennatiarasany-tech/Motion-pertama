@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {BRAND, CTA, DOC_INTRO, FONT, HOOK, SCENES, STEPS_HEAD} from '../config';
+import {BRAND, CTA, DOC_INTRO, FONT, HOOK, SCENES, STEPS_HEAD, THEME} from '../config';
 import {ease, smooth, starWords} from '../anim';
 import {useTimeline} from '../timeline';
 import {computerTimes} from '../scenes/Computer';
@@ -55,7 +55,7 @@ const Headline: React.FC<{item: Item; f: number; exit: number}> = ({item, f, exi
           fontWeight: 700,
           fontSize: 27,
           letterSpacing: 4,
-          color: BRAND.greenLight,
+          color: THEME.eyebrow,
           opacity: eb,
           transform: `translateY(${(1 - eb) * 14}px)`,
           marginBottom: 6,
@@ -84,7 +84,7 @@ const Headline: React.FC<{item: Item; f: number; exit: number}> = ({item, f, exi
               key={i}
               style={{
                 display: 'inline-block',
-                color: w.key ? BRAND.greenLight : BRAND.white,
+                color: w.key ? THEME.key : THEME.text,
                 opacity: p,
                 transform: `translateY(${(1 - p) * 36}px)`,
                 filter: p < 1 ? `blur(${(1 - p) * 12}px)` : undefined,
@@ -111,7 +111,7 @@ export const SegmentBar: React.FC = () => {
       {SCENES.map((s, i) => {
         const p = Math.max(0, Math.min(1, (f - tl.starts[i]) / tl.durs[i]));
         return (
-          <div key={s.id} style={{width: w, height: 7, borderRadius: 4, background: 'rgba(255,255,255,0.18)', overflow: 'hidden'}}>
+          <div key={s.id} style={{width: w, height: 7, borderRadius: 4, background: THEME.track, overflow: 'hidden'}}>
             <div style={{width: `${p * 100}%`, height: '100%', background: BRAND.green, borderRadius: 4}} />
           </div>
         );

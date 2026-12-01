@@ -29,8 +29,17 @@ export const BRAND = {
   greenLight: '#6FE07F', // kata kunci di atas latar gelap
 };
 
-/** Latar video (gradasi navy→biru + grid bergerak). Kalau file tidak ada, dipakai gradasi CSS ini. */
+/**
+ * Latar video.
+ *  mode 'soft'  → latar terang lembut (warna brand pucat + grid halus)  ← dipakai sekarang
+ *  mode 'video' → video navy→biru + grid (public/bg.mp4)
+ */
 export const BACKGROUND = {
+  mode: 'soft' as 'soft' | 'video',
+  /** warna latar soft: atas → bawah, plus cahaya hijau & biru yang bergeser */
+  softTop: '#F7FAFF',
+  softMid: '#EEF3FC',
+  softBottom: '#EAF6EE',
   video: 'bg.mp4',
   /** panjang video latar dalam frame (untuk diulang/loop) */
   videoFrames: 909,
@@ -38,6 +47,12 @@ export const BACKGROUND = {
   mid: '#0C185C',
   bottom: '#1832B9',
 };
+
+/** Warna teks otomatis menyesuaikan latar */
+export const THEME =
+  BACKGROUND.mode === 'soft'
+    ? {text: '#1E1E2F', key: '#3BA94B', eyebrow: '#2B59D9', muted: '#6B7086', track: 'rgba(30,30,47,0.10)', subShadow: '0 2px 12px rgba(255,255,255,0.9)', spark: '#E5484D'}
+    : {text: '#FFFFFF', key: '#6FE07F', eyebrow: '#6FE07F', muted: 'rgba(255,255,255,0.7)', track: 'rgba(255,255,255,0.18)', subShadow: '0 4px 18px rgba(0,0,20,0.75)', spark: '#FFE45C'};
 
 export const FONT = {
   family: 'Poppins, sans-serif',
