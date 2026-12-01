@@ -141,7 +141,8 @@ class Halaman:
         self.proc = subprocess.Popen([cari_chrome(), '--headless=new', f'--remote-debugging-port={PORT}', f'--user-data-dir={self.prof}',
                                       '--hide-scrollbars', '--force-device-scale-factor=1', '--allow-file-access-from-files',
                                       '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--enable-webgl',
-                                      '--ignore-gpu-blocklist', '--use-angle=default', 'about:blank'],
+                                      '--ignore-gpu-blocklist', '--use-angle=default'] +
+                                     ([f'--proxy-server={os.environ["HTTPS_PROXY"]}'] if os.environ.get('HTTPS_PROXY') else []) + ['about:blank'],
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             page = None
@@ -255,6 +256,8 @@ def rakit(p):
     core = (MESIN / 'core.html').read_text(encoding='utf-8')
     out = (core.replace('{{TITLE}}', judul).replace('{{RASIO}}', rasio).replace('{{W}}', str(w)).replace('{{H}}', str(h))
            .replace('{{HEAD}}', head).replace('{{BODY}}', body).replace('{{SCRIPT}}', script))
+    if (p / 'gsap.min.js').exists():   # salinan lokal bila CDN diblokir jaringan
+        out = out.replace('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', 'gsap.min.js')
     (p / 'index.html').write_text(out, encoding='utf-8')
     return p / 'index.html'
 
