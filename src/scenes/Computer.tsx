@@ -539,8 +539,9 @@ export const ComputerStage: React.FC = () => {
   const times = computerTimes(tl);
   const s3 = tl.start('temuan');
   const ctaStart = tl.start('cta');
-  const endCard = tl.at('cta', 0.62);
+  const promoStart = tl.start('promo');
   const inCta = f >= ctaStart;
+  const out = ease(f, [promoStart - 8, promoStart + 8], [0, 1]);
 
   /* ---- kamera: komputer maju & bergeser mengikuti kolom ---- */
   const ZOOM = 1.84 / K;
@@ -576,11 +577,10 @@ export const ComputerStage: React.FC = () => {
   const ty = CAM_Y - cam.gy * S + lift;
 
   const stampP = pop(f, ctaStart + 30, {damping: 9, stiffness: 150});
-  const reveal = ease(f, [endCard, endCard + 14], [0, 1]);
   const fadeMask = 'linear-gradient(180deg, transparent 0px, transparent 455px, #000 550px, #000 1212px, transparent 1300px)';
 
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{opacity: 1 - out, filter: out > 0 ? `blur(${out * 14}px)` : undefined, transform: `scale(${1 - out * 0.06})`}}>
       {/* panggung komputer (memudar halus di bawah judul & di atas panel) */}
       <AbsoluteFill style={{maskImage: fadeMask, WebkitMaskImage: fadeMask, opacity: Math.min(1, enter * 1.5)}}>
         <AbsoluteFill style={{perspective: 2400, perspectiveOrigin: `${CAM_X}px ${CAM_Y}px`}}>
@@ -610,25 +610,8 @@ export const ComputerStage: React.FC = () => {
         </div>
       )}
 
-      <Panel f={f} times={times} introStart={s3 - 4} ctaStart={ctaStart} endCard={endCard} />
+      <Panel f={f} times={times} introStart={s3 - 4} ctaStart={ctaStart} endCard={promoStart - 6} />
 
-      {/* end card */}
-      {reveal > 0 && (
-        <AbsoluteFill style={{clipPath: `circle(${reveal * 150}% at 50% 50%)`, background: 'rgba(240,245,252,0.80)', backdropFilter: 'blur(14px)', alignItems: 'center', justifyContent: 'center'}}>
-          <div
-            style={{
-              background: '#fff', borderRadius: 48, padding: '70px 80px 60px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 36,
-              boxShadow: '0 30px 80px rgba(20,40,90,0.22)', transform: `scale(${pop(f, endCard + 4, {damping: 11, stiffness: 120})}) translateY(${Math.sin((f - endCard) / 12) * 6}px)`,
-            }}
-          >
-            <Img src={staticFile('logo-apotek-digital.png')} style={{height: 150}} />
-            <div style={{fontFamily: FONT.family, fontWeight: 700, fontSize: 56, color: '#9AA3B5', lineHeight: 1}}>×</div>
-            <Img src={staticFile('logo-digikes.png')} style={{height: 132}} />
-            <div style={{height: 10, width: 520 * ease(f, [endCard + 14, endCard + 34], [0, 1]), borderRadius: 10, background: `linear-gradient(90deg, ${BRAND.green}, ${BRAND.blue})`}} />
-            <div style={{fontFamily: FONT.family, fontWeight: 600, fontSize: 44, color: BRAND.navy, opacity: ease(f, [endCard + 20, endCard + 32], [0, 1])}}>{CTA.endTagline}</div>
-          </div>
-        </AbsoluteFill>
-      )}
     </AbsoluteFill>
   );
 };

@@ -25,6 +25,8 @@ export const BRAND = {
   redSoft: '#FDECEC',
   stabilo: '#FFE45C', // efek stabilo kuning
   navy: '#1B3A6B', // warna teks logo
+  adBlue: '#226FDA', // biru logo Apotek Digital
+  adBlueDark: '#1F65C2',
   blueLight: '#8FB0FF', // kata kunci di atas latar gelap
   greenLight: '#6FE07F', // kata kunci di atas latar gelap
 };
@@ -37,9 +39,13 @@ export const BRAND = {
 export const BACKGROUND = {
   mode: 'soft' as 'soft' | 'video',
   /** warna latar soft: atas → bawah, plus cahaya hijau & biru yang bergeser */
-  softTop: '#F7FAFF',
-  softMid: '#EEF3FC',
-  softBottom: '#EAF6EE',
+  softTop: '#F3F8FF',
+  softMid: '#E2EEFF',
+  softBottom: '#CFE2FF',
+  /** cahaya yang bergerak di latar soft */
+  glow1: 'rgba(34,111,218,0.22)',
+  glow2: 'rgba(59,139,235,0.22)',
+  glow3: 'rgba(31,101,194,0.18)',
   video: 'bg.mp4',
   /** panjang video latar dalam frame (untuk diulang/loop) */
   videoFrames: 909,
@@ -51,7 +57,7 @@ export const BACKGROUND = {
 /** Warna teks otomatis menyesuaikan latar */
 export const THEME =
   BACKGROUND.mode === 'soft'
-    ? {text: '#1E1E2F', key: '#3BA94B', eyebrow: '#2B59D9', muted: '#6B7086', track: 'rgba(30,30,47,0.10)', subShadow: '0 2px 12px rgba(255,255,255,0.9)', spark: '#E5484D'}
+    ? {text: '#13294B', key: '#1F65C2', eyebrow: '#3BA94B', muted: '#6B7086', track: 'rgba(30,30,47,0.10)', subShadow: '0 2px 12px rgba(255,255,255,0.9)', spark: '#E5484D'}
     : {text: '#FFFFFF', key: '#6FE07F', eyebrow: '#6FE07F', muted: 'rgba(255,255,255,0.7)', track: 'rgba(255,255,255,0.18)', subShadow: '0 4px 18px rgba(0,0,20,0.75)', spark: '#FFE45C'};
 
 export const FONT = {
@@ -77,8 +83,8 @@ export const AUDIO = {
   musicVolume: 0.15,
   sfxVolume: 0.22,
   /**
-   * Opsional: detik mulai tiap scene di dalam vo.mp3 (11 angka).
-   * Contoh: [0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2]
+   * Opsional: detik mulai tiap scene di dalam vo.mp3 (12 angka).
+   * Contoh: [0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2, 52.1]
    * Kalau dikosongkan ([]) dan vo.mp3 ada, durasi scene diskalakan otomatis
    * sesuai panjang audio.
    */
@@ -98,7 +104,8 @@ export type SceneId =
   | 'pencegahan'
   | 'timeline-pic'
   | 'bukti'
-  | 'cta';
+  | 'cta'
+  | 'promo';
 
 export type SceneDef = {
   id: SceneId;
@@ -173,9 +180,15 @@ export const SCENES: SceneDef[] = [
   },
   {
     id: 'cta',
-    dur: 6,
+    dur: 5,
     vo: 'Simpan video ini, dan share ke rekan apoteker yang baru disidak!',
     keywords: ['Simpan', 'share'],
+  },
+  {
+    id: 'promo',
+    dur: 9,
+    vo: 'Biar sidak berikutnya lancar, pakai aplikasi Apotek Digital. Stok, tanggal kedaluwarsa, sampai laporan jadi otomatis. Coba gratis sekarang!',
+    keywords: ['lancar,', 'Apotek', 'Digital.', 'otomatis.', 'gratis'],
   },
 ];
 
@@ -289,6 +302,17 @@ export const DOC_COLUMNS: DocColumn[] = [
 
 /** Panel keterangan saat pembuka scene 3 */
 export const DOC_INTRO = {eyebrow: 'FORMAT CAPA · 11 KOLOM', headline: 'Cara isi *laporan CAPA*', name: 'Contoh Pengisian CAPA', desc: 'Format laporan CAPA: 11 kolom', tip: 'Kita isi *satu per satu*'};
+
+/** Scene CTA aplikasi (gambar di public/cta/) */
+export const PROMO = {
+  eyebrow: 'APLIKASI APOTEK DIGITAL',
+  headline: 'Sidak lancar pakai *Apotek Digital*',
+  features: ['Notifikasi produk ED', 'Laporan otomatis', 'Kartu stok otomatis', 'Arsip SP & faktur', 'Lapor SIPNAP lebih mudah'],
+  button: 'Coba gratis sekarang',
+  contact: 'WhatsApp 0895-0877-3941',
+  /** posisi end card (logo) di dalam scene promo, 0..1 */
+  endCardAt: 0.82,
+};
 
 export const CTA = {
   eyebrow: 'SELESAI',

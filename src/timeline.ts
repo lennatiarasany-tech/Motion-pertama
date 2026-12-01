@@ -1,5 +1,5 @@
 import {createContext, useContext} from "react";
-import {SCENES, SceneId, VIDEO} from './config';
+import {PROMO, SCENES, SceneId, VIDEO} from './config';
 
 export type Timeline = {
   /** frame mulai tiap scene */
@@ -12,6 +12,8 @@ export type Timeline = {
   dur: (id: SceneId) => number;
   /** frame absolut untuk posisi relatif (0..1) di dalam scene */
   at: (id: SceneId, frac: number) => number;
+  /** frame mulai end card (logo) */
+  endCard: number;
 };
 
 export const buildTimeline = (durationsSec: number[]): Timeline => {
@@ -30,6 +32,7 @@ export const buildTimeline = (durationsSec: number[]): Timeline => {
     start: (id) => starts[idx(id)],
     dur: (id) => durs[idx(id)],
     at: (id, frac) => starts[idx(id)] + Math.round(durs[idx(id)] * frac),
+    endCard: starts[idx('promo')] + Math.round(durs[idx('promo')] * PROMO.endCardAt),
   };
 };
 

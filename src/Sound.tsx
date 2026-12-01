@@ -4,6 +4,7 @@ import {AUDIO} from './config';
 import {Timeline} from './timeline';
 import {computerTimes} from './scenes/Computer';
 import {STEP_FRACS} from './scenes/Steps';
+import {promoTimes} from './scenes/Promo';
 
 type SfxName = 'whoosh' | 'pop' | 'ding' | 'click' | 'typing';
 type Sfx = {at: number; name: SfxName; vol?: number; len?: number};
@@ -33,8 +34,14 @@ export const buildSfx = (tl: Timeline): Sfx[] => {
   });
   list.push({at: tl.start('cta'), name: 'whoosh'});
   list.push({at: tl.start('cta') + 24, name: 'ding'});
-  list.push({at: tl.at('cta', 0.62), name: 'whoosh'});
-  list.push({at: tl.at('cta', 0.62) + 8, name: 'ding', vol: 0.8});
+  const P = promoTimes(tl.start('promo'), tl.dur('promo'));
+  list.push({at: tl.start('promo') - 8, name: 'whoosh'});
+  list.push({at: P.sticker, name: 'pop'});
+  P.features.forEach((x) => list.push({at: x, name: 'pop', vol: 0.7}));
+  list.push({at: P.button, name: 'ding', vol: 0.7});
+  list.push({at: P.tap, name: 'click', vol: 1.4});
+  list.push({at: tl.endCard, name: 'whoosh'});
+  list.push({at: tl.endCard + 8, name: 'ding', vol: 0.8});
   return list.filter((s) => s.at >= 0);
 };
 

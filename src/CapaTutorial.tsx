@@ -6,6 +6,7 @@ import {buildTimeline, TimelineProvider} from './timeline';
 import {Hook} from './scenes/Hook';
 import {Steps} from './scenes/Steps';
 import {ComputerStage} from './scenes/Computer';
+import {Promo} from './scenes/Promo';
 import {SoundTrack} from './Sound';
 import {fontsReady} from './fonts';
 
@@ -30,13 +31,15 @@ export const CapaTutorial: React.FC<CapaProps> = ({durations, hasVo, hasMusic, h
   const tl = React.useMemo(() => buildTimeline(durations), [durations]);
   const hookEnd = tl.start('steps');
   const stepsEnd = tl.start('temuan');
+  const promoStart = tl.start('promo');
   return (
     <TimelineProvider value={tl}>
       <AbsoluteFill style={{background: '#000002'}}>
         <Background hasVideo={hasBgVideo} />
         {f < hookEnd + 6 && <Hook />}
         {f >= hookEnd - 6 && f < stepsEnd + 8 && <Steps />}
-        {f >= stepsEnd - 14 && <ComputerStage />}
+        {f >= stepsEnd - 14 && f < promoStart + 10 && <ComputerStage />}
+        {f >= promoStart - 10 && <Promo />}
         <Header />
         <Watermark />
         <IdentityBar />

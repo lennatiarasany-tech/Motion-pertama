@@ -1,6 +1,6 @@
 # Video Tutorial CAPA — Apotek Digital × Digikes
 
-Video vertikal 1080×1920 (Reels/TikTok), 30 fps, ±53 detik, dibuat dengan Remotion (React + TypeScript).
+Video vertikal 1080×1920 (Reels/TikTok), 30 fps, ±61 detik, dibuat dengan Remotion (React + TypeScript).
 Hasil render: `out/capa-tutorial.mp4`.
 
 ## Menjalankan
@@ -28,6 +28,7 @@ src/
   CapaTutorial.tsx          ← susunan layer video
   scenes/Hook.tsx           ← scene 1 (amplop surat)
   scenes/Steps.tsx          ← scene 2 (4 langkah)
+  scenes/Promo.tsx          ← scene 12 (CTA aplikasi + end card logo)
   scenes/Computer.tsx       ← scene 3–11 (monitor + dokumen CAPA format BPOM, kursor,
                                efek ketik, zoom per kolom, panel keterangan, CTA, end card)
                                — komputer 3D yang maju, bergeser & berputar mengikuti tiap kolom
@@ -54,14 +55,16 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
   - `name`, `desc`, `tip` = isi panel keterangan di bawah layar (`*kata*` di `tip` = berwarna),
   - `header`, `width` = judul & lebar kolom di dokumen.
 - **Panel pembuka tabel**: `DOC_INTRO`.
-- **CTA & end card**: `CTA`.
+- **CTA simpan/share & end card**: `CTA`.
+- **CTA aplikasi Apotek Digital** (scene terakhir): `PROMO` (judul, daftar fitur, teks tombol, kontak, posisi end card).
+  Gambarnya di `public/cta/` (`phone.jpg`, `bestseller.jpg`, `stores.jpg`), dipotong dari postingan Instagram.
 
 ### Mengganti durasi
 - `SCENES[].dur` = durasi tiap scene dalam detik. Semua animasi, subtitle, dan efek suara ikut menyesuaikan.
 - **Kalau `public/vo.mp3` ada**, durasi dihitung otomatis:
   - tanpa cue → durasi default diskalakan supaya total = panjang VO + `AUDIO.tail`;
-  - supaya pas per kalimat, isi `AUDIO.voCues` dengan detik mulai tiap scene di file VO (11 angka),
-    contoh `[0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2]`.
+  - supaya pas per kalimat, isi `AUDIO.voCues` dengan detik mulai tiap scene di file VO (12 angka),
+    contoh `[0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2, 52.1]`.
 - Pada scene 9, kolom PIC mulai di tengah scene — ubah angka `0.5` di `computerTimes()` (`src/scenes/Computer.tsx`) kalau perlu.
 
 ### Mengganti warna, latar & logo

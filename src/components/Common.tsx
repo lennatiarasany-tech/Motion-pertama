@@ -16,10 +16,10 @@ export const Background: React.FC<{hasVideo: boolean}> = ({hasVideo}) => {
     );
     return (
       <AbsoluteFill style={{background: `linear-gradient(180deg, ${BACKGROUND.softTop} 0%, ${BACKGROUND.softMid} 55%, ${BACKGROUND.softBottom} 100%)`, overflow: 'hidden'}}>
-        {blob(200 + Math.sin(t * 0.3) * 120, 380 + Math.cos(t * 0.25) * 80, 340, 'rgba(59,169,75,0.20)')}
-        {blob(900 + Math.cos(t * 0.28) * 120, 900 + Math.sin(t * 0.22) * 120, 380, 'rgba(43,89,217,0.18)')}
-        {blob(300 + Math.cos(t * 0.2) * 100, 1550 + Math.sin(t * 0.3) * 80, 360, 'rgba(59,169,75,0.16)')}
-        {blob(850 + Math.sin(t * 0.26) * 90, 1750, 260, 'rgba(43,89,217,0.12)')}
+        {blob(200 + Math.sin(t * 0.3) * 120, 380 + Math.cos(t * 0.25) * 80, 340, BACKGROUND.glow2)}
+        {blob(900 + Math.cos(t * 0.28) * 120, 900 + Math.sin(t * 0.22) * 120, 380, BACKGROUND.glow1)}
+        {blob(300 + Math.cos(t * 0.2) * 100, 1550 + Math.sin(t * 0.3) * 80, 360, BACKGROUND.glow3)}
+        {blob(850 + Math.sin(t * 0.26) * 90, 1750, 260, 'rgba(59,169,75,0.10)')}
         {/* grid halus */}
         <AbsoluteFill
           style={{
@@ -105,7 +105,7 @@ export const IdentityBar: React.FC = () => {
 export const Watermark: React.FC<{opacity?: number}> = ({opacity = 0.13}) => {
   const tl = useTimeline();
   const f = useCurrentFrame();
-  const endCard = tl.at('cta', 0.62);
+  const endCard = tl.endCard;
   if (f >= endCard + 10) return null;
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', opacity}}>

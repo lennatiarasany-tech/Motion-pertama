@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {BRAND, CTA, DOC_INTRO, FONT, HOOK, SCENES, STEPS_HEAD, THEME} from '../config';
+import {BRAND, CTA, DOC_INTRO, FONT, HOOK, PROMO, SCENES, STEPS_HEAD, THEME} from '../config';
 import {ease, smooth, starWords} from '../anim';
 import {useTimeline} from '../timeline';
 import {computerTimes} from '../scenes/Computer';
@@ -29,6 +29,7 @@ const useItems = (): Item[] => {
       size: 80,
     })),
     {from: tl.start('cta'), eyebrow: CTA.eyebrow, headline: CTA.text, align: 'left', size: 74},
+    {from: tl.start('promo'), eyebrow: PROMO.eyebrow, headline: PROMO.headline, align: 'left', size: 80},
   ];
   return items;
 };
@@ -124,7 +125,7 @@ export const Header: React.FC = () => {
   const f = useCurrentFrame();
   const tl = useTimeline();
   const items = useItems();
-  const endCard = tl.at('cta', 0.62);
+  const endCard = tl.endCard;
   let idx = -1;
   items.forEach((it, i) => {
     if (f >= it.from) idx = i;
