@@ -110,7 +110,7 @@ export const AUDIO = {
     [55.5, 55.83], [57.57, 58.03], [58.74, 59.17], [62.83, 63.05], [64.73, 65.1], [66.45, 99],
   ] as [number, number][],
   /** Jeda ekstra di akhir video setelah VO selesai (detik) */
-  tail: 1,
+  tail: 0.5,
 };
 
 export type SceneId =
@@ -332,7 +332,7 @@ export const PROMO = {
   button: 'Coba gratis sekarang',
   contact: 'WhatsApp 0895-0877-3941',
   /** posisi end card (logo) di dalam scene promo, 0..1 */
-  endCardAt: 0.82,
+  endCardAt: 0.66,
 };
 
 export const CTA = {

@@ -29,8 +29,8 @@ const calculateMetadata: CalculateMetadataFunction<CapaProps> = async () => {
     const voLen = await getAudioDurationInSeconds(staticFile(AUDIO.voFile));
     const cues = AUDIO.voCues;
     if (cues.length === SCENES.length) {
-      // scene terakhir minimal sepanjang durasi default-nya (animasi CTA + end card butuh waktu)
-      durations = cues.map((c, i) => (i < cues.length - 1 ? cues[i + 1] - c : Math.max(voLen - c + AUDIO.tail, defaults[i])));
+      // scene terakhir berakhir saat VO selesai (+ AUDIO.tail)
+      durations = cues.map((c, i) => (i < cues.length - 1 ? cues[i + 1] - c : voLen - c + AUDIO.tail));
     } else {
       const sum = defaults.reduce((a, b) => a + b, 0);
       const k = (voLen + AUDIO.tail) / sum;

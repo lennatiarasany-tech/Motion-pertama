@@ -66,7 +66,7 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
   - supaya pas per kalimat, isi `AUDIO.voCues` dengan detik mulai tiap scene di file VO (12 angka),
     contoh `[0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2, 52.1]` (sekarang sudah diisi sesuai VO);
   - `AUDIO.voSilences` = daftar jeda di VO, supaya subtitle per kata pas dengan ucapan;
-  - scene terakhir (promo) minimal sepanjang `dur` default-nya, walau VO sudah selesai.
+  - video berakhir saat VO selesai (+ `AUDIO.tail`); scene promo dipadatkan otomatis.
 - **Ganti VO baru?** Timpa `public/vo.mp3`, lalu perbarui `voCues` & `voSilences`
   (cari jeda dengan `ffmpeg -i public/vo.mp3 -af silencedetect=noise=-38dB:d=0.18 -f null -`).
   Pastikan `SCENES[].vo` sama persis dengan yang diucapkan.

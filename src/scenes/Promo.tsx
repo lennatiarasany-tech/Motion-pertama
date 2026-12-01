@@ -10,11 +10,11 @@ import {ease, pop, smooth} from '../anim';
 import {useTimeline} from '../timeline';
 
 export const promoTimes = (start: number, dur: number) => ({
-  card: start + 4,
-  sticker: start + 22,
-  features: PROMO.features.map((_, i) => start + Math.round(dur * 0.16) + i * 7),
-  button: start + Math.round(dur * 0.42),
-  tap: start + Math.round(dur * 0.6),
+  card: start,
+  sticker: start + 12,
+  features: PROMO.features.map((_, i) => start + Math.round(dur * 0.1) + i * 5),
+  button: start + Math.round(dur * 0.36),
+  tap: start + Math.round(dur * 0.5),
 });
 
 export const Promo: React.FC = () => {
@@ -26,7 +26,7 @@ export const Promo: React.FC = () => {
   const endCard = tl.endCard;
   const t = (f - s) / 30;
 
-  const card = smooth(f, T.card, 30);
+  const card = smooth(f, T.card, 20);
   const sticker = pop(f, T.sticker, {damping: 8, stiffness: 150});
   const btn = pop(f, T.button, {damping: 11, stiffness: 150});
   const tapP = f >= T.tap ? Math.min(1, (f - T.tap) / 14) : 0;
