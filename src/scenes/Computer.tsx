@@ -59,7 +59,7 @@ export type ColTime = {
 
 export const computerTimes = (tl: Timeline): ColTime[] => {
   const acts = [
-    tl.at('temuan', 0.32),
+    tl.at('temuan', 0.45),
     tl.start('klasifikasi'),
     tl.start('analisis'),
     tl.start('penyebab'),

@@ -1,6 +1,6 @@
 # Video Tutorial CAPA — Apotek Digital × Digikes
 
-Video vertikal 1080×1920 (Reels/TikTok), 30 fps, ±61 detik, dibuat dengan Remotion (React + TypeScript).
+Video vertikal 1080×1920 (Reels/TikTok), 30 fps, ±72 detik (mengikuti panjang VO), dibuat dengan Remotion (React + TypeScript).
 Hasil render: `out/capa-tutorial.mp4`.
 
 ## Menjalankan
@@ -64,7 +64,12 @@ Hampir semua revisi cukup di **`src/config.ts`**. Simpan file → Studio langsun
 - **Kalau `public/vo.mp3` ada**, durasi dihitung otomatis:
   - tanpa cue → durasi default diskalakan supaya total = panjang VO + `AUDIO.tail`;
   - supaya pas per kalimat, isi `AUDIO.voCues` dengan detik mulai tiap scene di file VO (12 angka),
-    contoh `[0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2, 52.1]`.
+    contoh `[0, 6.1, 13.2, 18.0, 21.1, 26.3, 29.0, 33.2, 38.1, 43.0, 47.2, 52.1]` (sekarang sudah diisi sesuai VO);
+  - `AUDIO.voSilences` = daftar jeda di VO, supaya subtitle per kata pas dengan ucapan;
+  - scene terakhir (promo) minimal sepanjang `dur` default-nya, walau VO sudah selesai.
+- **Ganti VO baru?** Timpa `public/vo.mp3`, lalu perbarui `voCues` & `voSilences`
+  (cari jeda dengan `ffmpeg -i public/vo.mp3 -af silencedetect=noise=-38dB:d=0.18 -f null -`).
+  Pastikan `SCENES[].vo` sama persis dengan yang diucapkan.
 - Pada scene 9, kolom PIC mulai di tengah scene — ubah angka `0.5` di `computerTimes()` (`src/scenes/Computer.tsx`) kalau perlu.
 
 ### Mengganti warna, latar & logo

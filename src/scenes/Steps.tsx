@@ -7,7 +7,7 @@ import {useTimeline} from '../timeline';
 
 const ICONS = [Search, Wrench, ShieldCheck, Camera];
 /** posisi (0..1) di dalam scene saat tiap kartu muncul — ikuti VO */
-export const STEP_FRACS = [0.2, 0.4, 0.58, 0.76];
+export const STEP_FRACS = [0.14, 0.34, 0.52, 0.76];
 
 export const Steps: React.FC = () => {
   const f = useCurrentFrame();

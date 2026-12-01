@@ -96,7 +96,19 @@ export const AUDIO = {
    * Kalau dikosongkan ([]) dan vo.mp3 ada, durasi scene diskalakan otomatis
    * sesuai panjang audio.
    */
-  voCues: [] as number[],
+  voCues: [0, 9.67, 16.8, 23.26, 28.2, 34.2, 37.75, 42.84, 48.44, 53.52, 57.87, 62.9] as number[],
+  /**
+   * Opsional: jeda (diam) di vo.mp3 dalam detik [mulai, selesai]. Dipakai supaya subtitle per kata
+   * pas dengan ucapan. Bisa dicari dengan:
+   *   ffmpeg -i public/vo.mp3 -af silencedetect=noise=-38dB:d=0.18 -f null -
+   */
+  voSilences: [
+    [4.58, 4.99], [7.92, 8.16], [9.39, 9.82], [10.38, 10.59], [11.87, 12.08], [14.89, 15.09], [16.49, 16.95],
+    [19.36, 19.88], [20.38, 20.83], [22.89, 23.41], [23.84, 24.11], [25.14, 25.52], [26.09, 26.33], [27.9, 28.35],
+    [28.78, 29.13], [33.81, 34.35], [34.68, 35.13], [35.72, 36.0], [37.43, 37.9], [38.36, 38.65], [42.54, 42.99],
+    [43.43, 43.66], [48.15, 48.59], [49.06, 49.25], [50.63, 51.01], [51.63, 51.83], [53.25, 53.68], [54.27, 54.53],
+    [55.5, 55.83], [57.57, 58.03], [58.74, 59.17], [62.83, 63.05], [64.73, 65.1], [66.45, 99],
+  ] as [number, number][],
   /** Jeda ekstra di akhir video setelah VO selesai (detik) */
   tail: 1,
 };
@@ -195,7 +207,8 @@ export const SCENES: SceneDef[] = [
   {
     id: 'promo',
     dur: 9,
-    vo: 'Biar sidak berikutnya lancar, pakai aplikasi Apotek Digital. Stok, tanggal kedaluwarsa, sampai laporan jadi otomatis. Coba gratis sekarang!',
+    // Isi dengan kalimat VO terakhir persis seperti di vo.mp3 supaya subtitle-nya muncul.
+    vo: '',
     keywords: ['lancar,', 'Apotek', 'Digital.', 'otomatis.', 'gratis'],
   },
 ];

@@ -28,7 +28,7 @@ const useFonts = () => {
 export const CapaTutorial: React.FC<CapaProps> = ({durations, hasVo, hasMusic, hasBgVideo}) => {
   useFonts();
   const f = useCurrentFrame();
-  const tl = React.useMemo(() => buildTimeline(durations), [durations]);
+  const tl = React.useMemo(() => buildTimeline(durations, hasVo), [durations, hasVo]);
   const hookEnd = tl.start('steps');
   const stepsEnd = tl.start('temuan');
   const promoStart = tl.start('promo');

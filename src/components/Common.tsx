@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, Loop, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
-import {BACKGROUND, BRAND, FONT, SCENES, THEME, VIDEO} from '../config';
+import {AUDIO, BACKGROUND, BRAND, FONT, SCENES, THEME, VIDEO} from '../config';
 import {ease, pop, smooth, starWords} from '../anim';
 import {useTimeline} from '../timeline';
 
@@ -137,21 +137,42 @@ type Word = {w: string; start: number; end: number; key: boolean};
 
 const clean = (w: string) => w.replace(/[.,:?!]/g, '').toLowerCase();
 
-const buildWords = (starts: number[], durs: number[]): Word[][] => {
-  // tiap scene → daftar kata dengan waktu, dibobot panjang kata
+const buildWords = (starts: number[], durs: number[], vo: boolean): Word[][] => {
+  const fps = VIDEO.fps;
+  const sil = vo ? AUDIO.voSilences.map(([a, b]) => [a * fps, b * fps]) : [];
+  // tiap scene → daftar kata; waktu dibagi di sepanjang bagian "bersuara" (melewati jeda VO)
   return SCENES.map((s, i) => {
     const words = s.vo.split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
     const keys = (s.keywords ?? []).map((k) => k.toLowerCase());
-    const lead = 6; // frame jeda awal
-    const usable = durs[i] - lead - 8;
-    const weights = words.map((w) => w.length + 3 + (/[.,:?!]$/.test(w) ? 4 : 0));
+    const w0 = starts[i] + (vo ? 0 : 6);
+    const w1 = starts[i] + durs[i] - (vo ? 0 : 8);
+    // potongan bersuara di dalam scene
+    const segs: [number, number][] = [];
+    let t = w0;
+    for (const [a, b] of sil) {
+      if (b <= t || a >= w1) continue;
+      if (a > t) segs.push([t, a]);
+      t = Math.max(t, b);
+    }
+    if (t < w1) segs.push([t, w1]);
+    const speech = segs.reduce((acc, [a, b]) => acc + (b - a), 0);
+    const toReal = (x: number) => {
+      let acc = 0;
+      for (const [a, b] of segs) {
+        if (acc + (b - a) >= x) return a + (x - acc);
+        acc += b - a;
+      }
+      return w1;
+    };
+    const weights = words.map((w) => w.length + 2 + (vo ? 0 : /[.,:?!]$/.test(w) ? 4 : 0));
     const sum = weights.reduce((a, b) => a + b, 0);
-    let acc = starts[i] + lead;
+    let acc = 0;
     return words.map((w, k) => {
-      const len = (weights[k] / sum) * usable;
-      const word = {w, start: acc, end: acc + len, key: keys.includes(clean(w))};
-      acc += len;
-      return word;
+      const st = toReal((acc / sum) * speech);
+      acc += weights[k];
+      const en = toReal((acc / sum) * speech);
+      return {w, start: st, end: en, key: keys.includes(clean(w))};
     });
   });
 };
@@ -182,10 +203,11 @@ const chunkWords = (words: Word[]) => {
 export const Subtitles: React.FC = () => {
   const f = useCurrentFrame();
   const tl = useTimeline();
-  const all = React.useMemo(() => buildWords(tl.starts, tl.durs).map(chunkWords), [tl]);
+  const all = React.useMemo(() => buildWords(tl.starts, tl.durs, tl.vo).map(chunkWords), [tl]);
   // cari chunk aktif
   let active: Word[] | null = null;
   for (const scene of all) {
+    if (!scene.length) continue;
     for (let i = 0; i < scene.length; i++) {
       const c = scene[i];
       const next = scene[i + 1];

@@ -14,9 +14,11 @@ export type Timeline = {
   at: (id: SceneId, frac: number) => number;
   /** frame mulai end card (logo) */
   endCard: number;
+  /** true kalau vo.mp3 dipakai */
+  vo: boolean;
 };
 
-export const buildTimeline = (durationsSec: number[]): Timeline => {
+export const buildTimeline = (durationsSec: number[], vo = false): Timeline => {
   const durs = durationsSec.map((d) => Math.max(1, Math.round(d * VIDEO.fps)));
   const starts: number[] = [];
   let acc = 0;
@@ -33,6 +35,7 @@ export const buildTimeline = (durationsSec: number[]): Timeline => {
     dur: (id) => durs[idx(id)],
     at: (id, frac) => starts[idx(id)] + Math.round(durs[idx(id)] * frac),
     endCard: starts[idx('promo')] + Math.round(durs[idx('promo')] * PROMO.endCardAt),
+    vo,
   };
 };
 
