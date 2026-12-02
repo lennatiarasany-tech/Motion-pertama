@@ -1,0 +1,457 @@
+<!--@TITLE Semuanya Sendiri — Apotek Digital-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<script src="assets/gsap.min.js"></script>
+<script src="assets/karakter.js"></script>
+<style>
+@font-face{font-family:PJS;src:url(assets/font/PlusJakartaSans.woff2) format('woff2');font-weight:200 800}
+#stage{background:#EEF1F7;font-family:PJS,sans-serif}
+#dunia{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#dunia svg{position:absolute;left:0;top:0;overflow:visible}
+.fo{position:absolute;display:none;object-fit:cover;background:#fff}
+#plCard{left:70px;top:460px;width:860px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(25,35,70,.25);border:8px solid #1F2738}
+#plCard .bar{height:34px;background:#E9EDF5;display:flex;align-items:center;gap:8px;padding:0 14px}
+#plCard .bar i{width:12px;height:12px;border-radius:50%;background:#C9D0DC}
+#plCard img{display:block;width:100%;height:500px;object-fit:cover;object-position:0 0}
+.ov{position:absolute;opacity:0;will-change:transform}
+.judul{left:60px;width:900px;text-align:center;color:#1E2433;font-weight:800;font-size:68px;line-height:1.12;letter-spacing:-1px}
+.lbl{left:60px;width:900px;text-align:center;font-size:38px;font-weight:600}
+.m{color:#E0434B} .b{color:#2E5BD0}
+.bub{background:#fff;border-radius:22px;padding:18px 28px;font-size:42px;font-weight:700;color:#1E2433;box-shadow:0 10px 28px rgba(30,40,70,.18);white-space:nowrap;transform-origin:var(--ek,40px) 120%}
+.bub:after{content:"";position:absolute;bottom:-18px;left:var(--ek,40px);border:14px solid transparent;border-top:18px solid #fff;border-bottom:0}
+.bub small{display:block;font-size:24px;font-weight:600;color:#7A8294;margin-bottom:2px}
+.pikir{left:80px;background:#fff;border-radius:28px;padding:20px 26px 20px 22px;font-size:38px;font-weight:700;color:#1E2433;box-shadow:0 10px 30px rgba(60,20,30,.2);display:flex;align-items:center;gap:18px;white-space:nowrap;transform-origin:0 50%}
+.pikir i{font-style:normal;width:54px;height:54px;border-radius:50%;background:#FDE3E4;color:#E0434B;display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}
+.chip{background:#fff;border-radius:22px;padding:16px 24px;font-size:34px;font-weight:700;color:#1E2433;box-shadow:0 8px 22px rgba(30,40,70,.16);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.cek{width:44px;height:44px;border-radius:50%;background:#2FB57A;display:grid;place-items:center;flex:none}
+.cek:before{content:"";width:16px;height:9px;border-left:5px solid #fff;border-bottom:5px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(122,30,42,0) 50%,rgba(122,30,42,.42) 100%);opacity:0;pointer-events:none}
+#scan{position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 22px,rgba(255,255,255,.35) 22px 28px)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.drow{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#1E2433;padding:16px 0;border-top:2px solid #EEF1F7}
+.drow .cek{transform:scale(var(--k,0))}
+#wipe{position:absolute;inset:0;pointer-events:none;z-index:5}
+#rew,#rewTxt{z-index:6}
+#logoWipe{position:absolute;left:200px;top:850px;width:680px;height:210px;background:#fff;border-radius:34px;display:grid;place-items:center;box-shadow:0 0 70px rgba(80,140,255,.5);opacity:0;z-index:7}
+.tugas{background:#fff;border-radius:20px;padding:14px 22px;font-size:32px;font-weight:700;color:#1E2433;box-shadow:0 10px 26px rgba(60,20,30,.18);white-space:nowrap;transform-origin:0 50%}
+.awan{background:#fff;border-radius:60px;padding:26px 34px;font-size:34px;font-weight:700;color:#5A6377;box-shadow:0 10px 30px rgba(30,40,70,.18);line-height:1.3;text-align:center}
+.awan:before,.awan:after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:0 6px 14px rgba(30,40,70,.12)}
+.awan:before{width:34px;height:34px;left:120px;bottom:-46px}
+.awan:after{width:20px;height:20px;left:96px;bottom:-78px}
+#toast{left:590px;top:600px;background:#2FB57A;color:#fff;border-radius:40px;padding:16px 28px;font-size:34px;font-weight:800;box-shadow:0 12px 30px rgba(20,90,60,.35)}
+</style>
+<!--@BODY-->
+<div id="dunia"><svg id="bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><svg id="fg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><img class="fo" id="fKS" alt=""><img class="fo" id="fSP" alt=""><img class="fo" id="fPL" alt=""><img class="fo" id="fLP" alt=""><img class="fo" id="fFT" alt=""><svg id="fg2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="atasPudar" style="position:absolute;left:0;top:0;width:1080px;height:560px;background:linear-gradient(#EEF1F7 0%,rgba(238,241,247,.92) 55%,rgba(238,241,247,0));opacity:0;pointer-events:none"></div>
+<svg id="wipe" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="wipeP" d="" fill="#2D56B5"/><path id="wipeL" d="" fill="#7FA2F0" opacity=".6"/></svg>
+<div id="logoWipe"><img src="assets/gambar/logo-apotek-digital.png" style="width:500px"></div>
+<div id="flash"></div>
+
+<div class="ov judul" id="hook" style="top:200px">Apotek ini <span class="m">selalu panik</span><br>kalau ada Dinkes!</div>
+<div class="ov judul" id="jSendiri" style="top:200px">Semuanya dikerjakan<br><span class="m">sendiri</span> 😵</div>
+<div class="ov tugas" id="tg1" style="left:60px;top:470px">📦 Isi kartu stok</div>
+<div class="ov tugas" id="tg2" style="left:430px;top:575px">🧾 Rekap &amp; bundling faktur</div>
+<div class="ov tugas" id="tg3" style="left:60px;top:690px">📝 Isi form pelayanan klinis</div>
+<div class="ov tugas" id="tg4" style="left:600px;top:800px">💰 Catat penjualan</div>
+<div class="ov tugas" id="tg5" style="left:60px;top:910px">💊 Catat resep</div>
+<div class="ov tugas" id="tg6" style="left:620px;top:1020px">...dan semuanya 😵‍💫</div>
+<div class="ov bub" id="bOwner" style="left:70px;top:340px;--ek:380px"><small>Bu Owner</small>Gimana lagi? <i>In this ekonomi...</i></div>
+<div class="ov awan" id="awanTTK" style="left:470px;top:610px">(TTK susah dicari,<br>gajinya lumayan)</div>
+<div class="ov lbl b" id="lblAD" style="top:180px">Pakai Apotek Digital</div>
+<div class="ov judul" id="jTenang" style="top:236px">Sekarang jauh<br><span class="b">lebih tenang</span> 😌</div>
+<div class="ov judul" id="jKS" style="top:236px">Kartu stok otomatis<br><span class="b">saat transaksi ✓</span></div>
+<div class="ov judul" id="jSP" style="top:236px">SP &amp; faktur<br><span class="b">terekap otomatis ✓</span></div>
+<div class="ov judul" id="jPL" style="top:236px">Dokumen pelayanan:<br><span class="b">ketik &amp; simpan ✓</span></div>
+<div class="ov" id="toast">✓ Data tersimpan</div>
+<div class="ov judul" id="jLP" style="top:236px">Laporan dibuat<br><span class="b">otomatis ✓</span></div>
+<div class="ov lbl m" id="lblSidak" style="top:180px">Ada sidak?</div>
+<div class="ov judul" id="jSidak" style="top:236px">Data mudah<br><span class="b">ditelusuri ✓</span></div>
+<div class="ov chip" id="cTgl" style="left:70px;top:1330px"><span class="cek"></span>Filter tanggal</div>
+<div class="ov chip" id="cTunjuk" style="left:420px;top:1330px"><span class="cek"></span>Tunjukkan</div>
+<div class="ov chip" id="cPrint" style="left:720px;top:1330px"><span class="cek"></span>Print</div>
+<div class="ov" id="ctaLogo" style="left:200px;top:230px;width:680px;height:210px;background:#fff;border-radius:34px;display:grid;place-items:center;box-shadow:0 0 70px rgba(80,140,255,.5)"><img src="assets/gambar/logo-apotek-digital.png" style="width:500px"></div>
+<div class="ov" id="cta1" style="left:60px;width:960px;top:510px;text-align:center;color:#fff;font-size:48px;font-weight:600">Lebih praktis,</div>
+<div class="ov" id="cta2" style="left:60px;width:960px;top:572px;text-align:center;color:#fff;font-size:66px;font-weight:800;letter-spacing:-1px">seperti punya <span style="color:#5BD9A2">karyawan!</span></div>
+<div class="ov" id="cta3" style="left:150px;top:720px;width:760px;color:#fff;font-size:40px;font-weight:600;display:flex;gap:20px;align-items:center"><span class="cek"></span><span>Ada sidak? Jadi <b style="color:#5BD9A2">lebih tenang</b></span></div>
+<div class="ov" id="ctaBtn" style="left:250px;top:1330px;width:560px;height:112px;border-radius:56px;background:#2E5BD0;border:4px solid #6E9BFF;color:#fff;display:grid;place-items:center;font-size:50px;font-weight:800">Coba FREE TRIAL</div>
+<svg class="ov" id="kursor" width="70" height="90" viewBox="0 0 24 30" style="left:0;top:0"><path d="M2,2 L2,24 L8,18 L12,28 L16,26 L12,17 L20,17 Z" fill="#fff" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<!--@SCRIPT-->
+/* =====================================================================
+   APOTEK DIGITAL — "Semuanya dikerjakan sendiri" (versi pendek, 1 tokoh: Bu Owner)
+   Semua detik penting di WAKTU (disesuaikan dengan VO). Semua gerak dari t.
+   ===================================================================== */
+const WAKTU = {
+  A: [0, 5.0],       // meja berantakan, Bu Owner sibuk menulis (hook)
+  B: [5.0, 9.0],     // gelembung tugas: kartu stok, faktur, form, penjualan, resep...
+  tugas: [5.2, 5.7, 6.2, 6.7, 7.2, 7.8],
+  C: [9.0, 12.2],    // muncul dari bawah: "Gimana lagi? In this ekonomi..."
+  D: [12.2, 16.0],   // sapuan biru + logo → lebih tenang
+  E: [16.0, 19.4],   // ponsel: rekaman Kartu Stok
+  G: [19.4, 22.6],   // monitor: rekaman Faktur Pembelian
+  H: [22.6, 27.4],   // mengetik → layar: rekaman Pelayanan Apotek + "Data tersimpan"
+  simpan: 25.8,
+  I: [27.4, 29.8],   // layar: laporan berganti-ganti
+  J: [29.8, 38.2],   // sidak: laptop diputar ke kamera, rekaman filter tanggal
+  jT: {filter: 33.3, tunjuk: 35.5, print: 36.4},
+  CTA: [38.2, 45.5],
+  ctaT: {praktis: 38.7, tenang: 40.6, tombol: 42.6, klik: 44.3},
+  dur: 45.5,
+};
+const BG = $('#bg'), FG = $('#fg'), FG2 = $('#fg2'), DUN = $('#dunia');
+// ---- rekaman aplikasi: frame JPG 15 fps di assets/footage/<folder>/0000.jpg ----
+let TUNGGU = [];
+function setFoot(el, folder, detik, maks) {
+  const n = Math.max(0, Math.min(maks, Math.round(detik * 15)));
+  const src = `assets/footage/${folder}/${String(n).padStart(4, '0')}.jpg`;
+  if (el.dataset.src !== src) { el.dataset.src = src; el.src = src; TUNGGU.push(el.decode().catch(() => {})); }
+}
+let CAM = {s: 1, cx: 540, cy: 960};
+function kamera(s, cx, cy, sx = 0, sy = 0) { CAM = {s, cx, cy};
+  DUN.style.transform = `translate(${W / 2 - cx * s + sx}px,${H / 2 - cy * s + sy}px) scale(${s})`; }
+const proj = (x, y) => [W / 2 - CAM.cx * CAM.s + x * CAM.s, H / 2 - CAM.cy * CAM.s + y * CAM.s];
+function blurLatar(px) { BG.style.filter = px > .05 ? `blur(${px}px)` : 'none'; }
+
+// ---------------- elemen latar ----------------
+const PAL = ['#D9B95C','#B9474D','#5E9C76','#4C9A8F','#3D5FA8','#8DA9DE','#C9564F','#6FA77F'];
+function rak(x, y, w, h, baris, seed, o = {}) {
+  const r = rng(seed); let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#F8F9FC"/>`;
+  const bh = (h - 20) / baris;
+  for (let b = 0; b < baris; b++) {
+    const by = y + 12 + b * bh, alas = by + bh - 8; let cx = x + 14;
+    while (cx < x + w - 30) { const bw = (18 + r() * 22) * (o.lebar || 1), hh = (0.45 + r() * 0.45) * (bh - 18), c = PAL[(r() * PAL.length) | 0];
+      s += `<rect x="${cx}" y="${alas - hh}" width="${bw}" height="${hh}" fill="${c}" opacity=".9"/>`; cx += bw + 3 + r() * 4; }
+    s += `<rect x="${x + 6}" y="${alas}" width="${w - 12}" height="7" fill="#E1E5EE"/>`;
+  }
+  return s;
+}
+const DEFS = `<defs>
+  <linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F3F9"/><stop offset="1" stop-color="#E4E8F0"/></linearGradient>
+  <linearGradient id="lantai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE1EA"/><stop offset="1" stop-color="#E9ECF3"/></linearGradient>
+  <linearGradient id="kabut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF1F7" stop-opacity="0"/><stop offset="1" stop-color="#EEF1F7" stop-opacity=".95"/></linearGradient>
+  <filter id="bayang" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1E2840" flood-opacity=".18"/></filter>
+  <filter id="kabur"><feGaussianBlur stdDeviation="10"/></filter></defs>`;
+const dinding = (lantai = 1500) => `<rect x="-600" y="-600" width="2280" height="3120" fill="url(#dinding)"/><rect x="-600" y="${lantai}" width="2280" height="${2520 - lantai}" fill="url(#lantai)"/>`;
+function papanAntrean(x, y, no) {
+  return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="210" height="64" rx="10" fill="#2A3242"/><text x="105" y="43" font-family="PJS" font-weight="800" font-size="30" fill="#F2C94C" text-anchor="middle">ANTREAN ${no}</text>
+   <g transform="translate(290,32)"><circle r="40" fill="#fff" stroke="#D6DCE6" stroke-width="4"/>${Array.from({length: 12}, (_, i) => `<circle cx="${Math.sin(i * Math.PI / 6) * 30}" cy="${-Math.cos(i * Math.PI / 6) * 30}" r="2.5" fill="#2A3242"/>`).join('')}<path d="M0,0 L0,-24 M0,0 L16,8" stroke="#2A3242" stroke-width="5" stroke-linecap="round"/></g></g>`;
+}
+function konter(x, y, w, h) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="26" rx="4" fill="#4E8676"/><rect x="${x + 14}" y="${y + 26}" width="${w - 28}" height="${h}" fill="#5E9C8A"/>
+   <path d="M${x + w / 2 - 14},${y + 100} h28 v40 h40 v28 h-40 v40 h-28 v-40 h-40 v-28 h40 Z" fill="#fff"/>`;
+}
+const tk = (t, x, y, sk) => `<g transform="translate(${x},${y}) scale(${sk})">${tokoh(t).svg}</g>`;
+const tanganDunia = (t, x, y, sk, sisi) => { const h = tokoh(t).tangan[sisi]; return [x + h[0] * sk, y + h[1] * sk]; };
+const papanJepit = (tx, ty) => `<g transform="translate(${tx - 26},${ty - 70}) rotate(-6)"><rect width="78" height="104" rx="6" fill="#8A6A43"/><rect x="7" y="12" width="64" height="86" fill="#fff"/><rect x="24" y="-4" width="30" height="16" rx="4" fill="#B9BEC8"/><path d="M16,34 h44 M16,50 h44 M16,66 h30" stroke="#C3C9D4" stroke-width="5"/></g>`;
+const jalan = (t, f = 9, amp = 22) => ({kakiKiri: Math.sin(t * f) * amp, kakiKanan: -Math.sin(t * f) * amp});
+
+// =============== SHOT E : ponsel di tangan dekat rak =================
+const SKIN_OWNER = '#E3A57E';
+function shotPonsel(t) {
+  const e0 = WAKTU.E[0], cut = e0 + 1.6;
+  if (t < cut) {      // bu owner di lorong rak, kamera mendekat ke tangan
+    let bg = DEFS + dinding(1450) + rak(-40, 520, 420, 900, 5, 61) + rak(700, 520, 440, 900, 5, 62);
+    bg += `<g opacity=".45">${Array.from({length: 7}, (_, i) => `<path d="M540,900 L${-150 + i * 230},-200 L${-80 + i * 230},-200 Z" fill="#FFF6D6"/>`).join('')}</g>`;
+    const ow = TOKOH.owner('senyum', {kiri: [11, 4], kanan: [20, -95]});
+    const [hx, hy] = tanganDunia(ow, 540, 1850, 1.2, 'kanan');
+    let fg = tk(ow, 540, 1850, 1.2) + `<g transform="translate(${hx - 30},${hy - 92}) rotate(-8)"><rect width="66" height="120" rx="10" fill="#1F2738"/><rect x="5" y="8" width="56" height="104" rx="5" fill="#fff"/><rect x="5" y="8" width="56" height="18" rx="5" fill="#2E5BD0"/></g><circle cx="${hx}" cy="${hy}" r="17" fill="${SKIN_OWNER}"/>`;
+    fg += `<rect x="-600" y="1640" width="2280" height="400" fill="url(#kabut)"/>`;
+    BG.innerHTML = bg; FG.innerHTML = fg;
+    const k = E.in(seg(t, e0 + .6, cut));
+    kamera(lerp(1.0, 4.2, k), lerp(540, hx, k), lerp(1080, hy - 40, k), nz(t, 7) * 5, 0);
+    blurLatar(lerp(0, 9, k));
+    $('#flash').style.opacity = .9 * seg(t, cut - .15, cut);
+    return;
+  }
+  $('#flash').style.opacity = .9 * (1 - seg(t, cut, cut + .25));
+  // close-up tangan + ponsel (layar = rekaman aplikasi, Kartu Stok)
+  let bg = DEFS + `<rect x="-600" y="-600" width="2280" height="3120" fill="#E8ECF4"/><g transform="translate(-200,-150) scale(1.9)">${rak(-40, 0, 700, 1200, 4, 63, {lebar: 1.6})}</g>`;
+  const ok = E.back(seg(t, cut + 1.6, cut + 1.95));
+  const gx = nz(t, 8) * 10, gy = nz(t, 9) * 8;
+  let fg = `<g transform="translate(${gx},${gy})">
+    <path d="M520,1500 Q620,1440 760,1480 L1020,1920 L560,1920 Z" fill="${SKIN_OWNER}"/>
+    <path d="M500,1640 L820,1560 L1100,1920 L520,1920 Z" fill="#F3F5F9" stroke="#CBD2DD" stroke-width="5"/><path d="M500,1640 L820,1560" stroke="#DCE1EA" stroke-width="22"/>
+    <ellipse cx="640" cy="1360" rx="190" ry="170" fill="${SKIN_OWNER}"/>
+    <g transform="translate(300,450) rotate(-5 240 480)"><rect x="0" y="0" width="480" height="960" rx="54" fill="#1F2738"/><rect x="16" y="16" width="448" height="928" rx="40" fill="#fff"/></g></g>`;
+  let fg2 = `<g transform="translate(${gx},${gy})">
+    <g transform="translate(300,450) rotate(-5 240 480)"><g transform="translate(240,858) scale(${ok})"><rect x="-160" y="-38" width="320" height="76" rx="38" fill="#2FB57A" filter="url(#bayang)"/><text x="0" y="12" font-family="PJS" font-weight="800" font-size="30" fill="#fff" text-anchor="middle">Terupdate otomatis ✓</text></g></g>
+    ${[0, 1, 2, 3].map(i => `<rect x="${262 - i * 4}" y="${1020 + i * 96}" width="120" height="70" rx="35" fill="${SKIN_OWNER}" stroke="rgba(120,60,30,.18)" stroke-width="3" transform="rotate(-8 ${300} ${1050 + i * 96})"/>`).join('')}
+    <rect x="740" y="1130" width="78" height="210" rx="39" fill="${SKIN_OWNER}" stroke="rgba(120,60,30,.18)" stroke-width="3" transform="rotate(-22 780 1240)"/></g>`;
+  BG.innerHTML = bg; FG.innerHTML = fg; FG2.innerHTML = DEFS + fg2;
+  // rekaman: Daftar Produk → Kartu Stok, diputar 2,2x supaya muat
+  const fk = $('#fKS'); setFoot(fk, 'ks', clamp(.8 + (t - cut) * 2.2, 0, 7.6), 114);
+  Object.assign(fk.style, {display: 'block', left: '316px', top: '466px', width: '448px', height: '928px', borderRadius: '40px',
+    transformOrigin: '224px 464px', transform: `translate(${gx}px,${gy}px) rotate(-5deg)`, objectPosition: '50% 0'});
+  kamera(lerp(1.0, 1.08, E.io(seg(t, cut, WAKTU.E[1]))), 540, 1000);
+  blurLatar(10);
+}
+
+const MX = 380, MY = 1150, MW = 400, MH = 270;
+function shotSP(t) {
+  const [g0, g1] = WAKTU.G;
+  let bg = DEFS + dinding(1450) + rak(-20, 560, 360, 700, 4, 81) + rak(360, 560, 360, 700, 4, 82) + rak(740, 560, 360, 700, 4, 83);
+  const ow = TOKOH.owner('senyum', {kiri: [96, 150], kanan: [11, 4]});
+  let fg = tk(ow, 770, 1820, 1.15);
+  fg += konter(80, 1380, 1000, 560);
+  fg += `<rect x="${MX - 30}" y="${MY + MH / 2}" width="60" height="80" fill="#9AA3B2"/><rect x="${MX - 90}" y="1366" width="180" height="16" rx="6" fill="#7E8694"/>`;
+  fg += `<rect x="${MX - MW / 2 - 14}" y="${MY - MH / 2 - 14}" width="${MW + 28}" height="${MH + 28}" rx="16" fill="#2A3242"/>`;
+  fg += `<rect x="${MX - MW / 2}" y="${MY - MH / 2}" width="${MW}" height="${MH}" fill="#fff"/>`;
+  const fs = $('#fSP'); setFoot(fs, 'sp', clamp((t - WAKTU.G[0]) * 1.05, 0, 4.5), 68);
+  Object.assign(fs.style, {display: 'block', left: (MX - MW / 2) + 'px', top: (MY - MH / 2) + 'px', width: MW + 'px', height: MH + 'px', objectPosition: '0 0', borderRadius: '2px', transform: 'none'});
+  fg += `<rect x="-600" y="1700" width="2280" height="400" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  const kz = E.io(seg(t, g0 + .35, g0 + 1.05)), ko = E.io(seg(t, g1 - .45, g1));
+  kamera(lerp(lerp(1.05, 2.4, kz), 2.7, ko), lerp(560, MX, kz), lerp(1200, MY + 20, kz), nz(t, 11) * 4, 0);
+  blurLatar(8 * kz);
+}
+
+// =============== overlay helper =================
+function tampil(el, t, a, b, o = {}) {
+  const kin = seg(t, a, a + (o.d || .35)), kout = seg(t, b, b + .25);
+  el.style.opacity = clamp(kin * 3) * (1 - kout);
+  const sk = lerp(o.sk ?? .8, 1, E.back(kin));
+  el.style.transform = `${o.base || ''} translateY(${(1 - E.out(kin)) * (o.dy ?? 30)}px) scale(${sk})`;
+}
+function tempel(el, x, y) { el.style.left = x + 'px'; el.style.top = y + 'px'; }
+
+// =============== MEJA KERJA (dipakai adegan A, B, D, H, J) =================
+const MEJA_Y = 1430;
+function latarKantor() {
+  return DEFS + dinding(1430) + rak(-20, 560, 360, 760, 4, 101) + rak(360, 560, 360, 760, 4, 102) + rak(740, 560, 360, 760, 4, 103);
+}
+function meja() {
+  return `<rect x="-200" y="${MEJA_Y}" width="1480" height="34" rx="8" fill="#E6EAF0"/><rect x="-180" y="${MEJA_Y + 34}" width="1440" height="700" fill="#CBD3DF"/><rect x="-180" y="${MEJA_Y + 34}" width="1440" height="16" fill="#B7C0CF"/>`;
+}
+function tumpukan(x, y, n, seed, warna) {   // tumpukan map & kertas
+  const r = rng(seed); let s = '';
+  for (let i = 0; i < n; i++) {
+    const w = 190 + r() * 40, rot = -4 + r() * 8, dx = -10 + r() * 20, c = warna ? PAL[(r() * 8) | 0] : (r() < .5 ? '#FFFFFF' : '#FFF6DA');
+    s += `<g transform="rotate(${rot} ${x + dx} ${y - i * 22})"><rect x="${x + dx - w / 2}" y="${y - i * 22 - 20}" width="${w}" height="20" rx="3" fill="${c}" stroke="#D8DEE8" stroke-width="2"/></g>`;
+  }
+  return s;
+}
+function kertasLepas(x, y, rot, kuning) {
+  return `<g transform="rotate(${rot} ${x} ${y})"><rect x="${x - 70}" y="${y - 50}" width="140" height="100" fill="${kuning ? '#FFE27A' : '#fff'}" stroke="#D8DEE8" stroke-width="2"/><path d="M${x - 50},${y - 22} h100 M${x - 50},${y} h80 M${x - 50},${y + 22} h90" stroke="#D5DBE6" stroke-width="5"/></g>`;
+}
+function laptopBelakang(x, y) {   // laptop dilihat dari belakang (layar menghadap tokoh)
+  return `<path d="M${x - 170},${y} L${x + 170},${y} L${x + 150},${y - 20} L${x - 150},${y - 20} Z" fill="#9AA3B2"/><rect x="${x - 150}" y="${y - 210}" width="300" height="192" rx="12" fill="#B7BFCC"/><circle cx="${x}" cy="${y - 114}" r="18" fill="#DDE2EA"/>`;
+}
+
+// ---- A + B : semuanya dikerjakan sendiri ----
+function shotSibuk(t) {
+  const [a0] = WAKTU.A, [, b1] = WAKTU.B;
+  let bg = latarKantor();
+  bg += `<rect x="-600" y="-600" width="2280" height="3120" fill="#3B1D26" opacity=".06"/>`;
+  const tulis = -82 + 9 * Math.sin(t * 24);
+  const ek = t < a0 + 2.6 ? 'lemas' : 'panik';
+  const ow = TOKOH.owner(ek, {kiri: [38, -40], kanan: [26, tulis]});
+  let fg = tk(ow, 540, 1820, 1.2);
+  const [px, py] = tanganDunia(ow, 540, 1820, 1.2, 'kanan');
+  fg += meja();
+  // tumpukan dokumen tinggi di kiri & kanan, kertas berserakan
+  fg += tumpukan(170, MEJA_Y, 15, 3, true) + tumpukan(905, MEJA_Y, 12, 4, true) + tumpukan(330, MEJA_Y, 6, 5, false);
+  fg += kertasLepas(470, MEJA_Y + 10, -8, false) + kertasLepas(640, MEJA_Y + 18, 10, true) + kertasLepas(760, MEJA_Y - 4, -4, false);
+  fg += `<rect x="690" y="${MEJA_Y - 70}" width="64" height="74" rx="10" fill="#fff" stroke="#D8DEE8" stroke-width="3"/><path d="M754,${MEJA_Y - 50} q26,0 26,20 q0,20 -26,20" fill="none" stroke="#D8DEE8" stroke-width="6"/>`; // cangkir kopi
+  fg += `<rect x="1000" y="${MEJA_Y - 90}" width="90" height="90" rx="10" fill="#3B4252"/><rect x="1012" y="${MEJA_Y - 78}" width="66" height="22" rx="3" fill="#BFE3C9"/>`; // kalkulator
+  // pena di tangan
+  fg += `<path d="M${px + 6},${py - 4} l30,-50" stroke="#1F2738" stroke-width="9" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="17" fill="${SKIN_OWNER}"/>`;
+  // kertas jatuh dari tumpukan
+  for (let i = 0; i < 4; i++) { const k = ((t * .45 + i * .27) % 1);
+    fg += `<g opacity="${1 - k}" transform="translate(${(i % 2 ? 1 : -1) * 120 * k},${300 * k}) rotate(${(i % 2 ? 1 : -1) * 160 * k} ${i % 2 ? 905 : 170} 1000)">${kertasLepas(i % 2 ? 905 : 170, 1020 - i * 30, 0, i === 2)}</g>`; }
+  fg += `<rect x="-600" y="1700" width="2280" height="400" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  const k1 = E.io(seg(t, a0, a0 + 3.2)), kb = E.io(seg(t, WAKTU.B[0], b1));
+  kamera(lerp(1.55, 1.0, k1) * lerp(1, 1.06, kb), lerp(600, 540, k1), lerp(1330, 1150, k1), nz(t, 41) * 5, nz(t, 42) * 4);
+  blurLatar(t > WAKTU.B[0] ? 4 * seg(t, WAKTU.B[0], WAKTU.B[0] + .4) : 0);
+}
+
+// ---- C : Bu Owner muncul dari bawah, bicara ke kamera ----
+function shotMuncul(t) {
+  const [c0, c1] = WAKTU.C;
+  let bg = latarKantor() + meja() + tumpukan(170, MEJA_Y, 15, 3, true) + tumpukan(905, MEJA_Y, 12, 4, true);
+  const kp = E.back(seg(t, c0, c0 + .45));
+  const ek = t < c0 + .5 ? 'kaget' : 'datar';
+  const ow = TOKOH.owner(ek, {kiri: [11, 4], kanan: [11, 4]});
+  let fg = `<g transform="translate(${nz(t, 43) * 6},${lerp(1300, 0, kp)})">${tk(ow, 540, 2640, 2.45)}</g>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  kamera(1.0 + .03 * seg(t, c0, c1), 540, 960);
+  blurLatar(9);
+}
+
+// ---- D : setelah pakai Apotek Digital, lebih tenang ----
+function shotTenang(t) {
+  const [d0, d1] = WAKTU.D;
+  let bg = latarKantor();
+  bg += `<g opacity=".5">${Array.from({length: 9}, (_, i) => `<path d="M540,900 L${-200 + i * 190},-200 L${-120 + i * 190},-200 Z" fill="#FFF6D6"/>`).join('')}</g>`;
+  const ow = TOKOH.owner('santai', {kiri: [11, 4], kanan: [30, 168]}, {jempol: 'kanan'});
+  let fg = tk(ow, 540, 1820, 1.2) + meja();
+  fg += laptopBelakang(300, MEJA_Y);
+  fg += tumpukan(880, MEJA_Y, 3, 9, true);
+  fg += `<g transform="translate(990,${MEJA_Y})"><rect x="-34" y="-70" width="68" height="70" rx="12" fill="#5E9C76"/><path d="M0,-70 q-40,-60 -10,-110 q10,50 10,110 q10,-60 40,-90 q0,60 -40,90" fill="#6FA77F"/></g>`; // tanaman
+  // kilau
+  for (let i = 0; i < 4; i++) { const k = .5 + .5 * Math.sin(t * 4 + i * 1.7);
+    const x = [250, 820, 160, 900][i], y = [980, 940, 1180, 1160][i];
+    fg += `<path d="M${x},${y - 26 * k} L${x + 7 * k},${y - 7 * k} L${x + 26 * k},${y} L${x + 7 * k},${y + 7 * k} L${x},${y + 26 * k} L${x - 7 * k},${y + 7 * k} L${x - 26 * k},${y} L${x - 7 * k},${y - 7 * k} Z" fill="#F2C94C"/>`; }
+  fg += `<rect x="-600" y="1700" width="2280" height="400" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  kamera(lerp(1.0, 1.12, E.io(seg(t, d0, d1))), 540, lerp(1150, 1200, seg(t, d0, d1)), nz(t, 44) * 4, 0);
+  blurLatar(3);
+}
+
+// ---- H + I : mengetik form pelayanan, lalu laporan (layar laptop besar) ----
+const LYX = 70, LYY = 560, LYW = 940, LYH = 588;
+function layarLaptopBesar(t) {
+  let s = latarKantor();
+  s += `<rect x="-600" y="-600" width="2280" height="3120" fill="#EEF1F7" opacity=".55"/>`;
+  return s;
+}
+function bingkaiLaptop() {
+  return `<rect x="${LYX - 26}" y="${LYY - 26}" width="${LYW + 52}" height="${LYH + 52}" rx="30" fill="#1F2738" filter="url(#bayang)"/><rect x="${LYX}" y="${LYY}" width="${LYW}" height="${LYH}" fill="#fff"/>
+    <path d="M${LYX - 120},${LYY + LYH + 26} L${LYX + LYW + 120},${LYY + LYH + 26} L${LYX + LYW + 70},${LYY + LYH + 120} L${LYX - 70},${LYY + LYH + 120} Z" fill="#9AA3B2"/>
+    <rect x="${LYX + LYW / 2 - 110}" y="${LYY + LYH + 70}" width="220" height="34" rx="10" fill="#B7BFCC"/>`;
+}
+function shotKetik(t) {
+  const [h0] = WAKTU.H, potong = h0 + 1.3;
+  if (t < potong) {   // Bu Owner mengetik di laptop
+    let bg = latarKantor();
+    const ow = TOKOH.owner('senyum', {kiri: [40, -30 + 14 * Math.sin(t * 26)], kanan: [40, -30 - 14 * Math.sin(t * 26 + 1)]});
+    let fg = tk(ow, 540, 1700, 1.2) + meja() + laptopBelakang(540, MEJA_Y + 20) + tumpukan(900, MEJA_Y, 3, 9, true);
+    fg += `<rect x="-600" y="1700" width="2280" height="400" fill="url(#kabut)"/>`;
+    BG.innerHTML = bg; FG.innerHTML = fg;
+    kamera(lerp(1.15, 1.6, E.in(seg(t, h0 + .4, potong))), 540, lerp(1200, 1280, seg(t, h0, potong)), nz(t, 45) * 4, 0);
+    blurLatar(4);
+    $('#flash').style.opacity = .8 * seg(t, potong - .12, potong);
+    return;
+  }
+  $('#flash').style.opacity = .8 * (1 - seg(t, potong, potong + .2));
+  BG.innerHTML = layarLaptopBesar(t); FG.innerHTML = DEFS + bingkaiLaptop();
+  blurLatar(8);
+  const fp = $('#fPL'); setFoot(fp, 'pl', clamp((t - potong) * 1.4, 0, 4.5), 68);
+  Object.assign(fp.style, {display: 'block', left: LYX + 'px', top: LYY + 'px', width: LYW + 'px', height: LYH + 'px', objectPosition: '0 0', transform: 'none', borderRadius: '0'});
+  kamera(lerp(1.0, 1.06, seg(t, potong, WAKTU.H[1])), 540, 900, nz(t, 46) * 3, 0);
+}
+function shotLaporan(t) {
+  const [i0, i1] = WAKTU.I;
+  BG.innerHTML = layarLaptopBesar(t); FG.innerHTML = DEFS + bingkaiLaptop();
+  blurLatar(8);
+  // ganti-ganti laporan: dashboard → penjualan → persediaan → keuangan
+  const titik = [0.6, 3.4, 6.3, 8.7], n = Math.min(3, Math.floor((t - i0) / ((i1 - i0) / 4)));
+  const fl = $('#fLP'); setFoot(fl, 'lp', titik[n] + ((t - i0) % ((i1 - i0) / 4)) * .6, 149);
+  Object.assign(fl.style, {display: 'block', left: LYX + 'px', top: LYY + 'px', width: LYW + 'px', height: LYH + 'px', objectPosition: '0 0', transform: 'none', borderRadius: '0'});
+  kamera(1.06 + .02 * Math.sin(n * 2), 540, 900, 0, 0);
+  const lt = (t - i0) % ((i1 - i0) / 4);
+  $('#flash').style.opacity = n > 0 ? .5 * (1 - seg(lt, 0, .1)) : 0;
+}
+
+// ---- J : sidak, laptop diputar ke arah kamera (sudut pandang petugas) ----
+function shotSidak(t) {
+  const [j0, j1] = WAKTU.J, putar = seg(t, j0 + 1.3, j0 + 2.0), zoom = E.io(seg(t, j0 + 2.1, j0 + 2.9));
+  let bg = latarKantor();
+  const ow = TOKOH.owner(t < j0 + .5 ? 'kaget' : 'santai', {kiri: [11, 4], kanan: [40, 70]});
+  let fg = tk(ow, 540, 1690, 1.2) + meja();
+  const lebar = Math.abs(Math.cos(putar * Math.PI)), depan = putar > .5;
+  const LX = 540, LY = MEJA_Y + 20, LW = 330, LH = 214;
+  fg += `<path d="M${LX - 190},${LY} L${LX + 190},${LY} L${LX + 165},${LY - 22} L${LX - 165},${LY - 22} Z" fill="#9AA3B2"/>`;
+  fg += `<g transform="translate(${LX},${LY - 22 - LH / 2}) scale(${Math.max(.02, lebar)},1)">`;
+  fg += depan ? `<rect x="${-LW / 2}" y="${-LH / 2}" width="${LW}" height="${LH}" rx="12" fill="#1F2738"/><rect x="${-LW / 2 + 8}" y="${-LH / 2 + 8}" width="${LW - 16}" height="${LH - 16}" rx="4" fill="#fff"/>`
+              : `<rect x="${-LW / 2}" y="${-LH / 2}" width="${LW}" height="${LH}" rx="12" fill="#B7BFCC"/><circle r="20" fill="#DDE2EA"/>`;
+  fg += `</g>`;
+  fg += `<rect x="-600" y="1700" width="2280" height="400" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  if (depan) {   // rekaman: pilih tanggal → data muncul
+    const ft = $('#fFT'); setFoot(ft, 'ft', clamp((t - (j0 + 2.0)) * 1.25, 0, 8.7), 130);
+    Object.assign(ft.style, {display: 'block', left: (LX - LW / 2 + 8) + 'px', top: (LY - 22 - LH + 8) + 'px', width: (LW - 16) + 'px', height: (LH - 16) + 'px',
+      objectPosition: '0 0', borderRadius: '3px', transformOrigin: '50% 50%', transform: `scaleX(${Math.max(.02, lebar)})`});
+  }
+  kamera(lerp(1.15, 2.95, zoom), LX, lerp(1250, LY - 22 - LH / 2, zoom), nz(t, 47) * 4 * (1 - zoom), 0);
+  blurLatar(lerp(3, 8, zoom));
+}
+
+// ---- CTA ----
+function shotCTA(t) {
+  const [c0, c1] = WAKTU.CTA;
+  let bg = `<defs><radialGradient id="sorot" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#2A4A9A"/><stop offset="1" stop-color="#121B31"/></radialGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter></defs>
+    <rect x="-300" y="-300" width="1680" height="2520" fill="url(#sorot)"/>`;
+  let pola = ''; for (let r = -1; r < 10; r++) for (let c = -1; c < 6; c++) pola += `<rect x="${c * 230 - 20}" y="${r * 230 + 30}" width="200" height="200" rx="8" fill="none" stroke="#3456A8" stroke-opacity=".22" stroke-width="3"/><path d="M${c * 230},${r * 230 + 130} h160" stroke="#3456A8" stroke-opacity=".18" stroke-width="3"/>`;
+  bg += `<g transform="translate(0,${-((t - c0) * 18) % 230})">${pola}</g>`;
+  const T = WAKTU.ctaT, kb = seg(t, T.tombol, T.tombol + .4), puls = .5 + .5 * Math.sin((t - c0) * 5);
+  bg += `<rect x="250" y="1310" width="560" height="150" rx="75" fill="#3E7BFF" opacity="${kb * (.35 + .35 * puls)}" filter="url(#glow)"/>`;
+  const ko = E.back(seg(t, c0 + .9, c0 + 1.3));
+  let fg = `<g transform="translate(540,1290) scale(${ko})">${tokoh(TOKOH.owner('pede', {kiri: [11, 4], kanan: [30, 170]}, {jempol: 'kanan'})).svg.replace(/^/, '<g transform="scale(.62)">')}</g></g>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  kamera(lerp(1.0, 1.05, seg(t, c0, c1)), 540, 960);
+  blurLatar(0);
+  tampil($('#ctaLogo'), t, c0 + .2, 99, {sk: .6});
+  tampil($('#cta1'), t, T.praktis, 99); tampil($('#cta2'), t, T.praktis + .15, 99);
+  tampil($('#cta3'), t, T.tenang, 99, {dy: 20});
+  const klik = seg(t, T.klik, T.klik + .15) * (1 - seg(t, T.klik + .15, T.klik + .35));
+  tampil($('#ctaBtn'), t, T.tombol, 99, {sk: .5});
+  if (t > T.tombol + .4) $('#ctaBtn').style.transform = `scale(${(1 + .03 * puls) * (1 - .08 * klik)})`;
+  const km = E.io(seg(t, T.klik - .7, T.klik));
+  const kur = $('#kursor'); kur.style.opacity = seg(t, T.klik - .8, T.klik - .6);
+  kur.style.transform = `translate(${lerp(960, 640, km)}px,${lerp(1700, 1385, km)}px) scale(${1 - .15 * klik})`;
+  $('#flash').style.opacity = 1 - seg(t, c0, c0 + .35);
+}
+
+// =============== RANGKAIAN =================
+function sapuBiru(t, a) {   // sapuan biru + logo, menutup lalu membuka (transisi masalah → solusi)
+  const kIn = E.io(seg(t, a - .55, a)), kOut = E.io(seg(t, a + .45, a + .9));
+  if (kIn <= 0 || kOut >= 1) return;
+  const x0 = lerp(1500, -500, kIn) + lerp(0, -1800, kOut), x1 = x0 - 400;
+  $('#wipeP').setAttribute('d', `M${x0},0 L${x0 + 2400},0 L${x1 + 2400},1920 L${x1},1920 Z`);
+  $('#wipeL').setAttribute('d', `M${x0},0 L${x0 + 40},0 L${x1 + 40},1920 L${x1},1920 Z`);
+  const lg = $('#logoWipe'); lg.style.opacity = seg(t, a - .2, a) * (1 - seg(t, a + .35, a + .55));
+  lg.style.transform = `scale(${lerp(.7, 1, E.back(seg(t, a - .25, a + .1)))})`;
+}
+
+const SCENE = {
+  dur: WAKTU.dur,
+  sub: {gaya: 'mati'},
+  audio: {vo: [], sfx: [], music: null},
+  siap() { const p = Promise.all(TUNGGU); TUNGGU = []; return p; },
+  frame(t) {
+    $$('.fo').forEach(e => e.style.display = 'none'); FG2.innerHTML = '';
+    $$('.ov').forEach(e => e.style.opacity = 0);
+    ['#flash', '#atasPudar', '#logoWipe'].forEach(s => $(s).style.opacity = 0);
+    $('#wipeP').setAttribute('d', ''); $('#wipeL').setAttribute('d', '');
+    const W_ = WAKTU;
+    if (t < W_.B[1]) {
+      shotSibuk(t);
+      tampil($('#hook'), t, -1, W_.B[0] - .2, {dy: 0, sk: 1}); $('#atasPudar').style.opacity = Math.max(+$('#hook').style.opacity, +($('#jSendiri').style.opacity || 0));
+      tampil($('#jSendiri'), t, W_.B[0], W_.B[1] - .15, {dy: 20});
+      $('#atasPudar').style.opacity = Math.max(+$('#hook').style.opacity, +$('#jSendiri').style.opacity);
+      W_.tugas.forEach((a, i) => tampil($('#tg' + (i + 1)), t, a, W_.B[1] - .15, {dy: 20, sk: .6}));
+    } else if (t < W_.C[1]) {
+      shotMuncul(t);
+      tampil($('#bOwner'), t, W_.C[0] + .45, W_.C[1] - .15, {dy: 15});
+      tampil($('#awanTTK'), t, W_.C[0] + .95, W_.C[1] - .15, {dy: 15, sk: .6});
+    } else if (t < W_.D[1]) {
+      shotTenang(t);
+      tampil($('#lblAD'), t, W_.D[0] + .5, 99, {dy: 15}); tampil($('#jTenang'), t, W_.D[0] + .65, 99, {dy: 25});
+      $('#atasPudar').style.opacity = $('#jTenang').style.opacity;
+    } else if (t < W_.E[1]) {
+      shotPonsel(t);
+      tampil($('#lblAD'), t, -1, 99, {dy: 0, sk: 1}); tampil($('#jKS'), t, W_.E[0] + .2, 99, {dy: 25});
+      $('#atasPudar').style.opacity = .85;
+    } else if (t < W_.G[1]) {
+      shotSP(t); $('#flash').style.opacity = .7 * (1 - seg(t, W_.G[0], W_.G[0] + .2));
+      tampil($('#lblAD'), t, -1, 99, {dy: 0, sk: 1}); tampil($('#jSP'), t, W_.G[0] + .1, 99, {dy: 25});
+      $('#atasPudar').style.opacity = .85;
+    } else if (t < W_.H[1]) {
+      shotKetik(t);
+      tampil($('#lblAD'), t, -1, 99, {dy: 0, sk: 1}); tampil($('#jPL'), t, W_.H[0] + .1, 99, {dy: 25});
+      tampil($('#toast'), t, W_.simpan, 99, {dy: -20, sk: .7});
+      $('#atasPudar').style.opacity = .85;
+    } else if (t < W_.I[1]) {
+      shotLaporan(t);
+      tampil($('#lblAD'), t, -1, 99, {dy: 0, sk: 1}); tampil($('#jLP'), t, W_.I[0] + .05, 99, {dy: 25});
+      $('#atasPudar').style.opacity = .85;
+    } else if (t < W_.J[1]) {
+      shotSidak(t); $('#flash').style.opacity = .6 * (1 - seg(t, W_.J[0], W_.J[0] + .2));
+      tampil($('#lblSidak'), t, W_.J[0] + .15, 99, {dy: 15}); tampil($('#jSidak'), t, W_.J[0] + .3, 99, {dy: 25});
+      tampil($('#cTgl'), t, W_.jT.filter, 99); tampil($('#cTunjuk'), t, W_.jT.tunjuk, 99); tampil($('#cPrint'), t, W_.jT.print, 99);
+      $('#atasPudar').style.opacity = .85;
+    } else shotCTA(t);
+    sapuBiru(t, W_.D[0]);
+  }
+};
+

@@ -1,0 +1,49 @@
+VERSI PENDEK — "Semuanya dikerjakan sendiri" (Apotek Digital) · ElevenLabs Eleven v3
+Satu tokoh: Bu Owner. Narator: Zulfa. Bu Owner: Indah.
+Simpan dengan NAMA FILE persis seperti judul (biar tidak tertukar), lalu kirim ke sini.
+Detik = perkiraan; nanti adegan aku sesuaikan dengan panjang VO aslinya.
+
+narator-1        (±0.3 dtk, adegan meja berantakan)
+---
+[playful] Apotek ini, selalu panik kalau ada Dinkes! Gimana nggak... semuanya dikerjakan sendiri.
+---
+
+owner-1          (±9.5 dtk, Bu Owner muncul dari bawah — suara Indah)
+---
+[sighs] [deadpan] Gimana lagi? In this ekonomi...
+---
+
+narator-2        (±12.6 dtk, sapuan biru + logo)
+---
+[relieved] Nah, sekarang setelah pakai aplikasi Apotek Digital, dia bisa lebih tenang.
+---
+
+narator-3        (±16.3 dtk, ponsel Kartu Stok)
+---
+[confident] Kartu stoknya terbuat otomatis saat transaksi.
+---
+
+narator-4        (±19.6 dtk, monitor Faktur)
+---
+[confident] SP dan faktur terekap otomatis di aplikasi.
+---
+
+narator-5        (±22.8 dtk, mengetik form pelayanan)
+---
+[confident] Semua dokumen pelayanan juga bisa dicatat langsung di aplikasi. Tinggal ketik, lalu simpan.
+---
+
+narator-6        (±27.5 dtk, laporan)
+---
+[cheerful] Laporan-laporan juga dibuatkan otomatis.
+---
+
+narator-7        (±30.0 dtk, sidak + filter tanggal)
+---
+[cheerful] Jadi, kalau ada sidak, datanya mudah ditelusuri. Tinggal filter tanggal, datanya muncul, dan bisa langsung ditunjukkan atau di-print sesuai kebutuhan.
+---
+
+narator-8        (±38.6 dtk, CTA)
+---
+[excited] Lebih praktis, seperti punya karyawan! Kalau ada sidak, jadi lebih tenang. Yuk, cobain free trial Apotek Digital!
+---
