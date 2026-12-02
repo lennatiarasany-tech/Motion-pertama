@@ -53,6 +53,10 @@
 <div class="ov lbl b" id="lbl5" style="top:180px">Pakai Apotek Digital</div>
 <div class="ov judul" id="jud5" style="top:236px">Kartu stok terisi<br><span class="b">otomatis ✓</span></div>
 <div class="ov bub" id="b3" style="--ek:260px"><small>Petugas Dinkes</small>Bisa lihat laporannya?</div>
+<div class="ov bub" id="b5" style="--ek:470px;white-space:normal;width:600px"><small>Petugas Dinkes</small>Boleh lihat kartu stok sama faktur bulan ini, Bu?</div>
+<div class="ov bub" id="b6" style="--ek:90px"><small>Apoteker</small>B-bisa, Pak... sebentar ya.</div>
+<div class="ov" id="mtxt" style="left:60px;width:900px;top:190px;text-align:center"></div>
+<svg class="ov" id="stamp" width="300" height="300" viewBox="0 0 300 300" style="left:390px;top:760px"><circle cx="150" cy="150" r="128" fill="rgba(224,67,75,.12)" stroke="#E0434B" stroke-width="18"/><path d="M95,95 L205,205 M205,95 L95,205" stroke="#E0434B" stroke-width="26" stroke-linecap="round"/></svg>
 <div class="ov bub" id="b4" style="--ek:120px"><small>Apoteker</small>Bisa, Pak. Ini.</div>
 <div class="ov chip" id="cExp" style="left:110px;top:1300px"><span class="cek"></span>Export PDF</div>
 <div class="ov chip" id="cPrn" style="left:450px;top:1300px"><span class="cek"></span>Print laporan</div>
@@ -81,13 +85,15 @@ const WAKTU = {
   A: [0, 2.0],      // ruang racik: apoteker meracik, asisten datang
   B: [2.0, 4.0],    // "Waduh..." zoom ke wajah
   C: [4.0, 5.7],    // dari belakang petugas Dinkes masuk, ruang apotek terlihat
-  D: [5.7, 9.0],    // senyum kaku + 3 kekhawatiran
-  REW: [9.0, 12.9], // rewind (VO "Bayangin kalau...")
-  E: [12.9, 16.9],  // ponsel di tangan dekat rak, stok terupdate
-  G: [16.9, 20.9],  // monitor kasir: cari SP, faktur terkait muncul
-  H: [20.9, 23.9],  // pelayanan di konter, dokumen pelayanan tercatat
-  F: [23.9, 32.0],  // duduk, laptop ditunjukkan, zoom ke layar
-  CTA: [32.0, 40.3],
+  D: [5.7, 9.3],    // senyum kaku + 3 kekhawatiran
+  D2: [9.3, 12.9],  // Dinkes minta kartu stok & faktur, apoteker "B-bisa, Pak..."
+  M: [12.9, 15.5],  // montase bukti masalah: kartu stok, faktur, dokumen (cap ❌)
+  REW: [15.5, 19.4], // rewind (VO "Bayangin kalau...")
+  E: [19.4, 23.4],  // ponsel di tangan dekat rak, stok terupdate
+  G: [23.4, 27.4],  // monitor kasir: cari SP, faktur terkait muncul
+  H: [27.4, 30.4],  // pelayanan di konter, dokumen pelayanan tercatat
+  F: [30.4, 38.5],  // duduk, laptop ditunjukkan, zoom ke layar
+  CTA: [38.5, 46.8],
   p: [4.6, 6.1, 7.6], cap: 7.9,
 };
 const BG = $('#bg'), FG = $('#fg'), DUN = $('#dunia');
@@ -227,6 +233,112 @@ function shotKaku(t) {
   kamera(lerp(1.0, 1.32, k) * (1 + .012 * detak), lerp(560, 430, k), lerp(1100, 1180, k), nz(t, 5) * 5, nz(t, 6) * 4);
   blurLatar(6 * E.out(seg(t, d0, d0 + .6)));
   $('#vig').style.opacity = (.55 + .45 * detak) * seg(t, d0, d0 + .5);
+}
+
+// =============== SHOT D2 : Dinkes minta data spesifik =================
+function shotMinta(t) {
+  const [m0, m1] = WAKTU.D2, jawab = m0 + 2.35;
+  let bg = DEFS + dinding(1320) + rak(-20, 640, 360, 640, 4, 21) + rak(360, 640, 360, 640, 4, 22) + rak(740, 640, 360, 640, 4, 23);
+  bg += `<rect x="-600" y="-600" width="2280" height="3120" fill="#3B1D26" opacity=".08"/>`;
+  const ek = t < m0 + .6 ? 'kaku' : (t < jawab ? 'kaget' : 'kaku');
+  const ap = t < jawab ? TOKOH.apotekerA(ek, {kiri: [11, 4], kanan: [11, 4]})
+                       : TOKOH.apotekerA(ek, {kiri: [11, 4], kanan: [40, 150 + 14 * Math.sin(t * 10)]});
+  let fg = tk(ap, 330, 1840, 1.25);
+  const dk = TOKOH.dinkes(t < jawab ? 'serius' : 'tanya', {kiri: [16, -62], kanan: [11, 4]}, {pegang: (kk) => papanJepit(kk[0] + 10, kk[1])});
+  fg += tk(dk, 800, 1840, 1.25);
+  fg += `<rect x="-600" y="1580" width="2280" height="500" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  const k1 = E.io(seg(t, m0, m0 + 1.2)), k2 = E.io(seg(t, jawab - .1, jawab + .35));
+  const goy = Math.max(0, 1 - seg(t, jawab - .1, jawab + .3));
+  kamera(lerp(lerp(1.1, 1.35, k1), 1.45, k2), lerp(lerp(560, 760, k1), 380, k2), lerp(1150, 1160, k1),
+         nz(t, 21) * 5 + Math.sin(t * 60) * 10 * goy * k2, nz(t, 22) * 4);
+  blurLatar(7);
+  const detak = Math.pow(Math.max(0, Math.sin(t * 2 * Math.PI * 1.5)), 8);
+  $('#vig').style.opacity = .6 + .4 * detak;
+  const [ax, ay] = proj(430, 1050); tempel($('#b5'), ax, ay); tampil($('#b5'), t, m0 + .05, jawab - .1, {base: 'translate(0,-100%)', dy: 10});
+  const [bx, by] = proj(180, 1050); tempel($('#b6'), bx, by); tampil($('#b6'), t, jawab + .05, m1 - .1, {base: 'translate(0,-100%)', dy: 10});
+}
+
+// =============== SHOT M : montase bukti masalah =================
+const PENA = '#2B3A8C';
+function kertasKartuStok(t, lt) {
+  const tulis = (x, y, s, w = 600, c = PENA, sz = 30, rot = 0) => `<text x="${x}" y="${y}" font-family="PJS" font-style="italic" font-weight="${w}" font-size="${sz}" fill="${c}" transform="rotate(${rot} ${x} ${y})">${s}</text>`;
+  let s = `<rect x="-600" y="-600" width="2280" height="3120" fill="#D8CBB3"/>`;
+  for (let i = 0; i < 14; i++) s += `<rect x="-600" y="${-200 + i * 170}" width="2280" height="6" fill="#CDBEA2"/>`;
+  s += `<g transform="rotate(-3 540 960)"><rect x="140" y="470" width="800" height="980" rx="10" fill="#FFFDF6" filter="url(#bayang)"/>
+    <rect x="140" y="470" width="800" height="90" rx="10" fill="#F2E3C4"/>
+    <text x="540" y="530" font-family="PJS" font-weight="800" font-size="40" fill="#5A4A2E" text-anchor="middle">KARTU STOK</text>
+    <text x="180" y="610" font-family="PJS" font-weight="700" font-size="28" fill="#5A4A2E">Nama obat: </text>`;
+  s += tulis(360, 610, 'Paracetamol 500');
+  const kol = [180, 360, 540, 720], jud = ['Tgl', 'Masuk', 'Keluar', 'Sisa'];
+  jud.forEach((j, i) => s += `<text x="${kol[i]}" y="680" font-family="PJS" font-weight="800" font-size="26" fill="#8A7A5C">${j}</text>`);
+  s += `<path d="M160,700 H920" stroke="#C9B98F" stroke-width="3"/>`;
+  [340, 520, 700].forEach(x => s += `<path d="M${x},650 V1420" stroke="#E5DAC0" stroke-width="2"/>`);
+  const baris = [['01/11', '', '', '120'], ['03/11', '', '12', '108'], ['05/11', '100', '', '208'], ['07/11', '', '20', '188'], ['09/11', '', '6', '182']];
+  baris.forEach((b, r) => { const y = 760 + r * 82; s += `<path d="M160,${y + 22} H920" stroke="#EFE6D2" stroke-width="2"/>`;
+    b.forEach((v, i) => { if (v) s += tulis(kol[i], y, v, 600, PENA, 32, (r * 7 + i) % 3 - 1); }); });
+  s += `<path d="M710,845 l90,-24 M712,822 l86,26" stroke="#C0392B" stroke-width="5" opacity=".8"/>` + tulis(805, 830, '110?', 700, '#C0392B', 28, -6);
+  s += `<path d="M700,1080 q60,-30 120,0" stroke="${PENA}" stroke-width="4" fill="none"/>`;
+  s += `<ellipse cx="750" cy="1088" rx="70" ry="40" fill="none" stroke="#C0392B" stroke-width="5"/>`;
+  s += tulis(180, 1180, '12/11  ... belum dicatat', 500, '#9A8C70', 26);
+  s += `</g>`;
+  // catatan tempel: hasil hitung fisik
+  const kp = E.back(seg(lt, .15, .4));
+  s += `<g transform="translate(760,1270) scale(${kp}) rotate(6)"><rect x="-150" y="-110" width="300" height="220" fill="#FFE27A" filter="url(#bayang)"/>
+    <text x="0" y="-40" font-family="PJS" font-weight="700" font-size="28" fill="#5A4A2E" text-anchor="middle">Hitung fisik di rak:</text>
+    <text x="0" y="50" font-family="PJS" font-style="italic" font-weight="800" font-size="76" fill="#C0392B" text-anchor="middle">160</text></g>`;
+  return s;
+}
+function laciFaktur(t, lt) {
+  const r = rng(77);
+  let s = `<rect x="-600" y="-600" width="2280" height="3120" fill="#D8CBB3"/>`;
+  s += `<rect x="90" y="560" width="900" height="1060" rx="24" fill="#8A6A43"/><rect x="130" y="600" width="820" height="980" rx="14" fill="#5E472C"/>`;
+  for (let i = 0; i < 16; i++) { const x = 170 + r() * 560, y = 640 + r() * 760, rot = -30 + r() * 60, w = 230 + r() * 60, kuning = r() < .35;
+    s += `<g transform="rotate(${rot + Math.sin(t * 9 + i) * 3} ${x + w / 2} ${y + 150})"><rect x="${x}" y="${y}" width="${w}" height="300" fill="${kuning ? '#FFF3C8' : '#FFFFFF'}" stroke="#E2D8C2" stroke-width="2"/>
+      <text x="${x + 18}" y="${y + 40}" font-family="PJS" font-weight="800" font-size="22" fill="#8A7A5C">${['FAKTUR', 'NOTA', 'SURAT JALAN', 'KWITANSI'][i % 4]}</text>
+      ${[0, 1, 2, 3, 4].map(j => `<rect x="${x + 18}" y="${y + 70 + j * 36}" width="${w - 60 - (j % 2) * 40}" height="10" rx="4" fill="#E9E2D2"/>`).join('')}</g>`; }
+  // kertas beterbangan keluar laci
+  for (let i = 0; i < 6; i++) { const k = seg(lt, .05 + i * .06, .75 + i * .05), x = 300 + i * 90, rot = (i % 2 ? 1 : -1) * 200 * k;
+    s += `<g opacity="${1 - k * .6}" transform="translate(${(i - 2.5) * 140 * k},${-760 * E.out(k)}) rotate(${rot} ${x + 100} 1100)"><rect x="${x}" y="1000" width="200" height="260" fill="#fff" stroke="#E2D8C2" stroke-width="2"/><rect x="${x + 16}" y="1030" width="120" height="12" rx="4" fill="#E9E2D2"/></g>`; }
+  // tangan mengobrak-abrik
+  const hx = Math.sin(t * 14) * 60, hy = Math.cos(t * 11) * 30;
+  s += `<path d="M${330 + hx},${1260 + hy} L160,1990" stroke="#F3F5F9" stroke-width="110" stroke-linecap="round"/><circle cx="${330 + hx}" cy="${1260 + hy}" r="62" fill="#F2C29B"/>`;
+  s += `<path d="M${760 - hx},${1200 - hy} L940,1990" stroke="#F3F5F9" stroke-width="110" stroke-linecap="round"/><circle cx="${760 - hx}" cy="${1200 - hy}" r="62" fill="#F2C29B"/>`;
+  return s;
+}
+function formKosong(t, lt) {
+  let s = `<rect x="-600" y="-600" width="2280" height="3120" fill="#D8CBB3"/>`;
+  s += `<g transform="rotate(2 540 1000)"><rect x="150" y="470" width="780" height="1080" rx="26" fill="#8A6A43" filter="url(#bayang)"/><rect x="190" y="540" width="700" height="980" fill="#FFFFFF"/>
+    <rect x="420" y="452" width="240" height="70" rx="14" fill="#B9BEC8"/>
+    <text x="540" y="620" font-family="PJS" font-weight="800" font-size="30" fill="#1E2433" text-anchor="middle">FORMULIR PELAYANAN</text>
+    <text x="540" y="660" font-family="PJS" font-weight="800" font-size="30" fill="#1E2433" text-anchor="middle">KEFARMASIAN</text>`;
+  const isian = ['Nama pasien', 'No. resep', 'Tanggal'];
+  isian.forEach((n, i) => { const y = 760 + i * 90; s += `<text x="230" y="${y}" font-family="PJS" font-weight="600" font-size="28" fill="#5A6377">${n}</text><path d="M470,${y + 6} H850" stroke="#C9D0DC" stroke-width="3" stroke-dasharray="10 8"/>`; });
+  ['Skrining resep', 'Konseling obat', 'Paraf apoteker'].forEach((n, i) => { const y = 1090 + i * 100;
+    s += `<rect x="230" y="${y - 34}" width="44" height="44" rx="8" fill="#fff" stroke="#9AA3B2" stroke-width="4"/><text x="300" y="${y}" font-family="PJS" font-weight="600" font-size="30" fill="#5A6377">${n}</text>`; });
+  s += `</g>`;
+  // tanda tanya melayang
+  for (let i = 0; i < 3; i++) { const k = seg(lt, .1 + i * .12, .6 + i * .12);
+    s += `<text x="${260 + i * 260}" y="${470 - 60 * E.out(k)}" font-family="PJS" font-weight="800" font-size="90" fill="#E0434B" opacity="${k}" text-anchor="middle">?</text>`; }
+  return s;
+}
+function shotMontase(t) {
+  const [m0, m1] = WAKTU.M, L = (m1 - m0) / 3;
+  const i = Math.min(2, Math.floor((t - m0) / L)), lt = t - m0 - i * L;
+  const gambar = [kertasKartuStok, laciFaktur, formKosong][i];
+  BG.innerHTML = DEFS; FG.innerHTML = DEFS + gambar(t, lt);
+  blurLatar(0);
+  const kin = E.out(seg(lt, 0, .3)), cap = seg(lt, .42, .5), goy = Math.max(0, 1 - seg(lt, .42, .65)) * (lt > .42 ? 1 : 0);
+  kamera(lerp(1.22, 1.0, kin) + .04 * seg(lt, .3, L), 540, 1000, Math.sin(t * 70) * 16 * goy + nz(t, 30) * 6, Math.cos(t * 55) * 12 * goy);
+  $('#flash').style.opacity = .55 * (1 - seg(lt, 0, .12));
+  $('#vig').style.opacity = .8;
+  const teks = [['Kartu stok udah update belum ya?', 'Angkanya <span class="m">nggak cocok</span>'],
+                ['SP &amp; faktur udah dibundling?', 'Fakturnya <span class="m">nggak ketemu</span>'],
+                ['Dokumen pelayanan diisi nggak ya?', 'Ternyata <span class="m">masih kosong</span>']][i];
+  const mt = $('#mtxt');
+  if (mt.dataset.i != i) { mt.innerHTML = `<div style="display:inline-block;background:#fff;border-radius:18px;padding:10px 22px;font-size:30px;font-weight:700;color:#7A8294;box-shadow:0 6px 18px rgba(0,0,0,.12)">${teks[0]}</div><div class="judul" style="position:static;margin-top:18px;font-size:72px;text-shadow:0 3px 0 #fff,0 0 24px #fff">${teks[1]}</div>`; mt.dataset.i = i; }
+  mt.style.opacity = seg(lt, .05, .2); mt.style.transform = `translateY(${(1 - E.out(seg(lt, .05, .3))) * 25}px)`;
+  const st = $('#stamp'); st.style.opacity = cap; st.style.transform = `scale(${lerp(2.2, 1, E.out(seg(lt, .42, .52)))}) rotate(-12deg)`;
 }
 
 // =============== SHOT E : ponsel di tangan dekat rak =================
@@ -418,16 +530,18 @@ function semuaAdegan(t) {
     tempel($('#b1'), bx, by); tampil($('#b1'), t, 1.05, WAKTU.A[1] - .1, {base: 'translate(0,-100%)', dy: 10});
     const [wx, wy] = proj(790, 1050); tempel($('#b2'), wx, wy); tampil($('#b2'), t, WAKTU.B[0] + .3, WAKTU.B[1] - .1, {base: 'translate(0,-100%)', dy: 10});
   } else if (t < WAKTU.C[1]) shotMasuk(t);
-  else if (t < WAKTU.D[1] + .001) shotKaku(t);
-  if (t >= WAKTU.C[0] && t < WAKTU.REW[0] + .001) {
-    tampil($('#ecg'), t, WAKTU.C[0] + .2, 99, {dy: 0});
-    WAKTU.p.forEach((a, i) => tampil($('#p' + (i + 1)), t, a, 99, {dy: 20, sk: .6}));
-    tampil($('#cap'), t, WAKTU.cap, 99, {dy: 20});
+  else if (t < WAKTU.D[1]) shotKaku(t);
+  else if (t < WAKTU.D2[1]) shotMinta(t);
+  else shotMontase(t);
+  if (t >= WAKTU.C[0] && t < WAKTU.M[0]) tampil($('#ecg'), t, WAKTU.C[0] + .2, 99, {dy: 0});
+  if (t >= WAKTU.C[0] && t < WAKTU.D[1]) {
+    WAKTU.p.forEach((a, i) => tampil($('#p' + (i + 1)), t, a, WAKTU.D[1] - .25, {dy: 20, sk: .6}));
+    tampil($('#cap'), t, WAKTU.cap, WAKTU.D[1] - .25, {dy: 20});
   }
 }
 
 const SCENE = {
-  dur: 40.3,
+  dur: 46.8,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {

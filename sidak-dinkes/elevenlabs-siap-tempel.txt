@@ -74,6 +74,11 @@ vo-05-apoteker
 [nervous laugh] Eh, siang, Pak! Silakan...
 ---
 
+vo-05b-apoteker-bisa   (BARU)
+---
+[nervous] B-bisa, Pak... sebentar ya.
+---
+
 vo-06-apoteker-batin
 ---
 [whispers] Aduh... semoga aman, semoga aman...
@@ -91,6 +96,11 @@ vo-02-asisten
 vo-04-dinkes
 ---
 [calm] Selamat siang. Dari Dinas Kesehatan.
+---
+
+vo-04b-dinkes-minta   (BARU)
+---
+[serious] Boleh lihat kartu stok sama faktur bulan ini, Bu?
 ---
 
 vo-11-dinkes

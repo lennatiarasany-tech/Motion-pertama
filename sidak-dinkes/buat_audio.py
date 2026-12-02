@@ -5,7 +5,7 @@ Jalankan: python3 buat_audio.py
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 40.3
+DUR = 46.8
 N = int(SR * DUR)
 OUT = pathlib.Path(__file__).parent / 'assets' / 'audio'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -38,7 +38,11 @@ def lp_fast(x, width):  # rata-rata bergerak (cepat)
     return np.concatenate([y, np.zeros(len(x) - len(y))])
 
 
+GESER = [6.5]   # semua kejadian mulai detik 9 digeser karena ada adegan "Dinkes minta data" + montase
+
+
 def add(buf, sig, at, gain=1.0, pan=0.0):
+    if at >= 9.0: at += GESER[0]
     i = int(at * SR)
     if i >= len(buf): return
     sig = sig[: len(buf) - i]
@@ -137,9 +141,23 @@ add(sfx, pop(700), 2.3, .3)
 # Adegan 3
 add(sfx, bel_pintu(), 3.95, .35)
 for i in range(4): add(sfx, langkah(), 4.1 + i * .32, .25)
+GESER[0] = 0
 t = 4.4
-while t < 9.0:
-    add(sfx, detak(), t, .7); t += 1 / 1.3
+while t < 15.4:
+    add(sfx, detak(), t, .7); t += 1 / (1.3 if t < 9.3 else 1.5)
+# Adegan 3b: Dinkes minta data + montase bukti masalah (9.3–15.5)
+def buzz():
+    tt = t_(.32); f = np.where(tt < .14, 180, 140)
+    return np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(len(tt), .005, .05) * (tt < .13) + np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (tt > .17) * env(len(tt), .005, .05) * .9
+def kertas(d):
+    tt = t_(d); n = rs.standard_normal(len(tt)); n = n - lp_fast(n, 3)
+    return n * (np.abs(np.sin(2 * np.pi * 7 * tt)) ** 3) * env(len(tt), .02, .2) * .9
+add(sfx, pop(950), 9.35, .3); add(sfx, pop(800), 11.7, .3)
+for k, a in enumerate([12.9, 13.77, 14.63]):
+    add(sfx, whoosh(.3), a - .2, .45)
+    add(sfx, buzz(), a + .42, .35)
+add(sfx, kertas(.6), 12.95, .4); add(sfx, kertas(.8), 13.8, .6)
+GESER[0] = 6.5
 for a in [4.6, 6.1, 7.6]: add(sfx, pop(1000), a, .3)
 add(sfx, pop(600), 7.9, .3)
 # Rewind
@@ -177,12 +195,14 @@ add(sfx, kilau(), 39.6, .3)
 # ---------------- MUSIK ----------------
 mus = np.zeros((N, 2))
 # bagian tegang 0–9 dtk: dengung rendah + denting jam
-t = t_(9.2)
+t = t_(15.7)
 dr = (np.sin(2 * np.pi * 55 * t) + .6 * np.sin(2 * np.pi * 82.4 * t) + .3 * np.sin(2 * np.pi * 110 * t * (1 + .002 * np.sin(2 * np.pi * .3 * t))))
 dr *= (.55 + .45 * np.sin(2 * np.pi * .25 * t)) * env(len(t), 1.0, .4) * np.clip((t - .1) / 3, 0, 1) ** .5
 add(mus, dr, 0, .22)
-for i in range(18):
+GESER[0] = 0
+for i in range(31):
     tt = t_(.05); add(mus, np.sin(2 * np.pi * 2000 * tt) * np.exp(-tt * 90), .25 + i * .5, .06, .4 if i % 2 else -.4)
+GESER[0] = 6.5
 # pita berhenti saat rewind (dengung turun nada)
 tt = t_(.5); add(mus, np.sin(2 * np.pi * np.cumsum(110 * (1 - tt / .5 * .8)) / SR) * env(len(tt), .01, .2), 9.0, .15)
 
@@ -196,7 +216,8 @@ def pluck(f, d=.9):
 
 
 # bagian cerah 10,5–35 dtk: 104 bpm, C – G – Am – F, petikan + bas + shaker
-BPM = 104; beat = 60 / BPM; start = 10.5
+BPM = 104; beat = 60 / BPM; start = 17.0
+GESER[0] = 0
 akor = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
 bas = [65.4, 49.0, 55.0, 43.7]
 pola = [0, 1, 2, 1, 0, 2, 1, 2]
