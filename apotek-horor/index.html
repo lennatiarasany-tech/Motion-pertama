@@ -168,11 +168,19 @@ const DIALOG = [
 ];
 /* narasi (subtitle kotak kuning). Diganti otomatis oleh kata.js setelah VO ada. */
 const NARASI = [
-  [4.0, 10.6, 'Malam itu hujan deras. Kami baru selesai stok opname jam sebelas malam. Semua normal, nggak ada yang aneh.'],
-  [16.4, 19.5, 'Aku sibuk sama berkas, sampai nggak sadar siapa aja yang udah pulang.'],
-  [19.8, 21.7, 'Lalu terdengar suara keran dari belakang.'],
-  [37.1, 39.0, 'Aku pikir dia nggak dengar. Jadi aku langsung keluar.']
+  [3.6, 5.35, 'Malam itu hujan deras.'], [5.96, 8.57, 'Kami baru selesai stok opname jam sebelas malam.'],
+  [9.11, 9.97, 'Semua normal…'], [10.43, 11.36, 'nggak ada yang aneh.'],
+  [19.28, 23.31, 'Aku sibuk sama berkas, sampai nggak sadar siapa aja yang udah pulang.'],
+  [25.67, 28.19, 'Lalu terdengar suara keran dari belakang.'],
+  [43.88, 45.42, 'Aku pikir dia nggak dengar.'], [45.86, 47.03, 'Jadi aku langsung keluar.']
 ];
+/* PETA waktu: [detik video final (ikut suara), detik animasi]. Animasi ditulis di "detik animasi";
+   titik-titik ini menempelkannya ke suara asli. */
+const PETA = [[0,0],[3.0,3.0],[3.6,4.0],[11.49,10.6],[11.8,11.2],[13.15,12.6],[17.25,15.2],[19.0,16.4],[20.0,17.0],[23.45,19.5],
+  [25.0,21.8],[28.6,24.5],[31.2,26.9],[31.3,27.0],[32.4,28.2],[33.1,28.8],[35.3,30.6],[37.0,31.8],[37.2,32.0],[37.55,32.4],[37.8,32.6],
+  [41.4,34.6],[43.5,36.6],[43.7,37.0],[47.4,39.0],[47.9,39.5],[52.1,43.0],[52.6,43.9],[55.6,46.6],[55.8,46.7],[61.3,49.8],[61.5,49.9],
+  [66.05,52.0],[66.6,52.6],[66.95,53.3],[69.1,53.65],[71.12,54.0],[74.5,57.5]];
+const keAnimasi = tb => { let i = 0; while (i < PETA.length - 2 && PETA[i + 1][0] <= tb) i++; const [a0, b0] = PETA[i], [a1, b1] = PETA[i + 1]; return b0 + (b1 - b0) * clamp((tb - a0) / (a1 - a0)); };
 
 const INK = '#1E1A22', FONT = "'Baloo 2'", KUNING = '#F9D04B';
 const cv = kanvas(W, H, $('#dunia')), x = cv.getContext('2d');
@@ -492,12 +500,33 @@ function tokohMalam(t) {
 }
 
 const SCENE = {
-  dur: WAKTU.dur,
+  dur: 74.5,
   muat: () => document.fonts.load(`800 60px ${FONT}`),
   sub: {gaya: 'mati'},
   kata: [{w: '', t0: 999, t1: 999}],
-  audio: {vo: [], sfx: [], music: null},
-  frame(t) {
+  audio: {
+    vo: [{src: 'assets/audio/narator-01.mp3', at: 3.6, teks: 'Malam itu hujan deras. Kami baru selesai stok opname jam sebelas malam. Semua normal, nggak ada yang aneh.'},
+      {src: 'assets/audio/teman1-01.mp3', at: 11.8, teks: 'Ayo pulang!'},
+      {src: 'assets/audio/aku-01.mp3', at: 13.15, teks: 'Iya, duluan aja! Aku nunggu dijemput sambil beresin dikit lagi.'},
+      {src: 'assets/audio/teman2-01.mp3', at: 17.25, teks: 'Oke, duluan ya!'},
+      {src: 'assets/audio/narator-02.mp3', at: 19.2, teks: 'Aku sibuk sama berkas, sampai nggak sadar siapa aja yang udah pulang.'},
+      {src: 'assets/audio/narator-03.mp3', at: 25.6, teks: 'Lalu terdengar suara keran dari belakang.'},
+      {src: 'assets/audio/narator-04.mp3', at: 28.6, teks: 'Eh, siapa itu yang belum pulang juga?'},
+      {src: 'assets/audio/bapak-01-hp.mp3', at: 33.1, teks: 'Nak, bapak sudah di depan.'},
+      {src: 'assets/audio/aku-02.mp3', at: 35.4, teks: 'Oh iya Pak, sebentar.'},
+      {src: 'assets/audio/aku-03-gema.mp3', at: 37.8, teks: 'Aku duluan ya, udah dijemput! Nanti pintunya dikunci ya!'},
+      {src: 'assets/audio/narator-05.mp3', at: 43.8, teks: 'Aku pikir dia nggak dengar. Jadi aku langsung keluar.'},
+      {src: 'assets/audio/aku-04.mp3', at: 47.9, teks: 'Eh, semalem maaf ya aku pulang duluan. Makasih udah kunciin pintu.'},
+      {src: 'assets/audio/teman1-02.mp3', at: 52.6, teks: 'Loh, yang paling terakhir pulang kan kamu?'},
+      {src: 'assets/audio/teman2-02.mp3', at: 55.8, teks: 'Tadi pagi aku buka pakai kunci cadangan, pintunya udah kekunci rapat.'},
+      {src: 'assets/audio/teman1-03.mp3', at: 61.5, teks: 'Terus, kunci yang biasa dipakai semalem malah ada di meja kasir.'},
+      {src: 'assets/audio/narator-06.mp3', at: 66.9, teks: 'Kalau kuncinya di dalam, yang ngunci dari luar, siapa?'}],
+    sfx: [{src: 'assets/audio/sfx-petir.mp3', at: 0.95, vol: 0.7}, {src: 'assets/audio/sfx-whoosh.mp3', at: 2.5, vol: 0.45}, {src: 'assets/audio/sfx-petir.mp3', at: 15.0, vol: 0.22}, {src: 'assets/audio/sfx-bel.mp3', at: 19.95, vol: 0.5}, {src: 'assets/audio/sfx-keran.mp3', at: 25.0, vol: 0.55}, {src: 'assets/audio/sfx-whoosh.mp3', at: 31.15, vol: 0.3}, {src: 'assets/audio/sfx-hp.mp3', at: 32.4, vol: 0.32}, {src: 'assets/audio/sfx-klik.mp3', at: 37.2, vol: 0.5}, {src: 'assets/audio/sfx-whoosh.mp3', at: 47.25, vol: 0.35}, {src: 'assets/audio/sfx-jantung.mp3', at: 61.8, vol: 0.45}, {src: 'assets/audio/sfx-jantung.mp3', at: 65.0, vol: 0.5}, {src: 'assets/audio/sfx-whoosh.mp3', at: 66.45, vol: 0.4}, {src: 'assets/audio/sfx-bass.mp3', at: 70.12, vol: 1}],
+    loops: [{src: 'assets/audio/sfx-hujan.mp3', a: 0, b: 3.3, vol: 0.55}, {src: 'assets/audio/sfx-hujan.mp3', a: 3.3, b: 41.4, vol: 0.2}, {src: 'assets/audio/sfx-hujan.mp3', a: 43.5, b: 47.4, vol: 0.3}, {src: 'assets/audio/sfx-neon.mp3', a: 3.3, b: 37.2, vol: 0.07}, {src: 'assets/audio/sfx-air.mp3', a: 25.5, b: 41.4, vol: 0.22}, {src: 'assets/audio/musik-drone.mp3', a: 3.3, b: 41.4, vol: 0.1}, {src: 'assets/audio/musik-drone.mp3', a: 43.5, b: 47.4, vol: 0.08}, {src: 'assets/audio/musik-drone.mp3', a: 52.1, b: 74.5, vol: 0.16}],
+    music: null
+  },
+  frame(tb) {
+    const t = keAnimasi(tb);
     T = t; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
 
     /* ===== ADEGAN 1 ===== */
@@ -599,12 +628,12 @@ const SCENE = {
     if (ta > 0) {
       x.save(); x.globalAlpha = ta;
       teks('Kalau kuncinya di dalam…', W / 2, 340, 84, '#fff', INK, 16);
-      teks('yang ngunci dari luar', W / 2, 450, 84, '#fff', INK, 16);
+      x.globalAlpha = ta * seg(t, 53.62, 53.7); teks('yang ngunci dari luar', W / 2, 450, 84, '#fff', INK, 16);
       const sk = t >= WAKTU.bass ? E.back(seg(t, WAKTU.bass, WAKTU.bass + .3)) : 0;
       if (sk > 0) { x.translate(W / 2, 1560); x.scale(sk, sk); x.rotate(-.04); x.fillStyle = KUNING; x.beginPath(); x.roundRect(-250, -90, 500, 180, 24); x.fill(); garis(8); x.stroke(); teks('SIAPA?', 0, 8, 140, '#B3121F', null); }
       x.restore();
     }
-    subtitle(t);
+    subtitle(tb);
   }
 };
 </script>
