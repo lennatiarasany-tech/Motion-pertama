@@ -203,8 +203,8 @@ const WAKTU = {
   E: [11.0, 15.0],  // ponsel di tangan dekat rak, stok terupdate
   G: [15.0, 19.0],  // monitor kasir: cari SP, faktur terkait muncul
   H: [19.0, 22.0],  // pelayanan di konter, dokumen pelayanan tercatat
-  F: [22.0, 27.0],  // duduk, laptop ditunjukkan, zoom ke layar
-  CTA: [27.0, 35.0],
+  F: [22.0, 28.0],  // duduk, laptop ditunjukkan, zoom ke layar
+  CTA: [28.0, 36.0],
   p: [4.6, 6.1, 7.6], cap: 7.9,
 };
 const BG = $('#bg'), FG = $('#fg'), DUN = $('#dunia');
@@ -493,7 +493,7 @@ function shotCTA(t) {
     <rect x="-300" y="-300" width="1680" height="2520" fill="url(#sorot)"/>`;
   let pola = ''; for (let r = -1; r < 10; r++) for (let c = -1; c < 6; c++) pola += `<rect x="${c * 230 - 20}" y="${r * 230 + 30}" width="200" height="200" rx="8" fill="none" stroke="#3456A8" stroke-opacity=".22" stroke-width="3"/><path d="M${c * 230},${r * 230 + 130} h160" stroke="#3456A8" stroke-opacity=".18" stroke-width="3"/>`;
   bg += `<g transform="translate(0,${-((t - c0) * 18) % 230})">${pola}</g>`;
-  const kb = seg(t, c0 + 4.8, c0 + 5.2), puls = .5 + .5 * Math.sin((t - c0) * 5);
+  const kb = seg(t, c0 + 5.6, c0 + 6.0), puls = .5 + .5 * Math.sin((t - c0) * 5);
   bg += `<rect x="250" y="1310" width="560" height="150" rx="75" fill="#3E7BFF" opacity="${kb * (.35 + .35 * puls)}" filter="url(#glow)"/>`;
   const kp = E.back(seg(t, c0 + 1.2, c0 + 1.6)), ko = E.back(seg(t, c0 + 1.4, c0 + 1.8));
   let fg = `<g transform="translate(350,1135) scale(${kp}) rotate(${-8 + nz(t, 14) * 2}) translate(-100,-125)"><rect width="200" height="250" rx="22" fill="#0F1628"/><rect x="10" y="10" width="180" height="230" rx="14" fill="#fff"/><rect x="10" y="10" width="180" height="42" rx="14" fill="#2E5BD0"/><text x="28" y="38" font-family="PJS" font-weight="700" font-size="17" fill="#fff">Kartu Stok</text>
@@ -505,12 +505,12 @@ function shotCTA(t) {
   // teks CTA
   tampil($('#ctaLogo'), t, c0 + .3, 99, {sk: .6});
   tampil($('#cta1'), t, c0 + .75, 99); tampil($('#cta2'), t, c0 + .9, 99);
-  tampil($('#cta3'), t, c0 + 2.2, 99, {dy: 20}); tampil($('#cta4'), t, c0 + 3.7, 99, {dy: 20});
-  const klik = seg(t, c0 + 6.1, c0 + 6.25) * (1 - seg(t, c0 + 6.25, c0 + 6.45));
-  tampil($('#ctaBtn'), t, c0 + 4.8, 99, {sk: .5});
-  if (t > c0 + 5.2) $('#ctaBtn').style.transform = `scale(${(1 + .03 * puls) * (1 - .08 * klik)})`;
-  const km = E.io(seg(t, c0 + 5.4, c0 + 6.1));
-  const kur = $('#kursor'); kur.style.opacity = seg(t, c0 + 5.3, c0 + 5.5);
+  tampil($('#cta3'), t, c0 + 2.8, 99, {dy: 20}); tampil($('#cta4'), t, c0 + 4.0, 99, {dy: 20});
+  const klik = seg(t, c0 + 6.9, c0 + 7.05) * (1 - seg(t, c0 + 7.05, c0 + 7.25));
+  tampil($('#ctaBtn'), t, c0 + 5.6, 99, {sk: .5});
+  if (t > c0 + 6.0) $('#ctaBtn').style.transform = `scale(${(1 + .03 * puls) * (1 - .08 * klik)})`;
+  const km = E.io(seg(t, c0 + 6.2, c0 + 6.9));
+  const kur = $('#kursor'); kur.style.opacity = seg(t, c0 + 6.1, c0 + 6.3);
   kur.style.transform = `translate(${lerp(960, 640, km)}px,${lerp(1700, 1385, km)}px) scale(${1 - .15 * klik})`;
   $('#flash').style.opacity = 1 - seg(t, c0, c0 + .35);
 }
@@ -544,7 +544,7 @@ function semuaAdegan(t) {
 }
 
 const SCENE = {
-  dur: 35,
+  dur: 36,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {
@@ -585,7 +585,7 @@ const SCENE = {
       const f0 = WAKTU.F[0];
       const [ax, ay] = proj(560, 1150); tempel($('#b3'), ax, ay); tampil($('#b3'), t, f0 + .2, f0 + 2.5, {base: 'translate(0,-100%)', dy: 10});
       const [ox, oy] = proj(250, 1150); tempel($('#b4'), ox, oy); tampil($('#b4'), t, f0 + 1.4, f0 + 2.5, {base: 'translate(0,-100%)', dy: 10});
-      tampil($('#cExp'), t, f0 + 3.7, 99); tampil($('#cPrn'), t, f0 + 4.1, 99);
+      tampil($('#cExp'), t, f0 + 4.7, 99); tampil($('#cPrn'), t, f0 + 5.1, 99);
       return;
     }
     if (t < WAKTU.G[1]) {

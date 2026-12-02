@@ -5,7 +5,7 @@ Jalankan: python3 buat_audio.py
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 35.0
+DUR = 36.0
 N = int(SR * DUR)
 OUT = pathlib.Path(__file__).parent / 'assets' / 'audio'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -164,15 +164,15 @@ add(sfx, whoosh(.4), 21.85, .4)
 add(sfx, pop(800), 22.2, .28); add(sfx, pop(950), 23.4, .28)
 add(sfx, whoosh(.45, False), 23.8, .25)
 add(sfx, whoosh(.7), 24.55, .35)
-add(sfx, ding(1568), 25.7, .25); add(sfx, ding(1760), 26.1, .25)
-add(sfx, whoosh(.5), 26.65, .4)
+add(sfx, ding(1568), 26.7, .25); add(sfx, ding(1760), 27.1, .25)
+add(sfx, whoosh(.5), 27.65, .4)
 # CTA
-add(sfx, kilau(), 27.05, .35)
-add(sfx, pop(900), 27.3, .3); add(sfx, pop(1000), 27.9, .25)
-add(sfx, ding(1568), 29.2, .25); add(sfx, ding(1760), 30.7, .25)
-add(sfx, pop(1200), 31.8, .3)
-add(sfx, klik(), 33.15, .6)
-add(sfx, kilau(), 33.25, .3)
+add(sfx, kilau(), 28.05, .35)
+add(sfx, pop(900), 28.3, .3); add(sfx, pop(1000), 28.75, .25)
+add(sfx, ding(1568), 30.8, .25); add(sfx, ding(1760), 32.0, .25)
+add(sfx, pop(1200), 33.6, .3)
+add(sfx, klik(), 34.92, .6)
+add(sfx, kilau(), 35.0, .3)
 
 # ---------------- MUSIK ----------------
 mus = np.zeros((N, 2))
