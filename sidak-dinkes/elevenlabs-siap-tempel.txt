@@ -1,0 +1,103 @@
+ELEVENLABS — SIAP TEMPEL (model: Eleven v3)
+Salin teks di antara garis, tempel ke kolom teks ElevenLabs, pilih suaranya, Generate,
+lalu Download dan ganti nama file sesuai judul.
+(Pakai Multilingual v2? Pakai bagian "TANPA TAG" di paling bawah.)
+
+=========================== NARATOR ===========================
+
+vo-07-narator
+---
+[warm] Bayangin kalau semua sudah terdokumentasi otomatis.
+---
+
+vo-08-narator
+---
+[confident] Kartu stok terisi sendiri, datanya lengkap.
+---
+
+vo-09-narator
+---
+[confident] SP dan faktur tinggal dicari.
+---
+
+vo-10-narator
+---
+[confident] Dokumen pelayanan juga tercatat.
+---
+
+vo-13-narator
+---
+[cheerful] Buka aplikasi, tunjukkan, atau tinggal export dan print.
+---
+
+vo-14-narator
+---
+[excited] Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang, operasional pun lebih mudah. Coba free trial-nya sekarang!
+---
+
+========================== APOTEKER ===========================
+
+vo-03-apoteker
+---
+[shocked] Waduh...
+---
+
+vo-05-apoteker
+---
+[nervous laugh] Eh, siang, Pak! Silakan...
+---
+
+vo-06-apoteker-batin
+---
+[whispers] Aduh... semoga aman, semoga aman...
+---
+
+=========================== ASISTEN ===========================
+
+vo-02-asisten
+---
+[panicked] [whispers] Kak, ada Dinkes!
+---
+
+======================== PETUGAS DINKES =======================
+
+vo-04-dinkes
+---
+[calm] Selamat siang. Dari Dinas Kesehatan.
+---
+
+vo-11-dinkes
+---
+[polite] Bisa lihat laporannya?
+---
+
+=========================== BU OWNER ==========================
+
+vo-12-owner
+---
+[relaxed] [smiling] Bisa, Pak. Ini.
+---
+
+=========================== PEMBELI (opsional) ================
+
+vo-01-pembeli
+---
+Kak, paracetamolnya satu ya!
+---
+
+
+=================== TANPA TAG (Multilingual v2) ===================
+vo-01-pembeli         Kak, paracetamolnya satu ya!
+vo-02-asisten         Kak, ada Dinkes!
+vo-03-apoteker        Waduh...
+vo-04-dinkes          Selamat siang. Dari Dinas Kesehatan.
+vo-05-apoteker        Eh, siang, Pak! Silakan...
+vo-06-apoteker-batin  Aduh... semoga aman, semoga aman...
+vo-07-narator         Bayangin kalau semua sudah terdokumentasi otomatis.
+vo-08-narator         Kartu stok terisi sendiri, datanya lengkap.
+vo-09-narator         SP dan faktur tinggal dicari.
+vo-10-narator         Dokumen pelayanan juga tercatat.
+vo-11-dinkes          Bisa lihat laporannya?
+vo-12-owner           Bisa, Pak. Ini.
+vo-13-narator         Buka aplikasi, tunjukkan, atau tinggal export dan print.
+vo-14-narator         Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang, operasional pun lebih mudah. Coba free trial-nya sekarang!
