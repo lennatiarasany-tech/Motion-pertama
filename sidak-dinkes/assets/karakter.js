@@ -53,6 +53,8 @@ function wajah(ekspresi, cy, opsi = {}) {
       mulut = `<path d="M-10,${cy + 32} Q-5,${cy + 26} 0,${cy + 32} Q5,${cy + 38} 10,${cy + 32}" fill="none" stroke="#8E2F3A" stroke-width="4" stroke-linecap="round"/>`; break;
     case 'kaku': br = -6; brY = -2; keringat = true; // senyum kaku
       mulut = `<rect x="-17" y="${cy + 22}" width="34" height="14" rx="5" fill="#fff" stroke="${WARNA.ink}" stroke-width="3"/><path d="M-17,${cy + 29} L17,${cy + 29} M-6,${cy + 22} L-6,${cy + 36} M6,${cy + 22} L6,${cy + 36}" stroke="${WARNA.ink}" stroke-width="2"/>`; break;
+    case 'lemas': m = 'sipit'; br = -6; brY = -2; keringat = true;
+      mulut = `<path d="M-12,${cy + 33} Q0,${cy + 24} 12,${cy + 33}" fill="none" stroke="${WARNA.ink}" stroke-width="4" stroke-linecap="round"/>`; break;
     case 'senyum': m = 'senyum';
       mulut = `<path d="M-13,${cy + 26} Q0,${cy + 38} 13,${cy + 26}" fill="none" stroke="${WARNA.ink}" stroke-width="4" stroke-linecap="round"/>`; break;
     case 'pede': br = -2; brY = -4;

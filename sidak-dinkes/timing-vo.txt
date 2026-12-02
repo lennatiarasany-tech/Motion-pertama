@@ -1,19 +1,22 @@
 TIMING VOICE OVER + DIALOG — Sidak Dinkes (Apotek Digital) — versi terpasang
-Video: 48.1 detik, 30 fps. Detik = waktu mulai klip di video final.
+Video: 54.4 detik, 30 fps. Detik = waktu mulai klip di video final.
 
 0.95 dtk  [Asisten · Indah]: "Kak, ada Dinkes!"
 2.45 dtk  [Apoteker · Maya]: "Waduh..."
 3.45 dtk  [Apoteker · Maya, berbisik]: "Aduh... semoga aman..."
 5.25 dtk  [Petugas Dinkes · Bram]: "Selamat siang. Dari Dinas Kesehatan."
 7.50 dtk  [Apoteker · Maya]: "Eh, siang, Pak!"
-9.35 dtk  [Petugas Dinkes · Bram]: "Boleh lihat kartu stok sama faktur bulan ini, Bu?"   
-11.95 dtk [Apoteker · Maya]: "B-bisa, Pak... sebentar ya."                         
-14.2–16.8 montase: kartu stok nggak cocok / faktur nggak ketemu / dokumen masih kosong (tanpa VO, SFX saja)
-17.10 dtk [Narator · Zulfa]: "Bayangin kalau semua sudah terdokumentasi otomatis."
-21.20 dtk [Narator · Zulfa]: "Kartu stok terisi sendiri, datanya lengkap."
-25.20 dtk [Narator · Zulfa]: "SP dan faktur tinggal dicari."
-29.20 dtk [Narator · Zulfa]: "Dokumen pelayanan juga tercatat."
-31.90 dtk [Petugas Dinkes · Bram]: "Bisa lihat laporannya?"
-33.20 dtk [Bu Owner · Zulfa]: "Bisa, Pak. Ini."
-34.90 dtk [Narator · Zulfa]: "Buka aplikasi, tunjukkan, atau tinggal export dan print."
-40.30 dtk [Narator · Zulfa]: "Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang, operasional pun lebih mudah. Coba free trial-nya sekarang!"
+9.35 dtk  [Petugas Dinkes · Bram]: "Boleh lihat kartu stok sama faktur bulan ini, Bu?"
+11.95 dtk [Apoteker · Maya]: "B-bisa, Pak... sebentar ya."
+14.35 dtk [Apoteker · Maya, berbisik]: "Lho... kok beda?"            (montase kartu stok)
+15.95 dtk [Apoteker · Maya, berbisik]: "Duh, fakturnya mana sih..."  (montase faktur)
+17.90 dtk [Apoteker · Maya, berbisik]: "Yah... belum diisi."         (montase dokumen)
+20.30 dtk [Petugas Dinkes · Bram]: "Hmm... saya catat dulu ya, Bu."
+23.45 dtk [Narator · Zulfa]: "Bayangin kalau semua sudah terdokumentasi otomatis."
+27.55 dtk [Narator · Zulfa]: "Kartu stok terisi sendiri, datanya lengkap."        (rekaman Kartu Stok di ponsel)
+31.55 dtk [Narator · Zulfa]: "SP dan faktur tinggal dicari."                     (rekaman Faktur Pembelian)
+35.55 dtk [Narator · Zulfa]: "Dokumen pelayanan juga tercatat."                  (rekaman menu Pelayanan Apotek)
+38.25 dtk [Petugas Dinkes · Bram]: "Bisa lihat laporannya?"
+39.55 dtk [Bu Owner · Zulfa]: "Bisa, Pak. Ini."
+41.25 dtk [Narator · Zulfa]: "Buka aplikasi, tunjukkan, atau tinggal export dan print."  (rekaman Laporan di laptop)
+46.65 dtk [Narator · Zulfa]: "Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang, operasional pun lebih mudah. Coba free trial-nya sekarang!"

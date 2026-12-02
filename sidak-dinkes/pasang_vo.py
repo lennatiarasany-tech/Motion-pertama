@@ -4,7 +4,7 @@ Hasil: assets/audio/vo/*.wav (potongan), assets/audio/campuran-vo.wav
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 48.1
+DUR = 54.45
 R = pathlib.Path(__file__).parent
 A = R / 'assets' / 'audio'
 SUMBER = A / 'vo-sumber'          # wav mono 44.1k hasil konversi dari mp3 ElevenLabs
@@ -58,19 +58,26 @@ KLIP = {
     'vo-04-dinkes-salam':     (gabung(potong(bram, 0.00, 0.80), potong(bram, 1.06, 2.36), jeda=.08), 5.25),
     'vo-05-apoteker-sapa':    (cepat(potong(maya, 1.00, 2.86), 1.08), 7.50),   # "Eh, siang, Pak!"
     # Zulfa narator & Bu Owner. File 22 dtk berisi: 08, 09, 10, 13, 14, 12. vo-07 file terpisah.
-    'vo-07-narator':          (cepat(potong(zb, 0.06, 4.02), 1.06), 17.10),
-    'vo-08-narator':          (potong(zul, 0.00, 2.66), 21.20),
-    'vo-09-narator':          (potong(zul, 3.05, 5.22), 25.20),
-    'vo-10-narator':          (potong(zul, 5.47, 7.24), 29.20),
-    'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 31.90),
-    'vo-12-owner':            (potong(zul, 20.26, 22.10), 33.20),
-    'vo-13-narator':          (potong(zul, 7.52, 12.42), 34.90),
-    'vo-14-narator-cta':      (cepat(potong(zul, 12.58, 20.14), 1.03), 40.30),
+    'vo-07-narator':          (cepat(potong(zb, 0.06, 4.02), 1.06), 23.45),
+    'vo-08-narator':          (potong(zul, 0.00, 2.66), 27.55),
+    'vo-09-narator':          (potong(zul, 3.05, 5.22), 31.55),
+    'vo-10-narator':          (potong(zul, 5.47, 7.24), 35.55),
+    'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 38.25),
+    'vo-12-owner':            (potong(zul, 20.26, 22.10), 39.55),
+    'vo-13-narator':          (potong(zul, 7.52, 12.42), 41.25),
+    'vo-14-narator-cta':      (cepat(potong(zul, 12.58, 20.14), 1.03), 46.65),
 }
 
 # Dialog "minta data" (Bram) & jawaban gugup apoteker (Maya)
 KLIP['vo-04b-dinkes-minta'] = (cepat(potong(baca(SUMBER / 'dinkes-minta.wav'), 0.00, 2.66), 1.04), 9.35)
 KLIP['vo-05b-apoteker-bisa'] = (cepat(potong(baca(SUMBER / 'apoteker-bisa.wav'), 0.30, 2.74), 1.06), 11.95)
+
+# Montase: gumaman apoteker (Maya) + Dinkes mencatat (Bram)
+mon = baca(SUMBER / 'apoteker-montase.wav')
+KLIP['vo-m1-lho-kok-beda']    = (cepat(potong(mon, 0.12, 1.58), 1.06), 14.35)
+KLIP['vo-m2-fakturnya-mana']  = (cepat(potong(mon, 1.72, 3.62), 1.06), 15.95)
+KLIP['vo-m3-belum-diisi']     = (cepat(potong(mon, 3.82, 6.20, fade=.1), 1.06), 17.90)
+KLIP['vo-04c-dinkes-catat']   = (potong(baca(SUMBER / 'dinkes-catat.wav'), 0.10, 2.80), 20.30)
 
 N = int(SR * DUR)
 vo = np.zeros(N)
