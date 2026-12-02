@@ -3,6 +3,33 @@ Salin teks di antara garis, tempel ke kolom teks ElevenLabs, pilih suaranya, Gen
 lalu Download dan ganti nama file sesuai judul.
 (Pakai Multilingual v2? Pakai bagian "TANPA TAG" di paling bawah.)
 
+REKOMENDASI SUARA (Voice Library ElevenLabs, bahasa Indonesia)
+Cari namanya di Voice Library -> "Add to My Voices" -> pilih di Text to Speech.
+Model: Eleven v3. Kalau suara pilihan pertama kurang pas, pakai alternatifnya.
+
+| Karakter        | Pilihan utama                          | Alternatif                 | Kenapa                                              |
+|-----------------|----------------------------------------|----------------------------|-----------------------------------------------------|
+| Narator         | Nilasari                               | Maya                       | jelas, natural, cocok promosi & TikTok              |
+| Apoteker (A)    | Zulfa                                  | defasyalala's              | muda, ceria, ekspresif, enak untuk grogi & kaget    |
+| Asisten (A)     | honeypie – Youthful Energy             | Zorin                      | muda & energik, beda warna dari suara apoteker      |
+| Petugas Dinkes  | Bram                                   | Pramoedya Chandra          | pria paruh baya, hangat tapi berwibawa              |
+| Bu Owner (B)    | Indah – Expressive, Clean, Deep, Relaxed | Citra – The Warmth in Every Word | dewasa, santai, percaya diri          |
+| Pembeli (ops.)  | Pratama                                | Abyasa                     | pria muda santai, cukup untuk suara latar           |
+
+Voice ID (kalau perlu dicari lewat ID):
+  Nilasari ............ NPDHDOOQCSyifTJZOe6J    Maya ........... U3dExJoUNcmTY5H6GMuG
+  Zulfa ............... qXOoUJU1h7AiwSe4ltRA    defasyalala's .. JaUVfDrFcfwGIsv8X2kN
+  honeypie ............ 3AwU3nHsI4YWeBJbz6yn    Zorin .......... 19zQpXlAQKHlcmXgXfLr
+  Bram ................ X8n8hOy3e8VLQnHTUcc5    Pramoedya ...... MCbAOnEVCtn6noXdBIo0
+  Indah ............... m6elNOMAsoqePTs244dg    Citra .......... RbNgJzKAV7jpYJNtCBpj
+  Pratama ............. q8qwd1jY2jS3AWOBeq25    Abyasa ......... WXmGNP5rvPWuO0RYTqfP
+
+Tips:
+- Narator & Bu Owner jangan pakai suara yang sama, supaya penonton bisa membedakan.
+- Di v3, set "Stability" ke Natural. Untuk asisten & apoteker panik boleh "Creative".
+- Klip pendek (Waduh, Kak ada Dinkes) generate 2–3 kali, pilih yang paling ekspresif.
+
+
 =========================== NARATOR ===========================
 
 vo-07-narator
