@@ -38,16 +38,25 @@ def gabung(*bagian, jeda=.18):
     return np.concatenate(out)
 
 
-bram, indah, maya, zulfa = (baca(SUMBER / f'{n}.wav') for n in ['bram', 'indah', 'maya', 'zulfa'])
+bram, indah, maya = (baca(SUMBER / f'{n}.wav') for n in ['bram', 'indah', 'maya'])
 
 # (file, potongan, detik mulai di video) — potongan dari analisis jeda tiap file
+def cepat(x, f):  # percepat tanpa mengubah nada (ffmpeg atempo)
+    import subprocess, tempfile, os
+    d = tempfile.mkdtemp(); i, o = os.path.join(d, 'i.wav'), os.path.join(d, 'o.wav')
+    tulis(i, x); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', i, '-af', f'atempo={f}', o], check=True)
+    return baca(o)
+
+
+# Suara: Indah = asisten · Maya = apoteker · Bram = petugas Dinkes · Zulfa = narator & Bu Owner
+# (file, potongan, detik mulai di video) — potongan dari analisis jeda tiap file
 KLIP = {
-    'vo-03-apoteker-waduh':   (potong(zulfa, 0.10, 1.00), 2.30),
-    'vo-04-dinkes-salam':     (gabung(potong(bram, 0.00, 0.80), potong(bram, 1.06, 2.40), jeda=.12), 3.90),
-    'vo-05-apoteker-sapa':    (potong(zulfa, 1.00, 4.05), 6.15),
+    'vo-02-asisten':          (potong(indah, 0.06, 1.62), 0.95),
+    'vo-03-apoteker-waduh':   (potong(maya, 0.05, 0.97), 2.45),
+    'vo-06-apoteker-batin':   (potong(maya, 4.10, 5.85, fade=.15), 3.45),      # "Aduh... semoga aman..."
+    'vo-04-dinkes-salam':     (gabung(potong(bram, 0.00, 0.80), potong(bram, 1.06, 2.36), jeda=.08), 5.25),
+    'vo-05-apoteker-sapa':    (cepat(potong(maya, 1.00, 2.86), 1.08), 7.50),   # "Eh, siang, Pak!"
     'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 22.20),
-    'vo-12-owner-ini':        (potong(indah, 0.05, 1.68), 23.50),
-    'vo-14-narator-cta':      (potong(maya, 0.08, 7.08), 27.50),
 }
 
 N = int(SR * DUR)
