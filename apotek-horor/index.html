@@ -172,14 +172,14 @@ const NARASI = [
   [9.11, 9.97, 'Semua normal…'], [10.43, 11.36, 'nggak ada yang aneh.'],
   [19.28, 23.31, 'Aku sibuk sama berkas, sampai nggak sadar siapa aja yang udah pulang.'],
   [25.67, 28.19, 'Lalu terdengar suara keran dari belakang.'],
-  [43.88, 45.42, 'Aku pikir dia nggak dengar.'], [45.86, 47.03, 'Jadi aku langsung keluar.']
+  [44.38, 45.92, 'Aku pikir dia nggak dengar.'], [46.36, 47.53, 'Jadi aku langsung keluar.']
 ];
 /* PETA waktu: [detik video final (ikut suara), detik animasi]. Animasi ditulis di "detik animasi";
    titik-titik ini menempelkannya ke suara asli. */
-const PETA = [[0,0],[3.0,3.0],[3.6,4.0],[11.49,10.6],[11.8,11.2],[13.15,12.6],[17.25,15.2],[19.0,16.4],[20.0,17.0],[23.45,19.5],
-  [25.0,21.8],[28.6,24.5],[31.2,26.9],[31.3,27.0],[32.4,28.2],[33.1,28.8],[35.3,30.6],[37.0,31.8],[37.2,32.0],[37.55,32.4],[37.8,32.6],
-  [41.4,34.6],[43.5,36.6],[43.7,37.0],[47.4,39.0],[47.9,39.5],[52.1,43.0],[52.6,43.9],[55.6,46.6],[55.8,46.7],[61.3,49.8],[61.5,49.9],
-  [66.05,52.0],[66.6,52.6],[66.95,53.3],[69.1,53.65],[71.12,54.0],[74.5,57.5]];
+const PETA = [[0,0],[3,3.0],[3.6,4.0],[11.49,10.6],[11.8,11.2],[13.15,12.6],[17.25,15.2],[19,16.4],[20,17.0],[23.45,19.5],
+  [25,21.8],[28.6,24.5],[31.2,26.9],[31.3,27.0],[32.4,28.2],[33.1,28.8],[35.3,30.6],[37,31.8],[37.2,32.0],[37.55,32.4],[37.8,32.6],
+  [41.4,34.6],[44,36.6],[44.2,37.0],[47.9,39.0],[48.4,39.5],[52.6,43.0],[53.1,43.9],[56.1,46.6],[56.3,46.7],[61.8,49.8],[62,49.9],
+  [66.55,52.0],[67.1,52.6],[67.45,53.3],[69.6,53.65],[71.62,54.0],[75,57.5]];
 const keAnimasi = tb => { let i = 0; while (i < PETA.length - 2 && PETA[i + 1][0] <= tb) i++; const [a0, b0] = PETA[i], [a1, b1] = PETA[i + 1]; return b0 + (b1 - b0) * clamp((tb - a0) / (a1 - a0)); };
 
 const INK = '#1E1A22', FONT = "'Baloo 2'", KUNING = '#F9D04B';
@@ -512,7 +512,7 @@ function tokohMalam(t) {
 }
 
 const SCENE = {
-  dur: 74.5,
+  dur: 75,
   muat: () => document.fonts.load(`800 60px ${FONT}`),
   sub: {gaya: 'mati'},
   kata: [{w: '', t0: 999, t1: 999}],
@@ -527,14 +527,15 @@ const SCENE = {
       {src: 'assets/audio/bapak-01-hp.mp3', at: 33.1, vol: 1.35, teks: 'Nak, bapak sudah di depan.'},
       {src: 'assets/audio/aku-02.mp3', at: 35.4, vol: 1.35, teks: 'Oh iya Pak, sebentar.'},
       {src: 'assets/audio/aku-03-gema.mp3', at: 37.8, vol: 1.35, teks: 'Aku duluan ya, udah dijemput! Nanti pintunya dikunci ya!'},
-      {src: 'assets/audio/narator-05.mp3', at: 43.8, vol: 1.35, teks: 'Aku pikir dia nggak dengar. Jadi aku langsung keluar.'},
-      {src: 'assets/audio/aku-04.mp3', at: 47.9, vol: 1.35, teks: 'Eh, semalem maaf ya aku pulang duluan. Makasih udah kunciin pintu.'},
-      {src: 'assets/audio/teman1-02.mp3', at: 52.6, vol: 1.35, teks: 'Loh, yang paling terakhir pulang kan kamu?'},
-      {src: 'assets/audio/teman2-02.mp3', at: 55.8, vol: 1.35, teks: 'Tadi pagi aku buka pakai kunci cadangan, pintunya udah kekunci rapat.'},
-      {src: 'assets/audio/teman1-03.mp3', at: 61.5, vol: 1.35, teks: 'Terus, kunci yang biasa dipakai semalem malah ada di meja kasir.'},
-      {src: 'assets/audio/narator-06.mp3', at: 66.9, vol: 1.7, teks: 'Kalau kuncinya di dalam, yang ngunci dari luar, siapa?'}],
-    sfx: [{src: 'assets/audio/sfx-petir.mp3', at: 0.95, vol: .35}, {src: 'assets/audio/sfx-whoosh.mp3', at: 2.5, vol: .2}, {src: 'assets/audio/sfx-petir.mp3', at: 15.0, vol: .12}, {src: 'assets/audio/sfx-bel.mp3', at: 19.95, vol: .3}, {src: 'assets/audio/sfx-keran.mp3', at: 25.0, vol: .1}, {src: 'assets/audio/sfx-bel.mp3', at: 45.5, vol: .2}, {src: 'assets/audio/sfx-whoosh.mp3', at: 31.15, vol: .15}, {src: 'assets/audio/sfx-hp.mp3', at: 32.4, vol: .2}, {src: 'assets/audio/sfx-klik.mp3', at: 37.2, vol: .3}, {src: 'assets/audio/sfx-whoosh.mp3', at: 47.25, vol: .18}, {src: 'assets/audio/sfx-jantung.mp3', at: 61.8, vol: .3}, {src: 'assets/audio/sfx-jantung.mp3', at: 65.0, vol: .35}, {src: 'assets/audio/sfx-whoosh.mp3', at: 66.45, vol: .2}, {src: 'assets/audio/sfx-bass.mp3', at: 70.12, vol: .7}],
-    loops: [{src: 'assets/audio/sfx-hujan.mp3', a: 0, b: 3.3, vol: .3}, {src: 'assets/audio/sfx-hujan.mp3', a: 3.3, b: 41.4, vol: .07}, {src: 'assets/audio/sfx-hujan.mp3', a: 43.5, b: 45.55, vol: .08}, {src: 'assets/audio/sfx-hujan.mp3', a: 45.55, b: 47.4, vol: .22}, {src: 'assets/audio/sfx-neon.mp3', a: 3.3, b: 37.2, vol: .04}, {src: 'assets/audio/sfx-air.mp3', a: 25.5, b: 41.4, vol: .035}, {src: 'assets/audio/musik-drone.mp3', a: 3.3, b: 41.4, vol: .07}, {src: 'assets/audio/musik-drone.mp3', a: 43.5, b: 47.4, vol: .05}, {src: 'assets/audio/musik-drone.mp3', a: 52.1, b: 74.5, vol: .1}],
+      {src: 'assets/audio/narator-07.mp3', at: 41.6, vol: 1.7, teks: 'Tapi nggak ada jawaban.'},
+      {src: 'assets/audio/narator-05.mp3', at: 44.3, vol: 1.35, teks: 'Aku pikir dia nggak dengar. Jadi aku langsung keluar.'},
+      {src: 'assets/audio/aku-04.mp3', at: 48.4, vol: 1.35, teks: 'Eh, semalem maaf ya aku pulang duluan. Makasih udah kunciin pintu.'},
+      {src: 'assets/audio/teman1-02.mp3', at: 53.1, vol: 1.35, teks: 'Loh, yang paling terakhir pulang kan kamu?'},
+      {src: 'assets/audio/teman2-02.mp3', at: 56.3, vol: 1.35, teks: 'Tadi pagi aku buka pakai kunci cadangan, pintunya udah kekunci rapat.'},
+      {src: 'assets/audio/teman1-03.mp3', at: 62, vol: 1.35, teks: 'Terus, kunci yang biasa dipakai semalem malah ada di meja kasir.'},
+      {src: 'assets/audio/narator-06.mp3', at: 67.4, vol: 1.7, teks: 'Kalau kuncinya di dalam, yang ngunci dari luar, siapa?'}],
+    sfx: [{src: 'assets/audio/sfx-petir.mp3', at: 0.95, vol: .35}, {src: 'assets/audio/sfx-whoosh.mp3', at: 2.5, vol: .2}, {src: 'assets/audio/sfx-petir.mp3', at: 15, vol: .12}, {src: 'assets/audio/sfx-bel.mp3', at: 19.95, vol: .3}, {src: 'assets/audio/sfx-keran.mp3', at: 25, vol: .1}, {src: 'assets/audio/sfx-bel.mp3', at: 46, vol: .2}, {src: 'assets/audio/sfx-whoosh.mp3', at: 31.15, vol: .15}, {src: 'assets/audio/sfx-hp.mp3', at: 32.4, vol: .2}, {src: 'assets/audio/sfx-klik.mp3', at: 37.2, vol: .3}, {src: 'assets/audio/sfx-whoosh.mp3', at: 47.75, vol: .18}, {src: 'assets/audio/sfx-jantung.mp3', at: 62.3, vol: .3}, {src: 'assets/audio/sfx-jantung.mp3', at: 65.5, vol: .35}, {src: 'assets/audio/sfx-whoosh.mp3', at: 66.95, vol: .2}, {src: 'assets/audio/sfx-bass.mp3', at: 70.62, vol: .7}],
+    loops: [{src: 'assets/audio/sfx-hujan.mp3', a: 0, b: 3.3, vol: .3}, {src: 'assets/audio/sfx-hujan.mp3', a: 3.3, b: 41.4, vol: .07}, {src: 'assets/audio/sfx-hujan.mp3', a: 44, b: 46.05, vol: .08}, {src: 'assets/audio/sfx-hujan.mp3', a: 46.05, b: 47.9, vol: .22}, {src: 'assets/audio/sfx-neon.mp3', a: 3.3, b: 37.2, vol: .04}, {src: 'assets/audio/sfx-air.mp3', a: 25.5, b: 41.4, vol: .035}, {src: 'assets/audio/musik-drone.mp3', a: 3.3, b: 41.4, vol: .07}, {src: 'assets/audio/musik-drone.mp3', a: 44, b: 47.9, vol: .05}, {src: 'assets/audio/musik-drone.mp3', a: 52.6, b: 75, vol: .1}],
     music: null
   },
   frame(tb) {
@@ -659,7 +660,7 @@ const SCENE = {
     chip(t, WAKTU.chip, 8.0, '23.00', 'Stok opname selesai');
     chip(t, WAKTU.jam2 + .2, WAKTU.hp, '23.20', 'Dijemput', 720);
     chip(t, WAKTU.pagi + .3, 42.6, '07.30', 'Keesokan harinya', 1720);
-    const ja = seg(t, 35.0, 35.5) * (1 - seg(t, WAKTU.sunyiAkhir, WAKTU.sunyiAkhir + .3));
+    const ja = seg(t, 34.75, 35.05) * (1 - seg(t, WAKTU.sunyiAkhir, WAKTU.sunyiAkhir + .3));
     if (ja > 0) { x.save(); x.globalAlpha = ja; teks('…tapi nggak ada jawaban.', W / 2, 1560, 72, '#fff', INK, 14); x.restore(); }
     const ta = seg(t, WAKTU.tanya, WAKTU.tanya + .4);
     if (ta > 0) {
