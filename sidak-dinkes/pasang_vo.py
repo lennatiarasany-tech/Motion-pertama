@@ -4,7 +4,7 @@ Hasil: assets/audio/vo/*.wav (potongan), assets/audio/campuran-vo.wav
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 36.0
+DUR = 40.3
 R = pathlib.Path(__file__).parent
 A = R / 'assets' / 'audio'
 SUMBER = A / 'vo-sumber'          # wav mono 44.1k hasil konversi dari mp3 ElevenLabs
@@ -39,6 +39,7 @@ def gabung(*bagian, jeda=.18):
 
 
 bram, indah, maya, zul = (baca(SUMBER / f'{n}.wav') for n in ['bram', 'indah', 'maya', 'zulfa-narator'])
+zb = baca(SUMBER / 'zulfa-bayangin.wav')
 
 # (file, potongan, detik mulai di video) — potongan dari analisis jeda tiap file
 def cepat(x, f):  # percepat tanpa mengubah nada (ffmpeg atempo)
@@ -56,15 +57,15 @@ KLIP = {
     'vo-06-apoteker-batin':   (potong(maya, 4.10, 5.85, fade=.15), 3.45),      # "Aduh... semoga aman..."
     'vo-04-dinkes-salam':     (gabung(potong(bram, 0.00, 0.80), potong(bram, 1.06, 2.36), jeda=.08), 5.25),
     'vo-05-apoteker-sapa':    (cepat(potong(maya, 1.00, 2.86), 1.08), 7.50),   # "Eh, siang, Pak!"
-    'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 22.20),
-    # Zulfa: narator + Bu Owner (urutan file: 07, 08, 09, 10, 13, 14, 12)
-    'vo-07-narator':          (potong(zul, 0.00, 2.66), 9.25),
-    'vo-08-narator':          (potong(zul, 3.05, 5.22), 11.95),
-    'vo-09-narator':          (potong(zul, 5.47, 7.24), 15.50),
-    'vo-10-narator':          (potong(zul, 7.52, 8.92), 19.50),
-    'vo-12-owner':            (potong(zul, 20.26, 22.10), 23.50),
-    'vo-13-narator':          (potong(zul, 9.00, 12.42), 25.18),
-    'vo-14-narator-cta':      (cepat(potong(zul, 12.58, 20.14), 1.06), 28.62),
+    # Zulfa narator & Bu Owner. File 22 dtk berisi: 08, 09, 10, 13, 14, 12. vo-07 file terpisah.
+    'vo-07-narator':          (cepat(potong(zb, 0.06, 4.02), 1.06), 9.30),
+    'vo-08-narator':          (potong(zul, 0.00, 2.66), 13.40),
+    'vo-09-narator':          (potong(zul, 3.05, 5.22), 17.40),
+    'vo-10-narator':          (potong(zul, 5.47, 7.24), 21.40),
+    'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 24.10),
+    'vo-12-owner':            (potong(zul, 20.26, 22.10), 25.40),
+    'vo-13-narator':          (potong(zul, 7.52, 12.42), 27.10),
+    'vo-14-narator-cta':      (cepat(potong(zul, 12.58, 20.14), 1.03), 32.50),
 }
 
 N = int(SR * DUR)

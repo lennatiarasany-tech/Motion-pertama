@@ -5,7 +5,7 @@ Jalankan: python3 buat_audio.py
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 36.0
+DUR = 40.3
 N = int(SR * DUR)
 OUT = pathlib.Path(__file__).parent / 'assets' / 'audio'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -146,33 +146,33 @@ add(sfx, pop(600), 7.9, .3)
 add(sfx, rewind(1.05), 9.0, .45)
 add(sfx, whoosh(.5), 9.95, .5)
 add(sfx, kilau(), 10.45, .3)
-# Adegan 5
-add(sfx, whoosh(.55), 11.0, .25, -.3)
-add(sfx, whoosh(.6), 12.05, .4)
-add(sfx, pop(1100), 13.4, .3); add(sfx, ding(1568), 14.15, .3)
-# Adegan 6
-add(sfx, whoosh(.4), 14.85, .4)
-add(sfx, whoosh(.6), 15.35, .3)
-for i in range(11): add(sfx, ketik(), 16.1 + i * .065 + (i % 3) * .01, .5)
-add(sfx, pop(950), 17.0, .3); add(sfx, pop(1150), 17.45, .3); add(sfx, ding(1760), 17.85, .25)
-# Adegan 7
-add(sfx, whoosh(.4), 18.85, .4)
-add(sfx, pop(850), 20.15, .3)
-for i in range(3): add(sfx, ding(1320 + i * 220), 20.45 + i * .3, .2)
-# Adegan 8
-add(sfx, whoosh(.4), 21.85, .4)
-add(sfx, pop(800), 22.2, .28); add(sfx, pop(950), 23.4, .28)
-add(sfx, whoosh(.45, False), 23.8, .25)
-add(sfx, whoosh(.7), 24.55, .35)
-add(sfx, ding(1568), 26.7, .25); add(sfx, ding(1760), 27.1, .25)
-add(sfx, whoosh(.5), 27.65, .4)
-# CTA
-add(sfx, kilau(), 28.05, .35)
-add(sfx, pop(900), 28.3, .3); add(sfx, pop(1000), 28.75, .25)
-add(sfx, ding(1568), 30.8, .25); add(sfx, ding(1760), 32.0, .25)
-add(sfx, pop(1200), 33.6, .3)
-add(sfx, klik(), 34.92, .6)
-add(sfx, kilau(), 35.0, .3)
+# Adegan 5 (12.9–16.9)
+add(sfx, whoosh(.55), 12.9, .25, -.3)
+add(sfx, whoosh(.6), 13.95, .4)
+add(sfx, pop(1100), 15.3, .3); add(sfx, ding(1568), 16.05, .3)
+# Adegan 6 (16.9–20.9)
+add(sfx, whoosh(.4), 16.75, .4)
+add(sfx, whoosh(.6), 17.25, .3)
+for i in range(11): add(sfx, ketik(), 18.0 + i * .065 + (i % 3) * .01, .5)
+add(sfx, pop(950), 18.9, .3); add(sfx, pop(1150), 19.35, .3); add(sfx, ding(1760), 19.75, .25)
+# Adegan 7 (20.9–23.9)
+add(sfx, whoosh(.4), 20.75, .4)
+add(sfx, pop(850), 22.05, .3)
+for i in range(3): add(sfx, ding(1320 + i * 220), 22.35 + i * .3, .2)
+# Adegan 8 (23.9–32.0)
+add(sfx, whoosh(.4), 23.75, .4)
+add(sfx, pop(800), 24.1, .28); add(sfx, pop(950), 25.3, .28)
+add(sfx, whoosh(.45, False), 25.7, .25)
+add(sfx, whoosh(.7), 26.45, .35)
+add(sfx, ding(1568), 30.3, .25); add(sfx, ding(1760), 30.7, .25)
+add(sfx, whoosh(.5), 31.65, .4)
+# CTA (32.0–40.3)
+add(sfx, kilau(), 32.05, .35)
+add(sfx, pop(900), 32.3, .3); add(sfx, pop(1000), 32.75, .25)
+add(sfx, ding(1568), 34.8, .25); add(sfx, ding(1760), 36.0, .25)
+add(sfx, pop(1200), 38.2, .3)
+add(sfx, klik(), 39.52, .6)
+add(sfx, kilau(), 39.6, .3)
 
 # ---------------- MUSIK ----------------
 mus = np.zeros((N, 2))

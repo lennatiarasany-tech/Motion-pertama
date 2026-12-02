@@ -1,16 +1,16 @@
 TIMING VOICE OVER + DIALOG — Sidak Dinkes (Apotek Digital) — versi terpasang
-Video: 36 detik, 30 fps. Detik = waktu mulai klip di video final.
+Video: 40 detik, 30 fps. Detik = waktu mulai klip di video final.
 
 0.95 dtk  [Asisten · Indah]: "Kak, ada Dinkes!"
 2.45 dtk  [Apoteker · Maya]: "Waduh..."
 3.45 dtk  [Apoteker · Maya, berbisik]: "Aduh... semoga aman..."
 5.25 dtk  [Petugas Dinkes · Bram]: "Selamat siang. Dari Dinas Kesehatan."
 7.50 dtk  [Apoteker · Maya]: "Eh, siang, Pak!"
-9.25 dtk  [Narator · Zulfa]: "Bayangin kalau semua sudah terdokumentasi otomatis."
-11.95 dtk [Narator · Zulfa]: "Kartu stok terisi sendiri, datanya lengkap."
-15.50 dtk [Narator · Zulfa]: "SP dan faktur tinggal dicari."
-19.50 dtk [Narator · Zulfa]: "Dokumen pelayanan juga tercatat."
-22.20 dtk [Petugas Dinkes · Bram]: "Bisa lihat laporannya?"
-23.50 dtk [Bu Owner · Zulfa]: "Bisa, Pak. Ini."
-25.18 dtk [Narator · Zulfa]: "Buka aplikasi, tunjukkan, atau tinggal export dan print."
-28.62 dtk [Narator · Zulfa]: "Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang, operasional pun lebih mudah. Coba free trial-nya sekarang!"
+9.30 dtk  [Narator · Zulfa]: "Bayangin kalau semua sudah terdokumentasi otomatis."   (layar rewind)
+13.40 dtk [Narator · Zulfa]: "Kartu stok terisi sendiri, datanya lengkap."             (adegan ponsel 12.9–16.9)
+17.40 dtk [Narator · Zulfa]: "SP dan faktur tinggal dicari."                            (adegan SP 16.9–20.9)
+21.40 dtk [Narator · Zulfa]: "Dokumen pelayanan juga tercatat."                         (adegan pelayanan 20.9–23.9)
+24.10 dtk [Petugas Dinkes · Bram]: "Bisa lihat laporannya?"                              (adegan laptop 23.9–32.0)
+25.40 dtk [Bu Owner · Zulfa]: "Bisa, Pak. Ini."
+27.10 dtk [Narator · Zulfa]: "Buka aplikasi, tunjukkan, atau tinggal export dan print."
+32.50 dtk [Narator · Zulfa]: "Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang, operasional pun lebih mudah. Coba free trial-nya sekarang!"   (CTA 32.0–40.3)

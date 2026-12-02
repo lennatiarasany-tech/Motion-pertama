@@ -199,12 +199,12 @@ const WAKTU = {
   B: [2.0, 4.0],    // "Waduh..." zoom ke wajah
   C: [4.0, 5.7],    // dari belakang petugas Dinkes masuk, ruang apotek terlihat
   D: [5.7, 9.0],    // senyum kaku + 3 kekhawatiran
-  REW: [9.0, 11.0], // rewind
-  E: [11.0, 15.0],  // ponsel di tangan dekat rak, stok terupdate
-  G: [15.0, 19.0],  // monitor kasir: cari SP, faktur terkait muncul
-  H: [19.0, 22.0],  // pelayanan di konter, dokumen pelayanan tercatat
-  F: [22.0, 28.0],  // duduk, laptop ditunjukkan, zoom ke layar
-  CTA: [28.0, 36.0],
+  REW: [9.0, 12.9], // rewind (VO "Bayangin kalau...")
+  E: [12.9, 16.9],  // ponsel di tangan dekat rak, stok terupdate
+  G: [16.9, 20.9],  // monitor kasir: cari SP, faktur terkait muncul
+  H: [20.9, 23.9],  // pelayanan di konter, dokumen pelayanan tercatat
+  F: [23.9, 32.0],  // duduk, laptop ditunjukkan, zoom ke layar
+  CTA: [32.0, 40.3],
   p: [4.6, 6.1, 7.6], cap: 7.9,
 };
 const BG = $('#bg'), FG = $('#fg'), DUN = $('#dunia');
@@ -493,24 +493,24 @@ function shotCTA(t) {
     <rect x="-300" y="-300" width="1680" height="2520" fill="url(#sorot)"/>`;
   let pola = ''; for (let r = -1; r < 10; r++) for (let c = -1; c < 6; c++) pola += `<rect x="${c * 230 - 20}" y="${r * 230 + 30}" width="200" height="200" rx="8" fill="none" stroke="#3456A8" stroke-opacity=".22" stroke-width="3"/><path d="M${c * 230},${r * 230 + 130} h160" stroke="#3456A8" stroke-opacity=".18" stroke-width="3"/>`;
   bg += `<g transform="translate(0,${-((t - c0) * 18) % 230})">${pola}</g>`;
-  const kb = seg(t, c0 + 5.6, c0 + 6.0), puls = .5 + .5 * Math.sin((t - c0) * 5);
+  const kb = seg(t, c0 + 6.2, c0 + 6.6), puls = .5 + .5 * Math.sin((t - c0) * 5);
   bg += `<rect x="250" y="1310" width="560" height="150" rx="75" fill="#3E7BFF" opacity="${kb * (.35 + .35 * puls)}" filter="url(#glow)"/>`;
   const kp = E.back(seg(t, c0 + 1.2, c0 + 1.6)), ko = E.back(seg(t, c0 + 1.4, c0 + 1.8));
   let fg = `<g transform="translate(350,1135) scale(${kp}) rotate(${-8 + nz(t, 14) * 2}) translate(-100,-125)"><rect width="200" height="250" rx="22" fill="#0F1628"/><rect x="10" y="10" width="180" height="230" rx="14" fill="#fff"/><rect x="10" y="10" width="180" height="42" rx="14" fill="#2E5BD0"/><text x="28" y="38" font-family="PJS" font-weight="700" font-size="17" fill="#fff">Kartu Stok</text>
     ${[0, 1, 2, 3].map(i => `<rect x="24" y="${70 + i * 40}" width="152" height="30" rx="8" fill="${i == 3 ? '#E2F6EC' : '#F2F5FB'}"/><rect x="34" y="${81 + i * 40}" width="70" height="8" rx="4" fill="#B9C4DB"/><circle cx="160" cy="${85 + i * 40}" r="8" fill="#2FB57A"/>`).join('')}</g>`;
   fg += `<g transform="translate(760,1275) scale(${ko})">${tokoh(TOKOH.owner('pede', {kiri: [11, 4], kanan: [30, 170]}, {jempol: 'kanan'})).svg.replace(/^/, '<g transform="scale(.5)">')}</g></g>`;
   BG.innerHTML = bg; FG.innerHTML = fg;
-  kamera(lerp(1.0, 1.04, seg(t, c0, c0 + 8)), 540, 960);
+  kamera(lerp(1.0, 1.05, seg(t, c0, c0 + 8.3)), 540, 960);
   blurLatar(0);
   // teks CTA
   tampil($('#ctaLogo'), t, c0 + .3, 99, {sk: .6});
   tampil($('#cta1'), t, c0 + .75, 99); tampil($('#cta2'), t, c0 + .9, 99);
   tampil($('#cta3'), t, c0 + 2.8, 99, {dy: 20}); tampil($('#cta4'), t, c0 + 4.0, 99, {dy: 20});
-  const klik = seg(t, c0 + 6.9, c0 + 7.05) * (1 - seg(t, c0 + 7.05, c0 + 7.25));
-  tampil($('#ctaBtn'), t, c0 + 5.6, 99, {sk: .5});
-  if (t > c0 + 6.0) $('#ctaBtn').style.transform = `scale(${(1 + .03 * puls) * (1 - .08 * klik)})`;
-  const km = E.io(seg(t, c0 + 6.2, c0 + 6.9));
-  const kur = $('#kursor'); kur.style.opacity = seg(t, c0 + 6.1, c0 + 6.3);
+  const klik = seg(t, c0 + 7.5, c0 + 7.65) * (1 - seg(t, c0 + 7.65, c0 + 7.85));
+  tampil($('#ctaBtn'), t, c0 + 6.2, 99, {sk: .5});
+  if (t > c0 + 6.6) $('#ctaBtn').style.transform = `scale(${(1 + .03 * puls) * (1 - .08 * klik)})`;
+  const km = E.io(seg(t, c0 + 6.8, c0 + 7.5));
+  const kur = $('#kursor'); kur.style.opacity = seg(t, c0 + 6.7, c0 + 6.9);
   kur.style.transform = `translate(${lerp(960, 640, km)}px,${lerp(1700, 1385, km)}px) scale(${1 - .15 * klik})`;
   $('#flash').style.opacity = 1 - seg(t, c0, c0 + .35);
 }
@@ -544,7 +544,7 @@ function semuaAdegan(t) {
 }
 
 const SCENE = {
-  dur: 36,
+  dur: 40.3,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {
@@ -564,8 +564,10 @@ const SCENE = {
       $('#wipeL').setAttribute('d', `M${x0},0 L${x0 + 40},0 L${x1 + 40},1920 L${x1},1920 Z`);
       if (kw > .99) { $('#wipeP').setAttribute('d', 'M-400,0 L1700,0 L1700,1920 L-800,1920 Z'); }
       const kf = E.io(seg(t, r0 + 1.45, r0 + 1.75));
+      if (kf > 0) $('#wipeL').setAttribute('d', '');
       if (kf > 0) $('#wipeP').setAttribute('d', `M${lerp(520, -500, kf)},0 L1700,0 L1700,1920 L${lerp(120, -900, kf)},1920 Z`);
-      tampil($('#rewTxt'), t, r0 + 1.45, 99, {dy: 30});
+      tampil($('#rewTxt'), t, r0 + 1.6, 99, {dy: 30});
+      if (t > r0 + 1.8) $('#rewTxt').style.transform = `scale(${1 + .03 * E.io(seg(t, r0 + 1.8, r1))})`;
       return;
     }
     $$('.ov').forEach(e => e.style.opacity = 0); ['#vig', '#scan', '#flash', '#atasPudar'].forEach(s => $(s).style.opacity = 0); DUN.style.filter = 'none';
@@ -585,7 +587,7 @@ const SCENE = {
       const f0 = WAKTU.F[0];
       const [ax, ay] = proj(560, 1150); tempel($('#b3'), ax, ay); tampil($('#b3'), t, f0 + .2, f0 + 2.5, {base: 'translate(0,-100%)', dy: 10});
       const [ox, oy] = proj(250, 1150); tempel($('#b4'), ox, oy); tampil($('#b4'), t, f0 + 1.4, f0 + 2.5, {base: 'translate(0,-100%)', dy: 10});
-      tampil($('#cExp'), t, f0 + 4.7, 99); tampil($('#cPrn'), t, f0 + 5.1, 99);
+      tampil($('#cExp'), t, f0 + 6.4, 99); tampil($('#cPrn'), t, f0 + 6.8, 99);
       return;
     }
     if (t < WAKTU.G[1]) {
