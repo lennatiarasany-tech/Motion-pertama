@@ -1,0 +1,12 @@
+TIMING VOICE OVER — Sidak Dinkes (Apotek Digital)
+Video: 35 detik, 30 fps. Detik = waktu mulai kalimat di video.
+
+9.0 dtk: "Bayangin kalau semua sudah terdokumentasi otomatis."
+11.5 dtk: "Kartu stok terisi sendiri, datanya lengkap."
+15.5 dtk: "SP dan faktur tinggal dicari."
+19.5 dtk: "Dokumen pelayanan juga tercatat."
+22.5 dtk: "Ditanya data atau laporan? Buka aplikasi, tunjukkan, atau tinggal export dan print."
+27.5 dtk: "Cuma pakai aplikasi Apotek Digital. Sidak datang? Bisa tetap tenang, dan operasional jadi lebih mudah! Coba free trial aplikasinya dan rasakan kemudahannya!"
+
+Catatan durasi maksimal tiap klip supaya tidak menabrak kalimat berikutnya:
+9.0 -> maks 2.5 dtk | 11.5 -> maks 4.0 dtk | 15.5 -> maks 4.0 dtk | 19.5 -> maks 3.0 dtk | 22.5 -> maks 5.0 dtk | 27.5 -> maks 7.5 dtk

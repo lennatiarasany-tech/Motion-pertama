@@ -23,6 +23,8 @@
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(122,30,42,0) 50%,rgba(122,30,42,.42) 100%);opacity:0;pointer-events:none}
 #scan{position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 22px,rgba(255,255,255,.35) 22px 28px)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.drow{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700;color:#1E2433;padding:16px 0;border-top:2px solid #EEF1F7}
+.drow .cek{transform:scale(var(--k,0))}
 #wipe{position:absolute;inset:0;pointer-events:none;z-index:5}
 #rew,#rewTxt{z-index:6}
 </style>
@@ -54,6 +56,23 @@
 <div class="ov bub" id="b4" style="--ek:120px"><small>Apoteker</small>Bisa, Pak. Ini.</div>
 <div class="ov chip" id="cExp" style="left:110px;top:1300px"><span class="cek"></span>Export PDF</div>
 <div class="ov chip" id="cPrn" style="left:450px;top:1300px"><span class="cek"></span>Print laporan</div>
+<div class="ov judul" id="jud6" style="top:236px">SP &amp; faktur<br><span class="b">mudah ditelusuri ✓</span></div>
+<div class="ov judul" id="jud7" style="top:236px">Dokumen pelayanan<br><span class="b">tercatat ✓</span></div>
+<div class="ov" id="doc" style="left:90px;top:470px;width:800px;background:#fff;border-radius:30px;box-shadow:0 24px 60px rgba(25,35,70,.22);overflow:hidden;transform-origin:50% 0">
+  <div style="background:#2E5BD0;color:#fff;padding:22px 30px;font-size:30px;font-weight:800;display:flex;align-items:center">Catatan Pelayanan Kefarmasian<span style="margin-left:auto;font-size:20px;font-weight:700;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:14px">Resep #R-0145</span></div>
+  <div style="padding:22px 30px 10px;display:flex;gap:30px;font-size:24px;color:#7A8294"><div>Pasien<br><b style="color:#1E2433;font-size:28px">Ibu Sari · 42 th</b></div><div>Dokter<br><b style="color:#1E2433;font-size:28px">dr. Andi</b></div><div>Waktu<br><b style="color:#1E2433;font-size:28px">12/11 · 10.24</b></div></div>
+  <div style="padding:6px 30px 26px">
+    <div class="drow" id="d1"><span class="cek"></span>Skrining resep</div>
+    <div class="drow" id="d2"><span class="cek"></span>Konseling &amp; informasi obat</div>
+    <div class="drow" id="d3"><span class="cek"></span>Paraf apoteker penanggung jawab</div>
+  </div></div>
+<div class="ov" id="ctaLogo" style="left:200px;top:230px;width:680px;height:210px;background:#fff;border-radius:34px;display:grid;place-items:center;box-shadow:0 0 70px rgba(80,140,255,.5)"><img src="assets/gambar/logo-apotek-digital.png" style="width:500px"></div>
+<div class="ov" id="cta1" style="left:60px;width:960px;top:500px;text-align:center;color:#fff;font-size:44px;font-weight:600">Cuma pakai</div>
+<div class="ov" id="cta2" style="left:60px;width:960px;top:556px;text-align:center;color:#fff;font-size:66px;font-weight:800;letter-spacing:-1px">Aplikasi <span style="color:#5BD9A2">Apotek Digital</span></div>
+<div class="ov" id="cta3" style="left:110px;top:730px;width:820px;color:#fff;font-size:38px;font-weight:600;line-height:1.35;display:flex;gap:20px"><span class="cek" style="margin-top:4px"></span><span>Sidak datang? Tetap tenang karena data <b style="color:#5BD9A2">akurat</b> &amp; <b style="color:#5BD9A2">mudah ditelusuri</b></span></div>
+<div class="ov" id="cta4" style="left:110px;top:880px;width:820px;color:#fff;font-size:38px;font-weight:600;display:flex;gap:20px"><span class="cek" style="margin-top:4px"></span><span>Operasional juga <b style="color:#5BD9A2">lebih mudah</b></span></div>
+<div class="ov" id="ctaBtn" style="left:250px;top:1330px;width:560px;height:112px;border-radius:56px;background:#2E5BD0;border:4px solid #6E9BFF;color:#fff;display:grid;place-items:center;font-size:50px;font-weight:800">Coba FREE TRIAL</div>
+<svg class="ov" id="kursor" width="70" height="90" viewBox="0 0 24 30" style="left:0;top:0"><path d="M2,2 L2,24 L8,18 L12,28 L16,26 L12,17 L20,17 Z" fill="#fff" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/></svg>
 <!--@SCRIPT-->
 /* =====================================================================
    SIDAK DINKES — semua detik penting ada di WAKTU. Semua gerak dari t.
@@ -65,7 +84,10 @@ const WAKTU = {
   D: [5.7, 9.0],    // senyum kaku + 3 kekhawatiran
   REW: [9.0, 11.0], // rewind
   E: [11.0, 15.0],  // ponsel di tangan dekat rak, stok terupdate
+  G: [15.0, 19.0],  // monitor kasir: cari SP, faktur terkait muncul
+  H: [19.0, 22.0],  // pelayanan di konter, dokumen pelayanan tercatat
   F: [22.0, 27.0],  // duduk, laptop ditunjukkan, zoom ke layar
+  CTA: [27.0, 35.0],
   p: [4.6, 6.1, 7.6], cap: 7.9,
 };
 const BG = $('#bg'), FG = $('#fg'), DUN = $('#dunia');
@@ -289,6 +311,93 @@ function shotLaptop(t) {
   blurLatar(5 * bicara);
 }
 
+// =============== SHOT G : cari SP, faktur terkait =================
+const MX = 380, MY = 1150, MW = 400, MH = 270;
+function layarSP(t) {
+  const g0 = WAKTU.G[0], teks = 'SP/2611/014', n = Math.floor(teks.length * seg(t, g0 + 1.1, g0 + 1.8));
+  const kSP = E.back(seg(t, g0 + 2.0, g0 + 2.3)), kGaris = E.out(seg(t, g0 + 2.35, g0 + 2.6)), kF = E.back(seg(t, g0 + 2.45, g0 + 2.75)), kT = E.back(seg(t, g0 + 2.85, g0 + 3.15));
+  const kedip = Math.floor(t * 3) % 2 && n < teks.length;
+  const F = (x, y, w, sz, c, tx, a = 'start') => `<text x="${x}" y="${y}" font-family="PJS" font-weight="${w}" font-size="${sz}" fill="${c}" text-anchor="${a}">${tx}</text>`;
+  let s = `<rect width="${MW}" height="${MH}" fill="#fff"/><rect width="${MW}" height="26" fill="#2E5BD0"/>` + F(12, 18, 800, 12, '#fff', 'Pembelian · Telusuri SP');
+  s += `<rect x="12" y="36" width="376" height="30" rx="8" fill="#F3F6FC" stroke="#2E5BD0" stroke-width="1.5"/><circle cx="28" cy="51" r="6" fill="none" stroke="#7A8294" stroke-width="2"/><path d="M32,55 l5,5" stroke="#7A8294" stroke-width="2"/>`;
+  s += F(44, 56, 700, 13, '#1E2433', teks.slice(0, n) + (kedip ? '|' : ''));
+  s += `<g transform="translate(99,128) scale(${kSP}) translate(-99,-128)"><rect x="12" y="80" width="174" height="96" rx="10" fill="#EEF3FF" stroke="#2E5BD0" stroke-width="1.5"/>
+    <rect x="22" y="90" width="26" height="14" rx="4" fill="#2E5BD0"/>${F(35, 101, 800, 9, '#fff', 'SP', 'middle')}
+    ${F(22, 124, 800, 13, '#1E2433', 'SP/2611/014')}${F(22, 142, 600, 10, '#5A6377', 'PBF Sehat Farma')}${F(22, 160, 600, 10, '#5A6377', '12 item · 26/11')}</g>`;
+  s += `<path d="M186,128 L${186 + 28 * kGaris},128" stroke="#2FB57A" stroke-width="3"/><circle cx="${186 + 28 * kGaris}" cy="128" r="${4 * kGaris}" fill="#2FB57A"/>`;
+  s += `<g transform="translate(301,128) scale(${kF}) translate(-301,-128)"><rect x="214" y="80" width="174" height="96" rx="10" fill="#E9F8F0" stroke="#2FB57A" stroke-width="1.5"/>
+    ${F(224, 102, 800, 13, '#1E2433', 'Faktur PBF-881')}${F(224, 122, 700, 11, '#1F9A63', 'Rp4.250.000')}
+    <rect x="224" y="134" width="60" height="18" rx="9" fill="#2FB57A"/>${F(254, 147, 800, 9, '#fff', 'Lunas ✓', 'middle')}${F(224, 168, 600, 9, '#5A6377', 'Jatuh tempo 26/12')}</g>`;
+  s += `<g transform="translate(200,206) scale(${kT}) translate(-200,-206)"><rect x="12" y="188" width="376" height="36" rx="10" fill="#F3F6FC"/><circle cx="30" cy="206" r="8" fill="#2FB57A"/><path d="M26,206 l3,3 l5,-6" stroke="#fff" stroke-width="2" fill="none"/>
+    ${F(46, 211, 700, 11, '#1E2433', 'Penerimaan barang 26/11 · 12/12 item sesuai')}</g>`;
+  s += `<g opacity="${kT}"><rect x="12" y="234" width="120" height="22" rx="11" fill="#2E5BD0"/>${F(72, 249, 800, 10, '#fff', 'Terbundel otomatis', 'middle')}</g>`;
+  return s;
+}
+function shotSP(t) {
+  const [g0, g1] = WAKTU.G;
+  let bg = DEFS + dinding(1450) + rak(-20, 560, 360, 700, 4, 81) + rak(360, 560, 360, 700, 4, 82) + rak(740, 560, 360, 700, 4, 83);
+  const ow = TOKOH.owner('senyum', {kiri: [96, 150], kanan: [11, 4]});
+  let fg = tk(ow, 770, 1820, 1.15);
+  fg += konter(80, 1380, 1000, 560);
+  fg += `<rect x="${MX - 30}" y="${MY + MH / 2}" width="60" height="80" fill="#9AA3B2"/><rect x="${MX - 90}" y="1366" width="180" height="16" rx="6" fill="#7E8694"/>`;
+  fg += `<rect x="${MX - MW / 2 - 14}" y="${MY - MH / 2 - 14}" width="${MW + 28}" height="${MH + 28}" rx="16" fill="#2A3242"/>`;
+  fg += `<g transform="translate(${MX - MW / 2},${MY - MH / 2})">${layarSP(t)}</g>`;
+  fg += `<rect x="-600" y="1700" width="2280" height="400" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  const kz = E.io(seg(t, g0 + .35, g0 + 1.05)), ko = E.io(seg(t, g1 - .45, g1));
+  kamera(lerp(lerp(1.05, 2.4, kz), 2.7, ko), lerp(560, MX, kz), lerp(1200, MY + 20, kz), nz(t, 11) * 4, 0);
+  blurLatar(8 * kz);
+}
+
+// =============== SHOT H : pelayanan di konter =================
+const kantong = (x, y) => `<g transform="translate(${x - 40},${y - 20})"><rect width="80" height="96" rx="6" fill="#fff" stroke="#DCE1EA" stroke-width="3"/><path d="M24,0 Q40,-24 56,0" fill="none" stroke="#C9D0DC" stroke-width="5"/><path d="M34,30 h12 v14 h14 v12 h-14 v14 h-12 v-14 h-14 v-12 h14 Z" fill="#2FB57A"/></g>`;
+function shotLayanan(t) {
+  const [h0, h1] = WAKTU.H;
+  let bg = DEFS + dinding(1420) + rak(-20, 600, 360, 640, 4, 91) + rak(360, 600, 360, 640, 4, 92) + rak(740, 600, 360, 640, 4, 93);
+  const ow = TOKOH.owner('senyum', {kiri: [70, 30], kanan: [11, 4]});
+  let fg = tk(TOKOH.kasirB('senyum', {kiri: [11, 4], kanan: [11, 4]}), 870, 1760, 1.0);
+  fg += tk(ow, 560, 1820, 1.12);
+  fg += konter(300, 1440, 800, 520);
+  { const [hx, hy] = tanganDunia(ow, 560, 1820, 1.12, 'kiri'); fg += kantong(hx - 10, hy - 30) + `<circle cx="${hx}" cy="${hy}" r="16" fill="#E3A57E"/>`; }
+  const pb = TOKOH.pembeli('#C4524E', '#E3A57E', ['bob', '#3A2A22'], 'senyum', {lengan: {kiri: [11, 4], kanan: [58, 40]}});
+  fg += tk(pb, 190, 2000, 1.25);
+  fg += `<rect x="-600" y="1720" width="2280" height="400" fill="url(#kabut)"/>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  const k = E.io(seg(t, h0, h0 + 1.0)), kd = E.out(seg(t, h0 + 1.1, h0 + 1.6));
+  kamera(lerp(1.35, 1.08, k) + .05 * kd, lerp(480, 560, k), lerp(1350, 1250, k), nz(t, 12) * 5, nz(t, 13) * 4);
+  blurLatar(lerp(0, 7, kd));
+  $('#vig').style.opacity = 0;
+}
+
+// =============== CTA =================
+function shotCTA(t) {
+  const [c0] = WAKTU.CTA;
+  let bg = `<defs><radialGradient id="sorot" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#2A4A9A"/><stop offset="1" stop-color="#121B31"/></radialGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter></defs>
+    <rect x="-300" y="-300" width="1680" height="2520" fill="url(#sorot)"/>`;
+  let pola = ''; for (let r = -1; r < 10; r++) for (let c = -1; c < 6; c++) pola += `<rect x="${c * 230 - 20}" y="${r * 230 + 30}" width="200" height="200" rx="8" fill="none" stroke="#3456A8" stroke-opacity=".22" stroke-width="3"/><path d="M${c * 230},${r * 230 + 130} h160" stroke="#3456A8" stroke-opacity=".18" stroke-width="3"/>`;
+  bg += `<g transform="translate(0,${-((t - c0) * 18) % 230})">${pola}</g>`;
+  const kb = seg(t, c0 + 4.8, c0 + 5.2), puls = .5 + .5 * Math.sin((t - c0) * 5);
+  bg += `<rect x="250" y="1310" width="560" height="150" rx="75" fill="#3E7BFF" opacity="${kb * (.35 + .35 * puls)}" filter="url(#glow)"/>`;
+  const kp = E.back(seg(t, c0 + 1.2, c0 + 1.6)), ko = E.back(seg(t, c0 + 1.4, c0 + 1.8));
+  let fg = `<g transform="translate(350,1135) scale(${kp}) rotate(${-8 + nz(t, 14) * 2}) translate(-100,-125)"><rect width="200" height="250" rx="22" fill="#0F1628"/><rect x="10" y="10" width="180" height="230" rx="14" fill="#fff"/><rect x="10" y="10" width="180" height="42" rx="14" fill="#2E5BD0"/><text x="28" y="38" font-family="PJS" font-weight="700" font-size="17" fill="#fff">Kartu Stok</text>
+    ${[0, 1, 2, 3].map(i => `<rect x="24" y="${70 + i * 40}" width="152" height="30" rx="8" fill="${i == 3 ? '#E2F6EC' : '#F2F5FB'}"/><rect x="34" y="${81 + i * 40}" width="70" height="8" rx="4" fill="#B9C4DB"/><circle cx="160" cy="${85 + i * 40}" r="8" fill="#2FB57A"/>`).join('')}</g>`;
+  fg += `<g transform="translate(760,1275) scale(${ko})">${tokoh(TOKOH.owner('pede', {kiri: [11, 4], kanan: [30, 170]}, {jempol: 'kanan'})).svg.replace(/^/, '<g transform="scale(.5)">')}</g></g>`;
+  BG.innerHTML = bg; FG.innerHTML = fg;
+  kamera(lerp(1.0, 1.04, seg(t, c0, c0 + 8)), 540, 960);
+  blurLatar(0);
+  // teks CTA
+  tampil($('#ctaLogo'), t, c0 + .3, 99, {sk: .6});
+  tampil($('#cta1'), t, c0 + .75, 99); tampil($('#cta2'), t, c0 + .9, 99);
+  tampil($('#cta3'), t, c0 + 2.2, 99, {dy: 20}); tampil($('#cta4'), t, c0 + 3.7, 99, {dy: 20});
+  const klik = seg(t, c0 + 6.1, c0 + 6.25) * (1 - seg(t, c0 + 6.25, c0 + 6.45));
+  tampil($('#ctaBtn'), t, c0 + 4.8, 99, {sk: .5});
+  if (t > c0 + 5.2) $('#ctaBtn').style.transform = `scale(${(1 + .03 * puls) * (1 - .08 * klik)})`;
+  const km = E.io(seg(t, c0 + 5.4, c0 + 6.1));
+  const kur = $('#kursor'); kur.style.opacity = seg(t, c0 + 5.3, c0 + 5.5);
+  kur.style.transform = `translate(${lerp(960, 640, km)}px,${lerp(1700, 1385, km)}px) scale(${1 - .15 * klik})`;
+  $('#flash').style.opacity = 1 - seg(t, c0, c0 + .35);
+}
+
 // =============== overlay helper =================
 function tampil(el, t, a, b, o = {}) {
   const kin = seg(t, a, a + (o.d || .35)), kout = seg(t, b, b + .25);
@@ -318,7 +427,7 @@ function semuaAdegan(t) {
 }
 
 const SCENE = {
-  dur: 27,
+  dur: 35,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {
@@ -329,6 +438,7 @@ const SCENE = {
       const te = Math.max(WAKTU.A[0] + 1.2, r0 - (t - r0) * 6);
       semuaAdegan(te);
       DUN.style.filter = 'saturate(.55) contrast(1.1) hue-rotate(-12deg)';
+      $('#hook').style.opacity = 0; $('#atasPudar').style.opacity = 0;
       $('#scan').style.opacity = .8; $('#scan').style.backgroundPosition = `0 ${(t * 900) % 28}px`;
       $('#rew').style.opacity = Math.floor(t * 4) % 2 ? 1 : .55; $('#rew').style.transform = 'none';
       const kw = E.io(seg(t, r0 + 1.0, r0 + 1.5));
@@ -341,7 +451,8 @@ const SCENE = {
       tampil($('#rewTxt'), t, r0 + 1.45, 99, {dy: 30});
       return;
     }
-    $$('.ov').forEach(e => e.style.opacity = 0); ['#vig', '#scan', '#flash'].forEach(s => $(s).style.opacity = 0); DUN.style.filter = 'none';
+    $$('.ov').forEach(e => e.style.opacity = 0); ['#vig', '#scan', '#flash', '#atasPudar'].forEach(s => $(s).style.opacity = 0); DUN.style.filter = 'none';
+    if (t >= WAKTU.E[0] && t < WAKTU.F[0]) $('#atasPudar').style.opacity = .85;
     if (t < WAKTU.E[1]) {
       // sapuan biru menyingkir di awal adegan 5
       const kf = E.io(seg(t, WAKTU.E[0], WAKTU.E[0] + .4));
@@ -350,14 +461,25 @@ const SCENE = {
       tampil($('#lbl5'), t, WAKTU.E[0] + .2, 99, {dy: 15}); tampil($('#jud5'), t, WAKTU.E[0] + .35, 99, {dy: 25});
       return;
     }
+    if (t >= WAKTU.CTA[0]) { shotCTA(t); return; }
     if (t >= WAKTU.F[0]) {
       shotLaptop(t);
+      $('#flash').style.opacity = seg(t, WAKTU.F[1] - .3, WAKTU.F[1]);
       const f0 = WAKTU.F[0];
       const [ax, ay] = proj(560, 1150); tempel($('#b3'), ax, ay); tampil($('#b3'), t, f0 + .2, f0 + 2.5, {base: 'translate(0,-100%)', dy: 10});
       const [ox, oy] = proj(250, 1150); tempel($('#b4'), ox, oy); tampil($('#b4'), t, f0 + 1.4, f0 + 2.5, {base: 'translate(0,-100%)', dy: 10});
       tampil($('#cExp'), t, f0 + 3.7, 99); tampil($('#cPrn'), t, f0 + 4.1, 99);
       return;
     }
-    BG.innerHTML = ''; FG.innerHTML = `<text x="540" y="960" font-family="PJS" font-size="40" fill="#9AA2B3" text-anchor="middle">(adegan 6–7 menyusul)</text>`; kamera(1, 540, 960); blurLatar(0);
+    if (t < WAKTU.G[1]) {
+      shotSP(t); $('#flash').style.opacity = .7 * (1 - seg(t, WAKTU.G[0], WAKTU.G[0] + .2));
+      $('#lbl5').style.opacity = 1; $('#lbl5').style.transform = 'none'; tampil($('#jud6'), t, WAKTU.G[0] + .1, 99, {dy: 25});
+      return;
+    }
+    shotLayanan(t); const h0 = WAKTU.H[0];
+    $('#flash').style.opacity = .7 * (1 - seg(t, h0, h0 + .2));
+    $('#lbl5').style.opacity = 1; $('#lbl5').style.transform = 'none'; tampil($('#jud7'), t, h0 + .1, 99, {dy: 25});
+    tampil($('#doc'), t, h0 + 1.15, 99, {sk: .85, dy: 40});
+    [1, 2, 3].forEach(i => { const k = E.back(seg(t, h0 + 1.35 + i * .3, h0 + 1.6 + i * .3)); $('#d' + i).style.setProperty('--k', k); $('#d' + i).style.opacity = .35 + .65 * seg(t, h0 + 1.35 + i * .3, h0 + 1.5 + i * .3); });
   }
 };
