@@ -80,6 +80,18 @@ function orang(o) {
     x.fillStyle = o.hijab; x.fill(); garis(6); x.stroke();
     bulat(lx * .6, hy + 14, 92, kulit, 6);
     x.save(); x.translate(lx, hy + 22); wajah(o.e, o.kd, o.buka); x.restore();
+  } else if (o.cewek) {
+    // rambut belakang sebahu
+    x.beginPath(); x.arc(0, hy - 4, 120, Math.PI, 0); x.lineTo(122, hy + 100); x.quadraticCurveTo(100, hy + 122, 70, hy + 104); x.lineTo(-70, hy + 104); x.quadraticCurveTo(-100, hy + 122, -122, hy + 100); x.closePath();
+    x.fillStyle = o.rambut || '#2A2630'; x.fill(); garis(6); x.stroke();
+    bulat(0, hy + 6, 98, kulit, 6);
+    // poni belah samping
+    x.save(); x.beginPath(); x.arc(0, hy + 6, 98, 0, 7); x.clip();
+    x.fillStyle = o.rambut || '#2A2630'; x.beginPath(); x.moveTo(-110, hy + 10); x.quadraticCurveTo(-60, hy - 30, -20, hy - 58); x.quadraticCurveTo(40, hy - 20, 110, hy - 6); x.lineTo(110, hy - 120); x.lineTo(-110, hy - 120); x.fill();
+    garis(5); x.beginPath(); x.moveTo(-110, hy + 10); x.quadraticCurveTo(-60, hy - 30, -20, hy - 58); x.quadraticCurveTo(40, hy - 20, 110, hy - 6); x.stroke(); x.restore();
+    bulat(0, hy + 6, 98, null, 6);
+    if (o.jepit) kotak(46, hy - 52, 34, 14, o.jepit, 4, 6);
+    x.save(); x.translate(lx, hy + 26); wajah(o.e, o.kd, o.buka); x.restore();
   } else {
     bulat(0, hy, 100, kulit, 6);
     x.save(); x.beginPath(); x.arc(0, hy, 100, 0, 7); x.clip();
@@ -188,7 +200,7 @@ function dalam(t) {
   // --- meja kasir + "aku" ---
   const angkat = seg(t, WAKTU.pamit + .5, WAKTU.pamit + .8);
   const tulis = Math.sin(t * 14) * .12;
-  orang({x: 880, y: 1600, s: 1.15, duduk: 1, hijab: '#5FA8A0', baju: '#5FA8A0', jas: 1, bawah: '#FBFBF6', napas: 3 * Math.sin(t * 1.8 + 2),
+  orang({x: 880, y: 1600, s: 1.15, duduk: 1, cewek: 1, rambut: '#2A2630', jepit: '#F9D04B', baju: '#5FA8A0', jas: 1, bawah: '#FBFBF6', napas: 3 * Math.sin(t * 1.8 + 2),
     e: angkat > .5 ? 'senyum' : 'fokus', kd: angkat > .5 && kedip(t, 3), lihat: angkat > .5 ? -1 : -.3,
     lk: [.6 + tulis, -1.5 + tulis], lr: [.35, -.9]});
   // monitor
