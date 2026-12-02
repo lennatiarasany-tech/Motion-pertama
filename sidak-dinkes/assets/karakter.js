@@ -161,6 +161,14 @@ function kaki(o) {
   return leg(-18, kL) + leg(18, kR);
 }
 
+// tampak belakang (dipakai untuk shot dari belakang bahu)
+function pakaianBelakang(t) {
+  const w = t.baju[0] === 'khaki' ? '#B9A274' : (t.baju[0] === 'jas' ? '#F3F5F9' : t.baju[1].warna);
+  let s = `<path d="${BADAN}" fill="${w}"/><path d="M0,-428 L0,-236" stroke="rgba(0,0,0,.12)" stroke-width="3"/>`;
+  if (t.baju[0] === 'khaki') s += `<path d="M-60,-412 L-30,-428 L-28,-418 L-58,-402 Z M60,-412 L30,-428 L28,-418 L58,-402 Z" fill="#8F7A4D"/><path d="M-22,-432 Q0,-420 22,-432" stroke="#2F6FD6" stroke-width="5" fill="none"/><rect x="-55" y="-244" width="110" height="16" fill="#2A2A2E"/><path d="M-50,-392 Q0,-380 50,-392" stroke="#A88F60" stroke-width="3" fill="none"/>`;
+  return s;
+}
+
 // ---------- tokoh lengkap ----------
 // t: {kulit, rambut:[jenis,warna,uban], hijab:[warna,gelap], baju:[jenis,opsi], lengan:{kiri:[a1,a2],kanan:[a1,a2]},
 //     ekspresi, kacamata, kumis, condong, celana, kakiKiri, kakiKanan, pegang}
@@ -172,12 +180,12 @@ function tokoh(t) {
   let s = `<g transform="rotate(${t.condong || 0} 0 -232)">`;
   s += r.belakang;
   if (!t.hijab) s += `<rect x="-13" y="-452" width="26" height="30" fill="${t.kulitGelap || kulit}"/>`;
-  s += pakaian(...t.baju);
+  s += t.belakang ? pakaianBelakang(t) : pakaian(...t.baju);
   // kepala
   s += `<circle cx="-56" cy="-498" r="11" fill="${kulit}"/><circle cx="56" cy="-498" r="11" fill="${kulit}"/>`;
   s += `<circle cx="0" cy="-505" r="${t.hijab ? 52 : 57}" fill="${kulit}"/>`;
-  s += wajah(t.ekspresi || 'netral', -505, { kacamata: t.kacamata, kumis: t.kumis });
-  s += r.depan;
+  if (t.belakang) s += `<path d="M-57,-505 Q-60,-574 0,-576 Q60,-574 57,-505 Q52,-480 30,-476 Q0,-470 -30,-476 Q-52,-480 -57,-505 Z" fill="${t.rambut ? t.rambut[1] : t.hijab[0]}"/>` + (t.rambut && t.rambut[2] ? `<path d="M-57,-505 Q-54,-484 -36,-478 L-40,-500 Z M57,-505 Q54,-484 36,-478 L40,-500 Z" fill="${t.rambut[2]}" opacity=".8"/>` : '');
+  else { s += wajah(t.ekspresi || 'netral', -505, { kacamata: t.kacamata, kumis: t.kumis }); s += r.depan; }
   s += `</g>`;
   // lengan di atas badan (supaya tangan bisa di depan)
   const pre = kaki(t);

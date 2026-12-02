@@ -9,3 +9,9 @@
 - **Mood**: masalah = vinyet merah + detak jantung; rewind = sapuan diagonal biru (seperti transisi seri sebelumnya); solusi = latar blur + mockup aplikasi + chip ✓; CTA = navy + kartu logo + tombol pill.
 - **Tanda tangan gerak**: chip/kartu putih muncul "pop" dengan bayangan lembut; teks judul ketik per kata.
 - **Beda dari video sebelumnya**: hadir tokoh Dinkes, mood tegang → tenang lewat efek rewind.
+
+## Revisi 1 — gerak kamera
+- Kamera selalu bergerak: zoom in ke wajah/tangan/layar di poin penting, zoom out untuk memperlihatkan ruangan.
+- Saat ada dialog atau zoom ke poin penting, latar (lapisan `#bg`) diblur 5–10 px; tokoh tetap tajam.
+- Tidak ada lagi tulisan "Apotek A" (label & papan).
+- Shot baru: ruang racik (apoteker meracik), Dinkes masuk dilihat dari belakang, close-up tangan + ponsel di dekat rak, duduk + laptop lalu zoom ke layar (footage menyusul).
