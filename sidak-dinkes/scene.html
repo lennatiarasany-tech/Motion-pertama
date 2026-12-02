@@ -86,14 +86,14 @@ const WAKTU = {
   B: [2.0, 4.0],    // "Waduh..." zoom ke wajah
   C: [4.0, 5.7],    // dari belakang petugas Dinkes masuk, ruang apotek terlihat
   D: [5.7, 9.3],    // senyum kaku + 3 kekhawatiran
-  D2: [9.3, 12.9],  // Dinkes minta kartu stok & faktur, apoteker "B-bisa, Pak..."
-  M: [12.9, 15.5],  // montase bukti masalah: kartu stok, faktur, dokumen (cap ❌)
-  REW: [15.5, 19.4], // rewind (VO "Bayangin kalau...")
-  E: [19.4, 23.4],  // ponsel di tangan dekat rak, stok terupdate
-  G: [23.4, 27.4],  // monitor kasir: cari SP, faktur terkait muncul
-  H: [27.4, 30.4],  // pelayanan di konter, dokumen pelayanan tercatat
-  F: [30.4, 38.5],  // duduk, laptop ditunjukkan, zoom ke layar
-  CTA: [38.5, 46.8],
+  D2: [9.3, 14.2],  // Dinkes minta kartu stok & faktur, apoteker "B-bisa, Pak..."
+  M: [14.2, 16.8],  // montase bukti masalah: kartu stok, faktur, dokumen (cap ❌)
+  REW: [16.8, 20.7], // rewind (VO "Bayangin kalau...")
+  E: [20.7, 24.7],  // ponsel di tangan dekat rak, stok terupdate
+  G: [24.7, 28.7],  // monitor kasir: cari SP, faktur terkait muncul
+  H: [28.7, 31.7],  // pelayanan di konter, dokumen pelayanan tercatat
+  F: [31.7, 39.8],  // duduk, laptop ditunjukkan, zoom ke layar
+  CTA: [39.8, 48.1],
   p: [4.6, 6.1, 7.6], cap: 7.9,
 };
 const BG = $('#bg'), FG = $('#fg'), DUN = $('#dunia');
@@ -237,7 +237,7 @@ function shotKaku(t) {
 
 // =============== SHOT D2 : Dinkes minta data spesifik =================
 function shotMinta(t) {
-  const [m0, m1] = WAKTU.D2, jawab = m0 + 2.35;
+  const [m0, m1] = WAKTU.D2, jawab = m0 + 2.62;
   let bg = DEFS + dinding(1320) + rak(-20, 640, 360, 640, 4, 21) + rak(360, 640, 360, 640, 4, 22) + rak(740, 640, 360, 640, 4, 23);
   bg += `<rect x="-600" y="-600" width="2280" height="3120" fill="#3B1D26" opacity=".08"/>`;
   const ek = t < m0 + .6 ? 'kaku' : (t < jawab ? 'kaget' : 'kaku');
@@ -541,7 +541,7 @@ function semuaAdegan(t) {
 }
 
 const SCENE = {
-  dur: 46.8,
+  dur: 48.1,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {

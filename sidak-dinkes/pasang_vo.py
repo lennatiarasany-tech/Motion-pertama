@@ -4,7 +4,7 @@ Hasil: assets/audio/vo/*.wav (potongan), assets/audio/campuran-vo.wav
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 46.8
+DUR = 48.1
 R = pathlib.Path(__file__).parent
 A = R / 'assets' / 'audio'
 SUMBER = A / 'vo-sumber'          # wav mono 44.1k hasil konversi dari mp3 ElevenLabs
@@ -58,23 +58,19 @@ KLIP = {
     'vo-04-dinkes-salam':     (gabung(potong(bram, 0.00, 0.80), potong(bram, 1.06, 2.36), jeda=.08), 5.25),
     'vo-05-apoteker-sapa':    (cepat(potong(maya, 1.00, 2.86), 1.08), 7.50),   # "Eh, siang, Pak!"
     # Zulfa narator & Bu Owner. File 22 dtk berisi: 08, 09, 10, 13, 14, 12. vo-07 file terpisah.
-    'vo-07-narator':          (cepat(potong(zb, 0.06, 4.02), 1.06), 15.80),
-    'vo-08-narator':          (potong(zul, 0.00, 2.66), 19.90),
-    'vo-09-narator':          (potong(zul, 3.05, 5.22), 23.90),
-    'vo-10-narator':          (potong(zul, 5.47, 7.24), 27.90),
-    'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 30.60),
-    'vo-12-owner':            (potong(zul, 20.26, 22.10), 31.90),
-    'vo-13-narator':          (potong(zul, 7.52, 12.42), 33.60),
-    'vo-14-narator-cta':      (cepat(potong(zul, 12.58, 20.14), 1.03), 39.00),
+    'vo-07-narator':          (cepat(potong(zb, 0.06, 4.02), 1.06), 17.10),
+    'vo-08-narator':          (potong(zul, 0.00, 2.66), 21.20),
+    'vo-09-narator':          (potong(zul, 3.05, 5.22), 25.20),
+    'vo-10-narator':          (potong(zul, 5.47, 7.24), 29.20),
+    'vo-11-dinkes-laporan':   (potong(bram, 2.74, 4.10), 31.90),
+    'vo-12-owner':            (potong(zul, 20.26, 22.10), 33.20),
+    'vo-13-narator':          (potong(zul, 7.52, 12.42), 34.90),
+    'vo-14-narator-cta':      (cepat(potong(zul, 12.58, 20.14), 1.03), 40.30),
 }
 
-# Dialog baru (opsional, dipasang kalau filenya sudah ada di assets/audio/vo-sumber):
-#   dinkes-minta.wav  -> "Boleh lihat kartu stok sama faktur bulan ini, Bu?"  (Bram)   mulai 9.35
-#   apoteker-bisa.wav -> "B-bisa, Pak... sebentar ya."                       (Maya)   mulai 11.70
-for nama, berkas, at in [('vo-04b-dinkes-minta', 'dinkes-minta.wav', 9.35), ('vo-05b-apoteker-bisa', 'apoteker-bisa.wav', 11.70)]:
-    if (SUMBER / berkas).exists():
-        x = baca(SUMBER / berkas)
-        KLIP[nama] = (x if x.ndim == 1 else x.mean(1), at)
+# Dialog "minta data" (Bram) & jawaban gugup apoteker (Maya)
+KLIP['vo-04b-dinkes-minta'] = (cepat(potong(baca(SUMBER / 'dinkes-minta.wav'), 0.00, 2.66), 1.04), 9.35)
+KLIP['vo-05b-apoteker-bisa'] = (cepat(potong(baca(SUMBER / 'apoteker-bisa.wav'), 0.30, 2.74), 1.06), 11.95)
 
 N = int(SR * DUR)
 vo = np.zeros(N)
