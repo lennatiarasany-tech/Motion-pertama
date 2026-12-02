@@ -1,0 +1,128 @@
+NASKAH VO + DIALOG KARAKTER — "Sidak Dinkes" (Apotek Digital)
+Video 35 detik · 30 fps · bahasa Indonesia santai
+=====================================================================
+
+CARA PAKAI
+- Render 1 klip per baris (bukan satu file panjang), lalu simpan dengan nama file yang tertulis.
+- Model yang disarankan: Eleven v3, karena bisa membaca tag emosi dalam kurung siku
+  seperti [whispers], [nervous laugh], [sighs]. Tag ini tidak ikut terucap.
+  Kalau pakai Multilingual v2: hapus semua tag [ ... ] dan atur emosi lewat slider.
+- "Mulai" = detik klip itu ditaruh di video. "Maks" = panjang klip maksimal supaya
+  tidak menabrak dialog atau adegan berikutnya. Kalau kepanjangan, naikkan speed (1.05–1.15).
+- Kirim semua file mp3/wav ke sini, nanti aku pasang & seimbangkan volumenya.
+
+
+=====================================================================
+1. DAFTAR SUARA (buat di Voice Library / Voice Design)
+=====================================================================
+
+[A] NARATOR
+    Deskripsi Voice Design:
+    "Indonesian female narrator, late 20s, warm, friendly and confident, clear
+     Jakarta accent, conversational like a TikTok explainer, medium pace, smiling tone."
+    Setelan (v2): Stability 45 · Similarity 75 · Style 30 · Speed 1.05
+
+[B] APOTEKER (Apotek A, berkacamata) — adegan 2 & 3
+    "Indonesian young woman, mid 20s, pharmacist, expressive and slightly nervous,
+     natural casual Jakarta accent, light and bright voice."
+    Setelan (v2): Stability 30 · Similarity 75 · Style 55 · Speed 1.1
+
+[C] ASISTEN (Apotek A, hijab marun) — adegan 1
+    "Indonesian young woman, early 20s, energetic, breathless and panicked,
+     speaking fast in a hushed urgent tone, casual Jakarta accent."
+    Setelan (v2): Stability 25 · Similarity 70 · Style 60 · Speed 1.15
+
+[D] PETUGAS DINKES (karakter baru) — adegan 3 & 8
+    "Indonesian man, mid 40s, government health officer, calm, polite but firm,
+     formal speaking style, medium-low voice, slight Javanese accent."
+    Setelan (v2): Stability 55 · Similarity 80 · Style 20 · Speed 1.0
+
+[E] BU OWNER (Apotek B) — adegan 8
+    "Indonesian woman, mid 30s, pharmacy owner, relaxed, calm and confident,
+     friendly smile in the voice, natural Jakarta accent."
+    Setelan (v2): Stability 50 · Similarity 75 · Style 35 · Speed 1.05
+
+[F] PEMBELI (opsional, suara latar biar terasa ramai) — adegan 1
+    Pakai suara laki-laki atau perempuan umum mana saja (dewasa, santai).
+    Nanti volumenya aku kecilkan, jadi terdengar samar di belakang.
+
+
+=====================================================================
+2. NASKAH PER KLIP (urut sesuai video)
+=====================================================================
+
+--- ADEGAN 1 · Ruang racik, apotek lagi ramai --------------------------
+
+vo-01-pembeli.mp3        Suara: [F] Pembeli (opsional)     Mulai 0.2 · Maks 1.0
+    Kak, paracetamolnya satu ya!
+
+vo-02-asisten.mp3        Suara: [C] Asisten                Mulai 1.0 · Maks 1.0
+    [panicked, whispering urgently] Kak, ada Dinkes!
+
+--- ADEGAN 2 · Apoteker kaget ------------------------------------------
+
+vo-03-apoteker.mp3       Suara: [B] Apoteker               Mulai 2.3 · Maks 1.3
+    [shocked] Waduh...
+
+--- ADEGAN 3 · Petugas Dinkes masuk, apoteker menyapa ------------------
+
+vo-04-dinkes.mp3         Suara: [D] Petugas Dinkes         Mulai 4.3 · Maks 1.4
+    Selamat siang. Dari Dinas Kesehatan.
+
+vo-05-apoteker.mp3       Suara: [B] Apoteker               Mulai 5.8 · Maks 1.4
+    [nervous laugh] Eh, siang, Pak! Silakan...
+
+vo-06-apoteker-batin.mp3 Suara: [B] Apoteker               Mulai 7.4 · Maks 1.5
+    [whispers] Aduh... semoga aman, semoga aman...
+
+--- ADEGAN 4–7 · Rewind & solusi (NARATOR) -----------------------------
+
+vo-07-narator.mp3        Suara: [A] Narator                Mulai 9.0 · Maks 2.4
+    Bayangin kalau semua sudah terdokumentasi otomatis.
+
+vo-08-narator.mp3        Suara: [A] Narator                Mulai 11.5 · Maks 3.8
+    Kartu stok terisi sendiri, datanya lengkap.
+
+vo-09-narator.mp3        Suara: [A] Narator                Mulai 15.5 · Maks 3.8
+    SP dan faktur tinggal dicari.
+
+vo-10-narator.mp3        Suara: [A] Narator                Mulai 19.5 · Maks 2.5
+    Dokumen pelayanan juga tercatat.
+
+--- ADEGAN 8 · Sidak lagi, tapi sekarang santai ------------------------
+
+vo-11-dinkes.mp3         Suara: [D] Petugas Dinkes         Mulai 22.2 · Maks 1.2
+    Bisa lihat laporannya?
+
+vo-12-owner.mp3          Suara: [E] Bu Owner               Mulai 23.4 · Maks 1.1
+    [relaxed, smiling] Bisa, Pak. Ini.
+
+vo-13-narator.mp3        Suara: [A] Narator                Mulai 24.6 · Maks 2.8
+    Buka aplikasi, tunjukkan, atau tinggal export dan print.
+
+--- ADEGAN 9 · CTA -----------------------------------------------------
+
+vo-14-narator.mp3        Suara: [A] Narator                Mulai 27.5 · Maks 7.3
+    [excited] Cuma pakai aplikasi Apotek Digital. Sidak datang? Tetap tenang,
+    operasional pun lebih mudah. Coba free trial-nya sekarang!
+
+
+=====================================================================
+3. CATATAN PERUBAHAN DARI TIMING AWAL
+=====================================================================
+
+a) Detik 22.5: kalimat narator "Ditanya data atau laporan?" aku hapus, karena di detik
+   yang sama sudah ada dialog Petugas Dinkes & Bu Owner (kalau dua-duanya bicara akan
+   tabrakan). Sisa kalimatnya digeser ke detik 24.6.
+
+b) Detik 27.5: kalimat CTA asli ("...Bisa tetap tenang, dan operasional jadi lebih mudah!
+   Coba free trial aplikasinya dan rasakan kemudahannya!") panjangnya ±10 detik,
+   sedangkan sisa video cuma 7.5 detik. Aku ringkas jadi ±6.5 detik (lihat vo-14).
+   Kalau mau tetap pakai kalimat lengkap, bilang saja: CTA aku perpanjang dan video
+   jadi ±38 detik.
+
+c) Dialog baru untuk menghidupkan adegan: vo-01, vo-04, vo-05, vo-06. Semua opsional;
+   kalau ada yang tidak dipakai, adegannya tetap jalan (SFX & teks tetap ada).
+
+d) Pengucapan: tulis "export" dan "print" apa adanya; kalau terdengar aneh di v3,
+   ganti jadi "ekspor" dan "print". "SP" dibaca "es-pe", kalau salah baca, tulis "es pe".
