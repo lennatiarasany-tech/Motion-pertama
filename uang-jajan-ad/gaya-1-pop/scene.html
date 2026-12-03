@@ -1,0 +1,327 @@
+<!--@TITLE Uang Jajan Mitra AD — contoh gaya pop-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<script>window.gsap||document.write('<script src="gsap.min.js"><\/script>')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Caprasimo&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+/* ===== variabel gaya (diisi per arah) ===== */
+#stage.pop{--latar:#FFE14D;--tinta:#141414;--krem:#FFFFFF;--aksen:#FF3D7F;--aksen2:#2D5BFF;--emas:#FFE14D;--ok:#16B26B;
+  --fJud:'Bagel Fat One';--fAng:'Sofia Sans Extra Condensed';--fUI:'Plus Jakarta Sans';background:#FFE14D}
+#stage.hangat{--latar:#123A33;--tinta:#123A33;--krem:#FBF1E1;--aksen:#E8833A;--aksen2:#2F8F6E;--emas:#FFD27A;--ok:#2F8F6E;
+  --fJud:'Caprasimo';--fAng:'Caprasimo';--fUI:'Plus Jakarta Sans';background:#123A33}
+#stage.premium{--latar:#F4F1EC;--tinta:#1D1D1F;--krem:#FFFFFF;--aksen:#1E8F6A;--aksen2:#1E8F6A;--emas:#C9A45C;--ok:#1E8F6A;
+  --fJud:'Instrument Serif';--fAng:'Instrument Serif';--fUI:'Onest';background:#F4F1EC}
+
+#bgc{position:absolute;left:-80px;top:-110px}
+#dunia{position:absolute;inset:0;transform-origin:50% 45%}
+#fxc{position:absolute;left:0;top:0;pointer-events:none}
+
+/* ===== judul ===== */
+#jud{position:absolute;left:0;width:100%;top:430px;text-align:center;transform-origin:50% 0}
+#jud .w{display:inline-block;will-change:transform}
+.l1{font:400 250px/0.86 var(--fJud);color:var(--krem);letter-spacing:-.01em}
+#jud .l1 .w{display:block}
+.stempel{display:inline-block;margin-top:26px;padding:18px 40px 22px;font:800 92px/1 var(--fAng);text-transform:uppercase;letter-spacing:.01em}
+.l3{margin-top:30px;font:700 64px/1.1 var(--fUI);color:var(--krem)}
+.l3 b{color:var(--emas)}
+
+/* POP: kontur tebal + bayangan keras bergeser */
+.pop .l1{color:#fff;-webkit-text-stroke:9px #141414;paint-order:stroke fill;text-shadow:16px 16px 0 #141414}
+.pop .l1 .w:nth-child(2){color:var(--aksen)}
+.pop .stempel{background:var(--aksen2);color:#fff;border:7px solid #141414;border-radius:22px;box-shadow:14px 14px 0 #141414;font-size:104px}
+.pop .l3{color:#141414;font-weight:800}
+.pop .l3 b{background:#141414;color:var(--emas);padding:0 14px;border-radius:10px}
+/* HANGAT: krem di atas hijau tua, bayangan dua lapis */
+.hangat .l1{color:var(--krem);-webkit-text-stroke:3px #0B2622;paint-order:stroke fill;text-shadow:0 7px 0 #0B2622,0 26px 40px rgba(0,0,0,.45)}
+.hangat .l1 .w:nth-child(2){color:var(--emas)}
+.hangat .stempel{background:var(--aksen);color:var(--krem);border-radius:999px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:80px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.hangat .l3{text-shadow:0 4px 18px rgba(0,0,0,.55)}
+/* PREMIUM: serif tipis, tinta gelap, aksen hijau */
+.premium .l1{color:var(--tinta);font-size:270px;letter-spacing:-.03em;line-height:.82}
+.premium .l1 .w:nth-child(2){font-style:italic;color:var(--aksen)}
+.premium .stempel{font-family:'Onest';font-weight:600;font-size:56px;letter-spacing:.18em;color:var(--tinta);border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta);border-radius:0;padding:20px 10px}
+.premium .l3{color:#55555A;font-family:'Onest';font-weight:500;font-size:58px}
+.premium .l3 b{color:var(--tinta);font-weight:700}
+
+/* ===== HP ===== */
+#hp{position:absolute;left:280px;top:650px;width:520px;height:1060px;border-radius:78px;background:#121214;padding:18px;
+  box-shadow:0 0 0 3px #3a3a40 inset,0 60px 90px rgba(0,0,0,.42),0 18px 30px rgba(0,0,0,.3);transform-origin:50% 100%}
+.pop #hp{box-shadow:0 0 0 7px #141414,22px 22px 0 #141414}
+.premium #hp{background:#E9E7E3;box-shadow:0 0 0 2px #cfcdc8 inset,0 70px 110px rgba(60,50,30,.22),0 20px 30px rgba(60,50,30,.16)}
+#hp::before{content:'';position:absolute;left:50%;top:34px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#0a0a0b;z-index:3}
+.layar{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#F5F7F6;font-family:'Plus Jakarta Sans'}
+.app-top{height:250px;padding:92px 34px 0;background:var(--ok);color:#fff}
+.hangat .app-top{background:#1F6E58}.pop .app-top{background:var(--aksen2)}
+.app-merek{display:flex;align-items:center;gap:16px;font-weight:800;font-size:36px}
+.logo-ad{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--ok);font:900 30px/1 'Plus Jakarta Sans'}
+.pop .logo-ad{color:var(--aksen2)}.hangat .logo-ad{color:#1F6E58}
+.app-sub{margin-top:10px;font-weight:600;font-size:30px;opacity:.85}
+.cari{margin:-34px 26px 0;height:76px;border-radius:22px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 24px;gap:14px;font-weight:600;font-size:32px;color:#1d1d1f;position:relative}
+.cari i{font-style:normal;color:#9a9a9f}
+.kursor{display:inline-block;width:3px;height:36px;background:var(--ok);margin-left:2px}
+.baris{margin:18px 26px 0;padding:20px 22px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:16px;box-shadow:0 4px 12px rgba(0,0,0,.06);opacity:0}
+.ikon{width:62px;height:62px;border-radius:16px;flex:none}
+.nm{flex:1;font-weight:700;font-size:30px;color:#1d1d1f;line-height:1.15}
+.nm small{display:block;font-weight:600;font-size:24px;color:#8a8a90}
+.hg{font-weight:800;font-size:30px;color:#1d1d1f}
+.total{position:absolute;left:0;right:0;bottom:0;padding:26px 30px 44px;background:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+.tot-r{display:flex;justify-content:space-between;font-weight:700;font-size:32px;color:#55555a}
+.tot-r b{font-size:44px;color:#1d1d1f}
+.btn{margin-top:18px;height:96px;border-radius:26px;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800;font-size:40px}
+.pop .btn{background:var(--aksen)}.hangat .btn{background:var(--aksen)}
+.sukses{position:absolute;inset:0;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;font-weight:800;font-size:42px;color:#1d1d1f;text-align:center}
+.cek{width:170px;height:170px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.cek svg{width:96px;height:96px}
+/* bingkai kamera (sedang direkam) */
+#rek{position:absolute;left:230px;top:600px;width:620px;height:1160px;opacity:0;pointer-events:none}
+#rek i{position:absolute;width:90px;height:90px;border:8px solid var(--krem)}
+.pop #rek i{border-color:#141414}.premium #rek i{border-color:var(--tinta)}
+#rek i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:28px 0 0 0}
+#rek i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 28px 0 0}
+#rek i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 28px}
+#rek i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 28px 0}
+#recpil{position:absolute;left:50%;top:-80px;transform:translateX(-50%);padding:12px 26px;border-radius:999px;background:rgba(20,20,20,.82);color:#fff;font:800 36px/1 'Plus Jakarta Sans';display:flex;gap:14px;align-items:center;white-space:nowrap}
+#recpil u{width:24px;height:24px;border-radius:50%;background:#FF3B30;display:block}
+#jari{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.75);border:5px solid rgba(0,0,0,.35);opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* ===== tag & hadiah ===== */
+#tag{position:absolute;left:50%;top:1500px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:20px 34px;border-radius:999px;background:var(--tinta);color:#fff;font:800 50px/1 var(--fUI);white-space:nowrap;opacity:0}
+#tag small{font-size:30px;font-weight:700;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+.pop #tag{border:6px solid #141414;background:#fff;color:#141414;box-shadow:12px 12px 0 #141414}
+.hangat #tag{background:var(--krem);color:var(--tinta);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+#hadiah{position:absolute;left:610px;top:560px;width:370px;height:370px;opacity:0;display:grid;place-items:center;text-align:center}
+#hadiah svg{position:absolute;inset:0}
+#hadiah div{position:relative;font:400 86px/0.9 var(--fAng);color:#fff}
+#hadiah div small{display:block;font:800 30px/1.15 var(--fUI);margin-top:10px}
+.pop #hadiah div{color:#141414;font-weight:900;font-size:104px}
+.premium #hadiah div{color:#fff;font-size:96px}
+</style>
+<!--@BODY-->
+<canvas id="bgc" width="1240" height="2140"></canvas>
+<div id="dunia">
+  <div id="rek"><i></i><i></i><i></i><i></i><div id="recpil"><u></u><span id="rectime">REC 00:00</span></div></div>
+  <div id="hp"><div class="layar">
+    <div class="app-top"><div class="app-merek"><span class="logo-ad">AD</span>Apotek Digital</div><div class="app-sub">Kasir · Penjualan</div></div>
+    <div class="cari"><i>⌕</i><span id="ketik"></span><span class="kursor"></span></div>
+    <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#FF8A65,#E64A19)"></span><span class="nm">Paracetamol 500<small>Strip · x2</small></span><span class="hg">8.000</span></div>
+    <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#FFD54F,#F9A825)"></span><span class="nm">Vitamin C 1000<small>Botol · x1</small></span><span class="hg">15.000</span></div>
+    <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#81C784,#2E7D32)"></span><span class="nm">Sirup Obat Batuk<small>Botol · x1</small></span><span class="hg">22.000</span></div>
+    <div class="total"><div class="tot-r">Total <b id="tot">Rp0</b></div><div class="btn" id="btn">Bayar</div></div>
+    <div class="sukses" id="sukses"><div class="cek"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>Transaksi<br>berhasil!</div>
+  </div></div>
+  <div id="jari"></div>
+  <canvas id="fxb" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas>
+  <div id="jud">
+    <div class="l1"><span class="w">UANG</span><span class="w">JAJAN</span></div>
+    <div class="stempel w" id="stp">Tanpa diundi!</div>
+    <div class="l3"><span class="w">untuk</span> <span class="w"><b>semua</b></span> <span class="w">mitra</span> <span class="w">AD</span></div>
+  </div>
+  <div id="hadiah"><svg viewBox="0 0 200 200"><path id="bintang" d=""/></svg><div>100rb<small>untuk 2 video</small></div></div>
+  <div id="tag"><small>Tag</small>@softwareapotekdigital</div>
+</div>
+<canvas id="fxc" width="1080" height="1920"></canvas>
+<!--@SCRIPT-->
+/* ===== 1. Isi & waktu ===== */
+const GAYA = 'pop';               /* 'pop' | 'hangat' | 'premium' */
+$('#stage').classList.add(GAYA);
+const WAKTU = {uang:.05, jajan:.2, stempel:.85, l3:1.45, naik:2.25, rek:2.7, ketik:3.0, b1:3.35, b2:3.7, b3:4.05, tap:4.55, ok:4.75, tag:5.0, hadiah:5.35, dur:6.6};
+const T = WAKTU;
+const WARNA = {
+  pop:{uang:['#FF3B3B','#FF6B6B'], kapsul:[['#FF3D7F','#fff'],['#2D5BFF','#fff'],['#141414','#FFE14D']], bintang:'#FF3D7F'},
+  hangat:{uang:['#D9483B','#F07A63'], kapsul:[['#E8833A','#FBF1E1'],['#2F8F6E','#FBF1E1'],['#FFD27A','#FBF1E1']], bintang:'#E8833A'},
+  premium:{uang:['#C8473F','#E37B72'], kapsul:[['#1E8F6A','#F4F1EC'],['#C9A45C','#ffffff'],['#D9D6D0','#ffffff']], bintang:'#1E8F6A'}
+}[GAYA];
+
+/* ===== 2. Latar per gaya ===== */
+const bg = $('#bgc'), bx = bg.getContext('2d'), BW = 1240, BH = 2140;
+const R = rng(11);
+/* rak obat (dibuat sekali, untuk gaya hangat) */
+const RAK = (() => { const c = kanvas(BW, 1500), x = c.getContext('2d'), r = rng(5);
+  const warna = ['#E57373','#64B5F6','#FFD54F','#81C784','#BA68C8','#FF8A65','#4DB6AC','#F06292','#FFF59D','#90CAF9'];
+  x.fillStyle = '#E7DCC6'; x.fillRect(0, 0, BW, 1500);
+  for (let s = 0; s < 6; s++) { const y0 = 120 + s * 230;
+    x.fillStyle = '#C9B48F'; x.fillRect(0, y0 + 190, BW, 26); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, y0 + 216, BW, 14);
+    let px = 10; while (px < BW) { const w = 50 + r() * 80, h = 110 + r() * 75; x.fillStyle = warna[Math.floor(r() * warna.length)];
+      x.fillRect(px, y0 + 190 - h, w, h); x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(px + 8, y0 + 190 - h + 18, w - 16, 14);
+      x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(px + w - 10, y0 + 190 - h, 10, h); px += w + 6 + r() * 10; } }
+  const c2 = kanvas(BW, 1500), x2 = c2.getContext('2d'); x2.filter = 'blur(9px)'; x2.drawImage(c, 0, 0); return c2; })();
+/* titik halftone (pop) */
+const HT = (() => { const c = kanvas(BW, BH), x = c.getContext('2d'); x.fillStyle = 'rgba(20,20,20,.13)';
+  for (let yy = 0; yy < BH; yy += 34) for (let xx = (yy / 34) % 2 * 17; xx < BW; xx += 34) { const r = 3 + 6 * (yy / BH); x.beginPath(); x.arc(xx, yy, r, 0, 7); x.fill(); } return c; })();
+const DEBU = Array.from({length: 60}, () => ({x: R() * BW, y: R() * BH, r: 1 + R() * 3, v: 8 + R() * 18, f: R() * 6}));
+const BOKEH = Array.from({length: 14}, () => ({x: R() * BW, y: R() * BH, r: 40 + R() * 90, f: R() * 6}));
+
+function latar(t) {
+  bx.setTransform(1, 0, 0, 1, 0, 0); bx.filter = 'none'; bx.globalAlpha = 1;
+  if (GAYA === 'pop') {
+    const ket = Math.floor(Math.max(0, t - .2) / .55), war = ['#FFE14D', '#FF3D7F', '#2D5BFF', '#FFE14D', '#16B26B'];
+    const a = war[ket % war.length], b = war[(ket + 1) % war.length];
+    bx.fillStyle = a; bx.fillRect(0, 0, BW, BH);
+    /* garis miring berputar pelan */
+    bx.save(); bx.translate(BW / 2, BH * .45); bx.rotate(-.35 + t * .05);
+    bx.fillStyle = b; bx.globalAlpha = .55;
+    for (let i = -12; i < 12; i++) bx.fillRect(i * 150 + (t * 90) % 150, -1600, 64, 3200);
+    bx.restore(); bx.globalAlpha = 1;
+    /* sinar meledak dari tengah saat hentakan */
+    const k = Math.max(seg(t, T.uang, T.uang + .5), 0);
+    bx.save(); bx.translate(BW / 2, 830); bx.rotate(t * .25); bx.fillStyle = 'rgba(255,255,255,.28)';
+    for (let i = 0; i < 16; i++) { bx.rotate(Math.PI * 2 / 16); bx.beginPath(); bx.moveTo(0, 0); bx.lineTo(-70, -1700 * E.out(k)); bx.lineTo(70, -1700 * E.out(k)); bx.fill(); }
+    bx.restore();
+    bx.drawImage(HT, 0, 0);
+    /* stiker bintang kecil */
+    [[180, 300, 50, 0], [1080, 380, 38, 1], [150, 1700, 44, 2], [1100, 1820, 56, 3]].forEach(([sx, sy, sr, i]) => {
+      bx.save(); bx.translate(sx, sy + Math.sin(t * 3 + i) * 12); bx.rotate(t * (i % 2 ? 1 : -1));
+      bx.fillStyle = i % 2 ? '#fff' : '#141414'; bintang(bx, 0, 0, sr, sr * .45, 5); bx.fill(); bx.restore(); });
+  } else if (GAYA === 'hangat') {
+    bx.drawImage(RAK, 0, 0);
+    /* dinding atas & lampu */
+    const g = bx.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, 'rgba(18,58,51,.85)'); g.addColorStop(.5, 'rgba(18,58,51,.55)'); g.addColorStop(1, 'rgba(18,58,51,.78)');
+    bx.fillStyle = g; bx.fillRect(0, 0, BW, 1500);
+    /* sinar jendela miring + "lampu menyala" */
+    const nyala = .35 + .65 * E.out(seg(t, T.naik - .2, T.naik + .5));
+    bx.save(); bx.globalCompositeOperation = 'lighter'; bx.globalAlpha = .17 * nyala; bx.fillStyle = '#FFC978';
+    bx.translate(BW * .1 + nz(t * .3, 2) * 14, 0); bx.transform(1, 0, -.55, 1, 0, 0);
+    for (let i = 0; i < 7; i++) bx.fillRect(500 + i * 130, 0, 70, 1700);
+    bx.restore();
+    /* meja kasir kayu */
+    const mg = bx.createLinearGradient(0, 1500, 0, BH); mg.addColorStop(0, '#9B6A3E'); mg.addColorStop(.06, '#7A5030'); mg.addColorStop(1, '#3E2615');
+    bx.fillStyle = mg; bx.fillRect(0, 1500, BW, BH - 1500);
+    bx.strokeStyle = 'rgba(0,0,0,.12)'; bx.lineWidth = 3;
+    for (let i = 0; i < 9; i++) { bx.beginPath(); bx.moveTo(0, 1560 + i * 64); bx.bezierCurveTo(400, 1540 + i * 66, 800, 1590 + i * 62, BW, 1555 + i * 66); bx.stroke(); }
+    bx.fillStyle = 'rgba(255,220,160,.35)'; bx.fillRect(0, 1500, BW, 6);
+    /* debu di cahaya */
+    DEBU.forEach(d => { const y = (d.y - t * d.v + BH) % BH, x = d.x + Math.sin(t + d.f) * 20;
+      bx.globalAlpha = (.25 + .5 * Math.abs(Math.sin(t * 1.3 + d.f))) * nyala; bx.fillStyle = '#FFE2B0'; bx.beginPath(); bx.arc(x, y, d.r, 0, 7); bx.fill(); });
+    bx.globalAlpha = 1;
+  } else {
+    const g = bx.createRadialGradient(BW / 2, 900, 80, BW / 2, 1000, 1300); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.55, '#F4F1EC'); g.addColorStop(1, '#E3DED5');
+    bx.fillStyle = g; bx.fillRect(0, 0, BW, BH);
+    /* kaustik air/kaca: garis bergelombang tipis */
+    bx.save(); bx.globalAlpha = .22; bx.strokeStyle = '#ffffff'; bx.lineWidth = 3;
+    for (let i = 0; i < 18; i++) { bx.beginPath(); for (let xx = 0; xx <= BW; xx += 40) { const yy = 260 + i * 70 + Math.sin(xx * .008 + t * .9 + i) * 26 + Math.sin(xx * .021 - t * .6 + i * 2) * 10; xx ? bx.lineTo(xx, yy) : bx.moveTo(xx, yy); } bx.stroke(); }
+    bx.restore();
+    /* podium silinder */
+    const py = 1720, pr = 470;
+    const pg = bx.createLinearGradient(BW / 2 - pr, 0, BW / 2 + pr, 0); pg.addColorStop(0, '#E2DDD4'); pg.addColorStop(.45, '#FBFAF7'); pg.addColorStop(1, '#D6D0C5');
+    bx.fillStyle = pg; bx.fillRect(BW / 2 - pr, py, pr * 2, 600);
+    bx.beginPath(); bx.ellipse(BW / 2, py + 600, pr, 90, 0, 0, Math.PI); bx.fill();
+    bx.fillStyle = '#FFFFFF'; bx.beginPath(); bx.ellipse(BW / 2, py, pr, 90, 0, 0, 7); bx.fill();
+    bx.strokeStyle = 'rgba(0,0,0,.06)'; bx.lineWidth = 3; bx.stroke();
+    /* bokeh lembut */
+    BOKEH.forEach(b => { const rg = bx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r); rg.addColorStop(0, `rgba(201,164,92,${.10 + .06 * Math.sin(t + b.f)})`); rg.addColorStop(1, 'rgba(201,164,92,0)');
+      bx.fillStyle = rg; bx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); });
+  }
+}
+function bintang(c, x, y, ro, ri, n) { c.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? ri : ro, a = i * Math.PI / n - Math.PI / 2; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); }
+
+/* ===== 3. Lapis depan: uang & kapsul beterbangan ===== */
+const fx = $('#fxc'), fc0 = fx.getContext('2d'), fcb = $('#fxb').getContext('2d'); let fc = fc0;
+const UANG = Array.from({length: GAYA === 'premium' ? 9 : 16}, (_, i) => ({a: R() * Math.PI * 2, v: 600 + R() * 700, rot: (R() - .5) * 9, s: .75 + R() * .5, f: R() * 6, gel: i % 2}));
+const KAPSUL = Array.from({length: 9}, (_, i) => ({x: 90 + R() * 900, y: R() * 1920, v: 40 + R() * 70, r: R() * 6, s: .7 + R() * .8, w: i % 3, dep: R() < .35}));
+function lembar(c, s, warna) { /* uang kertas generik (bukan tiruan uang asli) */
+  c.scale(s, s); c.fillStyle = warna[0]; c.beginPath(); c.roundRect(-110, -55, 220, 110, 10); c.fill();
+  c.fillStyle = warna[1]; c.beginPath(); c.roundRect(-98, -43, 196, 86, 8); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(-42, 0, 28, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.font = "900 44px 'Sofia Sans Extra Condensed'"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('100rb', 44, 2);
+}
+function kapsul(c, k, s) { const [a, b] = WARNA.kapsul[k.w]; c.scale(s, s); c.save(); c.beginPath(); c.roundRect(-70, -26, 140, 52, 26); c.clip();
+  c.fillStyle = a; c.fillRect(-70, -26, 70, 52); c.fillStyle = b; c.fillRect(0, -26, 70, 52); c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(-56, -16, 110, 9); c.restore();
+  if (GAYA === 'pop') { c.lineWidth = 6; c.strokeStyle = '#141414'; c.beginPath(); c.roundRect(-70, -26, 140, 52, 26); c.stroke(); } }
+function semburan(t, t0, cx, cy) {
+  const k = t - t0; if (k < 0 || k > 2.2) return;
+  UANG.forEach((u, i) => { const tt = k - i * .025; if (tt < 0) return;
+    const x = cx + Math.cos(u.a) * u.v * tt * .9 + Math.sin(tt * 3 + u.f) * 40, y = cy + Math.sin(u.a) * u.v * tt * .7 + 900 * tt * tt;
+    fc.save(); fc.globalAlpha = clamp(1.6 - tt); fc.translate(x, y); fc.rotate(u.rot * tt + u.f); fc.transform(1, 0, 0, Math.cos(tt * 6 + u.f), 0, 0);
+    if (GAYA === 'pop') { fc.shadowColor = '#141414'; fc.shadowOffsetX = 8; fc.shadowOffsetY = 8; } else { fc.shadowColor = 'rgba(0,0,0,.25)'; fc.shadowBlur = 18; fc.shadowOffsetY = 10; }
+    lembar(fc, u.s, WARNA.uang); fc.restore(); });
+}
+function lapisDepan(t) {
+  fc.setTransform(1, 0, 0, 1, 0, 0); fc.clearRect(0, 0, W, H);
+  KAPSUL.forEach(k => { const y = ((k.y - t * k.v) % 2100 + 2100) % 2100 - 90, x = k.x + Math.sin(t * .8 + k.r) * 30;
+    fc.save(); fc.translate(x, y); fc.rotate(k.r + t * .5); if (k.dep) fc.filter = 'blur(7px)'; fc.globalAlpha = k.dep ? .9 : .75;
+    kapsul(fc, k, k.dep ? k.s * 1.5 : k.s * .8); fc.restore(); });
+  fc = fcb; fc.setTransform(1, 0, 0, 1, 0, 0); fc.clearRect(0, 0, W, H);
+  semburan(t, T.uang + .05, 540, 820);
+  semburan(t, T.hadiah, 790, 760);
+  fc = fc0;
+}
+
+/* ===== 4. Elemen ===== */
+const JUD = $('#jud'), L1 = $$('.l1 .w'), STP = $('#stp'), L3 = $$('.l3 .w');
+const HP = $('#hp'), REK = $('#rek'), JARI = $('#jari'), BRS = $$('.baris'), TOT = $('#tot'), BTN = $('#btn'), OK = $('#sukses'), KET = $('#ketik');
+const TAG = $('#tag'), HAD = $('#hadiah');
+(() => { const p = []; for (let i = 0; i < 24; i++) { const r = i % 2 ? 78 : 100, a = i * Math.PI / 12; p.push((100 + Math.cos(a) * r).toFixed(1) + ',' + (100 + Math.sin(a) * r).toFixed(1)); }
+  const b = $('#bintang'); b.setAttribute('d', 'M' + p.join('L') + 'Z'); b.setAttribute('fill', WARNA.bintang);
+  if (GAYA === 'pop') { b.setAttribute('stroke', '#141414'); b.setAttribute('stroke-width', '6'); } })();
+if (GAYA !== 'premium') grainOn(GAYA === 'pop' ? .08 : .16);
+
+function hentak(el, t, t0, {dari = 2.6, rot = 0, d = .32} = {}) {
+  const k = seg(t, t0, t0 + d), kk = GAYA === 'premium' ? E.out(k) : E.back(k);
+  const sc = GAYA === 'premium' ? lerp(1.25, 1, kk) : lerp(dari, 1, kk);
+  const bl = (1 - k) * (GAYA === 'premium' ? 14 : 10);
+  /* squash & stretch khas pop */
+  const sq = GAYA === 'pop' ? 1 + Math.sin(seg(t, t0 + d, t0 + d + .35) * Math.PI) * .09 : 1;
+  el.style.opacity = t < t0 ? 0 : clamp(k * 3);
+  el.style.filter = bl > .1 ? `blur(${bl.toFixed(1)}px)` : 'none';
+  el.style.transform = `scale(${sc * sq},${sc / sq}) rotate(${lerp(rot * 2.5, rot, kk)}deg) translateY(${GAYA === 'premium' ? (1 - kk) * 60 : 0}px)`;
+}
+function guncang(t, ts, kuat) { let x = 0, y = 0; ts.forEach(t0 => { const k = t - t0; if (k > 0 && k < .35) { const a = kuat * (1 - k / .35); x += Math.sin(k * 90) * a; y += Math.cos(k * 77) * a; } }); return [x, y]; }
+
+/* ===== 5. SCENE ===== */
+const SCENE = {
+  dur: T.dur,
+  sub: {gaya: 'mati'},
+  audio: {vo: [], sfx: [], music: null},
+  frame(t) {
+    latar(t);
+    /* kamera: dorong pelan + goyang halus + guncang di hentakan (premium: tanpa guncang) */
+    const kuat = GAYA === 'pop' ? 22 : GAYA === 'hangat' ? 10 : 0;
+    const [gx, gy] = guncang(t, [T.uang, T.jajan, T.stempel, T.hadiah], kuat);
+    const zm = lerp(1.1, 1, E.out(seg(t, 0, 2.2))) + .03 * seg(t, 2.2, T.dur);
+    const cx = nz(t * .7, 1) * 8 + gx, cy = nz(t * .6, 4) * 8 + gy;
+    $('#dunia').style.transform = `translate(${cx}px,${cy}px) scale(${zm})`;
+    bg.style.transform = `translate(${cx * .35}px,${cy * .35 - 60 * seg(t, T.naik, T.naik + 1)}px) scale(${1 + (zm - 1) * .35})`;
+
+    /* judul: hentak per kata, lalu naik & mengecil */
+    hentak(L1[0], t, T.uang); hentak(L1[1], t, T.jajan);
+    hentak(STP, t, T.stempel, {dari: 3.2, rot: GAYA === 'premium' ? 0 : -6});
+    L3.forEach((w, i) => { const k = E.out(seg(t, T.l3 + i * .09, T.l3 + i * .09 + .4));
+      w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 50}px)`; w.style.filter = k < 1 ? `blur(${(1 - k) * 10}px)` : 'none'; });
+    const kn = E.io(seg(t, T.naik, T.naik + .55));
+    JUD.style.transform = `translateY(${lerp(0, -250, kn)}px) scale(${lerp(1, .44, kn)})`;
+
+    /* HP naik dari bawah (premium: dari podium) */
+    const kh = (GAYA === 'pop' ? E.back : E.out)(seg(t, T.naik + .1, T.naik + .65));
+    const goy = Math.sin(t * 1.4) * 1.5;
+    HP.style.transform = `translateY(${lerp(1400, 0, kh)}px) rotate(${lerp(GAYA === 'pop' ? 14 : 6, goy, kh)}deg)`;
+    /* bingkai rekam + REC */
+    const kr = E.back(seg(t, T.rek, T.rek + .35));
+    REK.style.opacity = clamp(kr * 2); REK.style.transform = `scale(${lerp(1.15, 1, kr)}) rotate(${goy}deg)`;
+    $('#recpil u').style.opacity = Math.floor(t * 2.2) % 2 ? .25 : 1;
+    $('#rectime').textContent = 'REC 00:0' + Math.max(0, Math.floor((t - T.rek) * 1.6));
+    /* layar aplikasi bekerja */
+    const ktk = 'Para'; KET.textContent = ktk.slice(0, Math.floor(clamp((t - T.ketik) / .3) * ktk.length));
+    $('.kursor').style.opacity = Math.floor(t * 3) % 2 ? 0 : 1;
+    [T.b1, T.b2, T.b3].forEach((tb, i) => { const k = E.back(seg(t, tb, tb + .3)); BRS[i].style.opacity = clamp(k * 2); BRS[i].style.transform = `translateX(${(1 - k) * 160}px)`; });
+    const tot = t < T.b1 ? 0 : t < T.b2 ? 16000 : t < T.b3 ? 31000 : 31000 + 22000 * E.out(seg(t, T.b3, T.b3 + .35));
+    TOT.textContent = 'Rp' + (Math.round(tot / 1000) * 1000).toLocaleString('id-ID');
+    const tap = seg(t, T.tap - .05, T.tap + .12);
+    BTN.style.transform = `scale(${1 - .06 * Math.sin(tap * Math.PI)})`;
+    const ko = E.back(seg(t, T.ok, T.ok + .35)); OK.style.opacity = clamp(ko * 2); $('.cek').style.transform = `scale(${ko})`;
+    /* jari mengetuk "Bayar" */
+    const jIn = E.out(seg(t, T.tap - .45, T.tap - .05)), jOut = seg(t, T.ok + .1, T.ok + .4);
+    JARI.style.opacity = jIn * (1 - jOut);
+    JARI.style.left = lerp(900, 540, jIn) + 'px'; JARI.style.top = lerp(1700, 1480, jIn) + 'px';
+    JARI.style.transform = `scale(${1 - .2 * Math.sin(tap * Math.PI)})`;
+
+    /* tag & hadiah */
+    const kt = (GAYA === 'premium' ? E.out : E.back)(seg(t, T.tag, T.tag + .4));
+    TAG.style.opacity = clamp(kt * 2); TAG.style.transform = `translateX(-50%) translateY(${(1 - kt) * 120}px) scale(${lerp(.7, 1, kt)})`;
+    TAG.style.filter = kt < 1 ? `blur(${(1 - clamp(kt)) * 10}px)` : 'none';
+    hentak(HAD, t, T.hadiah, {dari: 3, rot: GAYA === 'premium' ? 0 : 10});
+    if (t > T.hadiah + .4) HAD.style.transform += ` rotate(${Math.sin((t - T.hadiah) * 2) * 3}deg) scale(${1 + .04 * Math.sin((t - T.hadiah) * 6)})`;
+    $('#hadiah svg').style.transform = `rotate(${t * 30}deg)`;
+
+    lapisDepan(t);
+    grainFrame(t);
+  }
+};
