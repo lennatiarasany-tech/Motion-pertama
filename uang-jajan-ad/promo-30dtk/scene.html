@@ -218,7 +218,7 @@ function latar(t) {
     bx.drawImage(KOTAK, (t * 6) % 60 - 30, 0); kelopakMelayang(t, .28); bx.restore();
     /* cincin warna di tepi lingkaran yang membuka/menutup */
     if (r < 1450) { bx.lineWidth = 26; bx.strokeStyle = PAL.mint; bx.beginPath(); bx.arc(BW / 2, 1100, r, 0, 7); bx.stroke();
-      bx.lineWidth = 12; bx.strokeStyle = PAL.biru; bx.beginPath(); bx.arc(BW / 2, 1100, r - 22, 0, 7); bx.stroke(); } }
+      bx.lineWidth = 12; bx.strokeStyle = PAL.biru; bx.beginPath(); bx.arc(BW / 2, 1100, Math.max(1, r - 22), 0, 7); bx.stroke(); } }
 }
 
 /* ===== 3. Uang kertas beterbangan (hanya di hook & hadiah) ===== */
