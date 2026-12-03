@@ -10,9 +10,9 @@
      ?clean=1 = diam untuk render. Tombol: R = ulang, Spasi = jeda. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.gsap||document.write('<script src="gsap.min.js"><\/script>')</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap">
 <style>
-#stage{--tinta:#1B3F73;--abu:#5A6B85;--krem:#F3F7FD;--aksen:#1366DA;--biru2:#3B86EE;--hijau:#33AE6C;--mint:#74DFA6;--grad:linear-gradient(100deg,#1366DA 10%,#2E9BD0 55%,#33AE6C 95%);background:#F3F7FD;font-family:'Onest'}
+#stage{--tinta:#1B3F73;--abu:#5A6B85;--krem:#F3F7FD;--aksen:#1366DA;--biru2:#3B86EE;--hijau:#33AE6C;--mint:#74DFA6;--grad:linear-gradient(100deg,#1366DA 10%,#2E9BD0 55%,#33AE6C 95%);background:#F3F7FD;font-family:'Ubuntu'}
 .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:0 .08em}
 #bgc{position:absolute;left:-80px;top:-110px}
 #dunia{position:absolute;inset:0;transform-origin:50% 45%}
@@ -21,20 +21,20 @@
 
 /* ---- adegan 1: hook ---- */
 #jud{top:470px}
-#jud .l1 .w{display:block;font:400 290px/.82 'Instrument Serif';letter-spacing:-.03em;color:var(--tinta)}
-#jud .l1 .w:nth-child(2){font-style:italic}
-#stp{margin-top:34px;padding:22px 10px;font:600 58px/1 'Onest';letter-spacing:.18em;color:var(--tinta);border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta)}
-#jud .l3{margin-top:36px;font:500 60px/1.1 'Onest';color:var(--abu)}
+#jud .l1 .w{display:block;font:700 250px/.9 'Ubuntu';letter-spacing:-.04em;color:var(--tinta)}
+#jud .l1 .w:nth-child(1){font-weight:300}
+#stp{margin-top:34px;padding:22px 10px;font:600 58px/1 'Ubuntu';letter-spacing:.18em;color:var(--tinta);border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta)}
+#jud .l3{margin-top:36px;font:500 60px/1.1 'Ubuntu';color:var(--abu)}
 #jud .l3 b{color:var(--tinta);font-weight:700}
 
 /* ---- adegan 2: tutorial ---- */
-#cara{top:200px;font-size:150px;line-height:1}
-#cara .w{font:400 150px/1 'Instrument Serif';color:var(--tinta);letter-spacing:-.02em}
-#cara .w:nth-child(2){font-style:italic}
+#cara{top:225px;font-size:112px;line-height:1}
+#cara .w{font:300 112px/1 'Ubuntu';color:var(--tinta);letter-spacing:-.03em}
+#cara .w:nth-child(2){font-weight:700}
 .langkah{position:absolute;left:100px;width:830px;top:412px;display:flex;align-items:center;gap:30px;padding:26px 34px;border-radius:34px;background:#fff;
   box-shadow:0 24px 50px rgba(19,102,218,.14),0 0 0 2px rgba(19,102,218,.08);opacity:0}
-.langkah .no{flex:none;width:96px;height:96px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:400 70px/1 'Instrument Serif'}
-.langkah .tx{font:600 46px/1.18 'Onest';color:var(--tinta);text-align:left}
+.langkah .no{flex:none;width:96px;height:96px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:700 56px/1 'Ubuntu'}
+.langkah .tx{font:600 46px/1.18 'Ubuntu';color:var(--tinta);text-align:left}
 .langkah .tx b{color:var(--aksen);font-weight:700}
 .titik{position:absolute;top:372px;left:50%;display:flex;gap:14px;transform:translateX(-50%);opacity:0}
 .titik i{display:block;width:16px;height:16px;border-radius:9px;background:rgba(29,29,31,.18)}
@@ -47,7 +47,7 @@
 .scr{position:absolute;inset:0}
 .app-top{height:250px;padding:92px 34px 0;background:var(--aksen);color:#fff}
 .app-merek{display:flex;align-items:center;gap:16px;font-weight:800;font-size:36px}
-.logo-ad{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--aksen);font:800 28px/1 'Onest'}
+.logo-ad{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--aksen);font:800 28px/1 'Ubuntu'}
 .app-sub{margin-top:10px;font-weight:600;font-size:30px;opacity:.85}
 .cari{margin:-34px 26px 0;height:76px;border-radius:22px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 24px;gap:14px;font-weight:600;font-size:32px;color:#1d1d1f;position:relative}
 .cari i{font-style:normal;color:#9a9a9f}
@@ -89,35 +89,41 @@
 #rek i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 28px 0 0}
 #rek i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 28px}
 #rek i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 28px 0}
-#recpil{position:absolute;left:-36px;top:-34px;padding:12px 24px;border-radius:999px;background:var(--tinta);color:#fff;font:700 34px/1 'Onest';display:flex;gap:14px;align-items:center;white-space:nowrap;z-index:6}
+#recpil{position:absolute;left:-36px;top:-34px;padding:12px 24px;border-radius:999px;background:var(--tinta);color:#fff;font:700 34px/1 'Ubuntu';display:flex;gap:14px;align-items:center;white-space:nowrap;z-index:6}
 #recpil u{width:22px;height:22px;border-radius:50%;background:#FF3B30;display:block}
-#contoh{position:absolute;left:50%;top:-14px;margin-left:-190px;font-size:36px!important;padding:16px 28px!important;padding:12px 24px;border-radius:999px;background:var(--hijau);color:#fff;font:700 32px/1 'Onest';white-space:nowrap;z-index:6;transform:rotate(-2deg)}
+#contoh{position:absolute;left:50%;top:-14px;margin-left:-190px;font-size:36px!important;padding:16px 28px!important;padding:12px 24px;border-radius:999px;background:var(--hijau);color:#fff;font:700 32px/1 'Ubuntu';white-space:nowrap;z-index:6;transform:rotate(-2deg)}
 #jari{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.75);border:5px solid rgba(0,0,0,.3);opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:7}
 
 /* ---- adegan 3: hadiah & ajakan ---- */
 #akhir{top:380px}
-#selesai .w{font:italic 400 210px/1 'Instrument Serif'}
-#uj{margin-top:20px;font:600 66px/1 'Onest';color:var(--tinta);letter-spacing:.02em}
-#angka{margin-top:6px;font:400 360px/.9 'Instrument Serif';color:var(--tinta);letter-spacing:-.04em}
-#angka sup{font-size:120px;vertical-align:top;line-height:1.5;margin-right:6px;color:var(--abu)}
-#utk{display:inline-block;margin-top:26px;padding:22px 46px;border-radius:999px;background:var(--hijau);color:#fff;font:700 58px/1 'Onest'}
+#selesai .w{font:700 180px/1 'Ubuntu';letter-spacing:-.03em}
+#uj{margin-top:20px;font:600 66px/1 'Ubuntu';color:var(--tinta);letter-spacing:.02em}
+#angka{margin-top:14px;font:700 270px/.95 'Ubuntu';color:var(--tinta);letter-spacing:-.05em}
+#angka sup{font-size:90px;font-weight:300;vertical-align:top;line-height:1.5;margin-right:6px;color:var(--abu)}
+#utk{display:inline-block;margin-top:26px;padding:22px 46px;border-radius:999px;background:var(--hijau);color:#fff;font:700 58px/1 'Ubuntu'}
 #ajak{top:560px}
-#gampang{font-size:190px;line-height:1}
-#gampang .w{font:400 190px/1 'Instrument Serif';color:var(--tinta);letter-spacing:-.02em}
-#gampang .w:nth-child(2){font-style:italic}
-#yuk{display:inline-block;margin-top:60px;padding:34px 64px;border-radius:999px;background:var(--grad);color:#fff;font:700 74px/1 'Onest';box-shadow:0 26px 50px rgba(19,102,218,.35)}
-#tag{display:inline-flex;align-items:center;gap:18px;margin-top:56px;padding:22px 38px;border-radius:999px;background:var(--tinta);color:#fff;font:700 52px/1 'Onest';white-space:nowrap}
+#gampang{font-size:150px;line-height:1}
+#gampang .w{font:300 150px/1 'Ubuntu';color:var(--tinta);letter-spacing:-.04em}
+#gampang .w:nth-child(2){font-weight:700}
+#yuk{display:inline-block;margin-top:60px;padding:34px 64px;border-radius:999px;background:var(--grad);color:#fff;font:700 74px/1 'Ubuntu';box-shadow:0 26px 50px rgba(19,102,218,.35)}
+#tag{display:inline-flex;align-items:center;gap:14px;margin-top:56px;padding:16px 34px 16px 18px;border-radius:999px;background:var(--tinta);color:#fff;font:700 46px/1 'Ubuntu';white-space:nowrap}
+#tag .sos{margin:0 8px 0 0}
+#tag .sos span{width:58px;height:58px}
+.sos{display:flex;gap:14px;margin-top:16px}
+.sos span{display:block;width:72px;height:72px;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.sos svg{width:100%;height:100%;display:block}
+.langkah .tx{display:flex;flex-direction:column}
 #tag small{font-size:28px;font-weight:600;opacity:.7;letter-spacing:.08em}
 #fxc{position:absolute;left:0;top:0;pointer-events:none}
 #vid{position:absolute;left:0;top:80px;width:100%;height:860px;object-fit:cover;background:#000}
 .vgrad{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .vkanan{position:absolute;right:14px;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.vav{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#3B86EE,#33AE6C);border:3px solid #fff;color:#fff;display:grid;place-items:center;font:800 32px/1 'Onest'}
-.vik{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font:700 26px/1 'Onest';text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.vav{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#3B86EE,#33AE6C);border:3px solid #fff;color:#fff;display:grid;place-items:center;font:800 32px/1 'Ubuntu'}
+.vik{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font:700 26px/1 'Ubuntu';text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .vik svg{width:58px;height:58px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
 .vbawah{position:absolute;left:24px;right:104px;bottom:40px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.vnama{font:800 27px/1.2 'Onest';margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vkap{font:500 28px/1.32 'Onest'}
+.vnama{font:800 27px/1.2 'Ubuntu';margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vkap{font:500 28px/1.32 'Ubuntu'}
 .vkap b{font-weight:800;color:#8FD3FF}
 .vkap i{font-style:normal;font-weight:700;opacity:.8}
 .vbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.25)}
@@ -158,9 +164,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <!-- adegan 2 -->
   <div class="blok" id="cara"><span class="w">Caranya</span> <span class="w gt">gampang:</span></div>
   <div class="titik"><i></i><i></i><i></i></div>
-  <div class="langkah" id="s1"><div class="no">1</div><div class="tx">Buat video pendek saat pakai <b>aplikasi Apotek Digital</b></div></div>
-  <div class="langkah" id="s2"><div class="no">2</div><div class="tx">Posting di <b>media sosial</b> kamu</div></div>
-  <div class="langkah" id="s3"><div class="no">3</div><div class="tx">Tag &amp; mention <b>@softwareapotekdigital</b></div></div>
+  <div class="langkah" id="s1"><div class="no">1</div><div class="tx"><div>Buat video pendek saat pakai <b>aplikasi Apotek Digital</b></div></div></div>
+  <div class="langkah" id="s2"><div class="no">2</div><div class="tx"><div>Posting di <b>media sosial</b> kamu</div><div class="sos" data-ikon="tiktok,ig,threads,fb,yt"></div></div></div>
+  <div class="langkah" id="s3"><div class="no">3</div><div class="tx"><div>Tag &amp; mention <b>@softwareapotekdigital</b></div><div class="sos" data-ikon="tiktok,ig,threads"></div></div></div>
   <div id="alat">
     <div id="rek"><i></i><i></i><i></i><i></i><div id="recpil"><u></u><span id="rectime">REC 00:00</span></div><div id="contoh">▶ Contoh video mitra</div></div>
     <div id="hp"><div class="layar">
@@ -200,7 +206,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <div class="blok" id="ajak">
     <div id="gampang"><span class="w">Gampang</span> <span class="w gt">kan?</span></div>
     <div class="w" id="yuk">Yuk, buat sekarang!</div><br>
-    <div class="w" id="tag"><small>TAG</small>@softwareapotekdigital</div>
+    <div class="w" id="tag"><div class="sos" data-ikon="tiktok,ig,threads" style="margin-top:0;gap:10px"></div>@softwareapotekdigital</div>
   </div>
   <div class="merek" id="merek2"><img src="assets/gambar/logo-ad.png" style="height:104px"><i></i><img src="assets/gambar/logo-digikes.png" style="height:84px"></div>
 </div>
@@ -359,12 +365,12 @@ function latar(t) {
 
 /* ===== 3. Uang kertas beterbangan (hanya di hook & hadiah) ===== */
 const fxb = $('#fxb').getContext('2d');
-const UANG = Array.from({length: 11}, () => ({a: R() * Math.PI * 2, v: 600 + R() * 700, rot: (R() - .5) * 9, s: .75 + R() * .5, f: R() * 6}));
+const UANG = Array.from({length: 11}, () => ({a: R() * Math.PI * 2, v: 500 + R() * 700, rot: (R() - .5) * 9, s: .75 + R() * .5, f: R() * 6}));
 function lembar(c, s) { /* uang kertas generik, bukan tiruan uang asli */
   c.scale(s, s); c.fillStyle = '#C8473F'; c.beginPath(); c.roundRect(-110, -55, 220, 110, 10); c.fill();
   c.fillStyle = '#E37B72'; c.beginPath(); c.roundRect(-98, -43, 196, 86, 8); c.fill();
   c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(-42, 0, 28, 0, 7); c.fill();
-  c.fillStyle = '#fff'; c.font = "700 40px 'Onest'"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('100rb', 40, 2); }
+  c.fillStyle = '#fff'; c.font = "700 40px 'Ubuntu'"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('100rb', 40, 2); }
 const KONF = Array.from({length: 22}, (_, i) => ({a: R() * Math.PI * 2, v: 500 + R() * 900, r: 26 + R() * 40, j: i % 2 ? 'q' : 'd', w: Object.values(PAL)[i % 5], s: (R() - .5) * 8}));
 function konfeti(t, t0, cx, cy) { const k = t - t0; if (k < 0 || k > 2.4) return;
   KONF.forEach(p => { const x = cx + Math.cos(p.a) * p.v * E.out(clamp(k / 1.2)) , y = cy + Math.sin(p.a) * p.v * E.out(clamp(k / 1.2)) + 260 * k * k;
@@ -405,6 +411,19 @@ const AKH = $('#akhir'), AJK = $('#ajak');
 
 /* posisi jari (koordinat panggung sebelum #alat diskalakan) */
 const JX = {bayar: [540, 1640], saran: [540, 1590], post: [540, 1640]};
+
+/* ===== ikon media sosial (digambar ulang sederhana) ===== */
+const IKON = {
+  tiktok: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#111"/><g transform="translate(12 9) scale(1.05)"><path d="M17 0h-4.5v19.5a4 4 0 1 1-4-4c.4 0 .8 0 1.2.2v-4.6a8.6 8.6 0 1 0 7.3 8.4V9.3c1.7 1.2 3.7 1.9 5.9 1.9V6.7C19.9 6.7 17 3.7 17 0z" fill="#25F4EE" transform="translate(-1.2 -1)"/><path d="M17 0h-4.5v19.5a4 4 0 1 1-4-4c.4 0 .8 0 1.2.2v-4.6a8.6 8.6 0 1 0 7.3 8.4V9.3c1.7 1.2 3.7 1.9 5.9 1.9V6.7C19.9 6.7 17 3.7 17 0z" fill="#FE2C55" transform="translate(1.2 1)"/><path d="M17 0h-4.5v19.5a4 4 0 1 1-4-4c.4 0 .8 0 1.2.2v-4.6a8.6 8.6 0 1 0 7.3 8.4V9.3c1.7 1.2 3.7 1.9 5.9 1.9V6.7C19.9 6.7 17 3.7 17 0z" fill="#fff"/></g></svg>',
+  ig: '<svg viewBox="0 0 48 48"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFD776"/><stop offset=".25" stop-color="#F9A13A"/><stop offset=".5" stop-color="#E1306C"/><stop offset=".8" stop-color="#9B33C4"/><stop offset="1" stop-color="#515BD4"/></radialGradient></defs><rect width="48" height="48" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2" fill="#fff"/></svg>',
+  threads: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#000"/><path d="M30.6 22.6c-.2-.1-.3-.2-.5-.2-.3-5-3-7.9-7.6-7.9-2.7 0-5 1.2-6.4 3.3l2.5 1.7c1-1.6 2.6-1.9 3.9-1.9 1.5 0 2.7.4 3.4 1.3.5.6.9 1.5 1 2.6-1.3-.2-2.7-.3-4.2-.2-4.2.2-6.9 2.7-6.7 6.2.1 1.8 1 3.3 2.5 4.3 1.3.8 2.9 1.2 4.6 1.1 2.3-.1 4-1 5.3-2.6.9-1.2 1.5-2.8 1.8-4.8 1.1.7 1.9 1.5 2.4 2.5.8 1.8.8 4.6-1.5 6.9-2 2-4.4 2.9-8.1 2.9-4.1 0-7.2-1.3-9.2-3.9-1.9-2.4-2.8-5.8-2.9-10.2.1-4.4 1-7.8 2.9-10.2 2-2.6 5.1-3.9 9.2-3.9 4.1 0 7.3 1.3 9.4 3.9 1 1.3 1.8 2.9 2.3 4.7l2.9-.8c-.6-2.3-1.6-4.3-2.9-5.9-2.7-3.3-6.6-5-11.7-5.1-5.1 0-9 1.7-11.6 5.1-2.3 3-3.5 7.1-3.5 12.2v.1c.1 5.1 1.2 9.2 3.5 12.2 2.6 3.4 6.5 5.1 11.6 5.1 4.5 0 7.6-1.2 10.2-3.7 3.4-3.4 3.3-7.6 2.2-10.2-.8-1.9-2.3-3.3-4.4-4.3zm-7.8 7.4c-1.8.1-3.7-.7-3.8-2.5-.1-1.3.9-2.8 4-3 .4 0 .7 0 1 0 1.1 0 2.2.1 3.1.3-.4 4.4-2.4 5.1-4.3 5.2z" fill="#fff" transform="translate(4.5 4.5) scale(.81)"/></svg>',
+  fb: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#1877F2"/><path d="M27.5 48V30.4h5.9l.9-6.9h-6.8v-4.4c0-2 .6-3.3 3.4-3.3h3.6V9.6c-.6-.1-2.8-.3-5.3-.3-5.2 0-8.8 3.2-8.8 9v5.2h-5.9v6.9h5.9V48z" fill="#fff"/></svg>',
+  yt: '<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#FF0033"/><rect x="9" y="14" width="30" height="20" rx="6" fill="#fff"/><path d="M21 19.5v9l8-4.5z" fill="#FF0033"/></svg>'
+};
+$$('.sos').forEach(el => { el.innerHTML = el.dataset.ikon.split(',').map(k => `<span>${IKON[k]}</span>`).join(''); });
+/* ikon muncul satu per satu */
+function popIkon(el, t, t0) { $$('span', el).forEach((sp, i) => { const k = E.back(seg(t, t0 + i * .12, t0 + i * .12 + .35));
+  sp.style.opacity = clamp(k * 2); sp.style.transform = `scale(${k}) rotate(${(1 - k) * -20}deg)`; }); }
 
 /* ===== 5. SCENE ===== */
 const SCENE = {
@@ -493,6 +512,7 @@ const SCENE = {
     kata($$('#gampang .w'), t, T.gampang, .16, {sc: 1.2, dy: 60});
     $('#yuk').style.transform = masuk($('#yuk'), t, T.yuk, {sc: .8, dy: 50}) + ` scale(${1 - .05 * ketuk(t, T.tapYuk)})`;
     $('#tag').style.transform = masuk($('#tag'), t, T.tag, {sc: .9, dy: 40});
+    const SOS = $$('.sos'); popIkon(SOS[0], t, T.s2 + .45); popIkon(SOS[1], t, T.s3 + .45); popIkon(SOS[2], t, T.tag + .25);
     const ky = seg(t, T.tapYuk + .1, T.tapYuk + .5);
     $('#yuk').style.boxShadow = `0 26px 50px rgba(19,102,218,.35), 0 0 0 ${ky * 40}px rgba(51,174,108,${.4 * (1 - ky)})`;
   }
