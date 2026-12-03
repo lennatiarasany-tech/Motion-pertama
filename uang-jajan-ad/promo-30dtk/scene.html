@@ -83,7 +83,7 @@
 #rek i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 28px 0}
 #recpil{position:absolute;left:-36px;top:-34px;padding:12px 24px;border-radius:999px;background:var(--tinta);color:#fff;font:700 34px/1 'Onest';display:flex;gap:14px;align-items:center;white-space:nowrap;z-index:6}
 #recpil u{width:22px;height:22px;border-radius:50%;background:#FF3B30;display:block}
-#contoh{position:absolute;right:-60px;top:-40px;padding:12px 24px;border-radius:999px;background:var(--hijau);color:#fff;font:700 32px/1 'Onest';white-space:nowrap;z-index:6;transform:rotate(4deg)}
+#contoh{position:absolute;left:50%;top:-14px;margin-left:-190px;font-size:36px!important;padding:16px 28px!important;padding:12px 24px;border-radius:999px;background:var(--hijau);color:#fff;font:700 32px/1 'Onest';white-space:nowrap;z-index:6;transform:rotate(-2deg)}
 #jari{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.75);border:5px solid rgba(0,0,0,.3);opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:7}
 
 /* ---- adegan 3: hadiah & ajakan ---- */
@@ -101,6 +101,20 @@
 #tag{display:inline-flex;align-items:center;gap:18px;margin-top:56px;padding:22px 38px;border-radius:999px;background:var(--tinta);color:#fff;font:700 52px/1 'Onest';white-space:nowrap}
 #tag small{font-size:28px;font-weight:600;opacity:.7;letter-spacing:.08em}
 #fxc{position:absolute;left:0;top:0;pointer-events:none}
+#vid{position:absolute;left:0;top:80px;width:100%;height:860px;object-fit:cover;background:#000}
+.vgrad{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vkanan{position:absolute;right:14px;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.vav{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#3B86EE,#33AE6C);border:3px solid #fff;color:#fff;display:grid;place-items:center;font:800 32px/1 'Onest'}
+.vik{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font:700 26px/1 'Onest';text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.vik svg{width:58px;height:58px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.vbawah{position:absolute;left:24px;right:104px;bottom:40px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.vnama{font:800 27px/1.2 'Onest';margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vkap{font:500 28px/1.32 'Onest'}
+.vkap b{font-weight:800;color:#8FD3FF}
+.vkap i{font-style:normal;font-weight:700;opacity:.8}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.25)}
+.vbar span{display:block;height:100%;width:0;background:#fff}
+#rek i,#recpil{display:none}
 .merek{position:absolute;left:0;width:100%;display:flex;justify-content:center;align-items:center;gap:44px}
 .merek img{display:block}
 .merek i{width:3px;height:70px;background:rgba(27,63,115,.2)}
@@ -115,7 +129,7 @@
   <div class="blok" id="jud">
     <div class="l1"><span class="w">UANG</span><span class="w gt">JAJAN</span></div>
     <div class="w" id="stp">TANPA DIUNDI!</div>
-    <div class="l3"><span class="w">untuk</span> <span class="w"><b>semua</b></span> <span class="w">mitra</span> <span class="w">AD</span></div>
+    <div class="l3"><span class="w">untuk</span> <span class="w"><b>semua</b></span> <span class="w">mitra</span> <span class="w">digikes</span></div>
   </div>
   <div class="merek" id="merek1"><img src="assets/gambar/logo-ad.png" style="height:104px"><i></i><img src="assets/gambar/logo-digikes.png" style="height:84px"></div>
   <!-- adegan 2 -->
@@ -125,20 +139,25 @@
   <div class="langkah" id="s2"><div class="no">2</div><div class="tx">Posting di <b>media sosial</b> kamu</div></div>
   <div class="langkah" id="s3"><div class="no">3</div><div class="tx">Tag &amp; mention <b>@softwareapotekdigital</b></div></div>
   <div id="alat">
-    <div id="rek"><i></i><i></i><i></i><i></i><div id="recpil"><u></u><span id="rectime">REC 00:00</span></div><div id="contoh">▶ Contoh video</div></div>
+    <div id="rek"><i></i><i></i><i></i><i></i><div id="recpil"><u></u><span id="rectime">REC 00:00</span></div><div id="contoh">▶ Contoh video mitra</div></div>
     <div id="hp"><div class="layar">
-      <div class="scr" id="scrKasir">
-        <div class="app-top"><div class="app-merek"><span class="logo-ad"><img src="assets/gambar/logo-ad-tanda.png" style="width:44px"></span>Apotek Digital</div><div class="app-sub">Kasir · Penjualan</div></div>
-        <div class="cari"><i>⌕</i><span id="ketik"></span><span class="kursor"></span></div>
-        <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#FF8A65,#E64A19)"></span><span class="nm">Paracetamol 500<small>Strip · x2</small></span><span class="hg">8.000</span></div>
-        <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#FFD54F,#F9A825)"></span><span class="nm">Vitamin C 1000<small>Botol · x1</small></span><span class="hg">15.000</span></div>
-        <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#81C784,#2E7D32)"></span><span class="nm">Sirup Obat Batuk<small>Botol · x1</small></span><span class="hg">22.000</span></div>
-        <div class="bawah"><div class="tot-r">Total <b id="tot">Rp0</b></div><div class="btn" id="btnBayar">Bayar</div></div>
-        <div class="sukses" id="ok1"><div class="cek"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>Transaksi<br>berhasil!</div>
+      <div class="scr" id="scrKasir" style="background:#000">
+        <video id="vid" src="assets/video/contoh.mp4" muted playsinline preload="auto"></video>
+        <div class="vgrad"></div>
+        <div class="vkanan">
+          <div class="vav">A</div>
+          <div class="vik"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.1 4.4 2.5.9-1.4 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#FF3B5C"/></svg><b>23</b></div>
+          <div class="vik"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4-2.1c.9.2 1.9.3 3 .3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z" fill="#fff"/></svg><b>2</b></div>
+          <div class="vik"><svg viewBox="0 0 24 24"><path d="M6 2.5h12a1 1 0 0 1 1 1v18l-7-4.5-7 4.5v-18a1 1 0 0 1 1-1z" fill="#fff"/></svg><b>2</b></div>
+          <div class="vik"><svg viewBox="0 0 24 24"><path d="M14 4l8 7.5-8 7.5v-4.5c-6 0-9.5 1.8-12 5.5 1-6 4.5-10.5 12-11.5V4z" fill="#fff"/></svg><b>5</b></div>
+        </div>
+        <div class="vbawah"><div class="vnama">ApotekAsriFarmaCipendawa</div>
+          <div class="vkap">"Untung SO nya pake <b>@softwareapotekdigital</b> jadi bisa langsung scan dan lebih mu… <i>selengkapnya</i></div></div>
+        <div class="vbar"><span id="vbar"></span></div>
       </div>
       <div class="scr" id="scrPost">
         <div class="post-top"><span>‹</span>Postingan baru</div>
-        <div class="thumb"><div class="mt"></div><div class="mr"></div><div class="mr"></div><div class="mr"></div><div class="mb"></div>
+        <div class="thumb" style="background:#000 url(assets/gambar/contoh-thumb.jpg) center/cover">
           <div class="play"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div class="dur">0:15</div></div>
         <div class="kap"><small>KETERANGAN</small><span id="kapTx"></span><span class="men" id="kapMen"></span><span class="kursor" id="kur2"></span></div>
         <div class="saran" id="saran"><div class="av"><img src="assets/gambar/logo-ad-tanda.png" style="width:40px"></div><div class="nm2">softwareapotekdigital<small>Apotek Digital</small></div></div>
@@ -176,7 +195,7 @@ const T = {
   gampang:25.3, yuk:26.2, tag:26.9, tapYuk:28.0,
   dur:30
 };
-const KAP = 'Kasir apotekku sekarang pakai Apotek Digital, gampang! ';
+const KAP = 'Untung SO nya pake ';
 const MEN = '@softwareapotekdigital';
 
 /* ===== 2. Latar: langit biru muda + kelopak logo melayang, lalu kertas kotak-kotak saat tutorial ===== */
@@ -263,7 +282,7 @@ function ketuk(t, t0) { return Math.sin(seg(t, t0 - .05, t0 + .12) * Math.PI); }
 const JUD = $('#jud'), L1 = $$('#jud .l1 .w'), STP = $('#stp'), L3 = $$('#jud .l3 .w');
 const CARA = $('#cara'), CW = $$('#cara .w'), TITIK = $('.titik'), TI = $$('.titik i'), SL = [$('#s1'), $('#s2'), $('#s3')];
 const ALAT = $('#alat'), HP = $('#hp'), REK = $('#rek'), JARI = $('#jari');
-const BRS = $$('#scrKasir .baris'), TOT = $('#tot'), OK1 = $('#ok1'), OK2 = $('#ok2'), KET = $('#ketik');
+const VID = $('#vid'), OK2 = $('#ok2');
 const SK = $('#scrKasir'), SP = $('#scrPost'), SAR = $('#saran');
 const AKH = $('#akhir'), AJK = $('#ajak');
 
@@ -275,6 +294,8 @@ const SCENE = {
   dur: T.dur,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
+  muat: () => new Promise(r => { if (VID.readyState >= 2) r(); else { VID.addEventListener('loadeddata', r, {once: true}); VID.addEventListener('error', r, {once: true}); } }),
+  siap: () => new Promise(r => { if (!VID.seeking) r(); else VID.addEventListener('seeked', () => r(), {once: true}); }),
   frame(t) {
     latar(t);
     const zm = lerp(1.08, 1, E.out(seg(t, 0, 2.4))) + .025 * Math.sin(t * .35);
@@ -307,7 +328,7 @@ const SCENE = {
 
     /* HP + bingkai rekam: naik saat langkah 1, turun ke podium di akhir tutorial */
     const kh = E.out(seg(t, T.hpNaik, T.hpNaik + .7)), kt = E.in(seg(t, T.kotakKeluar - .1, T.kotakKeluar + .4));
-    ALAT.style.transform = `translateY(${lerp(1300, 0, kh) + 1300 * kt}px) scale(.86)`;
+    ALAT.style.transform = `translateY(${lerp(1300, 0, kh) + 1300 * kt}px) scale(.9)`;
     ALAT.style.opacity = t < T.hpNaik ? 0 : 1;
     HP.style.transform = `rotate(${lerp(6, Math.sin(t * 1.1) * 1.2, kh)}deg)`;
     const kr = E.back(seg(t, T.rek, T.rek + .35)), krOff = seg(t, T.s2, T.s2 + .3);
@@ -317,14 +338,11 @@ const SCENE = {
     const dtk = Math.max(0, Math.floor((t - T.rek) * 1.3));
     $('#rectime').textContent = 'REC 00:' + String(Math.min(dtk, 59)).padStart(2, '0');
 
-    /* layar kasir */
-    const ktk = 'Para'; KET.textContent = ktk.slice(0, Math.floor(clamp((t - T.ketik) / .35) * ktk.length));
+    /* contoh video mitra diputar mengikuti t */
+    const vt = clamp(t - T.hpNaik, 0, 7.4);
+    if (Math.abs(VID.currentTime - vt) > .02) VID.currentTime = vt;
+    $('#vbar').style.width = (vt / 7.5 * 100) + '%';
     $$('.kursor').forEach(k => k.style.opacity = Math.floor(t * 3) % 2 ? 0 : 1);
-    [T.b1, T.b2, T.b3].forEach((tb, i) => { const k = E.back(seg(t, tb, tb + .3)); BRS[i].style.opacity = clamp(k * 2); BRS[i].style.transform = `translateX(${(1 - k) * 160}px)`; });
-    const tot = t < T.b1 ? 0 : t < T.b2 ? 16000 : t < T.b3 ? 31000 : 31000 + 22000 * E.out(seg(t, T.b3, T.b3 + .35));
-    TOT.textContent = 'Rp' + (Math.round(tot / 1000) * 1000).toLocaleString('id-ID');
-    $('#btnBayar').style.transform = `scale(${1 - .06 * ketuk(t, T.tapBayar)})`;
-    const ko1 = E.back(seg(t, T.ok1, T.ok1 + .35)); OK1.style.opacity = clamp(ko1 * 2); OK1.querySelector('.cek').style.transform = `scale(${ko1})`;
 
     /* pindah ke layar posting */
     const kp = E.io(seg(t, T.keLayarPost, T.keLayarPost + .5));
@@ -337,7 +355,7 @@ const SCENE = {
     const ko2 = E.back(seg(t, T.ok2, T.ok2 + .35)); OK2.style.opacity = clamp(ko2 * 2); OK2.querySelector('.cek').style.transform = `scale(${ko2})`;
 
     /* jari: Bayar → saran akun → Posting */
-    const tap = [[T.tapBayar, JX.bayar], [T.tapSaran, JX.saran], [T.tapPost, JX.post]];
+    const tap = [[T.tapSaran, JX.saran], [T.tapPost, JX.post]];
     let jo = 0, jx = 900, jy = 1800, js = 1;
     tap.forEach(([t0, [x, y]]) => { const a = E.out(seg(t, t0 - .45, t0 - .05)), b = seg(t, t0 + .2, t0 + .45);
       if (t > t0 - .45 && t < t0 + .45) { jo = a * (1 - b); jx = lerp(900, x, a); jy = lerp(1850, y, a); js = 1 - .2 * ketuk(t, t0); } });
