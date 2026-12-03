@@ -12,7 +12,8 @@
 <script>window.gsap||document.write('<script src="gsap.min.js"><\/script>')</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700;800&display=swap">
 <style>
-#stage{--tinta:#1D1D1F;--abu:#6B6B70;--krem:#F4F1EC;--aksen:#1E8F6A;--aksenM:#E3F2EC;--emas:#C9A45C;background:#F4F1EC;font-family:'Onest'}
+#stage{--tinta:#1B3F73;--abu:#5A6B85;--krem:#F3F7FD;--aksen:#1366DA;--biru2:#3B86EE;--hijau:#33AE6C;--mint:#74DFA6;--grad:linear-gradient(100deg,#1366DA 10%,#2E9BD0 55%,#33AE6C 95%);background:#F3F7FD;font-family:'Onest'}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding:0 .08em}
 #bgc{position:absolute;left:-80px;top:-110px}
 #dunia{position:absolute;inset:0;transform-origin:50% 45%}
 .blok{position:absolute;left:0;width:100%;text-align:center}
@@ -21,7 +22,7 @@
 /* ---- adegan 1: hook ---- */
 #jud{top:470px}
 #jud .l1 .w{display:block;font:400 290px/.82 'Instrument Serif';letter-spacing:-.03em;color:var(--tinta)}
-#jud .l1 .w:nth-child(2){font-style:italic;color:var(--aksen)}
+#jud .l1 .w:nth-child(2){font-style:italic}
 #stp{margin-top:34px;padding:22px 10px;font:600 58px/1 'Onest';letter-spacing:.18em;color:var(--tinta);border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta)}
 #jud .l3{margin-top:36px;font:500 60px/1.1 'Onest';color:var(--abu)}
 #jud .l3 b{color:var(--tinta);font-weight:700}
@@ -29,18 +30,18 @@
 /* ---- adegan 2: tutorial ---- */
 #cara{top:200px;font-size:150px;line-height:1}
 #cara .w{font:400 150px/1 'Instrument Serif';color:var(--tinta);letter-spacing:-.02em}
-#cara .w:nth-child(2){font-style:italic;color:var(--aksen)}
+#cara .w:nth-child(2){font-style:italic}
 .langkah{position:absolute;left:100px;width:830px;top:412px;display:flex;align-items:center;gap:30px;padding:26px 34px;border-radius:34px;background:#fff;
-  box-shadow:0 24px 50px rgba(60,50,30,.12),0 0 0 2px rgba(29,29,31,.06);opacity:0}
-.langkah .no{flex:none;width:96px;height:96px;border-radius:50%;background:var(--aksen);color:#fff;display:grid;place-items:center;font:400 70px/1 'Instrument Serif'}
+  box-shadow:0 24px 50px rgba(19,102,218,.14),0 0 0 2px rgba(19,102,218,.08);opacity:0}
+.langkah .no{flex:none;width:96px;height:96px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:400 70px/1 'Instrument Serif'}
 .langkah .tx{font:600 46px/1.18 'Onest';color:var(--tinta);text-align:left}
 .langkah .tx b{color:var(--aksen);font-weight:700}
 .titik{position:absolute;top:372px;left:50%;display:flex;gap:14px;transform:translateX(-50%);opacity:0}
 .titik i{display:block;width:16px;height:16px;border-radius:9px;background:rgba(29,29,31,.18)}
 
 #alat{position:absolute;inset:0;transform-origin:540px 690px}
-#hp{position:absolute;left:280px;top:690px;width:520px;height:1060px;border-radius:78px;background:#E9E7E3;padding:18px;
-  box-shadow:0 0 0 2px #cfcdc8 inset,0 70px 110px rgba(60,50,30,.22),0 20px 30px rgba(60,50,30,.16)}
+#hp{position:absolute;left:280px;top:690px;width:520px;height:1060px;border-radius:78px;background:#E6ECF5;padding:18px;
+  box-shadow:0 0 0 2px #c9d3e2 inset,0 70px 110px rgba(27,63,115,.25),0 20px 30px rgba(27,63,115,.16)}
 #hp::before{content:'';position:absolute;left:50%;top:34px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#0a0a0b;z-index:5}
 .layar{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#F5F7F6}
 .scr{position:absolute;inset:0}
@@ -61,7 +62,7 @@
 .tot-r b{font-size:44px;color:#1d1d1f}
 .btn{margin-top:18px;height:96px;border-radius:26px;background:var(--aksen);color:#fff;display:grid;place-items:center;font-weight:800;font-size:40px}
 .sukses{position:absolute;inset:0;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;font-weight:800;font-size:42px;color:#1d1d1f;text-align:center;z-index:4}
-.cek{width:170px;height:170px;border-radius:50%;background:var(--aksen);display:grid;place-items:center}
+.cek{width:170px;height:170px;border-radius:50%;background:var(--hijau);display:grid;place-items:center}
 .cek svg{width:96px;height:96px}
 /* layar posting (UI generik) */
 #scrPost{background:#fff;transform:translateX(100%)}
@@ -71,13 +72,14 @@
 .thumb .mt{height:100px;background:var(--aksen)}
 .thumb .mr{margin:12px 12px 0;height:46px;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .thumb .mb{position:absolute;left:12px;right:12px;bottom:16px;height:42px;border-radius:10px;background:var(--aksen)}
+.thumb .mt{background:var(--aksen)}
 .thumb .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
 .thumb .dur{position:absolute;right:12px;top:12px;padding:5px 12px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:22px}
 .kap{margin:26px 26px 0;padding:22px 24px;min-height:190px;border-radius:22px;background:#F3F4F3;font-weight:500;font-size:30px;line-height:1.35;color:#1d1d1f;word-break:break-word}
 .kap .men{color:var(--aksen);font-weight:700}
 .kap small{display:block;font-weight:700;font-size:22px;color:#8a8a90;letter-spacing:.06em;margin-bottom:8px}
 .saran{position:absolute;left:26px;right:26px;top:870px;padding:16px 20px;border-radius:20px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.16);display:flex;align-items:center;gap:16px;opacity:0;z-index:3}
-.saran .av{width:60px;height:60px;border-radius:50%;background:var(--aksen);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;flex:none}
+.saran .av{width:60px;height:60px;border-radius:50%;background:#EEF4FD;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;flex:none}
 .saran .nm2{font-weight:700;font-size:28px;color:#1d1d1f}
 .saran .nm2 small{display:block;font-weight:500;font-size:22px;color:#8a8a90}
 
@@ -89,24 +91,29 @@
 #rek i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 28px 0}
 #recpil{position:absolute;left:-36px;top:-34px;padding:12px 24px;border-radius:999px;background:var(--tinta);color:#fff;font:700 34px/1 'Onest';display:flex;gap:14px;align-items:center;white-space:nowrap;z-index:6}
 #recpil u{width:22px;height:22px;border-radius:50%;background:#FF3B30;display:block}
-#contoh{position:absolute;right:-60px;top:-40px;padding:12px 24px;border-radius:999px;background:var(--aksen);color:#fff;font:700 32px/1 'Onest';white-space:nowrap;z-index:6;transform:rotate(4deg)}
+#contoh{position:absolute;right:-60px;top:-40px;padding:12px 24px;border-radius:999px;background:var(--hijau);color:#fff;font:700 32px/1 'Onest';white-space:nowrap;z-index:6;transform:rotate(4deg)}
 #jari{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.75);border:5px solid rgba(0,0,0,.3);opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:7}
 
 /* ---- adegan 3: hadiah & ajakan ---- */
 #akhir{top:380px}
-#selesai .w{font:italic 400 210px/1 'Instrument Serif';color:var(--aksen)}
+#selesai .w{font:italic 400 210px/1 'Instrument Serif'}
 #uj{margin-top:20px;font:600 66px/1 'Onest';color:var(--tinta);letter-spacing:.02em}
 #angka{margin-top:6px;font:400 360px/.9 'Instrument Serif';color:var(--tinta);letter-spacing:-.04em}
 #angka sup{font-size:120px;vertical-align:top;line-height:1.5;margin-right:6px;color:var(--abu)}
-#utk{display:inline-block;margin-top:26px;padding:22px 46px;border-radius:999px;background:var(--aksen);color:#fff;font:700 58px/1 'Onest'}
+#utk{display:inline-block;margin-top:26px;padding:22px 46px;border-radius:999px;background:var(--hijau);color:#fff;font:700 58px/1 'Onest'}
 #ajak{top:560px}
 #gampang{font-size:190px;line-height:1}
 #gampang .w{font:400 190px/1 'Instrument Serif';color:var(--tinta);letter-spacing:-.02em}
-#gampang .w:nth-child(2){font-style:italic;color:var(--aksen)}
-#yuk{display:inline-block;margin-top:60px;padding:34px 64px;border-radius:999px;background:var(--aksen);color:#fff;font:700 74px/1 'Onest';box-shadow:0 26px 50px rgba(30,143,106,.35)}
+#gampang .w:nth-child(2){font-style:italic}
+#yuk{display:inline-block;margin-top:60px;padding:34px 64px;border-radius:999px;background:var(--grad);color:#fff;font:700 74px/1 'Onest';box-shadow:0 26px 50px rgba(19,102,218,.35)}
 #tag{display:inline-flex;align-items:center;gap:18px;margin-top:56px;padding:22px 38px;border-radius:999px;background:var(--tinta);color:#fff;font:700 52px/1 'Onest';white-space:nowrap}
 #tag small{font-size:28px;font-weight:600;opacity:.7;letter-spacing:.08em}
 #fxc{position:absolute;left:0;top:0;pointer-events:none}
+.merek{position:absolute;left:0;width:100%;display:flex;justify-content:center;align-items:center;gap:44px}
+.merek img{display:block}
+.merek i{width:3px;height:70px;background:rgba(27,63,115,.2)}
+#merek1{top:215px}
+#merek2{top:1470px}
 </style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -129,12 +136,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <canvas id="fxb" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas>
   <!-- adegan 1 -->
   <div class="blok" id="jud">
-    <div class="l1"><span class="w">UANG</span><span class="w">JAJAN</span></div>
+    <div class="l1"><span class="w">UANG</span><span class="w gt">JAJAN</span></div>
     <div class="w" id="stp">TANPA DIUNDI!</div>
     <div class="l3"><span class="w">untuk</span> <span class="w"><b>semua</b></span> <span class="w">mitra</span> <span class="w">AD</span></div>
   </div>
+  <div class="merek" id="merek1"><img src="assets/gambar/logo-ad.png" style="height:104px"><i></i><img src="assets/gambar/logo-digikes.png" style="height:84px"></div>
   <!-- adegan 2 -->
-  <div class="blok" id="cara"><span class="w">Caranya</span> <span class="w">gampang:</span></div>
+  <div class="blok" id="cara"><span class="w">Caranya</span> <span class="w gt">gampang:</span></div>
   <div class="titik"><i></i><i></i><i></i></div>
   <div class="langkah" id="s1"><div class="no">1</div><div class="tx">Buat video pendek saat pakai <b>aplikasi Apotek Digital</b></div></div>
   <div class="langkah" id="s2"><div class="no">2</div><div class="tx">Posting di <b>media sosial</b> kamu</div></div>
@@ -143,7 +151,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
     <div id="rek"><i></i><i></i><i></i><i></i><div id="recpil"><u></u><span id="rectime">REC 00:00</span></div><div id="contoh">▶ Contoh video</div></div>
     <div id="hp"><div class="layar">
       <div class="scr" id="scrKasir">
-        <div class="app-top"><div class="app-merek"><span class="logo-ad">AD</span>Apotek Digital</div><div class="app-sub">Kasir · Penjualan</div></div>
+        <div class="app-top"><div class="app-merek"><span class="logo-ad"><img src="assets/gambar/logo-ad-tanda.png" style="width:44px"></span>Apotek Digital</div><div class="app-sub">Kasir · Penjualan</div></div>
         <div class="cari"><i>⌕</i><span id="ketik"></span><span class="kursor"></span></div>
         <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#FF8A65,#E64A19)"></span><span class="nm">Paracetamol 500<small>Strip · x2</small></span><span class="hg">8.000</span></div>
         <div class="baris"><span class="ikon" style="background:linear-gradient(135deg,#FFD54F,#F9A825)"></span><span class="nm">Vitamin C 1000<small>Botol · x1</small></span><span class="hg">15.000</span></div>
@@ -156,7 +164,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
         <div class="thumb"><div class="mt"></div><div class="mr"></div><div class="mr"></div><div class="mr"></div><div class="mb"></div>
           <div class="play"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div><div class="dur">0:15</div></div>
         <div class="kap"><small>KETERANGAN</small><span id="kapTx"></span><span class="men" id="kapMen"></span><span class="kursor" id="kur2"></span></div>
-        <div class="saran" id="saran"><div class="av">AD</div><div class="nm2">softwareapotekdigital<small>Apotek Digital</small></div></div>
+        <div class="saran" id="saran"><div class="av"><img src="assets/gambar/logo-ad-tanda.png" style="width:40px"></div><div class="nm2">softwareapotekdigital<small>Apotek Digital</small></div></div>
         <div class="bawah"><div class="btn" id="btnPost">Posting</div></div>
         <div class="sukses" id="ok2"><div class="cek"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>Berhasil<br>diposting!</div>
       </div>
@@ -165,16 +173,17 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   </div>
   <!-- adegan 3 -->
   <div class="blok" id="akhir">
-    <div id="selesai"><span class="w">Selesai!</span></div>
+    <div id="selesai"><span class="w gt">Selesai!</span></div>
     <div id="uj">Uang jajan</div>
     <div id="angka"><sup>Rp</sup><span id="angkaTx">100rb</span></div>
     <div class="w" id="utk">untuk 2 video</div>
   </div>
   <div class="blok" id="ajak">
-    <div id="gampang"><span class="w">Gampang</span> <span class="w">kan?</span></div>
+    <div id="gampang"><span class="w">Gampang</span> <span class="w gt">kan?</span></div>
     <div class="w" id="yuk">Yuk, buat sekarang!</div><br>
     <div class="w" id="tag"><small>TAG</small>@softwareapotekdigital</div>
   </div>
+  <div class="merek" id="merek2"><img src="assets/gambar/logo-ad.png" style="height:104px"><i></i><img src="assets/gambar/logo-digikes.png" style="height:84px"></div>
 </div>
 <canvas id="fxc" width="1080" height="1920"></canvas>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
@@ -287,38 +296,46 @@ const T = {
 const KAP = 'Kasir apotekku sekarang pakai Apotek Digital, gampang! ';
 const MEN = '@softwareapotekdigital';
 
-/* ===== 2. Latar: studio + podium, lalu kertas kotak-kotak saat tutorial ===== */
+/* ===== 2. Latar: langit biru muda + kelopak logo melayang, lalu kertas kotak-kotak saat tutorial ===== */
 const bg = $('#bgc'), bx = bg.getContext('2d'), BW = 1240, BH = 2140, R = rng(11);
-const BOKEH = Array.from({length: 14}, () => ({x: R() * BW, y: R() * BH, r: 40 + R() * 90, f: R() * 6}));
+const PAL = {biru: '#1366DA', biru2: '#3B86EE', mint: '#74DFA6', hijau: '#33AE6C', teal: '#0BA39A'};
 const KOTAK = (() => { const c = kanvas(BW, BH), x = c.getContext('2d');
-  x.fillStyle = '#FBFAF7'; x.fillRect(0, 0, BW, BH);
-  for (let i = 0; i * 60 <= BW; i++) { x.fillStyle = i % 5 ? 'rgba(30,143,106,.09)' : 'rgba(30,143,106,.2)'; x.fillRect(i * 60 + 20, 0, i % 5 ? 2 : 3, BH); }
-  for (let j = 0; j * 60 <= BH; j++) { x.fillStyle = j % 5 ? 'rgba(30,143,106,.09)' : 'rgba(30,143,106,.2)'; x.fillRect(0, j * 60 + 10, BW, j % 5 ? 2 : 3); }
-  const v = x.createRadialGradient(BW / 2, BH / 2, 500, BW / 2, BH / 2, 1300); v.addColorStop(0, 'rgba(244,241,236,0)'); v.addColorStop(1, 'rgba(225,220,210,.7)');
-  x.fillStyle = v; x.fillRect(0, 0, BW, BH); return c; })();
-
+  x.fillStyle = '#FAFCFF'; x.fillRect(0, 0, BW, BH);
+  for (let i = 0; i * 60 <= BW; i++) { x.fillStyle = i % 5 ? 'rgba(19,102,218,.08)' : 'rgba(19,102,218,.18)'; x.fillRect(i * 60 + 20, 0, i % 5 ? 2 : 3, BH); }
+  for (let j = 0; j * 60 <= BH; j++) { x.fillStyle = j % 5 ? 'rgba(19,102,218,.08)' : 'rgba(19,102,218,.18)'; x.fillRect(0, j * 60 + 10, BW, j % 5 ? 2 : 3); }
+  return c; })();
+/* bentuk dari logo: seperempat lingkaran & daun */
+function kelopak(c, jenis, r) { c.beginPath();
+  if (jenis === 'q') { c.moveTo(0, 0); c.lineTo(r, 0); c.arc(0, 0, r, 0, Math.PI / 2); c.closePath(); }
+  else { c.moveTo(0, 0); c.arc(0, r, r, -Math.PI / 2, 0); c.arc(r, 0, r, Math.PI / 2, Math.PI); c.closePath(); } }
+const MELAYANG = [
+  {x: 20, y: 300, r: 210, j: 'q', w: PAL.biru2, rot: 2.2}, {x: 1150, y: 260, r: 190, j: 'd', w: PAL.mint, rot: .4},
+  {x: 1250, y: 1560, r: 240, j: 'q', w: PAL.biru, rot: 3.6}, {x: -10, y: 1780, r: 190, j: 'd', w: PAL.hijau, rot: 5.1},
+  {x: 200, y: 1980, r: 260, j: 'q', w: PAL.biru, rot: 5.8}, {x: 1080, y: 1930, r: 230, j: 'd', w: PAL.mint, rot: 2.6},
+  {x: 640, y: 120, r: 110, j: 'd', w: PAL.teal, rot: 1.2}];
+const BLOB = [{x: 250, y: 500, r: 700, w: '59,134,238'}, {x: 1000, y: 1500, r: 760, w: '116,223,166'}, {x: 900, y: 300, r: 520, w: '19,102,218'}];
 function studio(t) {
-  const g = bx.createRadialGradient(BW / 2, 900, 80, BW / 2, 1000, 1300); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.55, '#F4F1EC'); g.addColorStop(1, '#E3DED5');
+  const g = bx.createLinearGradient(0, 0, 0, BH); g.addColorStop(0, '#F6FAFF'); g.addColorStop(1, '#E8F1FC');
   bx.fillStyle = g; bx.fillRect(0, 0, BW, BH);
-  bx.save(); bx.globalAlpha = .22; bx.strokeStyle = '#ffffff'; bx.lineWidth = 3;
-  for (let i = 0; i < 18; i++) { bx.beginPath(); for (let xx = 0; xx <= BW; xx += 40) { const yy = 260 + i * 70 + Math.sin(xx * .008 + t * .9 + i) * 26 + Math.sin(xx * .021 - t * .6 + i * 2) * 10; xx ? bx.lineTo(xx, yy) : bx.moveTo(xx, yy); } bx.stroke(); }
-  bx.restore();
-  const py = 1720, pr = 470;
-  const pg = bx.createLinearGradient(BW / 2 - pr, 0, BW / 2 + pr, 0); pg.addColorStop(0, '#E2DDD4'); pg.addColorStop(.45, '#FBFAF7'); pg.addColorStop(1, '#D6D0C5');
-  bx.fillStyle = pg; bx.fillRect(BW / 2 - pr, py, pr * 2, 600);
-  bx.fillStyle = '#FFFFFF'; bx.beginPath(); bx.ellipse(BW / 2, py, pr, 90, 0, 0, 7); bx.fill();
-  bx.strokeStyle = 'rgba(0,0,0,.06)'; bx.lineWidth = 3; bx.stroke();
-  BOKEH.forEach(b => { const rg = bx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r); rg.addColorStop(0, `rgba(201,164,92,${.10 + .06 * Math.sin(t + b.f)})`); rg.addColorStop(1, 'rgba(201,164,92,0)');
-    bx.fillStyle = rg; bx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); });
+  BLOB.forEach((b, i) => { const x = b.x + nz(t * .3, i) * 120, y = b.y + nz(t * .25, i + 5) * 120, rg = bx.createRadialGradient(x, y, 0, x, y, b.r);
+    rg.addColorStop(0, `rgba(${b.w},.22)`); rg.addColorStop(1, `rgba(${b.w},0)`); bx.fillStyle = rg; bx.fillRect(0, 0, BW, BH); });
+}
+function kelopakMelayang(t, alpha) {
+  MELAYANG.forEach((p, i) => { bx.save(); bx.globalAlpha = alpha;
+    bx.translate(p.x + nz(t * .4, i) * 40, p.y + Math.sin(t * .9 + i) * 26); bx.rotate(p.rot + Math.sin(t * .5 + i) * .25);
+    bx.fillStyle = p.w; kelopak(bx, p.j, p.r); bx.fill(); bx.restore(); });
 }
 function latar(t) {
   bx.setTransform(1, 0, 0, 1, 0, 0);
-  studio(t);
+  studio(t); kelopakMelayang(t, .9);
   /* kertas kotak-kotak terbuka sebagai lingkaran dari tengah, lalu menutup lagi */
   const kin = E.io(seg(t, T.kotak, T.kotak + .7)), kout = E.io(seg(t, T.kotakKeluar, T.kotakKeluar + .7));
   const r = 1500 * kin * (1 - kout);
   if (r > 1) { bx.save(); bx.beginPath(); bx.arc(BW / 2, 1100, r, 0, 7); bx.clip();
-    bx.drawImage(KOTAK, (t * 6) % 60 - 30, 0); bx.restore(); }
+    bx.drawImage(KOTAK, (t * 6) % 60 - 30, 0); kelopakMelayang(t, .28); bx.restore();
+    /* cincin warna di tepi lingkaran yang membuka/menutup */
+    if (r < 1450) { bx.lineWidth = 26; bx.strokeStyle = PAL.mint; bx.beginPath(); bx.arc(BW / 2, 1100, r, 0, 7); bx.stroke();
+      bx.lineWidth = 12; bx.strokeStyle = PAL.biru; bx.beginPath(); bx.arc(BW / 2, 1100, r - 22, 0, 7); bx.stroke(); } }
 }
 
 /* ===== 3. Uang kertas beterbangan (hanya di hook & hadiah) ===== */
@@ -329,6 +346,11 @@ function lembar(c, s) { /* uang kertas generik, bukan tiruan uang asli */
   c.fillStyle = '#E37B72'; c.beginPath(); c.roundRect(-98, -43, 196, 86, 8); c.fill();
   c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(-42, 0, 28, 0, 7); c.fill();
   c.fillStyle = '#fff'; c.font = "700 40px 'Onest'"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('100rb', 40, 2); }
+const KONF = Array.from({length: 22}, (_, i) => ({a: R() * Math.PI * 2, v: 500 + R() * 900, r: 26 + R() * 40, j: i % 2 ? 'q' : 'd', w: Object.values(PAL)[i % 5], s: (R() - .5) * 8}));
+function konfeti(t, t0, cx, cy) { const k = t - t0; if (k < 0 || k > 2.4) return;
+  KONF.forEach(p => { const x = cx + Math.cos(p.a) * p.v * E.out(clamp(k / 1.2)) , y = cy + Math.sin(p.a) * p.v * E.out(clamp(k / 1.2)) + 260 * k * k;
+    fxb.save(); fxb.globalAlpha = clamp(2.2 - k); fxb.translate(x, y); fxb.rotate(p.s * k); fxb.scale(E.back(clamp(k / .4)), E.back(clamp(k / .4)));
+    fxb.fillStyle = p.w; kelopak(fxb, p.j, p.r); fxb.fill(); fxb.restore(); }); }
 function semburan(t, t0, cx, cy) {
   const k = t - t0; if (k < 0 || k > 2.4) return;
   UANG.forEach((u, i) => { const tt = k - i * .025; if (tt < 0) return;
@@ -384,6 +406,8 @@ const SCENE = {
     STP.style.letterSpacing = lerp(.5, .18, E.out(seg(t, T.stempel, T.stempel + .7))) + 'em';
     kata(L3, t, T.l3, .09, {sc: 1, dy: 40});
     blokKeluar(JUD, t, T.judKeluar);
+    const M1 = $('#merek1'); M1.style.transform = masuk(M1, t, T.l3 + .3, {sc: .9, dy: -30}); if (t > T.judKeluar) blokKeluar(M1, t, T.judKeluar);
+    const M2 = $('#merek2'); M2.style.transform = masuk(M2, t, T.tag + .4, {sc: .9, dy: 30});
 
     /* --- adegan 2: tutorial di kertas kotak-kotak --- */
     kata(CW, t, T.cara, .14, {sc: 1.15, dy: 60});
@@ -444,15 +468,15 @@ const SCENE = {
     $('#utk').style.transform = masuk($('#utk'), t, T.utk, {sc: .85, dy: 40});
     blokKeluar(AKH, t, T.akhirKeluar);
     fxb.setTransform(1, 0, 0, 1, 0, 0); fxb.clearRect(0, 0, W, H);
-    semburan(t, T.uang + .05, 540, 820);
-    semburan(t, T.angka + .3, 540, 980);
+    konfeti(t, T.uang, 540, 760); semburan(t, T.uang + .05, 540, 1150);
+    konfeti(t, T.angka + .2, 540, 960); semburan(t, T.angka + .3, 540, 980);
 
     /* --- penutup: ajakan --- */
     kata($$('#gampang .w'), t, T.gampang, .16, {sc: 1.2, dy: 60});
     $('#yuk').style.transform = masuk($('#yuk'), t, T.yuk, {sc: .8, dy: 50}) + ` scale(${1 - .05 * ketuk(t, T.tapYuk)})`;
     $('#tag').style.transform = masuk($('#tag'), t, T.tag, {sc: .9, dy: 40});
     const ky = seg(t, T.tapYuk + .1, T.tapYuk + .5);
-    $('#yuk').style.boxShadow = `0 26px 50px rgba(30,143,106,.35), 0 0 0 ${ky * 40}px rgba(30,143,106,${.35 * (1 - ky)})`;
+    $('#yuk').style.boxShadow = `0 26px 50px rgba(19,102,218,.35), 0 0 0 ${ky * 40}px rgba(51,174,108,${.4 * (1 - ky)})`;
   }
 };
 </script>
