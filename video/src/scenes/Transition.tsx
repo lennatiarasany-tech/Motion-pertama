@@ -1,32 +1,21 @@
-import React, {useMemo} from 'react';
+import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {TEKS} from '../content';
 import {Sparkles, Star, Warehouse} from '../components/Backgrounds';
 import {Kinetic, Rise} from '../components/Kinetic';
 import {Logo} from '../components/Logo';
-import {clamp, ease, lerp, rng, spr} from '../lib/anim';
+import {clamp, ease, lerp, spr} from '../lib/anim';
 import {C, GRADIEN_HERO, SPRING_BOUNCE} from '../theme';
 
-/** Transisi besar: spreadsheet pecah → tersedot ke titik → meledak jadi circle wipe biru-teal →
+/** Transisi besar: circle wipe biru-teal langsung dari scene masalah →
  *  "Tapi sekarang..." → logo muncul → laptop terbuka, ketik app.digikes.com → zoom masuk ke layar. */
 export const Transition: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const CX = 540, CY = 900;
-  const tiles = useMemo(() => {
-    const r = rng(21);
-    const out: {x: number; y: number; w: number; h: number; c: string; d: number; rot: number}[] = [];
-    for (let row = 0; row < 22; row++)
-      for (let col = 0; col < 9; col++) {
-        const x = col * 120 + 6, y = row * 88 + 4;
-        const dist = Math.hypot(x + 57 - CX, y + 40 - CY);
-        out.push({x, y, w: 108, h: 80, c: r() < 0.1 ? '#E5484D' : r() < 0.5 ? '#d9dde1' : '#eef0f2', d: dist, rot: (r() - 0.5) * 120});
-      }
-    return out;
-  }, []);
   // fase
-  const wipe = spr(f, 20, fps, {damping: 20, stiffness: 90, mass: 1});
-  const tapiIn = spr(f, 24, fps, SPRING_BOUNCE);
+  const wipe = spr(f, 2, fps, {damping: 20, stiffness: 90, mass: 1});
+  const tapiIn = spr(f, 12, fps, SPRING_BOUNCE);
   const tapiOut = ease(f, 50, 10);
   const light = spr(f, 50, fps, {damping: 20, stiffness: 90, mass: 1});
   const logoP = spr(f, 56, fps, {damping: 11, stiffness: 160, mass: 0.8});
@@ -43,24 +32,7 @@ export const Transition: React.FC<{dur: number}> = ({dur}) => {
   const logoCY = lerp(560, 960, toScreen);
 
   return (
-    <AbsoluteFill style={{background: '#1d252d', overflow: 'hidden'}}>
-      {/* 1. kotak-kotak spreadsheet runtuh lalu tersedot ke satu titik */}
-      {f < 26
-        ? tiles.map((t, i) => {
-            const delay = t.d / 120;
-            const fall = ease(f, 0 + delay * 0.6, 8);
-            const suck = ease(f, 6 + delay * 0.9, 12);
-            const x = lerp(t.x, CX - t.w / 2, suck);
-            const y = lerp(t.y + fall * 40, CY - t.h / 2, suck);
-            return (
-              <div key={i} style={{position: 'absolute', left: x, top: y, width: t.w, height: t.h, background: t.c, borderRadius: 6,
-                transform: `rotate(${t.rot * Math.max(fall * 0.15, suck)}deg) scale(${1 - suck * 0.9})`, opacity: 1 - suck * 0.6}} />
-            );
-          })
-        : null}
-      {/* kilat */}
-      <div style={{position: 'absolute', left: CX - 80, top: CY - 80, width: 160, height: 160, borderRadius: '50%', background: '#fff',
-        filter: 'blur(20px)', opacity: interpolate(f, [16, 21, 30], [0, 1, 0], clamp), transform: `scale(${interpolate(f, [16, 30], [0.3, 3], clamp)})`}} />
+    <AbsoluteFill style={{overflow: 'hidden'}}>
       {/* 2. circle wipe gradien biru–teal */}
       <AbsoluteFill style={{background: GRADIEN_HERO, clipPath: `circle(${wipe * 1500}px at ${CX}px ${CY}px)`}}>
         <Sparkles seed={4} color="#FFC845" count={9} />
@@ -68,7 +40,7 @@ export const Transition: React.FC<{dur: number}> = ({dur}) => {
           boxShadow: 'inset 0 0 0 18px rgba(255,255,255,.35)'}} />
         <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', opacity: 1 - tapiOut, transform: `scale(${tapiIn * (1 + tapiOut * 0.4)})`}}>
           <div style={{fontSize: 136, fontWeight: 700, color: '#fff', lineHeight: 1.05, letterSpacing: -2, display: 'inline-block',
-            transform: `scale(${1 + 0.08 * Math.sin(Math.min(1, (f - 24) / 14) * Math.PI)}, ${1 - 0.08 * Math.sin(Math.min(1, (f - 24) / 14) * Math.PI)}) rotate(-3deg)`,
+            transform: `scale(${1 + 0.08 * Math.sin(Math.min(1, (f - 12) / 14) * Math.PI)}, ${1 - 0.08 * Math.sin(Math.min(1, (f - 12) / 14) * Math.PI)}) rotate(-3deg)`,
             textShadow: '0 10px 0 rgba(8,40,90,.25)'}}>
             Tapi<br />sekarang...
           </div>

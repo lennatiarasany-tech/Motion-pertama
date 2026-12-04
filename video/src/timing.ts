@@ -6,7 +6,7 @@ export const HEIGHT = 1920;
 // `from` = frame mulai, `dur` = durasi. Scene boleh tumpang tindih untuk transisi.
 export const SCENE = {
   hook: {from: 0, dur: 92},          // 0:00–0:03
-  problem: {from: 80, dur: 145},     // 0:03–0:07.5 (masuk dengan whip pan)
+  problem: {from: 80, dur: 175},     // 0:03–0:07.5 (masuk dengan whip pan)
   transition: {from: 225, dur: 115}, // 0:07.5–0:11 (pecah → circle wipe → logo → laptop)
   tutorial: {from: 330, dur: 300},   // 0:11–0:21 (3 langkah + tabel)
   result: {from: 620, dur: 85},      // 0:21–0:23.5

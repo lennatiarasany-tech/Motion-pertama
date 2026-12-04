@@ -12,7 +12,7 @@ import {CTA} from './scenes/CTA';
 
 // Titik efek suara (frame global). File di public/sfx/ — opsional.
 const SFX = {
-  whoosh: [80, 243, 325, 695],
+  whoosh: [80, 227, 325, 695],
   pop: [281, 334, 406, 481, 570, 711, 715, 719, 723, 767],
   ding: [652],
 };
