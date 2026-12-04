@@ -31,8 +31,8 @@ ADEGAN 5 — Montase harga (39.0–47.6)
 
 ADEGAN 6 — Antrean gelisah (47.6–57.0)
 47.75 – 50.55 | NARASI Apoteker | Di belakang, bapak-bapak di antrean sudah mulai lihat jam.
-50.90 – 53.10 | Bapak (napas)   | (helaan napas)
-52.70 – 55.20 | NARASI Apoteker | Aku senyum saja, padahal dalam hati deg-degan.
+50.75 – 52.95 | Bapak (napas)   | (helaan napas)
+53.15 – 55.40 | NARASI Apoteker | Aku senyum saja, padahal dalam hati deg-degan.
 
 ADEGAN 7 — Hening dramatis (57.0–66.7)
 57.25 – 59.70 | NARASI Apoteker | Ibunya diam lama sekali.

@@ -307,12 +307,12 @@ VO = [('dhawa-apoteker.mp3', .05, 2.86, .3), ('dhawa-apoteker.mp3', 3.05, 7.2, 3
       ('dhawa-apoteker.mp3', 11.12, 13.48, 11.45), ('dhawa-apoteker.mp3', 13.53, 18.3, 13.85), ('dhawa-apoteker.mp3', 18.44, 21.3, 18.75),
       ('dhawa-apoteker.mp3', 21.4, 23.6, 24.05), ('dhawa-apoteker.mp3', 23.7, 25.75, 29.45), ('dhawa-apoteker.mp3', 25.85, 33.15, 31.55),
       ('dhawa-apoteker.mp3', 33.25, 34.75, 40.05), ('dhawa-apoteker.mp3', 34.8, 36.6, 42.9), ('dhawa-apoteker.mp3', 36.65, 38.0, 45.2),
-      ('dhawa-apoteker.mp3', 38.05, 40.85, 47.75), ('dhawa-apoteker.mp3', 40.93, 43.45, 52.7), ('dhawa-apoteker.mp3', 43.53, 45.98, 57.25),
+      ('dhawa-apoteker.mp3', 38.05, 40.85, 47.75), ('dhawa-apoteker.mp3', 40.93, 43.45, 53.15), ('dhawa-apoteker.mp3', 43.53, 45.98, 57.25),
       ('dhawa-apoteker.mp3', 46.1, 47.8, 61.6), ('dhawa-apoteker.mp3', 47.82, 48.75, 73.05), ('dhawa-apoteker.mp3', 48.8, 51.6, 75.9),
       ('dhawa-apoteker.mp3', 51.6, 52.68, 78.7),
       ('yuni.mp3', 0.0, 2.1, 21.9), ('yuni.mp3', 2.22, 5.0, 26.3), ('yuni.mp3', 5.36, 6.25, 39.15), ('yuni.mp3', 6.46, 7.25, 42.15),
       ('yuni.mp3', 7.44, 8.2, 44.55), ('yuni.mp3', 8.82, 10.99, 64.2),
-      ('bram.mp3', 0.0, 2.19, 50.9)]
+      ('bram.mp3', 0.0, 2.19, 50.75)]
 VO_OPSIONAL = []  # semua jawaban harga sudah ada di rekaman Dhawa
 
 
@@ -345,7 +345,7 @@ cache = {}
 for f, a, b, at in VO:
     if f not in cache:
         x = muat(VODIR / f)
-        target = -6 if f == 'bram.mp3' else 0      # helaan napas bapak lebih pelan
+        target = 1 if f == 'bram.mp3' else 0       # helaan napas bapak dibuat jelas
         g = 10 ** ((-16 + target - lufs_arr(x)) / 20)   # tiap suara disamakan ±-16 LUFS
         cache[f] = x * g
     x = cache[f][int(a * SR):int(b * SR)].copy()
