@@ -1,0 +1,54 @@
+TIMING VO — pelanggan-bermobil-baru.mp4 (durasi 55 detik, 30 fps)
+Format: mulai – selesai (detik) | siapa | kalimat
+Catatan: NARASI = suara kamu sebagai apoteker (tidak tampil di layar).
+         DIALOG = sudah tampil sebagai balon dialog di video; rekam VO-nya di waktu yang sama.
+
+ADEGAN 1 — Apotek ramai (0–5)
+00.30 – 02.60 | NARASI   | Jadi siang itu apotek lagi rame-ramenya.
+02.70 – 04.90 | NARASI   | Antrean sudah tiga orang, aku sendirian di depan.
+
+ADEGAN 2 — Mobil kinclong & ibu datang (5–12)
+05.20 – 07.00 | NARASI   | Terus aku lihat ada mobil parkir di depan.
+07.10 – 08.30 | NARASI   | Kinclong, keluaran terbaru.
+08.40 – 10.60 | NARASI   | Turunlah seorang ibu dengan tas besar dan kacamata hitam di atas kepala.
+10.70 – 11.90 | NARASI   | Wah, pelanggan sultan nih, pikirku.
+
+ADEGAN 3 — Di depan etalase (12–19)
+12.20 – 14.15 | DIALOG Ibu      | Mbak, saya mau beli obat batuk.
+14.30 – 16.45 | DIALOG Apoteker | Batuknya berdahak atau kering, Bu?
+16.60 – 18.95 | DIALOG Ibu      | Berdahak. Coba keluarin semua mereknya, Mbak.
+
+ADEGAN 4 — Enam kotak (19–25)
+19.30 – 20.90 | NARASI   | Semua mereknya, katanya.
+21.00 – 23.20 | NARASI   | Ya sudah, aku keluarkan satu, dua, tiga…
+23.30 – 24.90 | NARASI   | sampai enam kotak berjajar di etalase.
+   (kotak muncul di detik 22.0 / 22.5 / 23.0 / 23.5 / 23.95 / 24.4 — "satu, dua, tiga" cocokkan ke 3 kotak pertama)
+
+ADEGAN 5 — Montase harga (25–34)
+25.15 – 26.20 | DIALOG Ibu      | Ini berapa?
+26.20 – 27.95 | DIALOG Apoteker | 85 ribu, Bu.            (Rp85.000 muncul 26.35)
+28.15 – 29.00 | DIALOG Ibu      | Kalau ini?
+29.00 – 30.95 | DIALOG Apoteker | 62 ribu.                (Rp62.000 muncul 29.20)
+31.15 – 32.00 | DIALOG Ibu      | Yang ini?
+32.00 – 33.95 | DIALOG Apoteker | Itu generik, Bu. 12 ribu.   (Rp12.000 muncul 32.95)
+
+ADEGAN 6 — Antrean gelisah (34–38)
+34.20 – 36.20 | NARASI   | Di belakang, bapak-bapak di antrean sudah mulai lihat jam.
+36.40 – 37.90 | NARASI   | Aku senyum saja, padahal dalam hati deg-degan.
+
+ADEGAN 7 — Hening dramatis (38–43)
+38.30 – 39.80 | NARASI   | Ibunya diam lama sekali.
+39.90 – 41.40 | NARASI   | Mengamati kotak satu per satu… lalu akhirnya bilang:
+41.55 – 42.95 | DIALOG Ibu      | Yang 12 ribu aja, Mbak.
+
+ADEGAN 8 — Senyum kaku (43–46)
+43.00 – 46.00 | (TANPA VO — hanya suara jangkrik)
+
+ADEGAN 9 — Saling tatap (46–49)
+46.00 – 49.00 | (TANPA VO — jangkrik + "tung" di 47.40)
+
+ADEGAN 10 — Kotak dikembalikan (49–52)
+49.45 – 51.60 | DIALOG Apoteker | Baik, Bu.
+
+ADEGAN 11 — End card (52–55)
+52.30 – 54.80 | (opsional) NARASI | Apotek kamu pernah ketemu pelanggan kayak gini? Cerita di komen!
