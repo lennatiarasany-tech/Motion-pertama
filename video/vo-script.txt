@@ -23,3 +23,6 @@ Simpan rekaman VO sebagai public/vo.mp3 (mulai dari 0:00), lalu render ulang.
   "Coba Digikes Supplier sekarang juga!"
 
 Versi siap tempel ke ElevenLabs (ejaan pengucapan): vo-elevenlabs.txt
+
+CATATAN: VO ElevenLabs (Jonathan) sudah dipasang di public/vo.mp3. Tiap kalimat dipotong dan
+ditempatkan per adegan lewat VO_CLIPS di src/timing.ts (dari/sampai = detik di file VO, mulai = detik di video).

@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {AUDIO} from './generated/audio';
-import {SCENE, TOTAL_FRAMES} from './timing';
+import {SCENE, TOTAL_FRAMES, VO_CLIPS} from './timing';
 import {FONT} from './fonts';
 import {Hook} from './scenes/Hook';
 import {Problem} from './scenes/Problem';
@@ -34,7 +34,13 @@ export const DigikesVideo: React.FC = () => {
         <Audio src={staticFile('music.mp3')}
           volume={(f) => 0.25 * interpolate(f, [0, 10, TOTAL_FRAMES - 20, TOTAL_FRAMES], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
       ) : null}
-      {AUDIO.vo ? <Audio src={staticFile('vo.mp3')} /> : null}
+      {AUDIO.vo
+        ? VO_CLIPS.map((c, i) => (
+            <Sequence key={'vo' + i} from={Math.round(c.mulai * fps)} durationInFrames={Math.ceil((c.sampai - c.dari) * fps) + 1} name={`VO ${i + 1}`}>
+              <Audio src={staticFile('vo.mp3')} trimBefore={Math.round(c.dari * fps)} trimAfter={Math.ceil(c.sampai * fps)} />
+            </Sequence>
+          ))
+        : null}
       {(Object.keys(SFX) as (keyof typeof SFX)[]).map((k) =>
         AUDIO[k] ? SFX[k].map((t) => (
           <Sequence key={k + t} from={t} durationInFrames={fps * 2}><Audio src={staticFile(`sfx/${k}.mp3`)} volume={0.6} /></Sequence>
