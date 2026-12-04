@@ -300,13 +300,13 @@ T = dict(s2=7.5, s2in=18.6, s3=21.7, s4=29.3, s5=39.0, b2=42.0, b3=44.4, s6=47.6
          kilau=11.25, pintuBuka=14.3, pintuTutup=15.1, ibuJalan=16.6,
          kotak=[34.05, 34.55, 35.1, 35.6, 36.05, 36.5], kembali=[73.0, 73.45, 73.9, 74.35, 74.8])
 DIALOG_A = [21.85, 24.05, 26.3, 39.15, 40.0, 42.15, 42.85, 44.55, 45.15, 64.2, 73.05, 75.9]
-HARGA_A = [40.25, 43.05, 46.2]
+HARGA_A = [40.25, 43.05, 46.6]
 ZOOM = [T['tiga'], T['sendiri'], T['sultan'], T['semua'], T['s6'] + .4, T['pilih'], T['s11'] + .5]
 # VO: (file, sumber mulai, sumber selesai, taruh di detik)
 VO = [('dhawa-apoteker.mp3', .05, 2.86, .3), ('dhawa-apoteker.mp3', 3.05, 7.2, 3.2), ('dhawa-apoteker.mp3', 7.45, 10.95, 7.75),
       ('dhawa-apoteker.mp3', 11.12, 13.48, 11.45), ('dhawa-apoteker.mp3', 13.53, 18.3, 13.85), ('dhawa-apoteker.mp3', 18.44, 21.3, 18.75),
       ('dhawa-apoteker.mp3', 21.4, 23.6, 24.05), ('dhawa-apoteker.mp3', 23.7, 25.75, 29.45), ('dhawa-apoteker.mp3', 25.85, 33.15, 31.55),
-      ('dhawa-apoteker.mp3', 33.25, 34.75, 40.05), ('dhawa-apoteker.mp3', 34.8, 36.6, 42.9), ('dhawa-apoteker.mp3', 36.65, 38.0, 45.2),
+      ('dhawa-apoteker.mp3', 33.25, 34.75, 40.05), ('dhawa-apoteker.mp3', 34.8, 36.6, 42.9), ('dhawa-12ribu.mp3', 0.0, 2.45, 45.15),
       ('dhawa-apoteker.mp3', 38.05, 40.85, 47.75), ('dhawa-apoteker.mp3', 40.93, 43.45, 53.15), ('dhawa-apoteker.mp3', 43.53, 45.98, 57.25),
       ('dhawa-apoteker.mp3', 46.1, 47.8, 61.6), ('dhawa-apoteker.mp3', 47.82, 48.75, 73.05), ('dhawa-apoteker.mp3', 48.8, 51.6, 75.9),
       ('dhawa-apoteker.mp3', 51.6, 52.68, 78.7),
