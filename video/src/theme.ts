@@ -18,6 +18,10 @@ export const C = {
   appBiru: '#1d5fd2',
 } as const;
 
+// Kelopak logo digikes (urutan muncul: hijau, teal, biru terang, biru tua)
+export const KELOPAK = ['#5bac74', '#4ba299', '#3064d1', '#2c59ac'] as const;
+export const GRADIEN_CTA = 'linear-gradient(180deg, #E8F2FD 0%, #FFFFFF 100%)';
+
 export const GRADIEN_HERO = `linear-gradient(150deg, ${C.biru} 0%, #1278d0 40%, ${C.teal} 100%)`;
 
 // ====== SAFE ZONE TikTok/Reels (px) ======

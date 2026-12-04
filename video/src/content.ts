@@ -59,10 +59,8 @@ export const TEKS = {
     kecil: 'Langsung tahu sales mana yang omzetnya paling tinggi 🏆',
   },
   cta: {
-    judul1: 'Cukup 1 aplikasi',
-    judul2: 'Digikes Supplier',
-    kecil: 'Semua operasional PBF jadi lebih mudah',
-    tombol: 'Coba sekarang → digikes.id',
+    tombol: 'Coba Digikes Supplier',
+    url: 'digikes.id/software-pbf',
   },
 };
 
