@@ -1,0 +1,13 @@
+Owner pe-be-ef, masih hitung omzet sales pakai vi-lukap?
+
+Sales banyak, rekapnya bisa berhari-hari.
+
+Tapi sekarang... cukup buka Digikes Supplier.
+
+Masuk Laporan Penjualan, pilih data per sales, lalu atur tanggalnya.
+
+Omzet tiap sales langsung muncul!
+
+Otomatis, langsung ketahuan siapa yang paling tinggi.
+
+Coba Digikes Supplier sekarang juga!

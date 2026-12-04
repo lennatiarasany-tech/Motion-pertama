@@ -5,19 +5,21 @@ Simpan rekaman VO sebagai public/vo.mp3 (mulai dari 0:00), lalu render ulang.
   "Owner PBF, masih hitung omzet sales pakai VLOOKUP?"
 
 [0:03–0:07.5]  Scene 2 · Masalah (tumpukan faktur, tanggal rekap berganti)
-  "Sales-nya banyak, rekapnya bisa makan waktu berhari-hari."
+  "Sales banyak, rekapnya bisa berhari-hari."
 
-[0:07.5–0:11]  Transisi (pecah → "Tapi sekarang..." → logo → laptop dibuka)
+[0:07.5–0:11]  Transisi (circle wipe → "Tapi sekarang..." → logo → laptop dibuka)
   "Tapi sekarang... cukup buka Digikes Supplier."
 
 [0:11–0:18.5]  Scene 3 · Tutorial 3 langkah (zoom in/out + penanda)
-  "Masuk Laporan Penjualan, pilih data per sales, lalu filter tanggalnya..."
+  "Masuk Laporan Penjualan, pilih data per sales, lalu atur tanggalnya."
 
 [0:18.5–0:21]  Scene 3 · Tabel muncul
-  "...langsung muncul omzet tiap sales!"
+  "Omzet tiap sales langsung muncul!"
 
 [0:21–0:23.5]  Scene 4 · Hasil (peringkat omzet)
-  "Udah kehitung otomatis, langsung tahu sales mana yang paling tinggi."
+  "Otomatis, langsung ketahuan siapa yang paling tinggi."
 
 [0:23.5–0:27]  Scene 6 · Penutup & CTA (circle wipe → logo digikes)
-  "Cukup satu aplikasi Digikes Supplier, semua operasional PBF jadi lebih mudah. Coba sekarang di digikes.id/software-pbf!"
+  "Coba Digikes Supplier sekarang juga!"
+
+Versi siap tempel ke ElevenLabs (ejaan pengucapan): vo-elevenlabs.txt
