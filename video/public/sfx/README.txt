@@ -1,7 +1,2 @@
-Slot efek suara (opsional). Taruh file berikut di folder ini lalu render ulang:
-  whoosh.mp3  — transisi (whip pan, circle wipe, zoom ke layar, CTA)
-  pop.mp3     — badge langkah / stiker / logo muncul
-  ding.mp3    — saat omzet tertinggi ditandai (mahkota)
-Musik latar: public/music.mp3 (volume 0.25, fade in 10 frame, fade out 20 frame)
-Voice over : public/vo.mp3
-Kalau file belum ada, video tetap dirender tanpa audio.
+Efek suara (dibuat sintetis, bebas royalti): whoosh, pop, ding, click, typing, error, stamp, riser, sparkle.
+Ganti file .mp3 dengan nama yang sama untuk memakai SFX lain. Posisi & volume: array SFX di src/Video.tsx.

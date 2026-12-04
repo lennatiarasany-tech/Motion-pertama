@@ -5,9 +5,10 @@ const has = (p) => fs.existsSync(new URL('../public/' + p, import.meta.url));
 const out = {
   music: has('music.mp3'),
   vo: has('vo.mp3'),
-  whoosh: has('sfx/whoosh.mp3'),
-  pop: has('sfx/pop.mp3'),
-  ding: has('sfx/ding.mp3'),
+  // efek suara: semua file .mp3 di public/sfx/
+  sfx: fs.existsSync(new URL('../public/sfx', import.meta.url))
+    ? fs.readdirSync(new URL('../public/sfx', import.meta.url)).filter((n) => n.endsWith('.mp3')).map((n) => n.replace('.mp3', ''))
+    : [],
 };
 fs.writeFileSync(new URL('../src/generated/audio.ts', import.meta.url),
   '// File ini dibuat otomatis oleh scripts/check-audio.mjs\nexport const AUDIO = ' + JSON.stringify(out, null, 2) + ' as const;\n');

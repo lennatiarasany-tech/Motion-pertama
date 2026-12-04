@@ -10,12 +10,18 @@ import {Tutorial} from './scenes/Tutorial';
 import {Result} from './scenes/Result';
 import {CTA} from './scenes/CTA';
 
-// Titik efek suara (frame global). File di public/sfx/ — opsional.
-const SFX = {
-  whoosh: [80, 227, 325, 695],
-  pop: [281, 334, 406, 481, 570, 711, 715, 719, 723, 767],
-  ding: [652],
-};
+// Efek suara: [nama file di public/sfx/, frame global, volume]. File yang tidak ada dilewati.
+const SFX: [string, number, number][] = [
+  ['typing', 6, 0.35], ['error', 60, 0.25],                       // Hook: ketik VLOOKUP, #N/A
+  ['whoosh', 80, 0.5], ['stamp', 100, 0.5], ['stamp', 125, 0.5], ['stamp', 160, 0.5], // Masalah
+  ['riser', 200, 0.3], ['whoosh', 225, 0.55], ['pop', 281, 0.45], // Transisi + logo
+  ['typing', 309, 0.3], ['whoosh', 325, 0.45],                    // ketik URL, zoom ke layar
+  ...[46, 94, 116, 160, 176, 192, 204].map((t): [string, number, number] => ['click', 330 + t, 0.6]), // tap di aplikasi
+  ['sparkle', 590, 0.3],                                          // sorot Rina
+  ['whoosh', 620, 0.45], ['ding', 652, 0.4],                      // Hasil + mahkota
+  ['whoosh', 695, 0.5], ['pop', 711, 0.4], ['pop', 715, 0.4], ['pop', 719, 0.4], ['pop', 723, 0.4], // CTA: kelopak
+  ['pop', 767, 0.45], ['sparkle', 777, 0.3],                      // tombol + URL
+];
 
 export const DigikesVideo: React.FC = () => {
   const {fps} = useVideoConfig();
@@ -41,11 +47,9 @@ export const DigikesVideo: React.FC = () => {
             </Sequence>
           ))
         : null}
-      {(Object.keys(SFX) as (keyof typeof SFX)[]).map((k) =>
-        AUDIO[k] ? SFX[k].map((t) => (
-          <Sequence key={k + t} from={t} durationInFrames={fps * 2}><Audio src={staticFile(`sfx/${k}.mp3`)} volume={0.6} /></Sequence>
-        )) : null,
-      )}
+      {SFX.filter(([k]) => (AUDIO.sfx as readonly string[]).includes(k)).map(([k, t, v], i) => (
+        <Sequence key={'sfx' + i} from={t} durationInFrames={fps * 2} name={`SFX ${k}`}><Audio src={staticFile(`sfx/${k}.mp3`)} volume={v} /></Sequence>
+      ))}
     </AbsoluteFill>
   );
 };

@@ -2,7 +2,15 @@
 export const AUDIO = {
   "music": false,
   "vo": true,
-  "whoosh": false,
-  "pop": false,
-  "ding": false
+  "sfx": [
+    "click",
+    "ding",
+    "error",
+    "pop",
+    "riser",
+    "sparkle",
+    "stamp",
+    "typing",
+    "whoosh"
+  ]
 } as const;
