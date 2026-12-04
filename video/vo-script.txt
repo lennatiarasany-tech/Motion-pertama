@@ -1,4 +1,4 @@
-NASKAH VO — Digikes Supplier: Omzet Sales (27 detik, 1080x1920, 30 fps)
+NASKAH VO — Digikes Supplier: Omzet Sales (±26 detik, 1080x1920, 30 fps)
 Simpan rekaman VO sebagai public/vo.mp3 (mulai dari 0:00), lalu render ulang.
 
 [0:00–0:03]  Scene 1 · Hook (admin mengetik VLOOKUP)

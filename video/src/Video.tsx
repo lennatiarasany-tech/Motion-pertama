@@ -14,13 +14,13 @@ import {CTA} from './scenes/CTA';
 const SFX: [string, number, number][] = [
   ['typing', 6, 0.35], ['error', 60, 0.25],                       // Hook: ketik VLOOKUP, #N/A
   ['whoosh', 80, 0.5], ['stamp', 100, 0.5], ['stamp', 125, 0.5], ['stamp', 160, 0.5], // Masalah
-  ['riser', 200, 0.3], ['whoosh', 225, 0.55], ['pop', 281, 0.45], // Transisi + logo
-  ['typing', 309, 0.3], ['whoosh', 325, 0.45],                    // ketik URL, zoom ke layar
-  ...[46, 94, 116, 160, 176, 192, 204].map((t): [string, number, number] => ['click', 330 + t, 0.6]), // tap di aplikasi
-  ['sparkle', 590, 0.3],                                          // sorot Rina
-  ['whoosh', 620, 0.45], ['ding', 652, 0.4],                      // Hasil + mahkota
-  ['whoosh', 695, 0.5], ['pop', 711, 0.4], ['pop', 715, 0.4], ['pop', 719, 0.4], ['pop', 723, 0.4], // CTA: kelopak
-  ['pop', 767, 0.45], ['sparkle', 777, 0.3],                      // tombol + URL
+  ['riser', 180, 0.3], ['whoosh', 200, 0.55], ['pop', 256, 0.45], // Transisi + logo
+  ['typing', 284, 0.3], ['whoosh', 300, 0.45],                    // ketik URL, zoom ke layar
+  ...[46, 94, 116, 160, 176, 192, 204].map((t): [string, number, number] => ['click', 305 + t, 0.6]), // tap di aplikasi
+  ['sparkle', 565, 0.3],                                          // sorot Rina
+  ['whoosh', 595, 0.45], ['ding', 627, 0.4],                      // Hasil + mahkota
+  ['whoosh', 670, 0.5], ['pop', 686, 0.4], ['pop', 690, 0.4], ['pop', 694, 0.4], ['pop', 698, 0.4], // CTA: kelopak
+  ['pop', 742, 0.45], ['sparkle', 752, 0.3],                      // tombol + URL
 ];
 
 export const DigikesVideo: React.FC = () => {
