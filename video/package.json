@@ -1,0 +1,22 @@
+{
+  "name": "digikes-supplier-omzet-sales",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "node scripts/check-audio.mjs && remotion studio",
+    "render": "node scripts/check-audio.mjs && remotion render DigikesOmzetSales out/digikes-supplier-omzet-sales.mp4 --codec h264",
+    "stills": "node scripts/check-audio.mjs && node scripts/render-stills.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "@types/react": "^18.3.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}

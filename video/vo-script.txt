@@ -1,0 +1,23 @@
+NASKAH VO — Digikes Supplier: Omzet Sales (27 detik, 1080x1920, 30 fps)
+Simpan rekaman VO sebagai public/vo.mp3 (mulai dari 0:00), lalu render ulang.
+
+[0:00–0:03]  Scene 1 · Hook (admin mengetik VLOOKUP)
+  "Owner PBF, masih hitung omzet sales pakai VLOOKUP?"
+
+[0:03–0:07.5]  Scene 2 · Masalah (tumpukan faktur, tanggal rekap berganti)
+  "Sales-nya banyak, rekapnya bisa makan waktu berhari-hari."
+
+[0:07.5–0:11]  Transisi (pecah → "Tapi sekarang..." → logo → laptop dibuka)
+  "Tapi sekarang... cukup buka Digikes Supplier."
+
+[0:11–0:18.5]  Scene 3 · Tutorial 3 langkah (zoom in/out + penanda)
+  "Masuk Laporan Penjualan, pilih data per sales, lalu filter tanggalnya..."
+
+[0:18.5–0:21]  Scene 3 · Tabel muncul
+  "...langsung muncul omzet tiap sales!"
+
+[0:21–0:23.5]  Scene 4 · Hasil (peringkat omzet)
+  "Udah kehitung otomatis, langsung tahu sales mana yang paling tinggi."
+
+[0:23.5–0:27]  Scene 5 · CTA
+  "Cukup satu aplikasi Digikes Supplier, semua operasional PBF jadi lebih mudah. Coba sekarang di digikes.id!"
