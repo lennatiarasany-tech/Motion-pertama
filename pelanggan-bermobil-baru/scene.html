@@ -153,22 +153,19 @@ function finishFace(e) {
 }
 /* --- rambut & aksesori kepala per jenis --- */
 function rambutBelakang(j) {
-  if (j === 'apt') { c.beginPath(); c.moveTo(-RK - 16, 42); c.lineTo(-RK - 16, 0); c.arc(0, 0, RK + 16, Math.PI, 0); c.lineTo(RK + 16, 42); c.quadraticCurveTo(0, 58, -RK - 16, 42); isi('#8A5A35'); }
+  if (j === 'apt') { el(RK * .78, -RK * .42, 40, 44, .5); isi('#26221F'); }
   if (j === 'ibu') { el(0, -RK - 22, 38, 32); isi('#2C2626'); }
   if (j === 'f2') { c.beginPath(); c.moveTo(-RK - 18, 150); c.lineTo(-RK - 22, 0); c.arc(0, 0, RK + 20, Math.PI, 0); c.lineTo(RK + 22, 0); c.lineTo(RK + 18, 150); c.closePath(); isi('#5FB3A3'); }
 }
 function rambutDepan(j, e, t) {
   if (j === 'apt') {
+    /* rambut hitam, poni menyamping, sanggul di belakang kanan, tanpa kacamata */
     c.save(); el(0, 0, RK, RK); c.clip();
-    c.beginPath(); c.moveTo(-RK - 5, -2); c.quadraticCurveTo(-40, -58, 8, -40); c.quadraticCurveTo(45, -26, RK + 5, -8); c.lineTo(RK + 5, -RK - 5); c.lineTo(-RK - 5, -RK - 5); c.closePath();
-    c.fillStyle = '#8A5A35'; c.fill(); c.restore();
-    c.beginPath(); c.moveTo(-RK + 2, -6); c.quadraticCurveTo(-40, -58, 8, -40); c.quadraticCurveTo(45, -26, RK - 2, -10); garis(5);
+    c.beginPath(); c.moveTo(-RK - 5, 6); c.quadraticCurveTo(-70, -40, -30, -52); c.quadraticCurveTo(25, -66, RK + 5, -30);
+    c.lineTo(RK + 5, -RK - 5); c.lineTo(-RK - 5, -RK - 5); c.closePath(); c.fillStyle = '#26221F'; c.fill();
+    c.beginPath(); c.moveTo(-62, -40); c.quadraticCurveTo(-20, -70, 30, -62); garis(5, '#4A4440'); c.restore();
+    c.beginPath(); c.moveTo(-RK + 1, 4); c.quadraticCurveTo(-70, -40, -30, -52); c.quadraticCurveTo(25, -66, RK - 1, -30); garis(5);
     el(0, 0, RK, RK); garis(LW);
-    /* kacamata bulat */
-    const lx = (e.look ? e.look[0] : 0) * 11 * .55, ly = (e.look ? e.look[1] : 0) * 8 * .5;
-    for (const sd of [-1, 1]) { el(sd * 30 + lx, -3 + ly, 25, 25); c.fillStyle = 'rgba(210,235,250,.28)'; c.fill(); garis(5); }
-    ln(-5 + lx, -6 + ly, 5 + lx, -6 + ly, 5); ln(-55 + lx, -8 + ly, -RK + 3, -14, 4.5); ln(55 + lx, -8 + ly, RK - 3, -14, 4.5);
-    if (e.kilauKacamata) { c.save(); c.globalAlpha = e.kilauKacamata; for (const sd of [-1, 1]) { ln(sd * 30 + lx - 12, -3 + ly - 6, sd * 30 + lx - 2, -3 + ly - 16, 5, '#FFFFFF'); } c.restore(); }
   }
   if (j === 'ibu') {
     c.save(); el(0, 0, RK, RK); c.clip(); c.beginPath(); c.moveTo(-RK - 5, 10); c.quadraticCurveTo(-60, -60, 0, -55); c.quadraticCurveTo(60, -62, RK + 5, 6);
@@ -204,11 +201,11 @@ function rambutDepan(j, e, t) {
 /* --- badan per jenis --- */
 function badan(j, t) {
   if (j === 'apt') {
-    c.beginPath(); c.moveTo(-58, -425); c.lineTo(58, -425); c.lineTo(68, -165); c.lineTo(-68, -165); c.closePath(); isi('#FFFFFF');
-    c.beginPath(); c.moveTo(-22, -425); c.lineTo(0, -392); c.lineTo(22, -425); garis(5);
-    c.beginPath(); c.moveTo(-44, -360); c.lineTo(44, -360); c.lineTo(52, -170); c.lineTo(-52, -170); c.closePath(); isi(C.hijau);
-    ln(-44, -360, -28, -422, 5); ln(44, -360, 28, -422, 5);
-    rr(-24, -290, 48, 34, 6); isi(C.hijauTua, 4); rr(18, -352, 22, 9, 3); isi('#FFFFFF', 3);
+    c.fillStyle = '#3B4566'; c.fillRect(-62, -200, 124, 36); rr(-62, -200, 124, 36, 4); garis(5);
+    c.beginPath(); c.moveTo(-22, -425); c.lineTo(22, -425); c.lineTo(26, -200); c.lineTo(-26, -200); c.closePath(); isi(C.hijau, 5);
+    c.beginPath(); c.moveTo(-58, -425); c.lineTo(-22, -425); c.lineTo(-10, -360); c.lineTo(-26, -200); c.lineTo(-70, -175); c.closePath(); isi('#FFFFFF');
+    c.beginPath(); c.moveTo(58, -425); c.lineTo(22, -425); c.lineTo(10, -360); c.lineTo(26, -200); c.lineTo(70, -175); c.closePath(); isi('#FFFFFF');
+    rr(-50, -360, 26, 14, 3); isi(C.hijau, 3.5);
   }
   if (j === 'ibu') {
     c.beginPath(); c.moveTo(-56, -425); c.lineTo(56, -425); c.lineTo(80, -150); c.lineTo(-80, -150); c.closePath(); isi('#B0559B');
@@ -643,7 +640,7 @@ function keLayar(cam, x, y) { return [W / 2 + (x - cam.x) * cam.z, H / 2 + (y - 
 const POS = {apt: [950, 1390, 1], ibu: [500, 1640, 1.05], bpk: [270, 1650, 1.07], f1: [80, 1655, 1.0], f2: [-110, 1660, .98]};
 const keLokal = (who, wx, wy) => { const [x, y, s] = POS[who]; return [(wx - x) / s, (wy - y) / s]; };
 function stApt(t) {
-  const ek = {mata: 'dot', alis: 0, mulut: 'smile', look: [0, 0], blink: kedipAuto(t, 1), talk: mulut(t, 'apt')};
+  const ek = {mata: 'dot', alis: 0, mulut: 'smile', look: [0, 0], blink: kedipAuto(t, 1), talk: mulut(t, 'apt'), blush: .8};
   let hL = [-80, -205], hR = [80, -205], tilt = 0, ky = 0, kx = 0;
   if (t < T.s2) { /* sibuk melayani sendirian */
     const ph = t * 7; hL = [-110 + Math.sin(ph) * 40, -300 + Math.cos(ph) * 30]; hR = [120 + Math.cos(ph * .8) * 30, -330 + Math.sin(ph * 1.1) * 60];
