@@ -257,6 +257,11 @@ def s_mesin(d=2.2):
     return (hum * .4 + road) * shape * .5
 
 
+def s_beep(d=.16, f=2350):
+    t = tt(d)
+    return np.sin(2 * np.pi * f * t) * np.minimum(1, t / .003) * np.clip((d - t) / .01, 0, 1) * .6
+
+
 def norm(x, peak_db):
     p = np.max(np.abs(x)) or 1
     return x / p * 10 ** (peak_db / 20)
@@ -264,7 +269,7 @@ def norm(x, peak_db):
 
 # ---------------------------------------------------------------- SUSUN
 T = dict(kotak=[22.0, 22.5, 23.0, 23.5, 23.95, 24.4], kembali=[49.35, 49.8, 50.25, 50.7, 51.15])
-DIALOG_A = [12.2, 14.3, 16.6, 25.15, 26.2, 28.15, 29.0, 31.15, 32.0, 41.55, 49.45]
+DIALOG_A = [12.2, 14.3, 16.6, 25.15, 26.2, 28.15, 29.0, 31.15, 32.0, 41.55, 49.45, 52.4]
 HARGA_A = [26.35, 29.2, 32.95]
 
 sfx = np.zeros(N)
@@ -303,9 +308,10 @@ while at < 49.3:                                       # krik... krik...
 add(s_tung(), 47.4, -12)                               # "tung" saat saling tatap
 for at in T['kembali']:
     add(s_geser(), at, -22); add(s_tok(520), at + .5, -20)
-for i in range(4):
-    add(s_pop(650 + i * 80), 52.3 + i * .16, -18)
-add(s_ting(1.2, 2093), 53.1, -16)
+add(s_pop(800), 52.7, -18)                             # tanda tanya CTA
+add(s_pop(620, .16), 53.4, -15); add(s_ting(1.2, 2093), 53.45, -18)   # pil "Cerita di komen"
+for i in range(5):                                     # beep pemindai kasir (adegan 1)
+    add(s_beep(), .2 + (i + .43) * .9, -17)
 
 # musik
 santai = musik_santai()

@@ -155,7 +155,8 @@ const DIALOG = [
   {who: 'ibu', a: 31.15, b: 32.0, teks: 'Yang ini?'},
   {who: 'apt', a: 32.0, b: 33.95, teks: 'Itu generik, Bu. 12 ribu.'},
   {who: 'ibu', a: 41.55, b: 42.95, teks: 'Yang 12 ribu aja, Mbak.'},
-  {who: 'apt', a: 49.45, b: 51.6, teks: 'Baik, Bu.'}
+  {who: 'apt', a: 49.45, b: 51.6, teks: 'Baik, Bu.'},
+  {who: 'apt', a: 52.4, b: 55.0, teks: 'Apotek kamu pernah ketemu pelanggan kayak gini?'}
 ];
 const HARGA = [
   {a: 26.35, b: 27.95, teks: 'Rp85.000', warna: '#E8424F', box: 0},
@@ -480,6 +481,15 @@ function konter(t) {
   rr(K.x0, K.top + 10, K.x1 - K.x0, K.bawah - K.top - 10, 10); garis(LW);
   rr(K.x0 - 16, K.top - 4, K.x1 - K.x0 + 32, 24, 8); isi('#BFE3F5');
 }
+function komputer(t) {
+  /* komputer kasir di ujung kanan konter (tanpa tulisan/logo) */
+  const x = 1262, y = KONTER.top;
+  rr(x - 40, y - 14, 80, 16, 6); isi('#9AA7B4', 5); rr(x - 9, y - 70, 18, 60, 4); isi('#9AA7B4', 5);
+  rr(x - 78, y - 190, 156, 124, 12); isi('#3B4566', 6); rr(x - 66, y - 178, 132, 98, 6); isi('#CFEFFF', 4);
+  const kedip = t < T.s2 ? Math.floor((t - SCAN_T0) / SCAN_P) : 5;
+  for (let i = 0; i < 4; i++) { const w = 40 + ((i * 37 + kedip * 23) % 60); rr(x - 56, y - 168 + i * 20, w, 10, 5); c.fillStyle = i === 0 ? C.hijau : '#7FB2E5'; c.fill(); }
+  if (t < T.s2 && scan(t).laser) { c.save(); c.globalAlpha = .5; rr(x - 66, y - 178, 132, 98, 6); c.fillStyle = '#9BE7B0'; c.fill(); c.restore(); }
+}
 function tanaman(x, y, s) {
   c.save(); c.translate(x, y); c.scale(s, s);
   for (const [a, l] of [[-1.9, 220], [-1.5, 260], [-1.15, 210], [-2.3, 170], [-.8, 170]]) { c.save(); c.rotate(a + Math.PI / 2); el(0, -l / 2, 40, l / 2); isi('#5DB37E', 6); ln(0, -10, 0, -l + 20, 4, '#3A8F5B'); c.restore(); }
@@ -581,7 +591,7 @@ const BOX = [
   {c1: '#2E4A8B', c2: '#E8B54A', h: 122, ikon: 'tetes'}, {c1: '#E2557A', c2: '#FFFFFF', h: 106, ikon: 'daun'},
   {c1: '#F08A24', c2: '#FFF3E0', h: 114, ikon: 'plus'}, {c1: '#8A63C9', c2: '#FFFFFF', h: 100, ikon: 'tetes'},
   {c1: '#2BA5A0', c2: '#E9FFFB', h: 110, ikon: 'daun'}, {c1: '#FFFFFF', c2: '#4FAE72', h: 98, ikon: 'plus', generik: true}];
-const SLOT_X = [690, 794, 898, 1002, 1106, 1210];
+const SLOT_X = [650, 754, 858, 962, 1066, 1170];
 function kotak(i, x, y, rot = 0, sc = 1) {
   const b = BOX[i], w = 84, h = b.h;
   c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
@@ -743,8 +753,10 @@ function kamera(t) {
     const k = E.io(seg(t, T.s9, T.s9b)); p = [270, lerp(1070, 1060, k), lerp(2.3, 2.45, k)];
   } else if (t < T.s10) {
     p = [610, 1010, 1.0 + .06 * E.io(seg(t, T.s9b, T.s10))];
-  } else {
+  } else if (t < T.s11) {
     const w = lewat(t, T.s10, [610, 1010, 1.06], [930, 1080, 1.6], .3); p = w.c; spd = w.s; p[2] *= 1 + .05 * seg(t, T.s10, T.s11);
+  } else {
+    const w = lewat(t, T.s11, [930, 1080, 1.68], [950, 850, 1.9], .32); p = w.c; spd = w.s; p[2] *= 1 + .05 * E.io(seg(t, T.s11 + .3, T.dur));
   }
   const diam = t >= T.s8 && t < T.s10;
   const gx = diam ? 0 : nz(t * .5, 1) * 5, gy = diam ? 0 : nz(t * .5, 2) * 4;
@@ -755,13 +767,30 @@ function keLayar(cam, x, y) { return [W / 2 + (x - cam.x) * cam.z, H / 2 + (y - 
 /* == 8. STATUS TOKOH PER DETIK ====================================== */
 const POS = {apt: [950, 1390, 1], ibu: [500, 1640, 1.05], bpk: [270, 1650, 1.07], f1: [80, 1655, 1.0], f2: [-110, 1660, .98]};
 const keLokal = (who, wx, wy) => { const [x, y, s] = POS[who]; return [(wx - x) / s, (wy - y) / s]; };
+/* siklus scan adegan 1: tiap .9 dtk satu barang, bunyi beep di SCAN_BEEP */
+const SCAN_T0 = .2, SCAN_P = .9;
+function scan(t) {
+  const u = (t - SCAN_T0) / SCAN_P, idx = Math.max(0, Math.floor(u)), p = u - Math.floor(u);
+  const angkat = t < SCAN_T0 ? 0 : E.io(seg(p, .05, .35)) * (1 - E.io(seg(p, .75, .97)));
+  return {idx, angkat, laser: p > .42 && p < .6 && t > SCAN_T0 ? 1 : 0};
+}
+let stAptProp = null;
+function pemindai(laserK, dx, dy) {
+  /* pemindai genggam menghadap kiri; (dx,dy) = arah ke kotak */
+  if (laserK) { c.save(); c.globalAlpha = .35; ln(-46, -14, dx, dy, 16, '#FF4D4D'); c.globalAlpha = 1; ln(-46, -14, dx, dy, 4, '#FF2E2E'); c.restore(); }
+  c.save(); c.rotate(-.15); rr(-50, -32, 80, 34, 10); isi('#3B4566', 5); rr(-6, -4, 26, 52, 8); isi('#2E3550', 5); rr(-52, -26, 10, 22, 4); isi(laserK ? '#FF4D4D' : '#9AA7B4', 3); c.restore();
+}
 function stApt(t) {
   const ek = {mata: 'dot', alis: 0, mulut: 'smile', look: [0, 0], blink: kedipAuto(t, 1), talk: mulut(t, 'apt'), blush: .8};
   let hL = [-80, -205], hR = [80, -205], tilt = 0, ky = 0, kx = 0;
   if (t < T.s2) { /* sibuk melayani sendirian */
-    const ph = t * 7; hL = [-110 + Math.sin(ph) * 40, -300 + Math.cos(ph) * 30]; hR = [120 + Math.cos(ph * .8) * 30, -330 + Math.sin(ph * 1.1) * 60];
-    ek.look = [Math.sin(t * 3) * .8, .3]; ek.keringat = .9; ek.keringatTurun = (t * .6) % 1; ek.mulut = 'wavy'; ek.alis = -.4; tilt = Math.sin(t * 4) * .05;
-    if (t > 3.9) { ek.look = [0, 0]; ek.mulut = 'forced'; ek.alis = -.5; }
+    /* scan barang di kasir: tangan kiri bawa kotak, tangan kanan pegang pemindai */
+    const sc = scan(t);
+    hL = [lerp(-95, -55, sc.angkat), lerp(-215, -330, sc.angkat)]; hR = [95, -335 + Math.sin(t * 3) * 4];
+    ek.look = [-.5, .5]; ek.keringat = .9; ek.keringatTurun = (t * .6) % 1; ek.mulut = 'wavy'; ek.alis = -.4; tilt = -.04;
+    if (t > 3.9) { ek.look = [0, 0]; ek.mulut = 'forced'; ek.alis = -.5; tilt = .03; }
+    const o = {kotak: sc.idx % 6, laser: sc.laser};
+    stAptProp = o;
   } else if (t < T.s3) {
     ek.look = [-1, .1];
     if (t > 10.9) { ek.mata = 'star'; ek.rotStar = t * 3; ek.mulut = 'big'; ek.blush = 1; hL = [-22, -415]; hR = [22, -418]; }
@@ -792,6 +821,11 @@ function stApt(t) {
     hL = [-40, -260]; hR = [40, -262];
   } else if (t < T.s10) {
     ek.mata = 'dot'; ek.mulut = 'flat'; ek.alis = 0; ek.look = t > 46.9 ? [-1, .3] : [0, 0]; ek.blink = 0; ek.keringat = 1; ek.keringatTurun = .5; hL = [-40, -260]; hR = [40, -262];
+  } else if (t >= T.s11) {
+    /* CTA: bertanya ke kamera */
+    ek.look = [0, 0]; ek.mata = 'dot'; ek.alis = -.15; ek.alisY = .7; ek.mulut = 'big'; ek.blush = 1; tilt = .1 + Math.sin(t * 2) * .02;
+    const k = E.back(seg(t, T.s11 + .15, T.s11 + .5)); hL = [lerp(-40, -150, k), lerp(-260, -330, k)]; hR = [lerp(40, 150, k), lerp(-262, -330, k)];
+    if (mulut(t, 'apt') > 0) ek.talk = mulut(t, 'apt') * .8;
   } else {
     ek.mulut = 'forced'; ek.lebarPaksa = 1; ek.alis = -.3; ek.look = [-.4, .3]; ek.keringat = 1; ek.keringatTurun = seg(t, T.s10, T.s11) * .7;
     if (mulut(t, 'apt') > 0) { ek.talk = mulut(t, 'apt') * .6; }
@@ -799,7 +833,10 @@ function stApt(t) {
     for (const [i, tr] of T.kembali) if (t >= tr - .25 && t < tr + .5) { const pk = posKotak(i, Math.min(t, tr + .3)); if (pk) { const tg = keLokal('apt', pk.x + (SLOT_X[i] < 950 ? -40 : 40), pk.y - BOX[i].h * .5); if (SLOT_X[i] < 950) hL = tg; else hR = tg; } }
   }
   if (ek.talk > .02 && ek.mulut === 'forced') ek.talk *= .5;
-  return {jenis: 'apt', x: POS.apt[0], y: POS.apt[1], s: 1, ek, hL, hR, tilt, kx, ky, tanpaKaki: true, napas: Math.sin(t * 2.2) * 3};
+  let propL = null, propR = null;
+  if (t < T.s2) { const sc = scan(t), dx = hL[0] - hR[0] + 20, dy = hL[1] - hR[1] - 40;
+    propL = () => kotak(sc.idx % 6, 0, BOX[sc.idx % 6].h * .4, .08, .8); propR = () => pemindai(sc.laser, dx, dy); }
+  return {propL, propR, jenis: 'apt', x: POS.apt[0], y: POS.apt[1], s: 1, ek, hL, hR, tilt, kx, ky, tanpaKaki: true, napas: Math.sin(t * 2.2) * 3};
 }
 function stIbu(t) {
   const ek = {mata: 'dot', alis: -.2, mulut: 'smug', look: [.8, 0], blink: kedipAuto(t, 2), talk: mulut(t, 'ibu'), bibir: '#C2384C'};
@@ -866,8 +903,8 @@ function duniaApotek(t, cam) {
   const apt = orang(stApt(t), t);
   for (let i = 0; i < 6; i++) { if (dipegangIbu(t) === i) continue; const pk = posKotak(i, t); if (pk) kotak(i, pk.x, pk.y, pk.rot); }
   konter(t);
-  rr(1160, KONTER.top - 70, 110, 72, 10); isi('#F5F0E6'); rr(1175, KONTER.top - 60, 80, 30, 6); isi('#BFE3F5', 4);
-  if (t < T.s3) { rr(1230 - 140, KONTER.top - 120, 90, 120, 6); isi('#E2B883'); ln(1230 - 120, KONTER.top - 120, 1230 - 120, KONTER.top - 90, 4); }
+  komputer(t);
+  if (t < T.s3) { rr(640, KONTER.top - 120, 90, 120, 6); isi('#E2B883'); ln(660, KONTER.top - 120, 660, KONTER.top - 90, 4); }
   /* pelanggan */
   orang(stF(t, 'f2'), t); orang(stF(t, 'f1'), t); const bpk = stBpk(t); orang(bpk, t);
   const ib = stIbu(t), pegang = dipegangIbu(t);
@@ -888,7 +925,6 @@ const SCENE = {
   frame(t) {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
     /* ---------- adegan 11: end card ---------- */
-    if (t >= T.s11) { endCard(t); const k = 1 - seg(t, T.s11, T.s11 + .3); if (k > 0) { c.save(); c.translate(0, -H * (1 - k)); c.globalAlpha = 1; c.restore(); } return; }
     /* ---------- adegan 2 (POV luar) ---------- */
     if (t >= T.s2 && t < T.s2in) {
       const ks = E.io(seg(t, T.s2, T.s2 + .3));
@@ -955,27 +991,21 @@ const SCENE = {
     /* potongan keras ke adegan 8: kilat putih */
     const fl = Math.max(1 - seg(t, T.s8, T.s8 + .12), 0) * (t >= T.s8 ? 1 : 0) + (t >= T.s9b && t < T.s9b + .1 ? .5 * (1 - seg(t, T.s9b, T.s9b + .1)) : 0);
     if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl * .6})`; c.fillRect(0, 0, W, H); }
-    /* slide keluar ke end card */
+    /* CTA: tanda tanya + pil "Cerita di komen" */
+    if (t >= T.s11) ctaAkhir(t, cam);
   }
 };
-function endCard(t) {
+function ctaAkhir(t, cam) {
   c.setTransform(1, 0, 0, 1, 0, 0);
-  const ks = E.io(seg(t, T.s11, T.s11 + .3));
-  if (ks < 1) { c.save(); c.translate(0, -H * ks); const cam = kamera(T.s11 - .001); duniaApotek(T.s11 - .001, cam); c.restore(); c.setTransform(1, 0, 0, 1, 0, 0); }
-  c.save(); c.translate(0, H * (1 - ks));
-  c.fillStyle = '#4FAE72'; c.fillRect(0, 0, W, H);
-  c.globalAlpha = .12; c.fillStyle = '#fff'; for (let i = 0; i < 14; i++) for (let j = 0; j < 8; j++) { el(j * 150 + (i % 2) * 75, i * 150, 10, 10); c.fill(); } c.globalAlpha = 1;
-  c.textAlign = 'center'; c.textBaseline = 'middle';
-  const baris = ['Apotek kamu', 'pernah ketemu', 'pelanggan', 'kayak gini?'];
-  c.font = "900 104px Nunito";
-  baris.forEach((b, i) => { const a = T.s11 + .3 + i * .16, k = E.back(seg(t, a, a + .35)); if (k <= 0) return;
-    c.save(); c.translate(W / 2, 640 + i * 130); c.scale(k, k); c.rotate(-.02);
-    c.lineJoin = 'round'; c.lineWidth = 22; c.strokeStyle = INK; c.strokeText(b, 0, 0); c.fillStyle = i === 2 ? '#FFE066' : '#FFFFFF'; c.fillText(b, 0, 0); c.restore(); });
-  const k2 = E.back(seg(t, T.s11 + 1.1, T.s11 + 1.45));
-  if (k2 > 0) { c.save(); c.translate(W / 2, 1290); c.scale(k2, k2); c.font = "900 76px Nunito"; const tw_ = c.measureText('Cerita di komen').width + 170;
-    rr(-tw_ / 2, -62, tw_, 124, 62); isi('#FFFFFF', 8); c.fillStyle = INK; c.fillText('Cerita di komen', -40, 4);
+  const [hx, hy] = keLayar(cam, 950 + 120, 760);
+  const kq = E.back(seg(t, T.s11 + .5, T.s11 + .8));
+  if (kq > 0) { c.save(); c.translate(hx + 40, hy + 40 + Math.sin(t * 5) * 8); c.rotate(.15); c.scale(kq, kq); c.font = "900 130px Nunito"; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineJoin = 'round'; c.lineWidth = 20; c.strokeStyle = INK; c.strokeText('?', 0, 0); c.fillStyle = '#F5C84C'; c.fillText('?', 0, 0); c.restore(); }
+  const k2 = E.back(seg(t, T.s11 + 1.2, T.s11 + 1.55));
+  if (k2 > 0) { c.save(); c.translate(W / 2, 1530); c.scale(k2, k2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = "900 76px Nunito"; const tw_ = c.measureText('Cerita di komen').width + 170;
+    c.fillStyle = 'rgba(31,31,36,.2)'; rr(-tw_ / 2 + 8, -54, tw_, 124, 62); c.fill();
+    rr(-tw_ / 2, -62, tw_, 124, 62); isi(C.hijau, 8); c.fillStyle = '#FFFFFF'; c.fillText('Cerita di komen', -40, 4);
     c.font = "86px 'Noto Color Emoji'"; c.fillText('👇', tw_ / 2 - 80, 8 + Math.abs(Math.sin(t * 6)) * 10); c.restore(); }
-  c.restore();
 }
 </script>
 <script>

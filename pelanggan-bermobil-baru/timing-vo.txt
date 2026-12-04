@@ -3,7 +3,7 @@ Format: mulai – selesai (detik) | siapa | kalimat
 Catatan: NARASI = suara kamu sebagai apoteker (tidak tampil di layar).
          DIALOG = sudah tampil sebagai balon dialog di video; rekam VO-nya di waktu yang sama.
 
-ADEGAN 1 — Apotek ramai (0–5)
+ADEGAN 1 — Apotek ramai, apoteker scan barang di kasir (0–5; bunyi beep di 0.6 / 1.5 / 2.4 / 3.3 / 4.2)
 00.30 – 02.60 | NARASI   | Jadi siang itu apotek lagi rame-ramenya.
 02.70 – 04.90 | NARASI   | Antrean sudah tiga orang, aku sendirian di depan.
 
@@ -50,5 +50,6 @@ ADEGAN 9 — Saling tatap (46–49)
 ADEGAN 10 — Kotak dikembalikan (49–52)
 49.45 – 51.60 | DIALOG Apoteker | Baik, Bu.
 
-ADEGAN 11 — End card (52–55)
-52.30 – 54.80 | (opsional) NARASI | Apotek kamu pernah ketemu pelanggan kayak gini? Cerita di komen!
+ADEGAN 11 — CTA: apoteker bertanya ke kamera (52–55)
+52.40 – 54.20 | DIALOG Apoteker | Apotek kamu pernah ketemu pelanggan kayak gini?
+54.20 – 54.95 | (opsional) Apoteker | Cerita di komen!     (pil "Cerita di komen 👇" muncul 53.40)
