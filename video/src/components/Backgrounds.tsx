@@ -64,7 +64,7 @@ export const Warehouse: React.FC<{mode: 'dim' | 'bright'; drift?: number}> = ({m
   );
 };
 
-/* ---------- Latar terang bersih + blob gradien + dot grid + sparkle ---------- */
+/* ---------- Latar terang bersih + blob gradien + grid kotak soft + sparkle ---------- */
 export const LightBg: React.FC<{seed?: number}> = ({seed = 3}) => {
   const f = useCurrentFrame();
   return (
@@ -74,7 +74,8 @@ export const LightBg: React.FC<{seed?: number}> = ({seed = 3}) => {
       <div
         style={{
           position: 'absolute', inset: 0,
-          backgroundImage: 'radial-gradient(rgba(21,44,60,.10) 2.5px, transparent 3px)', backgroundSize: '44px 44px',
+          backgroundImage: 'linear-gradient(rgba(17,102,216,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(17,102,216,.07) 2px, transparent 2px)',
+          backgroundSize: '72px 72px',
           backgroundPosition: `${f * 0.3}px ${f * 0.2}px`,
           WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%)',
         }}

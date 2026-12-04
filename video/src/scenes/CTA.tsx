@@ -5,7 +5,7 @@ import {Sparkles} from '../components/Backgrounds';
 import {Rise} from '../components/Kinetic';
 import {Petals} from '../components/Petals';
 import {clamp, ease, lerp, spr} from '../lib/anim';
-import {C, GRADIEN_CTA, SPRING_BOUNCE} from '../theme';
+import {C, EASE, GRADIEN_CTA, SPRING_BOUNCE} from '../theme';
 
 // Geometri logo_digikes.png (355×82): kelopak x0–62, y1–62; wordmark mulai x74.
 const PNG = {w: 355, h: 82, markCx: 31, markCy: 32, markSize: 64, wordX: 74};
@@ -14,28 +14,26 @@ const K = LOGO_W / PNG.w;
 const LOGO_X = (1080 - LOGO_W) / 2;
 const LOGO_Y = 640;
 
-/** Scene 6 — Penutup & CTA: wipe 4 kelopak → kelopak pop berurutan → wordmark slide-in →
+/** Scene 6 — Penutup & CTA: circle wipe → kelopak pop berurutan → wordmark slide-in →
  *  crossfade ke logo_digikes.png → tombol "Coba Digikes Supplier" + URL. */
 export const CTA: React.FC<{dur: number}> = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  // 1) wipe 4 kelopak: kelopak raksasa tumbuh dari tengah menutup layar, lalu membuka
-  const wipeIn = [0, 2, 4, 6].map((d) => ease(f, d, 11));
-  const wipeOut = ease(f, 14, 10);
-  const bgVisible = f >= 13;
+  // 1) circle wipe (sama seperti transisi sebelumnya)
+  const wipe = interpolate(f, [0, 14], [0, 1], {...clamp, easing: EASE});
 
   // 2) kelopak logo pop berurutan (hijau, teal, biru terang, biru tua)
-  const pop = [22, 26, 30, 34].map((t) => spr(f, t, fps, {damping: 11, stiffness: 190, mass: 0.7}));
+  const pop = [16, 20, 24, 28].map((t) => spr(f, t, fps, {damping: 11, stiffness: 190, mass: 0.7}));
   // 3) kelopak bergeser ke posisi logo, wordmark slide-in
-  const move = ease(f, 44, 16);
+  const move = ease(f, 40, 16);
   const markFinal = {cx: LOGO_X + PNG.markCx * K, cy: LOGO_Y + PNG.markCy * K, size: PNG.markSize * K * 1.02};
   const markCx = lerp(540, markFinal.cx, move);
   const markCy = lerp(760, markFinal.cy, move);
   const markSize = lerp(300, markFinal.size, move);
-  const word = ease(f, 48, 16);
+  const word = ease(f, 44, 16);
   // 4) crossfade ke PNG asli
-  const xf = ease(f, 64, 8);
+  const xf = ease(f, 60, 8);
   // 5) tombol + URL
   const btn = spr(f, 72, fps, SPRING_BOUNCE);
   const pulse = f > 84 ? 1 + 0.03 * Math.sin((f - 84) * 0.2) : 1;
@@ -43,8 +41,7 @@ export const CTA: React.FC<{dur: number}> = () => {
 
   return (
     <AbsoluteFill>
-      {bgVisible ? (
-        <AbsoluteFill style={{background: GRADIEN_CTA}}>
+        <AbsoluteFill style={{background: GRADIEN_CTA, clipPath: `circle(${wipe * 1500}px at 540px 960px)`}}>
           <div style={{position: 'absolute', left: -200, top: 1250, width: 700, height: 700, borderRadius: '50%', background: '#1166d8', opacity: 0.08, filter: 'blur(90px)'}} />
           <div style={{position: 'absolute', left: 600, top: 150, width: 700, height: 700, borderRadius: '50%', background: '#0aa599', opacity: 0.1, filter: 'blur(90px)'}} />
           <Sparkles seed={31} color={C.kuning} count={6} />
@@ -68,11 +65,6 @@ export const CTA: React.FC<{dur: number}> = () => {
             <div style={{fontSize: 58, fontWeight: 700, color: C.teal, letterSpacing: -0.5}}>{TEKS.cta.url}</div>
           </Rise>
         </AbsoluteFill>
-      ) : null}
-      {/* wipe 4 kelopak */}
-      {f < 26 ? (
-        <Petals size={2900 * (1 + wipeOut * 0.6)} cx={540} cy={960} p={wipeIn} gap={0.02 + wipeOut * 0.5} style={{opacity: 1 - wipeOut}} />
-      ) : null}
     </AbsoluteFill>
   );
 };

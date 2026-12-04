@@ -19,5 +19,5 @@ Simpan rekaman VO sebagai public/vo.mp3 (mulai dari 0:00), lalu render ulang.
 [0:21–0:23.5]  Scene 4 · Hasil (peringkat omzet)
   "Udah kehitung otomatis, langsung tahu sales mana yang paling tinggi."
 
-[0:23.5–0:27]  Scene 6 · Penutup & CTA (wipe 4 kelopak → logo digikes)
+[0:23.5–0:27]  Scene 6 · Penutup & CTA (circle wipe → logo digikes)
   "Cukup satu aplikasi Digikes Supplier, semua operasional PBF jadi lebih mudah. Coba sekarang di digikes.id/software-pbf!"
