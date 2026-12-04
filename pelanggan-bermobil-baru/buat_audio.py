@@ -6,7 +6,7 @@ import json, pathlib, re, subprocess, wave
 import numpy as np
 
 SR = 44100
-DUR = 55.0
+DUR = 81.0
 N = int(SR * DUR)
 DIR = pathlib.Path(__file__).resolve().parent / 'assets' / 'audio'
 DIR.mkdir(parents=True, exist_ok=True)
@@ -267,60 +267,62 @@ def norm(x, peak_db):
     return x / p * 10 ** (peak_db / 20)
 
 
-# ---------------------------------------------------------------- SUSUN
-T = dict(kotak=[22.0, 22.5, 23.0, 23.5, 23.95, 24.4], kembali=[49.35, 49.8, 50.25, 50.7, 51.15])
-DIALOG_A = [12.2, 14.3, 16.6, 25.15, 26.2, 28.15, 29.0, 31.15, 32.0, 41.55, 49.45, 52.4]
-HARGA_A = [26.35, 29.2, 32.95]
+# ---------------------------------------------------------------- SFX TAMBAHAN
+def s_scratch(d=.45):
+    t = tt(d)
+    f = 900 + 700 * np.sin(2 * np.pi * 7 * t) * np.exp(-t * 3)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    nn = hp_fast(rng.standard_normal(len(t)), 1200)
+    return (tone * .5 + nn * .6) * np.exp(-t * 5) * np.minimum(1, t / .003)
 
-sfx = np.zeros(N)
-add = lambda sig, at, db: place(sfx, norm(sig, db), at)
 
-for at in [.45, 5.0, 10.4, 19.0, 25.0, 28.0, 31.0, 34.0, 36.3, 49.0, 52.0]:
-    add(s_whoosh(), at - .05, -17)
-add(s_whoosh(.5), 17.5, -14)                          # punch "semua mereknya"
-add(s_mesin(), 5.0, -20)                               # mobil datang
-add(s_ting(), 7.15, -11)                               # kilau mobil "ting"
-add(s_klik(), 8.25, -18)                               # pintu mobil dibuka
-add(s_thud(), 9.05, -9)                                # pintu mobil ditutup
-step = np.pi / 9.5                                     # langkah sepatu hak ibu
-for k in range(40):
-    at = 9.15 + k * step
-    if at < 10.35 or 10.5 < at < 11.75:
-        add(s_hak(), at, -20 if at < 10.35 else -17)
-add(s_chime(), 10.45, -16)                             # bel pintu apotek
-add(s_ting(1.0, 2637), 10.9, -18)                      # "pelanggan sultan"
-for at in DIALOG_A:
-    add(s_pop(700), at, -24)                           # balon muncul
-for i, at in enumerate(T['kotak']):
-    add(s_tok(780 + i * 25), at, -10)                  # "tok" tiap kotak
-for at in HARGA_A:
-    add(s_pop(500, .16), at, -13); add(s_ting(.8, 3136), at + .06, -20)
-for k in range(8):
-    add(s_tick(2400 if k % 2 == 0 else 1900), 34.45 + k * .5, -21)   # tik-tok jam
-for at in [36.6, 36.82, 37.25, 37.47]:
-    add(s_detak(), at, -11)                            # deg-degan
-add(s_dun(), 41.4, -10)                                # "Yang 12 ribu aja"
-at = 43.25
-while at < 49.3:                                       # krik... krik...
-    add(s_krik(), at, -19)
-    add(s_krik(f=4150), at + .55, -23)
-    at += 1.15
-add(s_tung(), 47.4, -12)                               # "tung" saat saling tatap
-for at in T['kembali']:
-    add(s_geser(), at, -22); add(s_tok(520), at + .5, -20)
-add(s_pop(800), 52.7, -18)                             # tanda tanya CTA
-add(s_pop(620, .16), 53.4, -15); add(s_ting(1.2, 2093), 53.45, -18)   # pil "Cerita di komen"
-for i in range(5):                                     # beep pemindai kasir (adegan 1)
-    add(s_beep(), .2 + (i + .43) * .9, -17)
+def s_kaching():
+    out = np.zeros(int(SR * 1.2))
+    place(out, s_tok(1400, .12), 0, .8)
+    place(out, s_ting(1.0, 2637), .09, 1.0)
+    place(out, s_ting(1.0, 3520), .17, .7)
+    return out
 
-# musik
-santai = musik_santai()
-tl = np.arange(N) / SR
-g = np.ones(N)
-g *= np.clip(tl / .8, 0, 1)                            # fade-in awal
-g *= np.clip((38.1 - tl) / .4, 0, 1) + np.clip((tl - 49.4) / 1.5, 0, 1)   # keluar di 38, masuk lagi 49,4
-g *= np.clip((DUR - tl) / 1.2, 0, 1)
-musik = santai * np.clip(g, 0, 1) + musik_tegang() * .38
+
+def s_swish(d=.22):
+    return s_whoosh(d, True)
+
+
+def s_boing(d=.5):
+    t = tt(d)
+    f = 180 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * .7
+
+
+# ---------------------------------------------------------------- TIMELINE (sama dengan scene.html)
+T = dict(s2=7.5, s2in=18.6, s3=21.7, s4=29.3, s5=39.0, b2=42.0, b3=44.4, s6=47.6, s6b=52.5, s7=57.0, pilih=64.15,
+         s8=66.7, s9=69.7, s9b=71.1, s10=72.7, s11=75.6, tiga=4.8, sendiri=5.9, sultan=19.2, semua=27.9,
+         kilau=11.25, pintuBuka=14.3, pintuTutup=15.1, ibuJalan=16.6,
+         kotak=[34.05, 34.55, 35.1, 35.6, 36.05, 36.5], kembali=[73.0, 73.45, 73.9, 74.35, 74.8])
+DIALOG_A = [21.85, 24.05, 26.3, 39.15, 40.0, 42.15, 42.85, 44.55, 45.15, 64.2, 73.05, 75.9]
+HARGA_A = [40.25, 43.05, 46.2]
+ZOOM = [T['tiga'], T['sendiri'], T['sultan'], T['semua'], T['s6'] + .4, T['pilih'], T['s11'] + .5]
+# VO: (file, sumber mulai, sumber selesai, taruh di detik)
+VO = [('dhawa-apoteker.mp3', .05, 2.86, .3), ('dhawa-apoteker.mp3', 3.05, 7.2, 3.2), ('dhawa-apoteker.mp3', 7.45, 10.95, 7.75),
+      ('dhawa-apoteker.mp3', 11.12, 13.48, 11.45), ('dhawa-apoteker.mp3', 13.53, 18.3, 13.85), ('dhawa-apoteker.mp3', 18.44, 21.3, 18.75),
+      ('dhawa-apoteker.mp3', 21.4, 23.6, 24.05), ('dhawa-apoteker.mp3', 23.7, 25.75, 29.45), ('dhawa-apoteker.mp3', 25.85, 33.15, 31.55),
+      ('dhawa-apoteker.mp3', 33.27, 36.62, 47.75), ('dhawa-apoteker.mp3', 36.67, 40.88, 52.7), ('dhawa-apoteker.mp3', 40.93, 43.45, 57.25),
+      ('dhawa-apoteker.mp3', 43.55, 47.85, 59.8), ('dhawa-apoteker.mp3', 47.85, 48.75, 73.05), ('dhawa-apoteker.mp3', 48.8, 51.6, 75.9),
+      ('dhawa-apoteker.mp3', 51.6, 52.68, 78.7),
+      ('yuni.mp3', 0.0, 2.1, 21.9), ('yuni.mp3', 2.22, 5.0, 26.3), ('yuni.mp3', 5.36, 6.25, 39.15), ('yuni.mp3', 6.46, 7.25, 42.15),
+      ('yuni.mp3', 7.44, 8.2, 44.55), ('yuni.mp3', 8.82, 10.99, 64.2),
+      ('bram.mp3', 0.0, 2.19, 50.9)]
+# Klip VO tambahan (mis. jawaban harga) bila nanti ada: taruh file di assets/audio/vo/ dengan nama ini
+VO_OPSIONAL = [('harga-85.mp3', 40.05), ('harga-62.mp3', 42.9), ('harga-12.mp3', 45.2)]
+
+
+def muat(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+    return np.frombuffer(raw, np.int16).astype(float) / 32768
+
+
+def lufs_arr(x):
+    tmp = DIR / '.tmp.wav'; tulis(tmp, x); v = lufs(tmp); tmp.unlink(); return v
 
 
 def tulis(path, x):
@@ -336,13 +338,93 @@ def lufs(path):
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])
 
 
+# ---------------------------------------------------------------- VO
+VODIR = DIR / 'vo'
+vo = np.zeros(N)
+cache = {}
+for f, a, b, at in VO:
+    if f not in cache:
+        x = muat(VODIR / f)
+        target = -6 if f == 'bram.mp3' else 0      # helaan napas bapak lebih pelan
+        g = 10 ** ((-16 + target - lufs_arr(x)) / 20)   # tiap suara disamakan ±-16 LUFS
+        cache[f] = x * g
+    x = cache[f][int(a * SR):int(b * SR)].copy()
+    fd = int(.02 * SR); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
+    place(vo, x, at)
+for f, at in VO_OPSIONAL:
+    if (VODIR / f).exists():
+        x = muat(VODIR / f); x *= 10 ** ((-16 - lufs_arr(x)) / 20); place(vo, x, at)
+
+# ---------------------------------------------------------------- SFX
+sfx = np.zeros(N)
+add = lambda sig, at, db: place(sfx, norm(sig, db), at)
+for at in [.45, T['s2'], T['s2in'], T['s3'], T['s4'], T['s5'], T['b2'], T['b3'], T['s6'], T['s6b'], T['s10'], T['s11']]:
+    add(s_whoosh(), at - .05, -18)                     # transisi slide
+for at in ZOOM:
+    add(s_swish(), at - .08, -21)                      # zoom kejut
+for i in range(9):                                     # beep pemindai kasir (adegan 1)
+    at = .2 + (i + .43) * .9
+    if at < T['s2'] - .1:
+        add(s_beep(), at, -19)
+add(s_mesin(3.2), T['s2'], -20)                        # mobil datang
+add(s_ting(), T['kilau'], -11)                         # "ting" mobil kinclong
+add(s_klik(), T['pintuBuka'], -18)                     # pintu mobil dibuka
+add(s_thud(), T['pintuTutup'], -9)                     # pintu mobil ditutup
+step = np.pi / 9.5
+k = 0
+while True:                                            # langkah sepatu hak ibu
+    at = T['ibuJalan'] + k * step; k += 1
+    if at > T['s2in'] + 1.35: break
+    if not (T['s2in'] - .1 < at < T['s2in'] + .1):
+        add(s_hak(), at, -21 if at < T['s2in'] else -18)
+add(s_chime(), T['s2in'] + .05, -17)                   # bel pintu apotek
+add(s_ting(1.0, 2637), T['sultan'] - .3, -17)          # "pelanggan sultan"
+for at in DIALOG_A:
+    add(s_pop(700), at, -25)                           # balon muncul
+add(s_boing(), T['semua'], -17)                        # tangan ibu terbuka "semua mereknya"
+for i, at in enumerate(T['kotak']):
+    add(s_tok(780 + i * 25), at, -11)                  # "tok" tiap kotak
+for i, at in enumerate(HARGA_A):
+    add(s_pop(500, .16), at, -14)
+    add(s_kaching() if i < 2 else s_ting(.8, 3136), at + .05, -15 if i < 2 else -19)
+for k in range(9):
+    add(s_tick(2400 if k % 2 == 0 else 1900), T['s6'] + .45 + k * .5, -22)   # tik-tok jam
+for at in [55.6, 55.85, 56.3, 56.55]:
+    add(s_detak(), at, -11)                            # deg-degan
+add(s_dun(), T['pilih'] - .05, -11)                    # menjelang "Yang 12 ribu aja"
+add(s_scratch(), T['s8'] - .05, -14)                   # musik berhenti mendadak
+at = T['s8'] + .25
+while at < T['s10'] + .3:                              # krik... krik...
+    add(s_krik(), at, -19); add(s_krik(f=4150), at + .55, -23); at += 1.15
+add(s_tung(), T['s9b'], -12)                           # "tung" saat saling tatap
+for at in T['kembali']:
+    add(s_geser(), at, -22); add(s_tok(520), at + .5, -20)
+add(s_pop(800), T['s11'] + .5, -18)                    # tanda tanya CTA
+add(s_pop(620, .16), T['s11'] + 1.2, -15); add(s_ting(1.2, 2093), T['s11'] + 1.25, -18)
+
+# ---------------------------------------------------------------- MUSIK
+santai = musik_santai()
+tl = np.arange(N) / SR
+g = np.clip(tl / .8, 0, 1)
+g *= np.clip((T['s7'] + .1 - tl) / .4, 0, 1) + np.clip((tl - (T['s10'] + .4)) / 1.5, 0, 1)
+g *= np.clip((DUR - tl) / 1.5, 0, 1)
+musik = santai * np.clip(g, 0, 1) + musik_tegang(T['s7'], T['s8']) * .38
 musik = norm(musik, -6)
-tulis(DIR / 'musik.wav', musik)
-I = lufs(DIR / 'musik.wav')
+I = lufs_arr(musik)
 musik *= 10 ** ((-20 - I) / 20)                        # musik latar ±-20 LUFS
+# ducking: musik turun ±6 dB saat ada VO
+envv = np.abs(vo)
+w = int(.05 * SR)
+envv = np.convolve(envv, np.ones(w) / w, 'same')
+aktif = (envv > 10 ** (-40 / 20)).astype(float)
+k_ = np.ones(int(.35 * SR)) / int(.35 * SR)
+duck = 1 - .5 * np.clip(np.convolve(aktif, k_, 'same') * 1.5, 0, 1)
+musik_d = musik * duck
+
 tulis(DIR / 'musik.wav', musik)
 tulis(DIR / 'sfx.wav', sfx)
-mix = musik + sfx
-mix = np.tanh(mix / .89) * .89                         # batasi puncak SFX tanpa mengecilkan musik
+tulis(DIR / 'vo-gabung.wav', vo)
+mix = musik_d + sfx + vo
+mix = np.tanh(mix / .92) * .92
 tulis(DIR / 'campuran.wav', mix)
-print('musik LUFS:', round(lufs(DIR / 'musik.wav'), 1), '| campuran LUFS:', round(lufs(DIR / 'campuran.wav'), 1), '| puncak', round(20 * np.log10(np.max(np.abs(mix))), 1), 'dBFS')
+print('VO', round(lufs(DIR / 'vo-gabung.wav'), 1), '| musik', round(lufs(DIR / 'musik.wav'), 1), '| campuran', round(lufs(DIR / 'campuran.wav'), 1), 'LUFS | puncak', round(20 * np.log10(np.max(np.abs(mix))), 1), 'dBFS')

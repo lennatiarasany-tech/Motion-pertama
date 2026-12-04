@@ -137,32 +137,41 @@ function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEa
    ===================================================================== */
 
 /* == 0. WAKTU & DIALOG ============================================== */
+/* Semua waktu mengikuti rekaman VO (Dhawa = apoteker, Yuni = ibu, Bram = bapak) */
 const T = {
-  s2: 5.0, s2in: 10.4, s3: 12.0, s4: 19.0, s5: 25.0, b2: 28.0, b3: 31.0, s6: 34.0, s6b: 36.3,
-  s7: 38.0, pilih: 41.4, s8: 43.0, s9: 46.0, s9b: 47.4, s10: 49.0, s11: 52.0, dur: 55.0,
-  mobilParkir: 6.8, kilau: 7.15, pintuBuka: 8.25, ibuTurun: 8.45, pintuTutup: 9.05,
-  kotak: [22.0, 22.5, 23.0, 23.5, 23.95, 24.4],
-  kembali: [[2, 49.35], [3, 49.8], [1, 50.25], [4, 50.7], [0, 51.15]]
+  s2: 7.5, s2in: 18.6, s3: 21.7, s4: 29.3, s5: 39.0, b2: 42.0, b3: 44.4, s6: 47.6, s6b: 52.5,
+  s7: 57.0, pilih: 64.15, s8: 66.7, s9: 69.7, s9b: 71.1, s10: 72.7, s11: 75.6, dur: 81.0,
+  tiga: 4.8, sendiri: 5.9, sultan: 19.2, semua: 27.9, yaSudah: 31.6,
+  mobilParkir: 9.6, kilau: 11.25, pintuBuka: 14.3, ibuTurun: 14.5, pintuTutup: 15.1, ibuJalan: 16.6,
+  kotak: [34.05, 34.55, 35.1, 35.6, 36.05, 36.5],
+  kembali: [[2, 73.0], [3, 73.45], [1, 73.9], [4, 74.35], [0, 74.8]]
 };
 const DIALOG = [
-  {who: 'ibu', a: 12.2, b: 14.15, teks: 'Mbak, saya mau beli obat batuk.'},
-  {who: 'apt', a: 14.3, b: 16.45, teks: 'Batuknya berdahak atau kering, Bu?'},
-  {who: 'ibu', a: 16.6, b: 18.95, teks: 'Berdahak. Coba keluarin semua mereknya, Mbak.'},
-  {who: 'ibu', a: 25.15, b: 26.2, teks: 'Ini berapa?'},
-  {who: 'apt', a: 26.2, b: 27.95, teks: '85 ribu, Bu.'},
-  {who: 'ibu', a: 28.15, b: 29.0, teks: 'Kalau ini?'},
-  {who: 'apt', a: 29.0, b: 30.95, teks: '62 ribu.'},
-  {who: 'ibu', a: 31.15, b: 32.0, teks: 'Yang ini?'},
-  {who: 'apt', a: 32.0, b: 33.95, teks: 'Itu generik, Bu. 12 ribu.'},
-  {who: 'ibu', a: 41.55, b: 42.95, teks: 'Yang 12 ribu aja, Mbak.'},
-  {who: 'apt', a: 49.45, b: 51.6, teks: 'Baik, Bu.'},
-  {who: 'apt', a: 52.4, b: 55.0, teks: 'Apotek kamu pernah ketemu pelanggan kayak gini?'}
+  {who: 'ibu', a: 21.85, b: 24.0, teks: 'Mbak, saya mau beli obat batuk.'},
+  {who: 'apt', a: 24.05, b: 26.25, teks: 'Batuknya berdahak atau kering, Bu?'},
+  {who: 'ibu', a: 26.3, b: 29.2, teks: 'Berdahak. Coba keluarin semua mereknya, Mbak.'},
+  {who: 'ibu', a: 39.15, b: 40.0, teks: 'Ini berapa?'},
+  {who: 'apt', a: 40.0, b: 41.9, teks: '85 ribu, Bu.'},
+  {who: 'ibu', a: 42.15, b: 42.85, teks: 'Kalau ini?'},
+  {who: 'apt', a: 42.85, b: 44.3, teks: '62 ribu.'},
+  {who: 'ibu', a: 44.55, b: 45.15, teks: 'Yang ini?'},
+  {who: 'apt', a: 45.15, b: 47.45, teks: 'Itu generik, Bu. 12 ribu.'},
+  {who: 'ibu', a: 64.2, b: 66.55, teks: 'Yang 12 ribu aja, Mbak.'},
+  {who: 'apt', a: 73.05, b: 75.3, teks: 'Baik, Bu.'},
+  {who: 'apt', a: 75.9, b: 81.0, teks: 'Apotek kamu pernah ketemu pelanggan kayak gini?'}
 ];
+/* waktu bibir bergerak = waktu suara sebenarnya (bukan lama balon) */
+const BICARA = {apt: [[24.1, 26.07], [75.95, 78.52], [78.75, 79.6], [73.1, 73.75], [40.05, 41.6], [42.9, 43.9], [45.2, 47.2]],
+  ibu: [[21.9, 23.88], [26.35, 28.93], [39.2, 39.88], [42.2, 42.76], [44.6, 45.08], [64.25, 66.33]]};
 const HARGA = [
-  {a: 26.35, b: 27.95, teks: 'Rp85.000', warna: '#E8424F', box: 0},
-  {a: 29.2, b: 30.95, teks: 'Rp62.000', warna: '#F08A24', box: 2},
-  {a: 32.95, b: 33.95, teks: 'Rp12.000', warna: '#2E9E5B', box: 5}
+  {a: 40.25, b: 41.9, teks: 'Rp85.000', warna: '#E8424F', box: 0},
+  {a: 43.05, b: 44.3, teks: 'Rp62.000', warna: '#F08A24', box: 2},
+  {a: 46.2, b: 47.45, teks: 'Rp12.000', warna: '#2E9E5B', box: 5}
 ];
+/* zoom kejut tambahan: [detik, kuat, tahan] (negatif = zoom out) */
+const ZOOM = [[T.tiga, .12, .5], [T.sendiri, .1, .8], [T.sultan, .16, .9], [DIALOG[0].a, .06, .6], [DIALOG[1].a, .06, .6],
+  [T.semua, .2, .9], ...T.kotak.map(k => [k, .04, .1]), [HARGA[0].a, .14, .5], [HARGA[1].a, .14, .5], [HARGA[2].a, .2, .6],
+  [T.s6 + .4, .1, .7], [55.6, .06, .15], [55.85, .06, .15], [T.pilih, .16, .9], [T.s9b, .1, .4], [DIALOG[10].a, .06, .5], [T.s11 + .5, .08, 1.2]];
 
 /* == 1. PALET & ALAT ================================================ */
 const INK = '#1F1F24', LW = 7;
@@ -195,8 +204,8 @@ function bintang(x, y, r, rot = 0, col = '#FFE066', lw = 4) {
 }
 function kedipAuto(t, s) { const p = 3.1 + hash(s) * 1.6, f = ((t + hash(s + 3) * 3) % p); return f < .13 ? Math.sin(f / .13 * Math.PI) : 0; }
 function mulut(t, who) {
-  for (const d of DIALOG) if (d.who === who && t >= d.a + .05 && t <= d.b - .25) {
-    const q = Math.floor(t * 12); return .25 + .75 * Math.abs(Math.sin(q * 1.7 + d.a));
+  for (const [a, b] of BICARA[who]) if (t >= a && t <= b) {
+    const q = Math.floor(t * 12); return .25 + .75 * Math.abs(Math.sin(q * 1.7 + a));
   }
   return 0;
 }
@@ -535,8 +544,10 @@ function mobil(x, y, s, t, detail) {
 }
 function luarPOV(t) {
   /* kamera POV: dorong pelan + ikut mobil */
-  const k = E.io(seg(t, T.s2, 10.4));
-  c.save(); c.translate(W / 2, H / 2); c.scale(1 + .06 * k, 1 + .06 * k); c.translate(-W / 2, -H / 2);
+  const k = E.io(seg(t, T.s2, T.s2in));
+  const zm = (1 + .06 * k) * (1 + .3 * E.io(seg(t, T.kilau - .35, T.kilau + .1)) * (1 - E.io(seg(t, T.kilau + 1.3, T.kilau + 1.9))) * 1 + .22 * E.io(seg(t, T.ibuTurun + .2, T.ibuTurun + .5)) * (1 - E.io(seg(t, T.pintuTutup + .4, T.pintuTutup + .9)))) * punch(t, T.pintuTutup, .05, .1);
+  const fx = 560, fy = 1330;
+  c.save(); c.translate(fx, fy); c.scale(zm, zm); c.translate(-fx, -fy);
   const g = c.createLinearGradient(0, 0, 0, 1100); g.addColorStop(0, C.langit1); g.addColorStop(1, C.langit2); c.fillStyle = g; c.fillRect(-100, -100, W + 200, 1300);
   c.save(); c.globalAlpha = .45; c.fillStyle = '#FFF3B0'; el(860, 330, 170, 170); c.fill(); c.restore(); el(860, 330, 95, 95); isi('#FFE27A', 0);
   awan(170 + (t - 5) * 12, 260, .9); awan(620 - (t - 5) * 8, 470, .75); awan(330 + (t - 5) * 6, 640, .6);
@@ -554,7 +565,7 @@ function luarPOV(t) {
   const goyTutup = t > T.pintuTutup ? Math.sin((t - T.pintuTutup) * 30) * Math.exp(-(t - T.pintuTutup) * 9) * 5 : 0;
   /* ibu: turun dari sisi mobil, lalu berjalan ke arah pintu kaca (mendekat ke kamera) */
   const ibuAda = t >= T.ibuTurun;
-  const kj = seg(t, T.pintuTutup + .05, T.s2in);
+  const kj = seg(t, T.ibuJalan, T.s2in);
   const ix = lerp(lerp(470, 470, 0), 390, E.io(kj)), iy = lerp(1460, 2480, E.in(kj)), is = lerp(.62, 2.0, E.in(kj));
   if (ibuAda && kj <= 0) { /* sedang keluar mobil: di belakang pintu */
     const ko = E.out(seg(t, T.ibuTurun, T.ibuTurun + .5));
@@ -719,7 +730,7 @@ function punch(t, a, amp, tahan = .5) { if (t < a) return 1; const k = t < a + .
 function kamera(t) {
   let p, spd = 0;
   if (t < T.s2) {
-    const k1 = E.io(seg(t, .45, 1.75)), k2 = E.io(seg(t, 3.9, 5));
+    const k1 = E.io(seg(t, .45, 1.75)), k2 = E.io(seg(t, T.sendiri - .3, T.s2));
     p = KM.apt.map((v, i) => lerp(v, KM.lebar[i], k1));
     p = p.map((v, i) => lerp(v, [700, 1000, 1.0][i], k2 * .9));
     p[2] *= 1 + .02 * Math.sin(t * 2);
@@ -732,23 +743,19 @@ function kamera(t) {
     const target = bicara && bicara.who === 'ibu' ? [728, 905, 1.5] : bicara ? [770, 880, 1.55] : KM.dua;
     const w0 = lewat(t, T.s3, [640, 930, 1.08], KM.dua, .35);
     p = w0.c.map((v, i) => lerp(v, target[i], E.io(seg(t, T.s3 + .4, T.s3 + 1.2)) * .9));
-    p[2] *= punch(t, 17.55, .18, .9);
   } else if (t < T.s5) {
-    const w = lewat(t, T.s4, KM.dua, KM.konterC, .3); p = w.c; spd = w.s; p[2] *= 1 + .08 * E.io(seg(t, 19.5, 25));
-    p[2] *= punch(t, 19.55, .08, .6);
+    const w = lewat(t, T.s4, KM.dua, KM.konterC, .3); p = w.c; spd = w.s; p[2] *= 1 + .08 * E.io(seg(t, T.s4 + .5, T.s5));
   } else if (t < T.s6) {
     const beat = t < T.b2 ? 0 : t < T.b3 ? 1 : 2, a = [T.s5, T.b2, T.b3][beat], dari = [KM.konterC, KM.b1, KM.b2][beat], ke = [KM.b1, KM.b2, KM.b3][beat];
     const w = lewat(t, a, dari, ke, .26); p = w.c; spd = w.s; p[2] *= 1 + .04 * seg(t, a, a + 3);
-    p[2] *= punch(t, HARGA[beat].a, .07, .4);
   } else if (t < T.s7) {
     if (t < T.s6b) { const w = lewat(t, T.s6, KM.b3, KM.antre, .3); p = w.c; spd = w.s; p[2] *= 1 + .05 * seg(t, T.s6, T.s6b); }
     else { const w = lewat(t, T.s6b, KM.antre, KM.aptDekat, .28); p = w.c; spd = w.s; p[2] *= 1 + .05 * seg(t, T.s6b, T.s7); }
   } else if (t < T.s8) {
     const k = E.io(seg(t, T.s7, T.pilih)); p = [lerp(600, 560, k), lerp(1090, 1110, k), lerp(1.85, 2.75, k)];
     const k2 = E.out(seg(t, T.pilih, T.pilih + .3)); p = p.map((v, i) => lerp(v, [640, 1040, 2.05][i], k2));
-    p[2] *= punch(t, T.pilih, .1, .8);
   } else if (t < T.s9) {
-    p = [950, 885, 3.2 + .12 * E.io(seg(t, T.s8, T.s9))];
+    p = [950, 885, lerp(2.3, 3.2, E.out(seg(t, T.s8, T.s8 + .3))) + .14 * E.io(seg(t, T.s8 + .3, T.s9))];
   } else if (t < T.s9b) {
     const k = E.io(seg(t, T.s9, T.s9b)); p = [270, lerp(1070, 1060, k), lerp(2.3, 2.45, k)];
   } else if (t < T.s10) {
@@ -758,6 +765,8 @@ function kamera(t) {
   } else {
     const w = lewat(t, T.s11, [930, 1080, 1.68], [950, 850, 1.9], .32); p = w.c; spd = w.s; p[2] *= 1 + .05 * E.io(seg(t, T.s11 + .3, T.dur));
   }
+  if (t < T.s8 || t >= T.s10) for (const [a, amp, h] of ZOOM) p[2] *= punch(t, a, amp, h);
+  if (t >= T.s10 && t < T.s11) p[2] *= 1 + .25 * (1 - E.out(seg(t, T.s10, T.s10 + .6)));
   const diam = t >= T.s8 && t < T.s10;
   const gx = diam ? 0 : nz(t * .5, 1) * 5, gy = diam ? 0 : nz(t * .5, 2) * 4;
   return {x: p[0] + gx / p[2], y: p[1] + gy / p[2], z: p[2], spd};
@@ -788,26 +797,26 @@ function stApt(t) {
     const sc = scan(t);
     hL = [lerp(-95, -55, sc.angkat), lerp(-215, -330, sc.angkat)]; hR = [95, -335 + Math.sin(t * 3) * 4];
     ek.look = [-.5, .5]; ek.keringat = .9; ek.keringatTurun = (t * .6) % 1; ek.mulut = 'wavy'; ek.alis = -.4; tilt = -.04;
-    if (t > 3.9) { ek.look = [0, 0]; ek.mulut = 'forced'; ek.alis = -.5; tilt = .03; }
+    if (t > T.sendiri - .3) { ek.look = [0, 0]; ek.mulut = 'forced'; ek.alis = -.5; tilt = .03; }
     const o = {kotak: sc.idx % 6, laser: sc.laser};
     stAptProp = o;
   } else if (t < T.s3) {
     ek.look = [-1, .1];
-    if (t > 10.9) { ek.mata = 'star'; ek.rotStar = t * 3; ek.mulut = 'big'; ek.blush = 1; hL = [-22, -415]; hR = [22, -418]; }
+    if (t > T.sultan - .3) { ek.mata = 'star'; ek.rotStar = t * 3; ek.mulut = 'big'; ek.blush = 1; hL = [-22, -415]; hR = [22, -418]; }
   } else if (t < T.s4) {
     ek.look = [-.9, .2];
-    if (t >= 14.3 && t < 16.45) { hL = [-130, -300]; ek.alis = .1; ek.alisY = .4; }
-    if (t >= 17.5) { ek.mata = 'wide'; ek.pupil = [-4, 0]; ek.alisY = 1; ek.mulut = 'o'; ek.keringat = 1; ek.keringatTurun = seg(t, 17.6, 19); }
+    if (t >= DIALOG[1].a && t < DIALOG[1].b) { hL = [-130, -300]; ek.alis = .1; ek.alisY = .4; }
+    if (t >= T.semua - .05) { ek.mata = 'wide'; ek.pupil = [-4, 0]; ek.alisY = 1; ek.mulut = 'o'; ek.keringat = 1; ek.keringatTurun = seg(t, T.semua, T.s4); }
   } else if (t < T.s5) {
     ek.look = [0, 0];
-    if (t < 21.3) { ek.mata = 'half'; ek.mulut = 'flat'; ek.alis = -.3; tilt = .06; }
+    if (t < T.yaSudah + 2.3) { ek.mata = 'half'; ek.mulut = 'flat'; ek.alis = -.3; tilt = .06; }
     else { ek.mata = 'happy'; ek.mulut = 'big'; ek.look = [0, .3]; }
     for (let i = 0; i < 6; i++) { const tb = T.kotak[i]; if (t >= tb - .6 && t < tb + .12) {
       const pk = posKotak(i, Math.min(t, tb)); if (pk) { const tg = keLokal('apt', pk.x, pk.y - BOX[i].h * .55); if (i < 3) hL = tg; else hR = tg; } } }
   } else if (t < T.s6) {
     ek.look = [-.9, .2]; ek.mulut = 'smile';
     const beat = t < T.b2 ? 0 : t < T.b3 ? 1 : 2;
-    if (beat === 2 && t > 32) { ek.mulut = 'smile'; ek.alis = -.2; }
+    if (beat === 2 && t > DIALOG[8].a) { ek.mulut = 'smile'; ek.alis = -.2; }
     hL = [-120, -250]; hR = [60, -250];
   } else if (t < T.s7) {
     ek.mulut = 'forced'; ek.alis = -.5; ek.keringat = 1; ek.keringatTurun = seg(t, T.s6b, T.s7) * .9; ek.look = [0, 0]; hL = [-40, -260]; hR = [40, -262];
@@ -817,10 +826,10 @@ function stApt(t) {
   } else if (t < T.s9) {
     /* senyum kaku, mata kosong, kedip pelan 2x */
     ek.mata = 'blank'; ek.mulut = 'forced'; ek.lebarPaksa = 1; ek.alis = 0; ek.alisY = .2; ek.look = [0, 0];
-    ek.blink = Math.max(Math.sin(clamp((t - 43.9) / .7) * Math.PI), Math.sin(clamp((t - 44.95) / .7) * Math.PI)); ek.keringat = 1; ek.keringatTurun = seg(t, T.s8, T.s9) * .5;
+    ek.blink = Math.max(Math.sin(clamp((t - T.s8 - .9) / .7) * Math.PI), Math.sin(clamp((t - T.s8 - 1.95) / .7) * Math.PI)); ek.keringat = 1; ek.keringatTurun = seg(t, T.s8, T.s9) * .5;
     hL = [-40, -260]; hR = [40, -262];
   } else if (t < T.s10) {
-    ek.mata = 'dot'; ek.mulut = 'flat'; ek.alis = 0; ek.look = t > 46.9 ? [-1, .3] : [0, 0]; ek.blink = 0; ek.keringat = 1; ek.keringatTurun = .5; hL = [-40, -260]; hR = [40, -262];
+    ek.mata = 'dot'; ek.mulut = 'flat'; ek.alis = 0; ek.look = t > T.s9 + .9 ? [-1, .3] : [0, 0]; ek.blink = 0; ek.keringat = 1; ek.keringatTurun = .5; hL = [-40, -260]; hR = [40, -262];
   } else if (t >= T.s11) {
     /* CTA: bertanya ke kamera */
     ek.look = [0, 0]; ek.mata = 'dot'; ek.alis = -.15; ek.alisY = .7; ek.mulut = 'big'; ek.blush = 1; tilt = .1 + Math.sin(t * 2) * .02;
@@ -842,18 +851,18 @@ function stIbu(t) {
   const ek = {mata: 'dot', alis: -.2, mulut: 'smug', look: [.8, 0], blink: kedipAuto(t, 2), talk: mulut(t, 'ibu'), bibir: '#C2384C'};
   let x = POS.ibu[0], y = POS.ibu[1], hL = [-80, -215], hR = [82, -205], tilt = -.05, jalan = null, ky = 0;
   if (t < T.s3) { /* masuk dari pintu */
-    const k = seg(t, T.s2in, 11.75); x = lerp(-230, POS.ibu[0], E.out(k)); jalan = k < 1 ? t * 9.5 : null; tilt = -.08 + (k < 1 ? Math.sin(t * 9.5) * .03 : 0);
+    const k = seg(t, T.s2in, T.s2in + 1.35); x = lerp(-230, POS.ibu[0], E.out(k)); jalan = k < 1 ? t * 9.5 : null; tilt = -.08 + (k < 1 ? Math.sin(t * 9.5) * .03 : 0);
     if (k < 1) { hL = [-80 + Math.sin(t * 9.5) * 20, -212]; hR = [86 - Math.sin(t * 9.5) * 20, -210]; }
     ek.look = [.6, 0];
   } else if (t < T.s4) {
-    if (t >= 16.6 && t < 19) { const k = E.back(seg(t, 17.45, 17.75)); hL = [lerp(-80, -170, k), lerp(-215, -560, k)]; hR = [lerp(82, 175, k), lerp(-205, -560, k)]; ek.mata = t > 17.45 ? 'happy' : 'dot'; tilt = -.1; }
-    if (t >= 12.2 && t < 14.2) { hR = [120, -330]; }
+    if (t >= DIALOG[2].a && t < T.s4) { const k = E.back(seg(t, T.semua - .05, T.semua + .25)); hL = [lerp(-80, -170, k), lerp(-215, -560, k)]; hR = [lerp(82, 175, k), lerp(-205, -560, k)]; ek.mata = t > T.semua - .05 ? 'happy' : 'dot'; tilt = -.1; }
+    if (t >= DIALOG[0].a && t < DIALOG[0].b) { hR = [120, -330]; }
   } else if (t < T.s5) {
     ek.mulut = 'smug'; hL = [-30, -300]; hR = [40, -310]; ek.look = [1, .3];
   } else if (t < T.s6) {
     const beat = t < T.b2 ? 0 : t < T.b3 ? 1 : 2, a = [T.s5, T.b2, T.b3][beat];
     const k = E.out(seg(t, a + .02, a + .3)); hR = [lerp(130, 118, k), lerp(-300, -470, k)]; hL = [-80, -215];
-    ek.look = [.5, -.4]; ek.alis = beat === 2 ? .15 : -.25; ek.mata = beat === 2 && t > 32.4 ? 'squint' : 'dot';
+    ek.look = [.5, -.4]; ek.alis = beat === 2 ? .15 : -.25; ek.mata = beat === 2 && t > DIALOG[8].a + .4 ? 'squint' : 'dot';
     if (t > HARGA[beat].a + .1) { ek.mulut = beat === 2 ? 'smug' : 'flat'; if (beat < 2) { ek.alisY = .5; } }
   } else if (t < T.s7) {
     ek.look = [1, .4]; hL = [-20, -280]; hR = [130, -300]; ek.mulut = 'flat'; ek.alis = .2;
@@ -872,9 +881,9 @@ function stIbu(t) {
 function stBpk(t) {
   const ek = {mata: 'dot', alis: 0, mulut: 'flat', look: [.6, 0], blink: kedipAuto(t, 3), jam: true};
   let hL = [-82, -205], hR = [82, -205], tilt = 0;
-  if (t > T.s2in && t < T.s3 + 1) { ek.look = [-.9 + 1.8 * seg(t, 10.6, 11.8), 0]; ek.alis = .3; }
+  if (t > T.s2in && t < T.s3 + 1) { ek.look = [-.9 + 1.8 * seg(t, T.s2in + .2, T.s2in + 1.4), 0]; ek.alis = .3; }
   if (t >= T.s3) { ek.alis = .25; ek.look = [.9, 0]; }
-  if (t >= T.s6 && t < T.s7) { const k = E.out(seg(t, 34.35, 34.75)); hR = [lerp(82, 40, k), lerp(-205, -330, k)]; hL = [lerp(-82, 30, k * .9), lerp(-205, -300, k * .9)]; ek.look = [.2, .9]; ek.alis = .6; ek.urat = t > 35.2; ek.mulut = 'frown'; tilt = .06; }
+  if (t >= T.s6 && t < T.s7) { const k = E.out(seg(t, T.s6 + .35, T.s6 + .75)); hR = [lerp(82, 40, k), lerp(-205, -330, k)]; hL = [lerp(-82, 30, k * .9), lerp(-205, -300, k * .9)]; ek.look = [.2, .9]; ek.alis = .6; ek.urat = t > T.s6 + 1.2; ek.mulut = 'frown'; tilt = .06; }
   if (t >= T.s9) { /* menoleh pelan ke apoteker */
     const k = E.io(seg(t, T.s9 + .25, T.s9b - .1)); ek.mata = 'half'; ek.alis = 0; ek.mulut = 'flat'; ek.look = [lerp(-.2, 1, k), lerp(.4, -.2, k)]; tilt = lerp(.02, -.08, k); ek.blink = 0;
     if (t >= T.s10) { ek.look = [1, -.2]; }
@@ -884,7 +893,7 @@ function stBpk(t) {
 function stF(t, who) {
   const f1 = who === 'f1', ek = {mata: 'dot', alis: 0, mulut: f1 ? 'flat' : 'smile', look: [.7, 0], blink: kedipAuto(t, f1 ? 4 : 5)};
   let hL = [-82, -205], hR = [82, -205], tilt = 0, ketuk = 0;
-  if (t > T.s2in && t < T.s3 + 1) { ek.look = [-.9 + 1.8 * seg(t, 10.7, 11.9), 0]; ek.mulut = 'o'; }
+  if (t > T.s2in && t < T.s3 + 1) { ek.look = [-.9 + 1.8 * seg(t, T.s2in + .3, T.s2in + 1.5), 0]; ek.mulut = 'o'; }
   if (t >= T.s4) { ek.mulut = f1 ? 'wavy' : 'flat'; ek.alis = .2; }
   if (t >= T.s6 && t < T.s7) {
     if (f1) { ek.mata = 'half'; ek.mulut = 'wavy'; tilt = -.1; ketuk = Math.max(0, Math.sin(t * 14)) * 12; hL = [-30, -300]; }
@@ -935,7 +944,7 @@ const SCENE = {
     }
     /* ---------- adegan 9b: layar terbelah, saling tatap ---------- */
     if (t >= T.s9b && t < T.s10) {
-      const pz = punch(t, T.s9b, .06, .3) * (1 + .05 * E.io(seg(t, T.s9b, T.s10)));
+      const pz = punch(t, T.s9b, .12, .4) * (1 + .05 * E.io(seg(t, T.s9b, T.s10)));
       const panel = (y0, cam) => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, y0, W, H / 2); c.clip(); duniaApotek(t, cam); c.restore(); };
       panel(0, {x: 925, y: 905, z: 2.15 * pz, sx: W / 2, sy: H * .27});
       panel(H / 2, {x: 285, y: 1110, z: 2.25 * pz, sx: W / 2, sy: H * .77});
@@ -953,11 +962,11 @@ const SCENE = {
     garisCepat(Math.max(cam.spd, t >= T.s2in ? Math.sin(seg(t, T.s2in, T.s2in + .3) * Math.PI) : 0));
     const kepala = (who, st) => { const s = st.s || 1; return keLayar(cam, st.x + (st.kx || 0) * s, st.y + (KEPALA_Y - RK) * s); };
     /* penanda antrean (adegan 1) */
-    if (t > 2.8 && t < T.s2) for (const [n, who] of [[0, 'bpk'], [1, 'f1'], [2, 'f2']]) {
-      const a = 3.0 + n * .28, k = E.back(seg(t, a, a + .3)); if (k <= 0) continue; const [hx, hy] = keLayar(cam, POS[who][0], POS[who][1] - 640 * POS[who][2] + Math.sin(t * 6 + n) * 8);
+    if (t > T.tiga - .25 && t < T.s2) for (const [n, who] of [[0, 'bpk'], [1, 'f1'], [2, 'f2']]) {
+      const a = T.tiga - .2 + n * .28, k = E.back(seg(t, a, a + .3)); if (k <= 0) continue; const [hx, hy] = keLayar(cam, POS[who][0], POS[who][1] - 640 * POS[who][2] + Math.sin(t * 6 + n) * 8);
       c.save(); c.translate(hx, hy); c.scale(k, k); c.beginPath(); c.moveTo(-26, -30); c.lineTo(26, -30); c.lineTo(0, 6); c.closePath(); isi('#F5C84C', 5); c.restore(); }
     /* awan pikiran "pelanggan sultan" */
-    if (t > 10.85 && t < T.s3) { const [hx, hy] = keLayar(cam, 790, 660); awanPikiran(hx, hy, E.back(seg(t, 10.85, 11.15)) * cam.z * 1.05, t); }
+    if (t > T.sultan - .35 && t < T.s3) { const [hx, hy] = keLayar(cam, 790, 660); awanPikiran(hx, hy, E.back(seg(t, T.sultan - .35, T.sultan - .05)) * cam.z * 1.05, t); }
     /* kilau di sekitar ibu saat masuk */
     if (t >= T.s2in && t < T.s3) { const R = rng(3); for (let i = 0; i < 6; i++) { const ph = (t * 1.3 + R()) % 1, ib = stIbu(t); const [sx, sy] = keLayar(cam, ib.x + (R() - .5) * 300, ib.y - 200 - R() * 500); bintang(sx, sy - ph * 60, 20 * Math.sin(ph * Math.PI) * cam.z, t * 2, '#FFE066', 3.5); } }
     /* jam berdetak di atas bapak (adegan 6) */
@@ -979,7 +988,7 @@ const SCENE = {
       const k = E.out(seg(t, T.s9b + .1, T.s9b + .5)); c.save(); c.setLineDash([16, 20]); c.lineDashOffset = -t * 30; ln(x1 + 40, y1, lerp(x1 + 40, x2 - 40, k), lerp(y1, y2, k), 5, 'rgba(31,31,36,.55)'); c.restore(); }
     vinyet(.18, '40,30,20');
     /* garis fokus pada momen kejut */
-    garisFokus(t, 17.5, 18.9, ...kepala('ibu', stIbu(t)).map((v, i) => v + (i ? 120 : 0)), .9);
+    garisFokus(t, T.semua - .05, T.semua + 1.3, ...kepala('ibu', stIbu(t)).map((v, i) => v + (i ? 120 : 0)), .9);
     garisFokus(t, T.pilih, T.pilih + 1.3, W / 2, H * .5, 1);
     /* balon dialog */
     for (const d of DIALOG) { if (t < d.a || t > d.b) continue;
