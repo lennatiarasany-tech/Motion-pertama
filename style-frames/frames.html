@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Digikes Supplier — Style Frames</title>
+<style>
+@font-face{font-family:Ubuntu;font-weight:400;src:url(fonts/ubuntu-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Ubuntu;font-weight:500;src:url(fonts/ubuntu-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Ubuntu;font-weight:700;src:url(fonts/ubuntu-latin-700-normal.woff2) format('woff2')}
+:root{
+  --biru:#1166d8;--teal:#0aa599;--navy:#152c3c;--birutua:#185ab1;--hijau:#33ae6d;
+  --oranye:#F08A5D;--kuning:#FFC845;--merah:#E5484D;--bg:#F4F8FD;--putih:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#111;font-family:Ubuntu,'Noto Color Emoji',sans-serif}
+.f{width:1080px;height:1920px;position:relative;overflow:hidden;display:none}
+.f.on{display:block}
+.abs{position:absolute}
+/* kinetic text */
+.h{font-weight:700;line-height:1.08;letter-spacing:-1px}
+.w{display:inline-block;margin-right:.24em;position:relative}
+.hl{position:relative;z-index:0;padding:0 .12em;margin-left:-.12em}
+.hl::before{content:"";position:absolute;left:0;top:.1em;bottom:.02em;width:var(--p,100%);background:var(--c);z-index:-1;border-radius:10px}
+/* safe zone guides */
+.guides .f::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   linear-gradient(rgba(255,0,140,.22),rgba(255,0,140,.22)) top/100% 220px no-repeat,
+   linear-gradient(rgba(255,0,140,.22),rgba(255,0,140,.22)) bottom/100% 420px no-repeat,
+   linear-gradient(rgba(255,0,140,.22),rgba(255,0,140,.22)) right/120px 100% no-repeat;
+  outline:4px dashed rgba(255,0,140,.8);outline-offset:-4px}
+
+/* ============ SCENE 1 HOOK ============ */
+#s1{background:#1b232b}
+.sheet{position:absolute;left:-120px;top:150px;width:1320px;background:#e9ecef;border-radius:18px;
+  transform:perspective(1600px) rotateX(10deg) rotate(-5deg) scale(1.08);filter:saturate(.45) brightness(.78);
+  box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.fx{display:flex;align-items:center;gap:18px;padding:22px 28px;background:#f8f9fa;border-bottom:2px solid #c9ced4;border-radius:18px 18px 0 0;font-size:34px;color:#152c3c}
+.fx b{font-style:italic;color:#6b7680;font-weight:500}
+.fx .formula{background:#fff;border:2px solid #9aa3ab;border-radius:8px;padding:8px 16px;flex:1;font-family:'DejaVu Sans Mono',monospace;font-size:30px}
+.caret{display:inline-block;width:3px;height:34px;background:#152c3c;vertical-align:middle;margin-left:2px}
+table.xl{border-collapse:collapse;width:100%;font-size:28px;color:#2b3640}
+table.xl td,table.xl th{border:1.5px solid #c3c9cf;padding:14px 14px;white-space:nowrap;background:#fff}
+table.xl th{background:#dfe3e7;font-weight:500;color:#59646e}
+table.xl td.rn{background:#dfe3e7;color:#59646e;text-align:center;width:60px}
+table.xl td.na{background:#fde3e4;color:#E5484D;font-weight:700;box-shadow:inset 0 0 0 3px #E5484D}
+table.xl td.sel{box-shadow:inset 0 0 0 4px #1d7a3e}
+.vign{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% 35%,transparent 30%,rgba(10,14,18,.75) 100%),
+  linear-gradient(180deg,rgba(18,24,30,0) 40%,rgba(18,24,30,.92) 62%,#12181e 100%)}
+.shake{position:absolute;inset:0;opacity:.35;transform:translate(8px,-5px);filter:blur(3px)}
+
+/* ============ SCENE 2 MASALAH ============ */
+#s2{background:radial-gradient(90% 60% at 50% 40%,#3a4651,#1d252d)}
+.card{position:absolute;width:330px;height:150px;background:#e4e7ea;border-radius:22px;display:flex;align-items:center;gap:20px;padding:0 24px;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);filter:saturate(.5)}
+.av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:40px;color:#fff;background:#7d8a96;flex:none}
+.card .n{font-size:38px;font-weight:700;color:#152c3c}
+.card .s{font-size:26px;color:#8a949d;margin-top:4px}
+.blur{filter:blur(2px) saturate(.5)}
+.streak{position:absolute;width:10px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.25))}
+.cal{position:absolute;width:300px;border-radius:26px;background:#eef0f2;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;filter:saturate(.75)}
+.cal .top{background:#E5484D;color:#fff;text-align:center;font-weight:700;font-size:36px;padding:16px 0;letter-spacing:4px}
+.cal .big{text-align:center;padding:26px 0 30px;color:#152c3c}
+.cal .big .l{font-size:34px;color:#7b8590}
+.cal .big .d{font-size:120px;font-weight:700;line-height:1}
+.xls{position:absolute;width:120px;height:150px;border-radius:14px;background:#5f7a68;box-shadow:0 8px 20px rgba(0,0,0,.4);color:#e8efe9;font-weight:700;font-size:44px;display:grid;place-items:center}
+.xls::after{content:"";position:absolute;right:0;top:0;width:36px;height:36px;background:linear-gradient(225deg,#1d252d 50%,#8aa293 50%);border-radius:0 14px 0 0}
+
+/* ============ TRANSISI ============ */
+#s3{background:#1d252d}
+.tile{position:absolute;background:#d9dde1;border-radius:6px;opacity:.85}
+.wipe{position:absolute;left:540px;top:900px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+  background:linear-gradient(135deg,#1166d8,#0aa599);box-shadow:0 0 0 18px rgba(255,255,255,.35),0 0 0 44px rgba(10,165,153,.25),0 0 160px 60px rgba(17,102,216,.6)}
+
+/* ============ LIGHT SCENES ============ */
+.light{background:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(21,44,60,.12) 2.5px,transparent 3px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 80%)}
+.spark{position:absolute;width:44px;height:44px}
+.badge{position:absolute;display:flex;align-items:center;gap:22px;background:var(--kuning);color:var(--navy);font-weight:700;font-size:48px;
+  padding:18px 40px 18px 18px;border-radius:80px;box-shadow:0 10px 0 #d9a21f,0 22px 40px rgba(21,44,60,.18)}
+.badge .num{width:76px;height:76px;border-radius:50%;background:var(--navy);color:var(--kuning);display:grid;place-items:center;font-size:46px}
+
+/* phone */
+.phone{position:absolute;left:200px;top:420px;width:660px;height:1290px;border-radius:84px;background:#152c3c;padding:22px;
+  box-shadow:0 60px 120px rgba(17,102,216,.28),0 20px 40px rgba(21,44,60,.25),inset 0 0 0 3px #2d4a5f}
+.screen{width:100%;height:100%;border-radius:64px;background:#f4f8fd;overflow:hidden;position:relative}
+.notch{position:absolute;left:50%;top:18px;width:150px;height:40px;border-radius:20px;background:#152c3c;transform:translateX(-50%);z-index:5}
+.apphead{background:var(--biru);color:#fff;padding:86px 34px 30px}
+.apphead .t{font-size:40px;font-weight:700}
+.apphead .st{font-size:24px;opacity:.85;margin-top:6px}
+.chips{display:flex;gap:14px;padding:24px 28px 8px;flex-wrap:wrap}
+.chip{background:#fff;border:2.5px solid #d6e2f2;border-radius:40px;padding:12px 22px;font-size:26px;color:var(--navy);font-weight:500;display:flex;align-items:center;gap:10px}
+.chip.on{border-color:var(--teal);background:#e6f7f5;color:#08776e}
+.btn{background:var(--teal);color:#fff;font-weight:700;font-size:28px;border-radius:40px;padding:14px 30px;position:relative}
+.tbl{margin:18px 22px;background:#fff;border-radius:28px;box-shadow:0 8px 24px rgba(21,44,60,.08);overflow:hidden}
+.tr{display:grid;grid-template-columns:1.05fr 1.55fr .5fr;align-items:center;padding:0 22px;height:92px;border-bottom:2px solid #eef2f7;font-size:26px;color:var(--navy)}
+.tr.hd{height:64px;background:#eaf2fc;font-size:22px;font-weight:700;color:#185ab1;text-transform:uppercase;letter-spacing:.5px}
+.tr .nm{font-weight:700;display:flex;align-items:center;gap:12px}
+.mini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:700}
+.tr .om{font-weight:500}
+.tr .om small{display:block;font-size:20px;color:#7a8a99;font-weight:400}
+.pct{justify-self:end;font-weight:700;border-radius:20px;padding:6px 12px;font-size:24px}
+.pct.ok{background:#e3f5eb;color:#1f8a52}.pct.no{background:#fff5d9;color:#a77600}
+.finger{position:absolute;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(21,44,60,.35),inset 0 0 0 5px rgba(17,102,216,.25)}
+.ripple{position:absolute;border-radius:50%;border:5px solid rgba(255,255,255,.9)}
+.sticker{position:absolute;background:var(--oranye);color:#fff;font-weight:700;font-size:52px;padding:22px 36px;border-radius:30px;transform:rotate(-7deg);
+  box-shadow:0 8px 0 #c86a40,0 24px 40px rgba(240,138,93,.4);border:5px solid #fff}
+
+/* result */
+.pc{position:absolute;left:110px;width:820px;height:168px;background:#fff;border-radius:34px;box-shadow:0 14px 34px rgba(21,44,60,.10);display:flex;align-items:center;gap:26px;padding:0 30px}
+.pc .av{width:96px;height:96px;font-size:44px}
+.pc .mid{flex:1}
+.pc .row{display:flex;justify-content:space-between;align-items:baseline}
+.pc .nm{font-size:40px;font-weight:700;color:var(--navy)}
+.pc .val{font-size:26px;color:#6c7c8b;font-weight:500}
+.bar{height:26px;border-radius:14px;background:#e8eef5;margin-top:16px;position:relative;overflow:visible}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:14px}
+.bar .tgt{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--navy);border-radius:2px;opacity:.5}
+.pc .p{font-size:48px;font-weight:700;width:150px;text-align:right}
+.check{width:58px;height:58px;border-radius:50%;background:var(--hijau);display:grid;place-items:center;flex:none;box-shadow:0 0 0 8px rgba(51,174,109,.18)}
+.conf{position:absolute;border-radius:3px}
+
+/* CTA */
+#s6{background:linear-gradient(150deg,#1166d8 0%,#1278d0 40%,#0aa599 100%)}
+.logocard{position:absolute;left:190px;top:470px;width:700px;height:360px;background:#fff;border-radius:56px;
+  box-shadow:0 0 0 14px rgba(255,255,255,.18),0 0 120px 30px rgba(255,255,255,.35),0 40px 80px rgba(8,40,90,.35);display:grid;place-items:center}
+.logoph{width:560px;height:230px;border:4px dashed #b9c9dc;border-radius:28px;display:grid;place-items:center;text-align:center;color:#7d93ab;font-size:30px;font-weight:500;line-height:1.4}
+.orbit{position:absolute;left:540px;top:650px;width:900px;height:560px;margin:-280px 0 0 -450px;border-radius:50%;border:3px dashed rgba(255,255,255,.4)}
+.oi{position:absolute;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 14px 30px rgba(8,40,90,.3)}
+.cta{position:absolute;left:150px;top:1330px;width:760px;height:124px;border-radius:70px;background:#fff;color:var(--biru);font-weight:700;font-size:50px;display:grid;place-items:center;
+  box-shadow:0 0 0 16px rgba(255,255,255,.22),0 0 0 34px rgba(255,255,255,.10),0 24px 50px rgba(8,40,90,.35)}
+</style>
+</head>
+<body>
+
+<!-- ================= SCENE 1: HOOK ================= -->
+<div class="f" id="s1">
+  <div class="sheet" id="sheet">
+    <div class="fx"><b>fx</b><div class="formula">=VLOOKUP(B7;'Data Sales'!A:F;6;FALSE)<span class="caret"></span></div></div>
+    <table class="xl">
+      <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+      <tr><td class="rn">1</td><td>No</td><td>Nama Sales</td><td>No. Faktur</td><td>Omzet</td><td>Target</td></tr>
+      <tr><td class="rn">2</td><td>1</td><td>Andi</td><td>FJ-2611-0021</td><td>Rp 416.000.000</td><td>Rp 400.000.000</td></tr>
+      <tr><td class="rn">3</td><td>2</td><td>Rina</td><td>FJ-2611-0034</td><td class="na">#N/A</td><td>Rp 431.000.000</td></tr>
+      <tr><td class="rn">4</td><td>3</td><td>Budi</td><td>FJ-2611-0047</td><td>Rp 304.500.000</td><td class="na">#N/A</td></tr>
+      <tr><td class="rn">5</td><td>4</td><td>Sari</td><td>FJ-2611-0052</td><td class="na">#N/A</td><td>Rp 375.000.000</td></tr>
+      <tr><td class="rn">6</td><td>5</td><td>Dedi</td><td>FJ-2611-0068</td><td>Rp 297.000.000</td><td>Rp 300.000.000</td></tr>
+      <tr><td class="rn">7</td><td>6</td><td>Maya</td><td>FJ-2611-0071</td><td class="sel">=VLOOKUP(B7;…</td><td>Rp 340.000.000</td></tr>
+      <tr><td class="rn">8</td><td>7</td><td>Fajar</td><td>FJ-2611-0089</td><td class="na">#N/A</td><td class="na">#N/A</td></tr>
+      <tr><td class="rn">9</td><td>8</td><td>Yoga</td><td>FJ-2611-0093</td><td>Rp 268.800.000</td><td>Rp 280.000.000</td></tr>
+      <tr><td class="rn">10</td><td></td><td></td><td></td><td class="na">#N/A</td><td></td></tr>
+      <tr><td class="rn">11</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </div>
+  <div class="vign"></div>
+  <div class="abs" style="left:80px;top:1010px;width:860px">
+    <div style="font-size:50px;font-weight:500;color:#c9d2da;margin-bottom:22px">Owner PBF,</div>
+    <div class="h" style="font-size:104px;color:#fff">
+      <span class="w">Masih</span><span class="w">hitung</span><span class="w">omzet</span><span class="w">sales</span><span class="w">pakai</span>
+      <span class="w hl" style="--c:#E5484D;transform:rotate(-2deg)">VLOOKUP?</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCENE 2: MASALAH ================= -->
+<div class="f" id="s2">
+  <div class="abs" style="left:80px;top:260px;width:860px">
+    <div class="h" style="font-size:88px;color:#fff">
+      <span class="w">Sales</span><span class="w">banyak</span><span class="w" style="color:#F3A5A7">=</span><span class="w">😩</span><br>
+      <span class="w">rekap</span><span class="w hl" style="--c:#E5484D">berhari-hari</span>
+    </div>
+    <div style="font-size:46px;color:#aab6c1;margin-top:26px;font-style:italic">Belum tentu akurat juga...</div>
+  </div>
+
+  <!-- calendar flipping -->
+  <div class="cal" style="left:590px;top:690px;transform:rotate(6deg);opacity:.5"><div class="top">NOV</div><div class="big"><div class="l">Hari</div><div class="d">2</div></div></div>
+  <div class="cal" style="left:600px;top:670px;transform:rotate(-3deg)"><div class="top">NOV</div><div class="big"><div class="l">Hari</div><div class="d" style="color:#E5484D">3</div></div></div>
+
+  <!-- clock -->
+  <svg class="abs" style="left:640px;top:1060px" width="220" height="220" viewBox="0 0 220 220">
+    <circle cx="110" cy="110" r="96" fill="#e7eaed" stroke="#152c3c" stroke-width="10"/>
+    <g stroke="#152c3c" stroke-width="6" stroke-linecap="round">
+      <line x1="110" y1="28" x2="110" y2="42"/><line x1="110" y1="178" x2="110" y2="192"/><line x1="28" y1="110" x2="42" y2="110"/><line x1="178" y1="110" x2="192" y2="110"/></g>
+    <path d="M110 110 L110 40 A70 70 0 0 1 176 90 Z" fill="rgba(229,72,77,.25)"/>
+    <line x1="110" y1="110" x2="160" y2="70" stroke="#E5484D" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+    <line x1="110" y1="110" x2="176" y2="94" stroke="#E5484D" stroke-width="9" stroke-linecap="round"/>
+    <line x1="110" y1="110" x2="86" y2="66" stroke="#152c3c" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="110" cy="110" r="12" fill="#152c3c"/>
+  </svg>
+  <svg class="abs" style="left:600px;top:1020px" width="300" height="300" viewBox="0 0 300 300"><path d="M40 150 A110 110 0 0 1 150 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round"/><path d="M260 150 A110 110 0 0 1 150 260" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round"/></svg>
+
+  <!-- excel files stack -->
+  <div class="xls" style="left:110px;top:720px;transform:rotate(-8deg)">X</div>
+  <div class="xls" style="left:170px;top:700px;transform:rotate(4deg)">X</div>
+  <div class="xls" style="left:240px;top:715px;transform:rotate(-2deg)">X</div>
+  <div class="xls" style="left:320px;top:690px;transform:rotate(9deg);box-shadow:0 0 0 6px rgba(229,72,77,.5),0 8px 20px rgba(0,0,0,.4)">X</div>
+  <div class="abs" style="left:110px;top:875px;font-size:28px;color:#9aa7b2">rekap_final_v3_FIX(2).xlsx</div>
+
+  <!-- falling cards -->
+  <div class="streak" style="left:250px;top:790px;height:150px"></div>
+  <div class="streak" style="left:430px;top:830px;height:120px"></div>
+  <div class="card blur" style="left:200px;top:920px;transform:rotate(14deg)"><div class="av" style="background:#8c7f9c">M</div><div><div class="n">Maya</div><div class="s">Rp ???</div></div></div>
+  <div class="card" style="left:90px;top:1080px;transform:rotate(-9deg)"><div class="av">S</div><div><div class="n">Sari</div><div class="s">Rp ???</div></div></div>
+  <div class="card" style="left:150px;top:1180px;transform:rotate(7deg)"><div class="av" style="background:#8f8a76">D</div><div><div class="n">Dedi</div><div class="s">#N/A</div></div></div>
+  <div class="card" style="left:70px;top:1270px;transform:rotate(-3deg)"><div class="av" style="background:#768f8a">B</div><div><div class="n">Budi</div><div class="s">Rp ???</div></div></div>
+  <div class="card" style="left:400px;top:1260px;transform:rotate(11deg)"><div class="av" style="background:#8a7676">R</div><div><div class="n">Rina</div><div class="s">#N/A</div></div></div>
+  <div class="card" style="left:290px;top:1350px;transform:rotate(-6deg)"><div class="av" style="background:#76808f">A</div><div><div class="n">Andi</div><div class="s">Rp ???</div></div></div>
+</div>
+
+<!-- ================= TRANSISI ================= -->
+<div class="f" id="s3"><div id="tiles"></div>
+  <div class="wipe"></div>
+  <div class="abs" style="left:0;right:0;top:770px;text-align:center">
+    <div class="h" style="font-size:132px;color:#fff;display:inline-block;transform:scale(1.06,.94) rotate(-3deg);text-shadow:0 10px 0 rgba(8,40,90,.25)">Tapi<br>sekarang...</div>
+  </div>
+  <svg class="spark" style="left:220px;top:600px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#FFC845"/></svg>
+  <svg class="spark" style="left:800px;top:1180px;width:60px;height:60px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#fff"/></svg>
+  <svg class="spark" style="left:760px;top:560px;width:30px;height:30px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#fff"/></svg>
+</div>
+
+<!-- ================= SCENE 3: TUTORIAL ================= -->
+<div class="f light" id="s4">
+  <div class="blob" style="left:-200px;top:200px;width:700px;height:700px;background:#1166d8;opacity:.28"></div>
+  <div class="blob" style="left:600px;top:1100px;width:700px;height:700px;background:#0aa599;opacity:.3"></div>
+  <div class="dots"></div>
+  <div class="badge" style="left:80px;top:260px"><div class="num">3</div>Filter tanggal</div>
+  <div class="abs" style="left:660px;top:272px;display:flex;gap:12px">
+    <i style="width:22px;height:22px;border-radius:50%;background:#c6d5e8"></i><i style="width:22px;height:22px;border-radius:50%;background:#c6d5e8"></i><i style="width:46px;height:22px;border-radius:12px;background:#152c3c"></i>
+  </div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="apphead"><div class="t">Laporan Penjualan</div><div class="st">Digikes Supplier · Omzet per Sales</div></div>
+    <div class="chips">
+      <div class="chip on">👤 Per Sales</div>
+      <div class="chip on">📅 1–30 Nov 2026</div>
+      <div class="btn" id="apply">Terapkan</div>
+    </div>
+    <div class="tbl">
+      <div class="tr hd"><div>Sales</div><div>Omzet / Target</div><div style="justify-self:end">%</div></div>
+      <div class="tr"><div class="nm"><span class="mini" style="background:#1166d8">R</span>Rina</div><div class="om">Rp 482.750.000<small>Target Rp 431.000.000</small></div><div class="pct ok">112%</div></div>
+      <div class="tr"><div class="nm"><span class="mini" style="background:#0aa599">A</span>Andi</div><div class="om">Rp 416.000.000<small>Target Rp 400.000.000</small></div><div class="pct ok">104%</div></div>
+      <div class="tr"><div class="nm"><span class="mini" style="background:#185ab1">M</span>Maya</div><div class="om">Rp 350.200.000<small>Target Rp 340.000.000</small></div><div class="pct ok">103%</div></div>
+      <div class="tr"><div class="nm"><span class="mini" style="background:#F08A5D">S</span>Sari</div><div class="om">Rp 356.250.000<small>Target Rp 375.000.000</small></div><div class="pct no">95%</div></div>
+      <div class="tr" style="opacity:.75;transform:translateY(10px)"><div class="nm"><span class="mini" style="background:#33ae6d">B</span>Budi</div><div class="om">Rp 2<span style="opacity:.6">71</span>.4<span style="opacity:.6">8</span>0.000<small>Target Rp 350.000.000</small></div><div class="pct no">78%</div></div>
+      <div class="tr" style="opacity:.45;transform:translateY(24px)"><div class="nm"><span class="mini" style="background:#152c3c">D</span>Dedi</div><div class="om">Rp 297.000.000<small>Target Rp 300.000.000</small></div><div class="pct no">99%</div></div>
+    </div>
+  </div></div>
+
+  <!-- finger tap on Terapkan -->
+  <div class="ripple" style="left:255px;top:659px;width:170px;height:170px;opacity:.55"></div>
+  <div class="ripple" style="left:285px;top:689px;width:110px;height:110px"></div>
+  <div class="finger" style="left:316px;top:722px;opacity:.92"></div>
+
+  <div class="sticker" style="left:90px;top:1360px">Langsung muncul! ⚡</div>
+  <svg class="spark" style="left:520px;top:1340px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#FFC845"/></svg>
+  <svg class="spark" style="left:120px;top:1100px;width:30px;height:30px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#0aa599"/></svg>
+</div>
+
+<!-- ================= SCENE 4: HASIL ================= -->
+<div class="f light" id="s5">
+  <div class="blob" style="left:500px;top:-100px;width:700px;height:700px;background:#0aa599;opacity:.25"></div>
+  <div class="blob" style="left:-250px;top:1050px;width:700px;height:700px;background:#1166d8;opacity:.22"></div>
+  <div class="dots"></div>
+  <div class="abs" style="left:80px;top:260px;width:860px">
+    <div class="h" style="font-size:100px;color:var(--navy)">
+      <span class="w">Udah</span><span class="w hl" style="--c:#7ee0d6">kehitung</span><br><span class="w hl" style="--c:#FFC845">otomatis!</span>
+    </div>
+    <div style="font-size:46px;font-weight:500;color:#36556b;margin-top:28px;line-height:1.3">Langsung tahu sales mana yang capai target 🎯</div>
+  </div>
+
+  <div id="confetti"></div>
+  <div class="pc" style="top:740px"><div class="av" style="background:#1166d8">R</div><div class="mid"><div class="row"><span class="nm">Rina</span><span class="val">Rp 482.750.000</span></div><div class="bar"><i style="width:100%;background:linear-gradient(90deg,#33ae6d,#4cc584)"></i><span class="tgt" style="left:89%"></span></div></div><div class="p" style="color:#1f8a52">112%</div><div class="check"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="pc" style="top:938px"><div class="av" style="background:#0aa599">A</div><div class="mid"><div class="row"><span class="nm">Andi</span><span class="val">Rp 416.000.000</span></div><div class="bar"><i style="width:100%;background:linear-gradient(90deg,#33ae6d,#4cc584)"></i><span class="tgt" style="left:96%"></span></div></div><div class="p" style="color:#1f8a52">104%</div><div class="check"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="pc" style="top:1136px"><div class="av" style="background:#F08A5D">S</div><div class="mid"><div class="row"><span class="nm">Sari</span><span class="val">Rp 356.250.000</span></div><div class="bar"><i style="width:95%;background:linear-gradient(90deg,#FFC845,#ffd76e)"></i><span class="tgt" style="left:100%"></span></div></div><div class="p" style="color:#b07c00">95%</div><div style="width:58px"></div></div>
+  <div class="pc" style="top:1334px"><div class="av" style="background:#185ab1">B</div><div class="mid"><div class="row"><span class="nm">Budi</span><span class="val">Rp 304.500.000</span></div><div class="bar"><i style="width:87%;background:linear-gradient(90deg,#FFC845,#ffd76e)"></i><span class="tgt" style="left:100%"></span></div></div><div class="p" style="color:#b07c00">87%</div><div style="width:58px"></div></div>
+</div>
+
+<!-- ================= SCENE 5: CTA ================= -->
+<div class="f" id="s6">
+  <div class="blob" style="left:-250px;top:-150px;width:800px;height:800px;background:#4fa3ff;opacity:.45"></div>
+  <div class="blob" style="left:500px;top:1200px;width:800px;height:800px;background:#33ae6d;opacity:.4"></div>
+  <div class="dots" style="background-image:radial-gradient(rgba(255,255,255,.18) 2.5px,transparent 3px)"></div>
+  <div class="orbit"></div>
+  <div class="logocard"><div class="logoph">logo-digikes-supplier.png<br><span style="font-size:24px;font-weight:400">(logo asli dipasang di sini, proporsi asli)</span></div></div>
+  <!-- orbit icons: gudang, truk, faktur, laporan -->
+  <div class="oi" style="left:70px;top:520px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#1166d8" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-7h10v7M7 16h10"/></svg></div>
+  <div class="oi" style="left:880px;top:540px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0aa599" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2" fill="#fff"/><circle cx="17" cy="18" r="2" fill="#fff"/></svg></div>
+  <div class="oi" style="left:840px;top:810px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#F08A5D" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg></div>
+  <div class="oi" style="left:120px;top:830px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#33ae6d" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+
+  <div class="abs" style="left:80px;top:1010px;width:860px;text-align:center">
+    <div class="h" style="font-size:82px;color:#fff">Cukup 1 aplikasi<br><span class="hl" style="--c:rgba(255,255,255,.22)">Digikes Supplier</span></div>
+    <div style="font-size:44px;color:#e6f4ff;margin-top:24px;font-weight:500">Semua operasional PBF jadi lebih mudah</div>
+  </div>
+  <div class="cta">Coba sekarang → digikes.id</div>
+  <svg class="spark" style="left:860px;top:1300px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#FFC845"/></svg>
+  <svg class="spark" style="left:150px;top:420px;width:30px;height:30px" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#fff"/></svg>
+</div>
+
+<script>
+// seeded rng
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+// transition tiles converging to center
+const T=document.getElementById('tiles');
+for(let i=0;i<140;i++){const a=r()*Math.PI*2,d=520+r()*700,sz=24+r()*60;
+  const x=540+Math.cos(a)*d,y=900+Math.sin(a)*d*1.3;const e=document.createElement('div');e.className='tile';
+  e.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz*0.6}px;transform:rotate(${a*57}deg);opacity:${.3+r()*.6};filter:blur(${r()*3}px)`;
+  if(r()<.12){e.style.background='#E5484D'}T.appendChild(e)}
+// confetti
+const C=document.getElementById('confetti');const cols=['#33ae6d','#FFC845','#F08A5D','#1166d8','#0aa599'];
+for(let i=0;i<46;i++){const e=document.createElement('div');e.className='conf';
+  const x=700+r()*300-150+(r()<.5?-560:0),y=680+r()*420;
+  e.style.cssText=`left:${x}px;top:${y}px;width:${10+r()*12}px;height:${6+r()*10}px;background:${cols[i%5]};transform:rotate(${r()*360}deg)`;C.appendChild(e)}
+const q=new URLSearchParams(location.search);
+document.getElementById(q.get('f')||'s1').classList.add('on');
+if(q.get('guides'))document.body.classList.add('guides');
+</script>
+</body>
+</html>
