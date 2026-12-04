@@ -306,14 +306,14 @@ ZOOM = [T['tiga'], T['sendiri'], T['sultan'], T['semua'], T['s6'] + .4, T['pilih
 VO = [('dhawa-apoteker.mp3', .05, 2.86, .3), ('dhawa-apoteker.mp3', 3.05, 7.2, 3.2), ('dhawa-apoteker.mp3', 7.45, 10.95, 7.75),
       ('dhawa-apoteker.mp3', 11.12, 13.48, 11.45), ('dhawa-apoteker.mp3', 13.53, 18.3, 13.85), ('dhawa-apoteker.mp3', 18.44, 21.3, 18.75),
       ('dhawa-apoteker.mp3', 21.4, 23.6, 24.05), ('dhawa-apoteker.mp3', 23.7, 25.75, 29.45), ('dhawa-apoteker.mp3', 25.85, 33.15, 31.55),
-      ('dhawa-apoteker.mp3', 33.27, 36.62, 47.75), ('dhawa-apoteker.mp3', 36.67, 40.88, 52.7), ('dhawa-apoteker.mp3', 40.93, 43.45, 57.25),
-      ('dhawa-apoteker.mp3', 43.55, 47.85, 59.8), ('dhawa-apoteker.mp3', 47.85, 48.75, 73.05), ('dhawa-apoteker.mp3', 48.8, 51.6, 75.9),
+      ('dhawa-apoteker.mp3', 33.25, 34.75, 40.05), ('dhawa-apoteker.mp3', 34.8, 36.6, 42.9), ('dhawa-apoteker.mp3', 36.65, 38.0, 45.2),
+      ('dhawa-apoteker.mp3', 38.05, 40.85, 47.75), ('dhawa-apoteker.mp3', 40.93, 43.45, 52.7), ('dhawa-apoteker.mp3', 43.53, 45.98, 57.25),
+      ('dhawa-apoteker.mp3', 46.1, 47.8, 61.6), ('dhawa-apoteker.mp3', 47.82, 48.75, 73.05), ('dhawa-apoteker.mp3', 48.8, 51.6, 75.9),
       ('dhawa-apoteker.mp3', 51.6, 52.68, 78.7),
       ('yuni.mp3', 0.0, 2.1, 21.9), ('yuni.mp3', 2.22, 5.0, 26.3), ('yuni.mp3', 5.36, 6.25, 39.15), ('yuni.mp3', 6.46, 7.25, 42.15),
       ('yuni.mp3', 7.44, 8.2, 44.55), ('yuni.mp3', 8.82, 10.99, 64.2),
       ('bram.mp3', 0.0, 2.19, 50.9)]
-# Klip VO tambahan (mis. jawaban harga) bila nanti ada: taruh file di assets/audio/vo/ dengan nama ini
-VO_OPSIONAL = [('harga-85.mp3', 40.05), ('harga-62.mp3', 42.9), ('harga-12.mp3', 45.2)]
+VO_OPSIONAL = []  # semua jawaban harga sudah ada di rekaman Dhawa
 
 
 def muat(path):

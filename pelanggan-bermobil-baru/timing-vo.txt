@@ -23,20 +23,20 @@ ADEGAN 4 — Enam kotak (29.3–39.0)
 
 ADEGAN 5 — Montase harga (39.0–47.6)
 39.15 – 40.00 | DIALOG Ibu      | Ini berapa?
-40.05 – 41.80 | DIALOG Apoteker | 85 ribu, Bu.                 (BELUM ADA REKAMAN — slot kosong)
+40.05 – 41.55 | DIALOG Apoteker | Delapan puluh lima ribu, Bu.
 42.15 – 42.90 | DIALOG Ibu      | Kalau ini?
-42.90 – 44.20 | DIALOG Apoteker | 62 ribu.                     (BELUM ADA REKAMAN — slot kosong)
+42.90 – 44.70 | DIALOG Apoteker | Enam puluh dua ribu.
 44.55 – 45.30 | DIALOG Ibu      | Yang ini?
-45.20 – 47.30 | DIALOG Apoteker | Itu generik, Bu. 12 ribu.    (BELUM ADA REKAMAN — slot kosong)
+45.20 – 46.55 | DIALOG Apoteker | Itu generik, Bu. Dua belas ribu.
 
 ADEGAN 6 — Antrean gelisah (47.6–57.0)
-47.75 – 51.10 | NARASI Apoteker | Di belakang, bapak-bapak di antrean sudah mulai lihat jam.
+47.75 – 50.55 | NARASI Apoteker | Di belakang, bapak-bapak di antrean sudah mulai lihat jam.
 50.90 – 53.10 | Bapak (napas)   | (helaan napas)
-52.70 – 56.90 | NARASI Apoteker | Aku senyum saja, padahal dalam hati deg-degan.
+52.70 – 55.20 | NARASI Apoteker | Aku senyum saja, padahal dalam hati deg-degan.
 
 ADEGAN 7 — Hening dramatis (57.0–66.7)
-57.25 – 59.75 | NARASI Apoteker | Ibunya diam lama sekali.
-59.80 – 64.10 | NARASI Apoteker | Mengamati kotak satu per satu... lalu akhirnya bilang:
+57.25 – 59.70 | NARASI Apoteker | Ibunya diam lama sekali.
+61.60 – 63.30 | NARASI Apoteker | Mengamati kotak satu per satu... lalu akhirnya bilang:
 64.20 – 66.35 | DIALOG Ibu      | Yang 12 ribu aja, Mbak.
 
 ADEGAN 8–9 — Krik krik & saling tatap (66.7–72.7) — tanpa VO
