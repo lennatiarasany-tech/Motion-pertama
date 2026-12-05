@@ -250,7 +250,7 @@ Ditanggung semua karyawan. [sighs] Berbulan-bulan.
 [casually] Aduh, struknya error, Bu.
 ```
 
-_Opsional: bisa dipasang pelan di bawah narasi N21, atau dilewati saja._
+_Opsional: bisa dipasang pelan di bawah narator-21.mp3, atau dilewati saja._
 
 ---
 
@@ -268,4 +268,4 @@ _Opsional: bisa dipasang pelan di bawah narasi N21, atau dilewati saja._
 
 ---
 
-**Perkiraan kredit:** Narator ±1.450 karakter · Owner ±230 · Mbak Wati ±200 · Nenek ±140 Total ±2.000 karakter (1 kali generate per baris).
+**Perkiraan kredit:** Narator ±1.450 karakter · Owner ±230 · Mbak Wati ±200 · Nenek ±140 · Total ±2.000 karakter (1 kali generate per baris).
