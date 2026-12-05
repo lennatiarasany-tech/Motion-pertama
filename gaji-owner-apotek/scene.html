@@ -36,7 +36,7 @@ const WAKTU = {
   senyum8: 45.0,
   pagi: 47.0,
   ting: [48.6, 49.1, 49.6],
-  kata1: [50.2, 53.0],
+  kata1: [50.2, 52.5],
   kata2: [52.7, 55.2],
   chat: [59.9, 64.9],
   cta: 66.0,
@@ -467,34 +467,41 @@ function vinyet(a) { const g = x.createRadialGradient(W / 2, H / 2, H * .25, W /
    OVERLAY LAYAR
    ===================================================================== */
 function balon(o, t) {
+  /* o.ax, o.ay = titik puncak kepala tokoh (layar). Balon diletakkan tepat di atasnya. */
   if (t < o.a || t > o.b + .35) return;
-  const kIn = E.back(seg(t, o.a, o.a + .4)), kOut = 1 - E.in(seg(t, o.b, o.b + .3));
-  const fs = o.fs || 56;
-  x.save(); x.globalAlpha = Math.min(1, seg(t, o.a, o.a + .12) * 1.2) * kOut; x.translate(o.x, o.y + (1 - kOut) * -20);
-  const sc = lerp(.4, 1, kIn); x.scale(sc, sc);
+  const kIn = E.back(seg(t, o.a, o.a + .35)), kOut = 1 - E.in(seg(t, o.b, o.b + .3));
+  const fs = o.fs || 54, pikir = o.jenis === 'pikir';
   x.font = `700 ${fs}px ${FONT}`;
-  const lines = bungkus(o.teks, o.w - 90), lh = fs * 1.16, h = lines.length * lh + 64, w = o.w;
-  const tx = (o.tx - o.x) / sc, ty = (o.ty - o.y) / sc;
-  const bentuk = (fill) => {
-    if (o.jenis === 'pikir') {
-      const n = Math.max(10, Math.round((w + h) / 62)), rx = w / 2, ry = h / 2;
-      const bumps = Array.from({length: n}, (_, i) => { const a = i / n * Math.PI * 2; return [Math.cos(a) * rx * .96, Math.sin(a) * ry * .92, 34 + 10 * Math.sin(i * 2.3)]; });
-      if (!fill) { bumps.forEach(b => { P(); x.arc(b[0], b[1], b[2], 0, 7); x.lineWidth = 16; x.strokeStyle = OUT; x.stroke(); }); P(); x.ellipse(0, 0, rx, ry, 0, 0, 7); x.stroke(); }
-      else { x.fillStyle = '#fff'; bumps.forEach(b => { P(); x.arc(b[0], b[1], b[2], 0, 7); x.fill(); }); P(); x.ellipse(0, 0, rx, ry, 0, 0, 7); x.fill(); }
-    } else {
-      const bx = clamp(tx * .5, -w / 2 + 70, w / 2 - 110);
-      const path = () => { P(); x.roundRect(-w / 2, -h / 2, w, h, 34); x.moveTo(bx, h / 2 - 4); x.lineTo(lerp(bx + 20, tx, .55), lerp(h / 2, ty, .55)); x.lineTo(bx + 50, h / 2 - 4); };
-      path(); if (!fill) { x.lineWidth = 16; x.strokeStyle = OUT; x.stroke(); } else { x.fillStyle = '#fff'; x.fill(); }
-    }
-  };
-  bentuk(false); bentuk(true);
-  if (o.jenis === 'pikir') { const d = Math.hypot(tx, ty), ux = tx / d, uy = ty / d, r0 = Math.min(w, h) / 2;
-    [[r0 * .75 + 40, 20], [r0 * .75 + 95, 14], [r0 * .75 + 140, 9]].forEach(([dd, rr2], i) => { if (seg(t, o.a + .1 + i * .08, o.a + .2 + i * .08) <= 0) return; bulat(ux * dd * (h > w ? 1 : 1.3), uy * dd, rr2, '#fff', 6); }); }
+  const lines = bungkus(o.teks, o.w - (pikir ? 150 : 90)), lh = fs * 1.2;
+  const w = o.w, h = lines.length * lh + (pikir ? 90 : 56);
+  const jarak = pikir ? 170 : 62;
+  const cx = clamp(o.ax, w / 2 + 40, W - w / 2 - 40), cy = Math.max(AMAN.atas + h / 2 + 30, o.ay - jarak - h / 2);
+  const tx = o.ax - cx, ty = o.ay - cy;
+  x.save(); x.globalAlpha = Math.min(1, seg(t, o.a, o.a + .12) * 1.2) * kOut;
+  x.translate(cx + tx, cy + ty); x.scale(lerp(.3, 1, kIn), lerp(.3, 1, kIn)); x.translate(-tx, -ty);
+  x.lineJoin = 'round';
+  if (!pikir) {
+    /* kotak bulat + ekor segitiga pendek ke arah kepala */
+    const ex = clamp(tx, -w / 2 + 70, w / 2 - 70), ujungX = clamp(tx, ex - 40, ex + 40), ujungY = h / 2 + jarak - 14;
+    const path = () => { P(); x.roundRect(-w / 2, -h / 2, w, h, 36); x.moveTo(ex - 30, h / 2 - 6); x.lineTo(ujungX, ujungY); x.lineTo(ex + 30, h / 2 - 6); x.closePath(); };
+    path(); x.lineWidth = 14; x.strokeStyle = OUT; x.stroke(); path(); x.fillStyle = '#fff'; x.fill();
+  } else {
+    /* awan: gumpalan rata di keliling kotak bulat */
+    const bumps = [], r = 46, iw = w / 2 - r * .7, ih = h / 2 - r * .7;
+    const nx = Math.max(3, Math.round(iw * 2 / (r * 1.25))), ny = Math.max(1, Math.round(ih * 2 / (r * 1.25)));
+    for (let i = 0; i <= nx; i++) { const px = -iw + i * iw * 2 / nx; bumps.push([px, -ih]); bumps.push([px, ih]); }
+    for (let j = 1; j < ny; j++) { const py = -ih + j * ih * 2 / ny; bumps.push([-iw, py]); bumps.push([iw, py]); }
+    bumps.forEach(b2 => { P(); x.arc(b2[0], b2[1], r, 0, 7); x.lineWidth = 14; x.strokeStyle = OUT; x.stroke(); });
+    x.fillStyle = '#fff'; bumps.forEach(b2 => { P(); x.arc(b2[0], b2[1], r, 0, 7); x.fill(); }); x.fillRect(-iw, -ih, iw * 2, ih * 2);
+    /* gelembung kecil menuju kepala */
+    const by0 = ih + r;
+    [[.25, 22], [.55, 15], [.82, 10]].forEach(([f, rr2], i) => { if (t < o.a + .12 + i * .08) return; bulat(lerp(0, tx, f), lerp(by0, ty, f), rr2, '#fff', 6); });
+  }
   /* teks muncul per kata */
-  const semua = o.teks.split(' '), nTampil = Math.ceil(semua.length * E.lin(seg(t, o.a + .15, o.a + .15 + semua.length * (o.kecK || .22))));
-  let hit = 0; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = OUT;
-  lines.forEach((ln, i) => { const lw2 = x.measureText(ln).width; let px = -lw2 / 2; const py = -h / 2 + 34 + lh * (i + .5) - 2;
-    ln.split(' ').forEach(wd => { if (hit < nTampil) { x.fillText(wd, px, py); } hit++; px += x.measureText(wd + ' ').width; }); });
+  const semua = o.teks.split(' '), nTampil = Math.ceil(semua.length * seg(t, o.a + .15, o.a + .15 + semua.length * (o.kecK || .22)));
+  let hit = 0; x.font = `700 ${fs}px ${FONT}`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = OUT;
+  lines.forEach((ln, i) => { const lw2 = x.measureText(ln).width; let px = -lw2 / 2; const py = -(lines.length * lh) / 2 + lh * (i + .5) + 2;
+    ln.split(' ').forEach(wd => { if (hit < nTampil) x.fillText(wd, px, py); hit++; px += x.measureText(wd + ' ').width; }); });
   if (o.nama) { x.font = `800 34px ${FONT}`; const nw = x.measureText(o.nama).width + 44; rr(-w / 2 + 26, -h / 2 - 30, nw, 52, 26); sf(o.warnaNama || PINK, 6); teks(o.nama, -w / 2 + 26 + nw / 2, -h / 2 - 3, `800 34px ${FONT}`, '#fff'); }
   x.restore();
 }
@@ -691,11 +698,12 @@ const SCENE = {
 
     /* balon */
     const [ohx, ohy] = w2s(own.x, own.hip - 225);
-    balon({a: WAKTU.pikir1[0], b: WAKTU.pikir1[1], teks: 'Uangnya ada di sana. Cuma perputarannya lagi lambat.', jenis: 'pikir', x: 600, y: 560, w: 760, tx: ohx - 20, ty: ohy - 60, kecK: .2}, t);
-    balon({a: WAKTU.pikir2[0], b: WAKTU.pikir2[1], teks: 'Kayaknya belum cukup buat gaji dan faktur bulan ini.', jenis: 'pikir', x: 560, y: 420, w: 800, tx: ohx, ty: ohy - 140, kecK: .2}, t);
+    const ohTop = ohy - 66 * C.z;
+    balon({a: WAKTU.pikir1[0], b: WAKTU.pikir1[1], teks: 'Uangnya ada di sana. Cuma perputarannya lagi lambat.', jenis: 'pikir', w: 820, ax: ohx, ay: ohTop, kecK: .2}, t);
+    balon({a: WAKTU.pikir2[0], b: WAKTU.pikir2[1], teks: 'Kayaknya belum cukup buat gaji dan faktur bulan ini.', jenis: 'pikir', w: 860, ax: ohx, ay: ohTop, kecK: .2}, t);
     if (t > 49) { const [ax, ay] = w2s(800, 1000), [bx, by] = w2s(1085, 1000);
-      balon({a: WAKTU.kata1[0], b: WAKTU.kata1[1], teks: 'Alhamdulillah, akhirnya gajian!', nama: 'Rina', x: 440, y: 500, w: 680, tx: ax, ty: ay - 90}, t);
-      balon({a: WAKTU.kata2[0], b: WAKTU.kata2[1], teks: 'Langsung transfer ke ibu di kampung, ah.', nama: 'Dimas', warnaNama: '#3D8B6E', x: 640, y: 520, w: 720, tx: bx, ty: by - 90}, t); }
+      balon({a: WAKTU.kata1[0], b: WAKTU.kata1[1], teks: 'Alhamdulillah, akhirnya gajian!', nama: 'Rina', w: 660, ax: ax, ay: ay - 80 * C.z}, t);
+      balon({a: WAKTU.kata2[0], b: WAKTU.kata2[1], teks: 'Langsung transfer ke ibu di kampung, ah.', nama: 'Dimas', warnaNama: '#3D8B6E', w: 700, ax: bx, ay: by - 66 * C.z}, t); }
 
     /* grafik */
     if (t > WAKTU.grafik[0] - .1 && t < WAKTU.grafik[1] + .7) { const d = E.io(seg(t, 13.0, 13.5)) * (1 - E.io(seg(t, 20.9, 21.4))); x.fillStyle = `rgba(5,10,25,${.45 * d})`; x.fillRect(0, 0, W, H); grafik(t); }
