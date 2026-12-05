@@ -310,7 +310,7 @@ add(sfx, A('a5', 3.55), whoosh(.5, 120, 900), .5)
 # adegan 6: ting! notifikasi
 add(sfx, A('a6', .5), getar(.6), .4)
 add(sfx, A('a6', .55), bell([88, 93], 1.4, 1, .12), .5)
-add(sfx, A('a6', 1.5), pop(), .4)
+add(sfx, A('a6', 1.25), blip(), .35); add(sfx, A('a6', 1.45), whoosh(.4, 400, 5000), .4); add(sfx, A('a6', 2.5), pop(), .4)
 # adegan 7
 add(sfx, A('a7', .1), stinger(), .45); add(sfx, A('a7', 2.7), blip(), .35)
 # adegan 8: nada sambung, langkah nenek

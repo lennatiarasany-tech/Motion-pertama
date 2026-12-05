@@ -202,39 +202,130 @@ function adegan5(t) {
   else adegan5b(t, lt - pisah);
 }
 
-/* =================== ADEGAN 6 · notifikasi ulasan =================== */
+/* =================== ADEGAN 6 · notifikasi ulasan → halaman ulasan ala peta =================== */
+const SANS = "'Liberation Sans', Arial, Helvetica, sans-serif";
+function tf(s, x, y, size, color = '#202124', align = 'left', w = 400) {
+  X.font = `${w} ${size}px ${SANS}`; X.textAlign = align; X.textBaseline = 'middle'; X.fillStyle = color; X.fillText(s, x, y);
+  return X.measureText(s).width;
+}
+/* baris teks dengan kata tebal: [['teks biasa',0],['tebal',1]] */
+function tfKaya(parts, x, y, size, color = '#202124') { let cx = x; for (const [s, b] of parts) cx += tf(s, cx, y, size, color, 'left', b ? 700 : 400); }
+function bintangBaris(x, y, r, n, gap, isi = '#F4B400', kosong = '#DADCE0') { for (let i = 0; i < 5; i++) bintang(x + i * gap, y, r, i < n ? isi : kosong, 0); }
+function ikonKotak(x, y, gambar) { rr(x, y, 96, 96, 24); X.fillStyle = '#E8F0FE'; X.fill(); gambar(x + 48, y + 48); }
+/* satu halaman ulasan, ukuran penuh 1080x1920. kB = 0..1 ulasan baru masuk */
+function halamanUlasan(t, kB, sorot) {
+  X.fillStyle = '#FFFFFF'; X.fillRect(0, 0, W, H);
+  const x0 = 60;
+  /* bar status */
+  tf('21:47', x0, 70, 40, '#202124', 'left', 400);
+  rr(930, 56, 70, 30, 7); X.lineWidth = 3; X.strokeStyle = '#202124'; X.stroke(); X.fillStyle = '#202124'; X.fillRect(936, 62, 44, 18);
+  /* kepala */
+  tf('Apotek Sehat', x0, 175, 62, '#202124', 'left', 400);
+  const jml = kB > .5 ? 117 : 116, nilai = kB > .5 ? '3,9' : '4,0';
+  let cx = x0 + tf(nilai + ' ', x0, 250, 38, '#5F6368');
+  bintang(cx + 16, 248, 19, '#F4B400', 0); cx += 44;
+  tf(`(${jml})  ·  Apotek  ·  `, cx, 250, 38, '#5F6368');
+  cx += X.measureText(`(${jml})  ·  Apotek  ·  `).width; tf('Buka', cx, 250, 38, '#188038');
+  X.fillStyle = '#E8EAED'; X.fillRect(0, 300, W, 3);
+  /* alamat */
+  ikonKotak(x0, 340, (ix, iy) => { X.beginPath(); X.arc(ix, iy - 8, 20, P * .85, P * 2.15); X.lineTo(ix, iy + 28); X.closePath(); X.fillStyle = '#1A73E8'; X.fill(); circ(ix, iy - 8, 8); X.fillStyle = '#E8F0FE'; X.fill(); });
+  tf('Jl. Melati No. 12, Kec. Sukamaju', x0 + 130, 370, 38); tf('Kota Harapan  ·  350 m', x0 + 130, 420, 38, '#5F6368');
+  X.fillStyle = '#E8EAED'; X.fillRect(0, 475, W, 3);
+  /* baris rating */
+  ikonKotak(x0, 510, (ix, iy) => bintang(ix, iy, 28, '#1A73E8', 0));
+  cx = x0 + 130 + tf(nilai + '  ', x0 + 130, 558, 40);
+  bintangBaris(cx + 22, 556, 20, kB > .5 ? 4 : 4, 44);
+  tf(`·  ${jml} Ulasan`, cx + 240, 558, 40);
+  garis([1000, 538, 1018, 558, 1000, 578], 5, '#5F6368');
+  X.fillStyle = '#E8EAED'; X.fillRect(0, 640, W, 3);
+  /* ringkasan */
+  tf('Ringkasan ulasan', x0, 720, 54);
+  const fr = [1, .13, .14, .02, lerp(.27, .34, E.out(seg(kB, .4, 1)))];
+  for (let i = 0; i < 5; i++) {
+    const y = 800 + i * 60;
+    tf(String(5 - i), x0 + 8, y, 38, '#202124', 'center');
+    rr(x0 + 50, y - 12, 560, 24, 12); X.fillStyle = '#E8EAED'; X.fill();
+    rr(x0 + 50, y - 12, Math.max(24, 560 * fr[i]), 24, 12); X.fillStyle = '#F4B400'; X.fill();
+  }
+  tf(nilai, 845, 880, 130, '#202124', 'center');
+  bintangBaris(735, 965, 20, 4, 54);
+  tf(`(${jml})`, 845, 1020, 40, '#5F6368', 'center');
+  /* daftar ulasan */
+  const REV = [
+    { a: 'R', c: '#12B5CB', q: [['"Pelayanannya ', 0], ['ramah', 1], [', obatnya ', 0], ['lengkap', 1], ['"', 0]], n: 5 },
+    { a: 'D', c: '#795548', q: [['"Apoteknya ', 0], ['bersih', 1], [', tempat ', 0], ['parkir', 1], [' luas"', 0]], n: 4 },
+    { a: 'S', c: '#7CB342', q: [['"', 0], ['Obat', 1], [' anak ada, ', 0], ['harga', 1], [' standar"', 0]], n: 5 },
+  ];
+  const hB = 230, kk = E.io(seg(kB, 0, .5)), kAlpha = seg(kB, .45, 1);
+  let y = 1110;
+  /* ulasan baru (bintang 1) */
+  if (kB > 0) {
+    X.save(); X.globalAlpha = kAlpha;
+    X.translate(0, lerp(-30, 0, E.out(kAlpha)));
+    if (sorot > 0) { rr(24, y - 50, W - 48, hB - 20, 26); X.fillStyle = `rgba(253,214,99,${.28 * sorot})`; X.fill(); X.lineWidth = 5; X.strokeStyle = `rgba(242,153,0,${.8 * sorot})`; X.stroke(); }
+    circ(x0 + 52, y + 30, 48); X.fillStyle = '#9AA0A6'; X.fill(); tf('A', x0 + 52, y + 32, 50, '#FFFFFF', 'center');
+    tfKaya([['"Harganya ', 0], ['mahal', 1], ['! Nggak dikasih', 0]], x0 + 140, y, 44);
+    tfKaya([['struk', 1], [' lagi!"', 0]], x0 + 140, y + 58, 44);
+    bintangBaris(x0 + 162, y + 122, 22, 1, 50);
+    const bw = 120; rr(x0 + 430, y + 100, bw, 46, 23); X.fillStyle = '#D93025'; X.fill(); tf('Baru', x0 + 430 + bw / 2, y + 124, 32, '#FFFFFF', 'center', 700);
+    X.restore();
+  }
+  y += hB * kk;
+  for (const r of REV) {
+    circ(x0 + 52, y + 30, 48); X.fillStyle = r.c; X.fill(); tf(r.a, x0 + 52, y + 32, 50, '#FFFFFF', 'center');
+    tfKaya(r.q, x0 + 140, y + 10, 42);
+    bintangBaris(x0 + 162, y + 76, 22, r.n, 50);
+    y += 190;
+  }
+  rr(110, y + 10, 860, 110, 55); X.fillStyle = '#F1F3F4'; X.fill();
+  tf('Ulasan lainnya  ›', 540, y + 66, 42, '#202124', 'center', 400);
+}
 function adegan6(t) {
   const lt = t - T.a6, ting = .55;
-  const z = kf(lt, [[0, 1.0], [5, 1.12]]) + hentak(lt, ting, .06);
-  const getar = lt > ting && lt < ting + .6 ? 1 : 0;
-  X.save(); kamera(540, 1000, z);
-  kamar(t, seg(lt, ting, ting + .2));
-  X.save(); X.translate(540, 1030); X.rotate(-.05 + getar * Math.sin(lt * 90) * .025); X.translate(-540, -1030);
-  /* tangan memegang HP */
-  for (const [hx, hy] of [[285, 1260], [795, 1290]]) garis([hx, hy, hx + (hx < 540 ? -40 : 40), 2100], 7);
-  hp(290, 560, 500, 960, seg(lt, ting, ting + .15), () => {
-    teks('21:47', 540, 760, 130, '#FFFFFF', 'center', { w: 700 });
-    teks('Selasa, 14 Oktober', 540, 850, 36, 'rgba(255,255,255,.8)', 'center', { w: 700 });
-    const kn = E.back(seg(lt, ting + .1, ting + .45));
-    if (kn > 0) {
-      X.save(); X.translate(0, lerp(-120, 0, kn));
-      rr(320, 920, 440, 130, 26); X.fillStyle = 'rgba(255,255,255,.92)'; X.fill();
-      teks('Ulasan baru', 350, 960, 34, INK, 'left');
-      bintang(362, 1010, 16, '#F5C42C', 3); for (let i = 1; i < 5; i++) bintang(362 + i * 38, 1010, 16, '#D5D9DF', 3);
-      X.restore();
+  const kT = E.io(seg(lt, 1.45, 1.85));
+  if (kT < 1) {
+    const z = kf(lt, [[0, 1.0], [1.45, 1.06]]) + hentak(lt, ting, .06);
+    const getar = lt > ting && lt < ting + .6 ? 1 : 0;
+    X.save(); kamera(540, 1000, z);
+    kamar(t, seg(lt, ting, ting + .2));
+    X.save(); X.translate(540, 1030); X.rotate(-.05 + getar * Math.sin(lt * 90) * .025); X.translate(-540, -1030);
+    for (const [hx, hy] of [[285, 1260], [795, 1290]]) garis([hx, hy, hx + (hx < 540 ? -40 : 40), 2100], 7);
+    hp(290, 560, 500, 960, seg(lt, ting, ting + .15), () => {
+      teks('21:47', 540, 760, 130, '#FFFFFF', 'center', { w: 700 });
+      teks('Selasa, 14 Oktober', 540, 850, 36, 'rgba(255,255,255,.8)', 'center', { w: 700 });
+      const kn = E.back(seg(lt, ting + .1, ting + .45));
+      if (kn > 0) {
+        X.save(); X.translate(0, lerp(-120, 0, kn));
+        const tekan = lt > 1.2 && lt < 1.45 ? .96 : 1;
+        X.translate(540, 985); X.scale(tekan, tekan); X.translate(-540, -985);
+        rr(320, 920, 440, 130, 26); X.fillStyle = 'rgba(255,255,255,.92)'; X.fill();
+        teks('Ulasan baru', 350, 960, 34, INK, 'left');
+        bintang(362, 1010, 16, '#F5C42C', 3); for (let i = 1; i < 5; i++) bintang(362 + i * 38, 1010, 16, '#D5D9DF', 3);
+        X.restore();
+      }
+    });
+    tangan(285, 1260, 34);
+    /* jempol mengetuk notifikasi */
+    const kj = E.out(seg(lt, .95, 1.25));
+    tangan(lerp(795, 600, kj), lerp(1290, 1000, kj), 34);
+    for (let i = 0; i < 3; i++) {
+      const k = seg(lt, ting + i * .12, ting + .7 + i * .12);
+      if (k > 0 && k < 1) { X.save(); X.globalAlpha = 1 - k; for (const sg of [-1, 1]) { X.beginPath(); X.arc(540, 1030, 520 + k * 120, sg < 0 ? P * .85 : -P * .15, sg < 0 ? P * 1.15 : P * .15); fs(null, 8, '#FFE27A'); } X.restore(); }
     }
-  });
-  tangan(285, 1260, 34); tangan(795, 1290, 34);
-  /* gelombang bunyi */
-  for (let i = 0; i < 3; i++) {
-    const k = seg(lt, ting + i * .12, ting + .7 + i * .12);
-    if (k > 0 && k < 1) { X.save(); X.globalAlpha = 1 - k; for (const sg of [-1, 1]) { X.beginPath(); X.arc(540, 1030, 520 + k * 120, sg < 0 ? P * .85 : -P * .15, sg < 0 ? P * 1.15 : P * .15); fs(null, 8, '#FFE27A'); } X.restore(); }
+    X.restore();
+    X.restore();
   }
-  X.restore();
-  X.restore();
-  kartuUlasan(540, 420, seg(lt, 1.5, 1.9) , 900);
+  if (kT > 0) {
+    /* halaman ulasan membesar dari layar HP sampai memenuhi layar */
+    const sc = lerp(480 / 1080, 1, kT) * kf(lt, [[1.85, 1], [2.9, 1], [3.6, 1.08], [5, 1.1]]);
+    const fy = kf(lt, [[1.85, 960], [2.9, 960], [3.6, 1030], [5, 1040]]);
+    X.save(); X.translate(540, lerp(1040, 960, kT)); X.rotate(lerp(-.05, 0, kT)); X.scale(sc, sc); X.translate(-540, -fy);
+    if (kT < 1) { rr(-20, -20, W + 40, H + 40, 90); X.fillStyle = '#1A1A1A'; X.fill(); }
+    X.save(); rr(0, 0, W, H, kT < 1 ? 70 : 0); X.clip();
+    halamanUlasan(t, seg(lt, 2.0, 2.8), seg(lt, 2.4, 2.6) * (.8 + .2 * Math.sin((lt - 2.4) * 6)));
+    X.restore(); X.restore();
+  }
 }
-
 /* =================== ADEGAN 7 · owner kaget membaca ulang =================== */
 function adegan7(t) {
   const lt = t - T.a7;
