@@ -673,21 +673,31 @@ function adegan18(t) {
 /* =================== ADEGAN 19 · end card =================== */
 function adegan19(t) {
   const lt = t - T.a19;
-  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#6CC392'); g.addColorStop(1, '#3E9563'); X.fillStyle = g; X.fillRect(0, 0, W, H);
-  X.save(); X.globalAlpha = .18;
-  for (let i = 0; i < 18; i++) { const x = (hsh(i) * 1200 + lt * 30 * (i % 3 + 1)) % 1200 - 60, y = hsh(i + 50) * 1900; X.save(); X.translate(x, y); X.rotate(hsh(i + 9) * 3); rr(-50, -20, 100, 40, 20); fs('#FFFFFF', 0); X.restore(); }
+  /* latar apotek, kamera mundur pelan */
+  X.save(); kamera(540, kf(lt, [[0, 1000], [6, 980]]), kf(lt, [[0, 1.1], [6, 1.0]]));
+  interior({});
+  tokoh('rina', { x: 230, y: 1560, s: 1.2, t, e: { mata: 'senang', alis: 'naik', mulut: 'senyum', pipi: .5 } });
+  tokoh('dika', { x: 850, y: 1560, s: 1.2, t, e: { mata: 'senang', alis: 'naik', mulut: 'senyum', pipi: .3 } });
+  tokoh('sari', { x: 540, y: 1580, s: 1.35, t, pose: [[-82, -142], [175, -520 + Math.sin(lt * 8) * 30]], e: { mata: 'senang', alis: 'naik', mulut: 'lebar', pipi: .7 } });
+  mejaKasir({ kasir: false, printer: false });
+  for (let i = 0; i < 5; i++) kilau(150 + i * 200, 820 + (i % 2) * 90 + Math.sin(t * 2 + i) * 15, 16 + (i % 3) * 5, t + i);
   X.restore();
+  X.fillStyle = 'rgba(255,236,200,.18)'; X.fillRect(0, 0, W, H);
+  /* kartu pertanyaan */
   const k1 = seg(lt, .1, .45), k2 = seg(lt, .35, .7);
-  X.save(); X.translate(540, 520); const s1 = lerp(.5, 1, E.back(k1)); X.scale(s1, s1); X.globalAlpha = clamp(k1 * 3);
-  teks('Pernah mengalami', 0, -70, 100, '#FFFFFF', 'center', { stroke: 18 }); teks('Pernah mengalami', 0, -70, 100, '#FFFFFF');
+  const kc = E.back(seg(lt, 0, .4));
+  X.save(); X.translate(540, 470); X.scale(lerp(.6, 1, kc), lerp(.6, 1, kc)); X.globalAlpha = clamp(kc * 3);
+  rr(-470, -190, 960, 380, 46); X.fillStyle = 'rgba(0,0,0,.22)'; X.fill();
+  rr(-480, -200, 960, 380, 46); fs('#FFFFFF', 8);
   X.restore();
-  X.save(); X.translate(540, 660); const s2 = lerp(.5, 1, E.back(k2)); X.scale(s2, s2); X.globalAlpha = clamp(k2 * 3);
-  teks('hal serupa?', 0, 0, 130, '#FFE27A', 'center', { stroke: 20 }); teks('hal serupa?', 0, 0, 130, '#FFE27A');
+  X.save(); X.translate(540, 400); const s1 = lerp(.5, 1, E.back(k1)); X.scale(s1, s1); X.globalAlpha = clamp(k1 * 3);
+  teks('Pernah mengalami', 0, 0, 96, INK);
   X.restore();
-  chip('Cerita di kolom komentar ya!', 540, 860, 52, '#FFFFFF', INK, seg(lt, .7, 1.0));
-  const ka = seg(lt, 1.0, 1.3);
-  if (ka > 0) { X.save(); X.globalAlpha = ka; X.translate(540, 980 + Math.sin(lt * 5) * 12); X.beginPath(); X.moveTo(-40, -30); X.lineTo(40, -30); X.lineTo(40, 10); X.lineTo(70, 10); X.lineTo(0, 70); X.lineTo(-70, 10); X.lineTo(-40, 10); X.closePath(); fs('#FFE27A', 6); X.restore(); }
-  tokoh('sari', { x: 540, y: 1680, s: 1.05, t, pose: [[-82, -142], [175, -520 + Math.sin(lt * 8) * 30]], e: { mata: 'senang', alis: 'naik', mulut: 'lebar', pipi: .7 } });
+  X.save(); X.translate(540, 540); const s2 = lerp(.5, 1, E.back(k2)); X.scale(s2, s2); X.globalAlpha = clamp(k2 * 3);
+  const lw = lebarTeks('hal serupa?', 124); rr(-lw / 2 - 26, -62, lw + 52, 124, 30); X.fillStyle = '#FFD84D'; X.fill();
+  teks('hal serupa?', 0, 6, 124, '#2F8F57');
+  X.restore();
+  chip('Cerita di kolom komentar ya!', 540, 760, 52, HIJAU, '#FFFFFF', seg(lt, .7, 1.0));
 }
 
 /* =================== URUTAN & TRANSISI =================== */

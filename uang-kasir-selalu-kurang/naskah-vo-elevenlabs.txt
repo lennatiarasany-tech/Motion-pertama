@@ -1,0 +1,179 @@
+NASKAH VO ELEVENLABS · Uang Kasir Selalu Kurang
+======================================================================
+Cara pakai
+- Model: Eleven v3 (paling ekspresif, membaca tag emosi dalam [kurung siku]).
+  Kalau memakai Multilingual v2, HAPUS semua tag [ ... ] sebelum generate.
+- Bahasa: Indonesian. Salin teks di bawah "TEKS:" persis, satu baris = satu file.
+- Nama file disarankan sama dengan kode baris (N01.mp3, OW01.mp3, ...),
+  supaya gampang dicocokkan dengan timing-vo.txt di CapCut.
+- "Slot" = detik mulai–selesai di video. "Maks" = durasi maksimal klip.
+  Kalau hasil generate lebih panjang, naikkan Speed sedikit (maks 1.15) atau
+  generate ulang; jangan dipercepat di CapCut lebih dari 110% supaya suara tetap alami.
+- Angka sudah ditulis seperti diucapkan (contoh: "satu setengah juta").
+
+
+######################################################################
+1) NARATOR
+######################################################################
+Karakter suara : perempuan atau laki-laki dewasa muda, hangat, gaya
+                 bercerita TikTok (storytelling), jelas, sedikit misterius
+                 saat bagian tegang.
+Voice Design   : "Indonesian young adult storyteller, warm and clear, natural
+                 conversational Jakarta accent, slightly mysterious, TikTok
+                 narration style"
+Setelan        : Stability 0.40 (Creative/Natural) · Similarity 0.75 ·
+                 Style 0.30 · Speed 1.05
+
+N01 · Slot 0.2–2.0 · Maks 1.8 dtk · Adegan 1
+TEKS: [matter-of-fact] Gaji Sari satu setengah juta.
+
+N02 · Slot 2.0–3.4 · Maks 1.4 dtk · Adegan 1
+TEKS: [sighs] Tapi yang dia terima nggak pernah utuh.
+
+N03 · Slot 3.4–5.9 · Maks 2.5 dtk · Adegan 1
+TEKS: [dramatic] Bahkan pernah hampir dipotong... enam ratus ribu.
+
+N04 · Slot 6.2–7.4 · Maks 1.2 dtk · Adegan 2
+TEKS: Masalahnya selalu sama.
+
+N05 · Slot 7.4–9.1 · Maks 1.7 dtk · Adegan 2
+TEKS: Tiap tutup shift, uang kasir kurang.
+
+N06 · Slot 9.1–10.8 · Maks 1.7 dtk · Adegan 2
+TEKS: Kadang lima puluh ribu, kadang seratus ribu.
+
+N07 · Slot 15.2–17.0 · Maks 1.8 dtk · Adegan 4
+TEKS: [warmly] Untungnya Sari punya senior yang baik, Mbak Wati.
+
+N08 · Slot 17.0–20.8 · Maks 3.8 dtk · Adegan 4
+TEKS: [warmly] Sudah lima tahun kerja di situ, paling hafal harga, paling cepat melayani.
+
+N09 · Slot 24.2–27.0 · Maks 2.8 dtk · Adegan 5
+TEKS: Sampai akhir bulan, kurangnya tembus... enam ratus ribu.
+
+N10 · Slot 27.2–29.8 · Maks 2.6 dtk · Adegan 5
+TEKS: [serious] Dan karena Sari paling baru, owner mulai curiga sama dia.
+
+N11 · Slot 30.1–32.6 · Maks 2.5 dtk · Adegan 6
+TEKS: [mysterious] Lalu suatu malam, masuk satu ulasan baru di Google.
+
+N12 · Slot 35.3–36.4 · Maks 1.1 dtk · Adegan 7
+TEKS: [surprised] Owner kaget.
+
+N13 · Slot 36.5–38.9 · Maks 2.4 dtk · Adegan 7
+TEKS: Di apotek itu, setiap transaksi harusnya selalu ada struknya.
+
+N14 · Slot 39.2–42.9 · Maks 3.7 dtk · Adegan 8
+TEKS: Dia mulai bertanya ke pelanggan itu, lalu ke beberapa pelanggan langganan.
+
+N15 · Slot 52.3–55.6 · Maks 3.3 dtk · Adegan 9
+TEKS: [serious] Jawabannya hampir selalu sama. Orangnya sama, alasannya juga sama.
+
+N16 · Slot 56.1–57.6 · Maks 1.5 dtk · Adegan 10
+TEKS: [tense] Besok paginya, owner mengumpulkan semua karyawan.
+
+N17 · Slot 65.2–67.8 · Maks 2.6 dtk · Adegan 12
+TEKS: [quietly] Ruangan sunyi. [pause] Sampai terdengar suara pelan... dari ujung barisan.
+
+N18 · Slot 71.3–74.8 · Maks 3.5 dtk · Adegan 14
+TEKS: [shocked] Semua kaget. Senior yang paling dipercaya, yang selalu menyuruh Sari sabar.
+
+N19 · Slot 80.1–81.5 · Maks 1.4 dtk · Adegan 16
+TEKS: Ternyata, triknya sederhana.
+
+N20 · Slot 81.5–84.0 · Maks 2.5 dtk · Adegan 16
+TEKS: Harga dinaikkan, dengan alasan "naik dari distributor".
+
+N21 · Slot 84.3–87.1 · Maks 2.8 dtk · Adegan 16
+TEKS: Struk sengaja nggak dicetak, supaya pelanggan nggak tahu harga aslinya.
+
+N22 · Slot 87.2–88.3 · Maks 1.1 dtk · Adegan 16
+TEKS: Selisihnya masuk kantong.
+
+N23 · Slot 88.4–90.4 · Maks 2.0 dtk · Adegan 16
+TEKS: Kalau lagi ramai, uang di laci juga ikut diambil.
+
+N24 · Slot 90.5–91.3 · Maks 0.8 dtk · Adegan 16
+TEKS: [pause] Dan kekurangannya?
+
+N25 · Slot 91.3–92.9 · Maks 1.6 dtk · Adegan 16
+TEKS: Ditanggung semua karyawan. [sighs] Berbulan-bulan.
+
+N26 · Slot 95.0–98.8 · Maks 3.8 dtk · Adegan 17 (setelah hening 2 detik)
+TEKS: [sad] Senior yang selama ini menyuruh Sari sabar... [pause] ternyata orang yang bikin gajinya dipotong.
+
+N27 · Slot 99.2–102.6 · Maks 3.4 dtk · Adegan 18
+TEKS: [warmly] Bulan berikutnya, untuk pertama kalinya... gaji Sari utuh.
+
+N28 · Slot 103.2–106.6 · Maks 3.4 dtk · Adegan 19
+TEKS: [thoughtful] Jadi, terkadang orang yang sudah kita percaya, justru yang membuat kita kecewa.
+
+N29 · Slot 106.7–108.6 · Maks 1.9 dtk · Adegan 19
+TEKS: [curious] Pernah mengalami hal serupa?
+
+
+######################################################################
+2) OWNER (perempuan, 35 tahun)
+######################################################################
+Karakter suara : perempuan 35 tahun, tegas, berwibawa, nada datar dan dingin
+                 saat marah; tidak berteriak.
+Voice Design   : "Indonesian woman in her mid thirties, firm and authoritative
+                 shop owner, calm but cold and strict, low-medium pitch"
+Setelan        : Stability 0.50 · Similarity 0.75 · Style 0.35 · Speed 1.05
+
+OW01 · Slot 11.3–14.8 · Maks 3.5 dtk · Adegan 3
+TEKS: [annoyed] Kurang lagi ya? Seperti perjanjian awal kita, tanggung bareng ya. Semua yang jaga shift ganti.
+
+OW02 · Slot 43.0–45.5 · Maks 2.5 dtk · Adegan 8
+TEKS: [curious] Bu, waktu itu yang melayani siapa?
+
+OW03 · Slot 57.8–59.8 · Maks 2.0 dtk · Adegan 10
+TEKS: [serious] Saya sudah tahu siapa orangnya.
+
+OW04 · Slot 60.4–64.6 · Maks 4.2 dtk · Adegan 11
+TEKS: [cold] Saya kasih kesempatan sekarang. [pause] Kalau nggak ada yang ngaku, saya terpaksa langsung pecat.
+
+
+######################################################################
+3) MBAK WATI (karyawan senior, perempuan ±40 tahun)
+######################################################################
+Karakter suara : perempuan sekitar 40 tahun, ramah dan keibuan di awal; di
+                 akhir pelan, gemetar, menahan tangis.
+Voice Design   : "Indonesian woman around forty, friendly motherly shop
+                 assistant, soft warm voice, can sound tearful and ashamed"
+Setelan        : Stability 0.35 (biar emosinya keluar) · Similarity 0.75 ·
+                 Style 0.45 · Speed 1.0
+
+WT01 · Slot 21.0–23.8 · Maks 2.8 dtk · Adegan 4
+TEKS: [warmly] [chuckles] Sabar, Sar. Namanya kerja di apotek, ya begini.
+
+WT02 · Slot 68.6–70.6 · Maks 2.0 dtk · Adegan 13
+TEKS: [crying] [whispers] Maaf, Bu... saya khilaf.
+
+WT03 · Slot 75.7–79.8 · Maks 4.1 dtk · Adegan 15 (kilas balik)
+TEKS: [wistful] Teman-teman saya liburan, nongkrong, beli barang baru terus. [sighs] Saya cuma... pengin kayak mereka.
+
+WT04 · Slot 84.8–86.9 · Opsional · Adegan 16 (balon kecil kilas balik)
+TEKS: [casually] Aduh, struknya error, Bu.
+(Opsional: bisa dipasang pelan di bawah narasi N21, atau dilewati saja.)
+
+
+######################################################################
+4) NENEK (pelanggan langganan, ±70 tahun)
+######################################################################
+Karakter suara : nenek ramah, suara tua dan sedikit bergetar, bicara santai
+                 seperti bercerita.
+Voice Design   : "Elderly Indonesian grandmother around seventy, kind and
+                 chatty, slightly shaky old voice, gentle Sundanese-Javanese
+                 warmth"
+Setelan        : Stability 0.45 · Similarity 0.75 · Style 0.30 · Speed 1.1
+                 (kalimatnya panjang, perlu sedikit lebih cepat)
+
+NK01 · Slot 45.7–51.8 · Maks 6.1 dtk · Adegan 8
+TEKS: [friendly] Yang sudah lama itu lho, Bu. Katanya sistemnya lagi rusak, struknya nggak bisa dicetak. Harganya juga naik, katanya dari distributor.
+
+
+======================================================================
+Ringkasan jumlah karakter (perkiraan kredit, tanpa tag):
+Narator ±1.450 karakter · Owner ±230 · Mbak Wati ±200 · Nenek ±140
+Total ±2.000 karakter (1 kali generate per baris).
