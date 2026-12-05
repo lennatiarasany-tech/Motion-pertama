@@ -496,7 +496,7 @@ function ownerState(t) {
   }
   else if (t < 47) {
     o.headTilt = .02; o.turun = 10; o.look = {x: 0, y: 1}; o.ek.mata = 'tutup'; o.ek.alis = 'datar'; o.tangan = [[-60, -78], [60, -78]];
-    if (t > WAKTU.senyum8) { const k = seg(t, WAKTU.senyum8, WAKTU.senyum8 + 1); o.ek.mulut = 'senyumKecil'; o.ek.blush = .5 * k; o.ek.alis = 'none'; o.ek.bags = .6; o.turun = lerp(10, 2, k); o.look.y = lerp(1, .3, k); }
+    if (t > WAKTU.senyum8) { const k = seg(t, WAKTU.senyum8, WAKTU.senyum8 + .35); o.ek.mulut = 'senyumKecil'; o.ek.blush = .5 * k; o.ek.alis = 'none'; o.ek.bags = .6; o.turun = lerp(10, 2, k); o.look.y = lerp(1, .3, k); }
   }
   else {
     /* pagi: berdiri di dekat meja, memperhatikan karyawan */
@@ -645,7 +645,7 @@ function hook(t) {
 
 function lagiTeks(t) {
   const a = WAKTU.lagi; if (t < a - .2 || t > 44) return;
-  const k = E.out(seg(t, a, a + 1.0)), out = 1 - seg(t, 43.0, 43.7);
+  const k = E.out(seg(t, a, a + 1.0)), out = 1 - seg(t, 42.3, 42.85);
   teksOutline('lagi.', W / 2, 900, 170, '#F2F4FA', k * out, 1.12 - .12 * k);
 }
 
@@ -772,11 +772,29 @@ function notif(cx, cy, k, sub) {
    FRAME
    ===================================================================== */
 /* peta waktu: [detik video baru, detik animasi] — diisi susun_vo.py mengikuti panjang VO */
-const WARP = [[0.0, 0.0], [0.8, 0.8], [2.91, 2.5], [5.71, 5.3], [7.28, 6.5], [11.34, 9.3], [15.73, 13.4], [17.83, 15.5], [21.16, 18.2], [25.61, 21.4], [28.61, 23.4], [30.37, 25.0], [32.99, 27.4], [36.43, 30.6], [40.44, 33.5], [41.94, 35.0], [44.18, 36.9], [46.55, 38.9], [51.7, 41.3], [53.4, 43.0], [56.85, 45.6], [61.65, 50.4], [65.3, 52.9], [67.87, 55.3], [69.68, 57.0], [74.36, 60.4], [77.71, 63.1], [80.11, 65.5], [85.78, 70.0]];
+const WARP = [[0.0, 0.0], [0.8, 0.8], [2.91, 2.5], [5.71, 5.3], [7.28, 6.5], [11.34, 9.3], [15.73, 13.4], [17.83, 15.5], [21.16, 18.2], [25.61, 21.4], [28.61, 23.4], [30.37, 25.0], [32.99, 27.4], [36.43, 30.6], [40.44, 33.5], [41.94, 35.0], [44.18, 36.9], [46.55, 38.9], [51.7, 41.3], [53.4, 43.0], [54.86, 45.0], [56.85, 45.6], [61.65, 50.4], [65.3, 52.9], [67.87, 55.3], [69.68, 57.0], [74.36, 60.4], [77.71, 63.1], [80.11, 65.5], [85.78, 70.0]];
 function keLama(tb) { let i = 0; while (i < WARP.length - 2 && WARP[i + 1][0] <= tb) i++; const a = WARP[i], b = WARP[i + 1]; return lerp(a[1], b[1], clamp((tb - a[0]) / (b[0] - a[0]))); }
+/* ---------------- subtitle per kata (dari kata.js), frasa utuh + kata aktif menyala ---------------- */
+const FRASA = (() => { const k = window.KATA || [], out = []; let cur = [];
+  k.forEach((w, i) => { const pv = k[i - 1]; if (cur.length && (cur.length >= 4 || /[.,!?…]$/.test(pv.w) || w.t0 - pv.t1 > .35)) { out.push(cur); cur = []; } cur.push(w); });
+  if (cur.length) out.push(cur);
+  return out.map((ws, i) => ({ws, a: ws[0].t0 - .08, b: Math.min(ws[ws.length - 1].t1 + .3, out[i + 1] ? out[i + 1][0].t0 - .08 : 1e9)})); })();
+const KUNCI = new Set(['gajian', 'faktur', 'target', 'tipis', 'senang', 'keluarga', 'gaji', 'lega', 'sepi', 'cemas', 'lambat']);
+function subtitle(tb) {
+  const f = FRASA.find(f => tb >= f.a && tb < f.b); if (!f) return;
+  const fs = 68, y = H * .755; x.font = `800 ${fs}px ${FONT}`;
+  const sp = x.measureText(' ').width + fs * .32, lebar = f.ws.map(w => x.measureText(w.w).width), tot = lebar.reduce((a, b) => a + b, 0) + sp * (f.ws.length - 1);
+  const sc0 = Math.min(1, (W - 140) / tot); let px = W / 2 - tot * sc0 / 2;
+  const masuk = E.out(seg(tb, f.a, f.a + .18));
+  f.ws.forEach((w, i) => { const nx = f.ws[i + 1], aktif = tb >= w.t0 - .04 && tb < (nx ? nx.t0 - .04 : w.t1 + .1), lewat = tb >= w.t0 - .04;
+    const pop = aktif ? 1 + .07 * E.back(seg(tb, w.t0 - .04, w.t0 + .12)) : 1;
+    const kunci = KUNCI.has(w.w.toLowerCase().replace(/[^a-z0-9]/g, ''));
+    teksOutline(w.w, px + lebar[i] * sc0 / 2, y + (1 - masuk) * 16, fs * sc0, aktif || (kunci && lewat) ? KUNING : '#FFFFFF', masuk * (lewat ? 1 : .55), pop);
+    px += (lebar[i] + sp) * sc0; });
+}
+
 const SCENE = {
   dur: WARP[WARP.length - 1][0],
-  kata: [],
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(tBaru) {
@@ -843,10 +861,11 @@ const SCENE = {
     /* teks layar */
     hook(t);
     /* gelap total saat "lagi." */
-    const dl = sstep(40.9, 41.9, t) * (1 - sstep(42.9, 43.8, t));
+    const dl = sstep(40.9, 41.9, t) * (1 - sstep(42.3, 42.95, t));
     if (dl > 0) { x.fillStyle = `rgba(2,4,12,${.9 * dl})`; x.fillRect(0, 0, W, H); }
     lagiTeks(t);
     cta(t);
+    subtitle(tBaru);
 
     /* transisi */
     const celup = (c, h, col, maks = 1) => { const k = 1 - Math.min(1, Math.abs(t - c) / h); if (k > 0) { x.fillStyle = `rgba(${col},${maks * E.s(k)})`; x.fillRect(0, 0, W, H); } };

@@ -49,6 +49,8 @@ KLIP = [
 ]
 LAGI_SRC = 51.42           # kata "lagi" di file narator
 LAGI_OLD = 41.3            # teks "lagi." di animasi lama
+SENYUM_SRC = 53.74         # "aku justru merasa senang" di file narator
+SENYUM_OLD = 45.0          # senyum owner di animasi lama
 JEDA = 0.35                # jeda minimum antar klip
 OLD_DUR = 70.0
 EKOR = 1.8                 # detik setelah kalimat terakhir
@@ -83,10 +85,14 @@ for k in KLIP:
     anchor.append((o, n))
     if nama == 'aku-09d':
         anchor.append((LAGI_OLD, n + (LAGI_SRC - a)))
+    if nama == 'aku-10a':
+        anchor.append((SENYUM_OLD, n + (SENYUM_SRC - a)))
     posisi.append((k, n, pjg))
     prevO, prevN, prevEnd = o, n, n + pjg
     if nama == 'aku-09d':
         prevO, prevN = LAGI_OLD, n + (LAGI_SRC - a)
+    if nama == 'aku-10a':
+        prevO, prevN = SENYUM_OLD, n + (SENYUM_SRC - a)
 akhir = prevEnd + EKOR
 anchor.append((OLD_DUR, max(akhir, prevN + (OLD_DUR - prevO))))
 anchor.sort()
@@ -106,6 +112,65 @@ for (nama, f, a, b, o, *_), n, pjg in posisi:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
 np.save(P / 'assets' / 'audio' / '.vo.npy', vo[:int(dur * SR)])
+
+# ---- subtitle per kata (kata.js)
+TANPA_SUB = {'aku-06a', 'aku-06b', 'aku-08', 'rina-01', 'dimas-01', 'aku-13'}   # teksnya sudah tampil di balon / CTA
+
+
+def jeda_dalam(x, min_d=0.09, thr=0.012):
+    f = int(.01 * SR)
+    e = np.array([np.sqrt(np.mean(x[i:i + f] ** 2)) for i in range(0, len(x) - f, f)])
+    sunyi = e < thr
+    out, i = [], 0
+    while i < len(sunyi):
+        if sunyi[i]:
+            j = i
+            while j < len(sunyi) and sunyi[j]:
+                j += 1
+            if (j - i) * .01 >= min_d and i > 5 and j < len(sunyi) - 5:
+                out.append((i * .01, j * .01))
+            i = j
+        else:
+            i += 1
+    awal = next((i for i, v in enumerate(sunyi) if not v), 0) * .01
+    akhir = (len(sunyi) - next((i for i, v in enumerate(sunyi[::-1]) if not v), 0)) * .01
+    return out, awal, akhir
+
+
+def suku(w):
+    return max(1, len(re.findall(r'[aiueo]+', w.lower()))) + (1 if re.search(r'[0-9]', w) else 0)
+
+
+kata = []
+for (nama, f, a, b, o, siapa, teks, adg), n, pjg in posisi:
+    if nama in TANPA_SUB:
+        continue
+    x = baca(f, a, b)
+    jd, awal, akhir = jeda_dalam(x)
+    ws = teks.split()
+    # pecah jadi frasa di tanda baca; jeda terpanjang dipasangkan ke batas frasa (berurutan)
+    frasa, cur = [], []
+    for w in ws:
+        cur.append(w)
+        if re.search(r'[.,?!…]$', w):
+            frasa.append(cur); cur = []
+    if cur:
+        frasa.append(cur)
+    nb = len(frasa) - 1
+    pilih = sorted(sorted(jd, key=lambda p: p[1] - p[0], reverse=True)[:nb])
+    if len(pilih) < nb:   # jeda kurang: gabungkan frasa tersisa
+        frasa = frasa[:len(pilih)] + [sum(frasa[len(pilih):], [])]
+    batas = [awal] + [v for p in pilih for v in p] + [akhir]
+    for k, fr in enumerate(frasa):
+        t0, t1 = batas[2 * k], batas[2 * k + 1]
+        tot = sum(suku(w) for w in fr)
+        c = t0
+        for w in fr:
+            d = (t1 - t0) * suku(w) / tot
+            if not (nama == 'aku-09d' and w.startswith('lagi')):
+                kata.append({'w': w, 't0': round(n + c, 3), 't1': round(n + c + d, 3)})
+            c += d
+(P / 'kata.js').write_text('window.KATA = ' + json.dumps(kata, ensure_ascii=False) + ';\n', encoding='utf-8')
 
 # ---- timing-vo.txt
 def mmss(s):
