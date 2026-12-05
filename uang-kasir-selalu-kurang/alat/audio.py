@@ -7,9 +7,10 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 44100
-src = (ROOT / 'adegan.js').read_text()
-blok = re.search(r'const WAKTU = \{(.*?)\};', src, re.S).group(1)
-T = {k: float(v) for k, v in re.findall(r'(\w+):\s*([\d.]+)', blok)}
+import json
+_vo = json.loads((ROOT / 'vo.js').read_text().split('=', 1)[1].rstrip().rstrip(';'))
+T = {k: float(v) for k, v in _vo['waktu'].items()}
+POS = _vo['pos']; SUB = _vo['sub']
 DUR = T['akhir']
 N = int(DUR * SR)
 rng = np.random.default_rng(7)
@@ -285,65 +286,74 @@ def blip(v=1.0):
 
 
 A = lambda k, d: T[k] + d
+V = lambda k: POS[k][0]
+VE = lambda k: POS[k][1]
+VS = lambda k, i: POS[k][0] + (SUB.get(k, [0]) + [0, 0, 0])[i]
 # transisi geser -> whoosh
 for k in ['a2', 'a4', 'a5', 'a8', 'a10', 'a16', 'a18', 'a19']: add(sfx, T[k] - .05, whoosh(.34), .55)
-add(sfx, A('a5', 3.2) - .05, whoosh(.34), .5)
-add(sfx, A('a16', 4.3) - .05, whoosh(.34), .5); add(sfx, A('a16', 7.0) - .05, whoosh(.34), .5)
+pisah5 = V('narator-10') - .25
+add(sfx, pisah5 - .05, whoosh(.34), .5)
+pb, pc = V('wati-04') - .35, V('narator-22') - .3
+add(sfx, pb - .05, whoosh(.34), .5); add(sfx, pc - .05, whoosh(.34), .5)
 # adegan 1
+Q1 = V('narator-02') + 1.2; Q3 = VS('narator-03', 1); Q2 = Q3 - .45
 add(sfx, 0.0, pop(), .5)
-add(sfx, 1.35, coret(.4), .45); add(sfx, 1.75, blip(), .3)
-add(sfx, 3.1, coret(.35), .4); add(sfx, 3.45, stinger(), .55); add(sfx, 3.7, pop(), .4)
+add(sfx, Q1, coret(.4), .45); add(sfx, Q1 + .4, blip(), .3)
+add(sfx, Q2, coret(.35), .4); add(sfx, Q3, stinger(), .55); add(sfx, Q3 + .25, pop(), .4)
 # adegan 2
-for k in range(16): add(sfx, A('a2', .1 + k * .19), kertas(), .3)
-add(sfx, A('a2', 3.2), buzz(), .3); add(sfx, A('a2', 4.1), buzz(), .35); add(sfx, A('a2', 4.35), buzz(), .3)
+for k in range(30): add(sfx, A('a2', .1 + k * .19), kertas(), .25)
+B1, B2 = V('narator-06') + .45, V('narator-06') + 1.6
+add(sfx, B1, buzz(), .3); add(sfx, B2, buzz(), .35); add(sfx, B2 + .25, buzz(), .3)
 # adegan 3
-add(sfx, A('a3', .25), pop(), .35)
+add(sfx, V('owner-01') - .2, pop(), .35)
 # adegan 4
-for k in range(5): add(sfx, A('a4', .5 + k * .39), langkah(), .4)
-add(sfx, A('a4', 1.4), kilau_sfx(), .3); add(sfx, A('a4', 6.0), pop(), .35)
+for k in range(7): add(sfx, A('a4', .5 + k * .39), langkah(), .35)
+add(sfx, V('narator-08'), kilau_sfx(), .3); add(sfx, V('wati-01') - .2, pop(), .35)
 # adegan 5: kalender + pukulan
 for k in range(30):
     tk = 2.9 * (k / 30) ** (1 / 3)
     add(sfx, A('a5', tk), kertas(), .3)
 add(sfx, A('a5', 2.95), stinger(), .55)
-add(sfx, A('a5', 3.55), whoosh(.5, 120, 900), .5)
-# adegan 6: ting! notifikasi
-add(sfx, A('a6', .5), getar(.6), .4)
-add(sfx, A('a6', .55), bell([88, 93], 1.4, 1, .12), .5)
-add(sfx, A('a6', 1.25), blip(), .35); add(sfx, A('a6', 1.45), whoosh(.4, 400, 5000), .4); add(sfx, A('a6', 2.5), pop(), .4)
+add(sfx, pisah5 + .35, whoosh(.5, 120, 900), .5)
+# adegan 6: ting! notifikasi (adegan digeser 1,2 dtk)
+s6 = T['a6'] + 1.2
+add(sfx, s6 + .5, getar(.6), .4)
+add(sfx, s6 + .55, bell([88, 93], 1.4, 1, .12), .5)
+add(sfx, s6 + 1.25, blip(), .35); add(sfx, s6 + 1.45, whoosh(.4, 400, 5000), .4); add(sfx, s6 + 2.5, pop(), .4)
 # adegan 7
-add(sfx, A('a7', .1), stinger(), .45); add(sfx, A('a7', 2.7), blip(), .35)
+add(sfx, A('a7', .1), stinger(), .45); add(sfx, A('a7', 3.9), blip(), .35)
 # adegan 8: nada sambung, langkah nenek
-for k in range(3): add(sfx, A('a8', .4 + k * 1.1), bell([81], .35, 1, 0), .18)
+for k in range(3): add(sfx, A('a8', .4 + k * 1.1), bell([81], .35, 1, 0), .15)
 for k in range(10): add(sfx, A('a8', 1.6 + k * .2), langkah(), .35)
-add(sfx, A('a8', 4.0), pop(), .3); add(sfx, A('a8', 6.6), pop(), .3)
+add(sfx, V('owner-02') - .2, pop(), .3); add(sfx, V('nenek-01') - .2, pop(), .3)
 # adegan 9
 for k, d in enumerate([.25, .6, .95]): add(sfx, A('a9', d), pop(), .35)
-add(sfx, A('a9', 1.25), stinger(), .5)
+add(sfx, A('a9', 2.68), stinger(), .5)
 # adegan 10-11: detak jam tik... tik...
 t = T['a10']; h = True
 while t < T['a12']:
     add(sfx, t, tik(h), .35 if t < T['a11'] else .22); h = not h; t += 1.0
-add(sfx, A('a10', 1.7), pop(), .3); add(sfx, A('a11', .3), pop(), .3)
+add(sfx, V('owner-03') - .2, pop(), .3); add(sfx, A('a11', .3), pop(), .3)
 add(sfx, A('a11', 1.9), whoosh(.3, 200, 2000), .4)
 add(sfx, A('a11', 2.6), teguk(), .5)
 # adegan 12: tetes keringat
-for k in range(6): add(sfx, A('a12', .3 + k * .45), blip(), .12)
+for k in range(10): add(sfx, A('a12', .3 + k * .5), blip(), .1)
 # adegan 13-14
-add(sfx, A('a13', .5), pop(), .25)
-add(sfx, A('a14', .25), stinger(), .5); add(sfx, A('a14', 1.0), whoosh(.25, 300, 4000), .5)
+add(sfx, V('wati-02') - .2, pop(), .25)
+add(sfx, A('a14', .25), stinger(), .5); add(sfx, A('a14', 1.7), whoosh(.25, 300, 4000), .5)
 # adegan 15: masuk kilas balik
 add(sfx, T['a15'] - .6, rewind(), .45)
-for k in range(4): add(sfx, A('a15', .8 + k * 1.1), whoosh(.18, 1500, 6000), .2)
+for k in range(7): add(sfx, A('a15', .8 + k * 1.1), whoosh(.18, 1500, 6000), .18)
 # adegan 16: tiga trik
-add(sfx, A('a16', 1.7), coret(.3), .35); add(sfx, A('a16', 2.0), kring(), .3)
-for k in range(3): add(sfx, A('a16', 4.3 + .9 + k * .25), buzz(), .2)
-add(sfx, A('a16', 7.0 + .6), kertas(), .4); add(sfx, A('a16', 7.0 + 2.1), kertas(), .4); add(sfx, A('a16', 7.0 + 2.3), kilau_sfx(), .2)
-for k in range(4): add(sfx, A('a16', 7.0 + 3.5 + k * .25), pop(), .3)
+add(sfx, A('a16', 2.8), coret(.3), .35); add(sfx, A('a16', 3.1), kring(), .3)
+for k in range(3): add(sfx, pb + .9 + k * .25, buzz(), .2)
+add(sfx, pc + .6, kertas(), .4); add(sfx, pc + 2.1, kertas(), .4); add(sfx, pc + 2.3, kilau_sfx(), .2)
+add(sfx, pc + 3.1, kertas(), .4); add(sfx, pc + 4.6, kertas(), .4)
+for k in range(4): add(sfx, V('narator-25') + k * .25, pop(), .3)
 # adegan 17: kembali berwarna, lalu hening
 add(sfx, T['a17'], whoosh(.4, 600, 7000), .4)
 # adegan 18-19: hangat
-add(sfx, A('a18', .9), kilau_sfx(), .35); add(sfx, A('a18', 1.0), pop(), .3)
+add(sfx, A('a18', 3.0), kilau_sfx(), .35); add(sfx, A('a18', 3.1), pop(), .3)
 add(sfx, A('a19', .1), pop(), .35); add(sfx, A('a19', .35), pop(), .3); add(sfx, A('a19', .7), kilau_sfx(), .3)
 sfx = sfx[:N]
 
@@ -375,4 +385,18 @@ def simpan(nama, x):
     print(f'{nama}: puncak {db(np.max(np.abs(x))):.1f} dBFS, RMS {db(rms_aktif(x)):.1f} dBFS')
 
 
-simpan('musik.wav', mus); simpan('sfx.wav', sfx); simpan('campur.wav', mus + sfx)
+# VO + ducking: musik turun ±6 dB saat ada suara bicara
+vo = np.load(ROOT / 'assets' / 'audio' / 'vo' / 'vo_trek.npy')[:N]
+vo = np.pad(vo, (0, max(0, N - len(vo))))
+blk = SR // 50; nb = N // blk
+lv = np.sqrt((vo[:nb * blk].reshape(nb, blk) ** 2).mean(1)) > .01
+aktif = np.convolve(lv.astype(float), np.ones(25) / 25, 'same') > 0    # tahan ±0,25 dtk
+g = np.where(aktif, 10 ** (-6 / 20), 1.0)
+for k in range(1, len(g)): g[k] = g[k] if g[k] < g[k - 1] else g[k - 1] + (g[k] - g[k - 1]) * .08   # lepas pelan
+for k in range(len(g) - 2, -1, -1): g[k] = min(g[k], g[k + 1] + .03)                                # turun sedikit lebih awal
+duck = np.repeat(g, blk); duck = np.pad(duck, (0, N - len(duck)), constant_values=1.0)
+simpan('musik.wav', mus); simpan('sfx.wav', sfx); simpan('vo.wav', vo)
+mix = mus * duck + sfx + vo
+mix = .89 * np.tanh(mix / .89)   # pembatas puncak -1 dBFS
+simpan('campur.wav', mix)
+simpan('campur-tanpa-vo.wav', mus + sfx)

@@ -3,12 +3,15 @@
    ADEGAN · semua detik penting ada di WAKTU (geser di sini bila VO
    rekamanmu lebih panjang/pendek).
    ===================================================================== */
-const WAKTU = {
-  a1: 0, a2: 6, a3: 11, a4: 15, a5: 24, a6: 30, a7: 35, a8: 39, a9: 52, a10: 56,
-  a11: 60, a12: 65, a13: 68, a14: 71, a15: 75, a16: 80, a17: 93, a18: 99, a19: 103, akhir: 109,
-};
+/* Waktu adegan & klip VO dibuat oleh alat/susun_vo.py -> vo.js */
+const VD = window.VO_DATA;
+const WAKTU = VD.waktu;
 const DUR = WAKTU.akhir;
 const T = WAKTU;
+const V = k => VD.pos[k][0], VE = k => VD.pos[k][1];
+const VS = (k, i) => VD.pos[k][0] + ((VD.sub[k] || [0])[i] || 0);
+/* gerak mulut dari amplop suara VO (15 fps, patah-patah ala kartun) */
+const mulut = (t, c) => { const a = VD.amp[c]; const f = Math.floor(t * 15) * 2; return clamp(((a[f] || 0) + (a[f + 1] || 0)) * .7, 0, 1); };
 
 /* ---------- barisan karyawan (adegan 3, 10, 11, 14) ---------- */
 const BARIS = { y: 1470, s: .95, wati: 140, sari: 340, rina: 540, dika: 740, ox: 935, oy: 1830, os: 1.3 };
@@ -25,13 +28,14 @@ const kp = id => id === 'owner' ? kepala('owner', BARIS.ox, BARIS.oy, BARIS.os) 
 /* =================== ADEGAN 1 · slip gaji (hook) =================== */
 function adegan1(t) {
   const lt = t - T.a1;
+  const Q1 = V('narator-02') + 1.2, Q3 = VS('narator-03', 1), Q2 = Q3 - .45;
   interior({});
   X.save(); X.fillStyle = 'rgba(244,232,212,.55)'; X.fillRect(0, 0, W, H); X.restore();
-  const z = kf(lt, [[0, 1.18], [1.1, 1.0], [6, 1.06]]) + hentak(lt, 1.75, .1) + hentak(lt, 3.45, .16, .1, .8);
-  const gt = lt > 3.45 && lt < 4.2 ? 9 : 0;
+  const z = kf(lt, [[0, 1.18], [1.1, 1.0], [9, 1.06]]) + hentak(lt, Q1 + .4, .1) + hentak(lt, Q3, .16, .1, .8);
+  const gt = lt > Q3 && lt < Q3 + .75 ? 9 : 0;
   X.save(); kamera(540 + nz(lt * 25, 1) * gt, 1010 + nz(lt * 25, 2) * gt, z, -.015);
   /* Sari mengintip dari balik slip */
-  const kaget = lt > 1.75, sangat = lt > 3.45;
+  const kaget = lt > Q1 + .4, sangat = lt > Q3;
   tokoh('sari', {
     x: 540, y: 1330, s: 1.7, t, kaki: false, tanpaBayang: true, pose: [[-170, -330], [170, -330]],
     e: sangat ? { mata: 'berkaca', alis: 'cemas', mulut: 'goyang', keringat: 2, lirik: [0, .5] } : kaget ? { mata: 'lebar', alis: 'naik', keringat: 1, lirik: [0, .6] } : { mata: 'titik', alis: 'datar', lirik: [0, .7] },
@@ -41,14 +45,14 @@ function adegan1(t) {
     x: 150, y: 760 + goyang, w: 780, h: 700, rot: -.02,
     isi: (x, y, w) => {
       const nx = x + w / 2, ny = y + 470;
-      const k1 = E.out(seg(lt, 1.35, 1.75));
+      const k1 = E.out(seg(lt, Q1, Q1 + .4));
       teks('Rp1.500.000', nx, ny, 116, k1 > 0 ? '#9AA0A8' : '#2F8F57', 'center', { stroke: 0 });
       if (k1 > 0) { X.save(); garis([nx - 330, ny + 8, lerp(nx - 330, nx + 330, k1), ny - 8], 14, '#E8453C'); X.restore(); }
-      const k2 = seg(lt, 1.75, 2.1);
-      if (k2 > 0 && lt < 3.45) angka('Rp1.350.000', nx, ny + 125, 92, '#E8453C', k2, lt, 0);
-      const k3 = seg(lt, 3.1, 3.45);
-      if (lt >= 3.1) {
-        X.save(); X.globalAlpha = lt < 3.45 ? 1 : .35;
+      const k2 = seg(lt, Q1 + .4, Q1 + .75);
+      if (k2 > 0 && lt < Q3) angka('Rp1.350.000', nx, ny + 125, 92, '#E8453C', k2, lt, 0);
+      const k3 = seg(lt, Q2, Q3);
+      if (lt >= Q2) {
+        X.save(); X.globalAlpha = lt < Q3 ? 1 : .35;
         teks('Rp1.350.000', nx, ny + 125, 92, '#E8453C');
         if (k3 > 0) garis([nx - 270, ny + 133, lerp(nx - 270, nx + 270, E.out(k3)), ny + 117], 12, '#E8453C');
         X.restore();
@@ -59,9 +63,9 @@ function adegan1(t) {
   for (const [hx, hy] of [[150, 1180], [930, 1150]]) { garis([hx, hy, hx + (hx < 540 ? -60 : 60), 1900], 7); tangan(hx, hy + goyang, 26); }
   X.restore();
   /* angka -600 ribu: hampir dipotong */
-  const k4 = seg(lt, 3.45, 3.8);
-  angka('Rp900.000?!', 540, 1580, 120, '#E8453C', k4, lt, lt < 4.3 ? 6 : 1.5);
-  chip('-Rp600.000', 540, 1730, 54, '#E8453C', '#FFFFFF', seg(lt, 3.7, 4.05), -.04);
+  const k4 = seg(lt, Q3, Q3 + .35);
+  angka('Rp900.000?!', 540, 1580, 120, '#E8453C', k4, lt, lt < Q3 + .85 ? 6 : 1.5);
+  chip('-Rp600.000', 540, 1730, 54, '#E8453C', '#FFFFFF', seg(lt, Q3 + .25, Q3 + .6), -.04);
   /* text overlay hook */
   const k0 = E.back(seg(lt, 0, .35));
   X.save(); X.translate(540, 380); X.scale(lerp(.7, 1, k0), lerp(.7, 1, k0)); X.globalAlpha = clamp(k0 * 3 + .4);
@@ -79,52 +83,54 @@ function adegan1(t) {
 /* =================== ADEGAN 2 · tutup shift, uang kurang =================== */
 function adegan2(t) {
   const lt = t - T.a2;
-  const z = kf(lt, [[0, 1.0], [5, 1.14]]) + hentak(lt, 3.2, .1) + hentak(lt, 4.1, .14);
+  const B1 = V('narator-06') + .45 - T.a2, B2 = V('narator-06') + 1.6 - T.a2;
+  const z = kf(lt, [[0, 1.0], [7, 1.14]]) + hentak(lt, B1, .1) + hentak(lt, B2, .14);
   X.save(); kamera(540, 1000 - lt * 8, z);
   interior({ menit: 5 + lt * 2, jamKe: 9 });
   const gerak = Math.sin(lt * 9) * 22;
-  const e = lt < 3.2 ? { mata: 'titik', alis: 'datar', mulut: 'datar', lirik: [0, 1] }
-    : lt < 4.1 ? { mata: 'lebar', alis: 'naik', mulut: 'O', keringat: 1, lirik: [0, .6] }
+  const e = lt < B1 ? { mata: 'titik', alis: 'datar', mulut: 'datar', lirik: [0, 1] }
+    : lt < B2 ? { mata: 'lebar', alis: 'naik', mulut: 'O', keringat: 1, lirik: [0, .6] }
       : { mata: 'kaget', alis: 'cemas', mulut: 'goyang', keringat: 2 };
-  tokoh('sari', { x: 430, y: 1560, s: 1.5, t, e, pose: lt < 3.2 ? [[-40 + gerak, -232], [55 - gerak * .5, -240]] : 'remas' });
+  tokoh('sari', { x: 430, y: 1560, s: 1.5, t, e, pose: lt < B1 ? [[-40 + gerak, -232], [55 - gerak * .5, -240]] : 'remas' });
   mejaKasir({ laci: 1, uang: 6, layar: '21:05' });
   X.restore();
   malam(.5, 300, 300);
-  angka('-Rp50.000', 760, 620, 96, '#E8453C', seg(lt, 3.2, 3.5), lt, lt < 3.8 ? 5 : 1);
-  angka('-Rp100.000', 470, 470, 128, '#E8453C', seg(lt, 4.1, 4.4), lt, lt < 4.7 ? 7 : 1.5);
-  if (lt > 4.1) vinyet(.35 * seg(lt, 4.1, 4.5), '120,0,0');
+  angka('-Rp50.000', 760, 620, 96, '#E8453C', seg(lt, B1, B1 + .3), lt, lt < B1 + .6 ? 5 : 1);
+  angka('-Rp100.000', 470, 470, 128, '#E8453C', seg(lt, B2, B2 + .3), lt, lt < B2 + .6 ? 7 : 1.5);
+  if (lt > B2) vinyet(.35 * seg(lt, B2, B2 + .4), '120,0,0');
 }
 
 /* =================== ADEGAN 3 · owner: tanggung bareng =================== */
 function adegan3(t) {
   const lt = t - T.a3;
-  const z = kf(lt, [[0, 1.0], [4, 1.1]]);
-  X.save(); kamera(kf(lt, [[0, 540], [4, 600]]), 1080, z);
+  const z = kf(lt, [[0, 1.0], [7.5, 1.1]]);
+  X.save(); kamera(kf(lt, [[0, 540], [7.5, 600]]), 1080, z);
   const sedih = { mata: 'titik', alis: 'cemas', mulut: 'cemberut', lirik: [.4, .3] };
   barisan(t, {
     wati: { e: { mata: 'titik', alis: 'datar', mulut: 'kecil', lirik: [.6, 0] } },
     sari: { e: Object.assign({}, sedih, { keringat: 1 }) },
     rina: { e: sedih }, dika: { e: Object.assign({}, sedih, { mulut: 'datar' }) },
-    owner: { e: { mata: 'sinis', alis: 'marah', mulut: 'datar', lirik: [-1, 0], bicara: bicara(t, T.a3 + .4, T.a4 - .3) } },
+    owner: { e: { mata: 'sinis', alis: 'marah', mulut: 'datar', lirik: [-1, 0], bicara: mulut(t, 'owner') } },
   });
   X.restore();
-  balon({ x: 70, y: 240, w: 940, teks: 'Kurang lagi ya? Seperti perjanjian awal kita, tanggung bareng ya. Semua yang jaga shift ganti.', nama: 'Owner', warna: CH.owner.tag, ekor: [880, 690], size: 54 }, muncul(t, T.a3 + .25, T.a4 + .1));
+  balon({ x: 70, y: 240, w: 940, teks: 'Kurang lagi ya? Seperti perjanjian awal kita, tanggung bareng ya. Semua yang jaga shift ganti.', nama: 'Owner', warna: CH.owner.tag, ekor: [880, 690], size: 54 }, muncul(t, V('owner-01') - .2, T.a4 + .1));
 }
 
 /* =================== ADEGAN 4 · Mbak Wati menenangkan =================== */
 function adegan4(t) {
   const lt = t - T.a4;
-  const z = kf(lt, [[0, 1.0], [4, 1.1], [7, 1.14]]);
-  X.save(); kamera(kf(lt, [[0, 540], [4, 560]]), kf(lt, [[0, 1000], [4, 960]]), z);
+  const S4 = V('wati-01') + 1.0 - T.a4;
+  const z = kf(lt, [[0, 1.0], [8, 1.1], [14.6, 1.16]]);
+  X.save(); kamera(kf(lt, [[0, 540], [8, 560]]), kf(lt, [[0, 1000], [8, 960]]), z);
   interior({});
   const sw = 1.45 * CH.wati.h, tx = (370 + 1.45 * 58 - 710) / sw, ty = (1560 - 1.45 * 318 - 1560) / sw;
-  const tepuk = lt > .3 && lt < 3.2 ? Math.abs(Math.sin(lt * 8)) * 10 : 0;
-  const sariE = lt < 3.4 ? { mata: 'titik', alis: 'cemas', mulut: 'cemberut', lirik: [-.3, .8], murung: kf(lt, [[0, .8], [2, .8], [3.2, 0]]) }
+  const tepuk = lt > .3 && lt < 3.6 ? Math.abs(Math.sin(lt * 8)) * 10 : 0;
+  const sariE = lt < S4 ? { mata: 'titik', alis: 'cemas', mulut: 'cemberut', lirik: [-.3, .8], murung: kf(lt, [[0, .8], [S4 - .5, .8], [S4, 0]]) }
     : { mata: 'titik', alis: 'cemas', mulut: 'kecil', lirik: [.8, -.2], pipi: .4 };
-  tokoh('sari', { x: 370, y: 1560, s: 1.45, t, e: sariE, kepalaDY: kf(lt, [[0, 8], [3.2, 8], [3.6, 0]]), miring: kf(lt, [[0, .06], [3.2, .06], [3.6, -.04]]) });
+  tokoh('sari', { x: 370, y: 1560, s: 1.45, t, e: sariE, kepalaDY: kf(lt, [[0, 8], [S4 - .4, 8], [S4, 0]]), miring: kf(lt, [[0, .06], [S4 - .4, .06], [S4, -.04]]) });
   tokoh('wati', {
     x: 710, y: 1560, s: 1.45, t, miring: -.07,
-    e: { mata: 'senang', alis: 'naik', mulut: 'lebar', pipi: .7, bicara: bicara(t, T.a4 + 6.1, T.a5 - .4, 1) },
+    e: { mata: 'senang', alis: 'naik', mulut: 'lebar', pipi: .7, bicara: mulut(t, 'wati') },
     pose: [[tx, ty - 8 + tepuk], [82, -142]],
   });
   mejaKasir({});
@@ -136,12 +142,12 @@ function adegan4(t) {
   kilau(860, 700, 22, t); kilau(250, 760, 16, t + 1);
   X.restore();
   /* lencana senior */
-  const kb = seg(t, T.a4 + 1.4, T.a4 + 1.8) * (1 - seg(t, T.a4 + 5.4, T.a4 + 5.7));
+  const kb = seg(t, V('narator-08'), V('narator-08') + .4) * (1 - seg(t, VE('narator-08') + .2, VE('narator-08') + .5));
   if (kb > 0) {
     chip('Senior · 5 tahun', 760, 600, 46, '#F5C84A', INK, kb, .04);
     X.save(); X.globalAlpha = clamp(kb * 3); bintang(560, 590, 26, '#FFFFFF', 4); X.restore();
   }
-  balon({ x: 70, y: 420, w: 940, teks: 'Sabar, Sar. Namanya kerja di apotek, ya begini.', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [700, 760], size: 56 }, muncul(t, T.a4 + 6.0, T.a5));
+  balon({ x: 70, y: 420, w: 940, teks: 'Sabar, Sar. Namanya kerja di apotek, ya begini.', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [700, 760], size: 56 }, muncul(t, V('wati-01') - .2, T.a5));
 }
 
 /* =================== ADEGAN 5 · kalender, -600 ribu, owner curiga =================== */
@@ -176,7 +182,7 @@ function kalender(t, lt) {
   if (besar) vinyet(.4, '140,0,0');
 }
 function adegan5b(t, lt) {
-  const z = kf(lt, [[0, 1.0], [2.8, 1.12]]);
+  const z = kf(lt, [[0, 1.0], [4, 1.12]]);
   X.save(); kamera(540, 1050, z);
   interior({});
   tokoh('owner', { x: 300, y: 1760, s: 1.55, t, pose: 'lipat', e: { mata: 'sinis', alis: 'marah', mulut: 'datar', lirik: [1, .2] } });
@@ -195,7 +201,7 @@ function adegan5b(t, lt) {
   vinyet(.5, '60,0,20');
 }
 function adegan5(t) {
-  const lt = t - T.a5, pisah = 3.2;
+  const lt = t - T.a5, pisah = V('narator-10') - .25 - T.a5;
   if (lt < pisah) { kalender(t, lt); return; }
   const k = E.io(seg(lt, pisah, pisah + .28));
   if (k < 1) { X.save(); X.translate(-W * k, 0); kalender(t, lt); X.restore(); X.save(); X.translate(W * (1 - k), 0); adegan5b(t, lt - pisah); X.restore(); }
@@ -281,7 +287,7 @@ function halamanUlasan(t, kB, sorot) {
   tf('Ulasan lainnya  ›', 540, y + 66, 42, '#202124', 'center', 400);
 }
 function adegan6(t) {
-  const lt = t - T.a6, ting = .55;
+  const lt = t - T.a6 - 1.2, ting = .55;
   const kT = E.io(seg(lt, 1.45, 1.85));
   if (kT < 1) {
     const z = kf(lt, [[0, 1.0], [1.45, 1.06]]) + hentak(lt, ting, .06);
@@ -329,13 +335,13 @@ function adegan6(t) {
 /* =================== ADEGAN 7 · owner kaget membaca ulang =================== */
 function adegan7(t) {
   const lt = t - T.a7;
-  const z = kf(lt, [[0, 1.25], [4, 1.5]]) + hentak(lt, .1, .14) + hentak(lt, 2.7, .1);
+  const z = kf(lt, [[0, 1.25], [5.3, 1.5]]) + hentak(lt, .1, .14) + hentak(lt, 3.9, .1);
   const [hx, hy] = kepala('owner', 540, 1560, 1.6);
   X.save(); kamera(540, hy + 160, z);
   kamar(t, 1);
-  const baca = lt > 1.2 && lt < 2.7;
+  const baca = lt > 1.2 && lt < 3.9;
   const e = baca ? { mata: 'sayu', alis: 'tegas', mulut: 'datar', lirik: [Math.sin(lt * 7) * .8, .9] }
-    : lt >= 2.7 ? { mata: 'lebar', alis: 'naik', mulut: 'O', keringat: 1, lirik: [0, .8] }
+    : lt >= 3.9 ? { mata: 'lebar', alis: 'naik', mulut: 'O', keringat: 1, lirik: [0, .8] }
       : { mata: 'kaget', alis: 'naik', mulut: 'O', lirik: [0, .5] };
   tokoh('owner', {
     x: 540, y: 1560, s: 1.6, t, e, kepalaDY: baca ? 6 : -4, pose: 'hpDua', tanpaBayang: true,
@@ -346,32 +352,32 @@ function adegan7(t) {
   /* cahaya layar di wajah */
   X.save(); X.globalCompositeOperation = 'screen'; const g = X.createRadialGradient(540, hy + 120, 20, 540, hy + 120, 420); g.addColorStop(0, 'rgba(160,200,255,.45)'); g.addColorStop(1, 'rgba(160,200,255,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H); X.restore();
   seru(hx + 150, hy - 150, seg(lt, .1, .35), 1.2);
-  seru(hx - 150, hy - 140, seg(lt, 2.7, 2.95), 1);
+  seru(hx - 150, hy - 140, seg(lt, 3.9, 4.15), 1);
   X.restore();
 }
 
 /* =================== ADEGAN 8 · owner bertanya ke nenek =================== */
 function adegan8(t) {
   const lt = t - T.a8;
-  const z = kf(lt, [[0, 1.0], [4, 1.0], [5, 1.1], [13, 1.16]]);
+  const z = kf(lt, [[0, 1.0], [4, 1.0], [5, 1.1], [16.7, 1.16]]);
   X.save(); kamera(kf(lt, [[0, 600], [5, 560]]), kf(lt, [[0, 1000], [5, 1120]]), z);
   luarApotek(t);
   const telp = lt < 3.9;
   tokoh('owner', {
     x: 740, y: 1700, s: 1.35, t, pose: telp ? 'telinga' : 'diam',
-    e: telp ? { mata: 'titik', alis: 'tegas', mulut: 'datar', lirik: [-.4, 0], bicara: bicara(t, T.a8 + .5, T.a8 + 3.6, 2) } : { mata: 'titik', alis: 'naik', mulut: 'datar', lirik: [-.8, .2], bicara: bicara(t, T.a8 + 4.1, T.a8 + 6.5, 2) },
+    e: telp ? { mata: 'titik', alis: 'tegas', mulut: 'datar', lirik: [-.4, 0], bicara: bicara(t, T.a8 + .5, T.a8 + 3.6, 2) } : { mata: 'titik', alis: 'naik', mulut: 'datar', lirik: [-.8, .2], bicara: mulut(t, 'owner') },
     pegang: telp ? h => { X.save(); X.translate(h[1][0], h[1][1]); X.rotate(.3); rr(-18, -50, 36, 80, 8); fs('#1A1A1A', 5); X.restore(); } : null,
   });
   if (telp) for (let i = 0; i < 3; i++) { const k = ((lt * 1.2 + i / 3) % 1); X.save(); X.globalAlpha = 1 - k; X.beginPath(); X.arc(740 + 150, 1700 - 600, 30 + k * 60, -P * .4, P * .2); fs(null, 6, '#3E9563'); X.restore(); }
   const nx = kf(lt, [[0, -200], [1.6, -200], [3.6, 330]], E.lin);
   tokoh('nenek', {
     x: nx, y: 1700, s: 1.35, t, tas: 1, langkah: lt > 1.6 && lt < 3.6 ? lt * 9 : 0, condong: .05,
-    pose: [[-96, -175], lt > 6.6 ? [150, -300 + Math.sin(lt * 3) * 20] : [82, -142]],
-    e: { mata: lt > 6.5 && lt < 7.2 ? 'senang' : 'titik', alis: 'naik', mulut: 'senyum', pipi: .5, lirik: [.7, 0], bicara: bicara(t, T.a8 + 6.8, T.a9 - .3, 3) },
+    pose: [[-96, -175], t > V('nenek-01') ? [150, -300 + Math.sin(lt * 3) * 20] : [82, -142]],
+    e: { mata: t > V('nenek-01') - .1 && t < V('nenek-01') + .6 ? 'senang' : 'titik', alis: 'naik', mulut: 'senyum', pipi: .5, lirik: [.7, 0], bicara: mulut(t, 'nenek') },
   });
   X.restore();
-  balon({ x: 90, y: 330, w: 900, teks: 'Bu, waktu itu yang melayani siapa?', nama: 'Owner', warna: CH.owner.tag, ekor: [780, 640], size: 56 }, muncul(t, T.a8 + 4.0, T.a8 + 6.6));
-  balon({ x: 50, y: 220, w: 980, teks: 'Yang sudah lama itu lho, Bu. Katanya sistemnya lagi rusak, struknya nggak bisa dicetak. Harganya juga naik, katanya dari distributor.', nama: 'Nenek', warna: CH.nenek.tag, ekor: [330, 770], size: 50 }, muncul(t, T.a8 + 6.6, T.a9));
+  balon({ x: 90, y: 330, w: 900, teks: 'Bu, waktu itu yang melayani siapa?', nama: 'Owner', warna: CH.owner.tag, ekor: [780, 640], size: 56 }, muncul(t, V('owner-02') - .2, VE('owner-02') + .25));
+  balon({ x: 50, y: 220, w: 980, teks: 'Yang sudah lama itu lho, Bu. Katanya sistemnya lagi rusak, struknya nggak bisa dicetak. Harganya juga naik, katanya dari distributor.', nama: 'Nenek', warna: CH.nenek.tag, ekor: [330, 770], size: 50 }, muncul(t, V('nenek-01') - .2, T.a9));
 }
 
 /* =================== ADEGAN 9 · wajah owner berubah serius =================== */
@@ -387,12 +393,12 @@ function ikonStruk(x, y, k, t) {
 }
 function adegan9(t) {
   const lt = t - T.a9;
-  const serius = lt > 1.25;
-  const gelap = E.io(seg(lt, 1.1, 1.6));
+  const serius = lt > 2.68;
+  const gelap = E.io(seg(lt, 2.55, 3.05));
   X.fillStyle = '#F4E8D4'; X.fillRect(0, 0, W, H);
   X.fillStyle = `rgba(30,30,50,${gelap * .85})`; X.fillRect(0, 0, W, H);
   garisFokus(540, 1150, t, .18 + gelap * .25, serius ? '#000' : '#9AA3AE');
-  const z = kf(lt, [[0, 1.0], [3, 1.12]]) + hentak(lt, 1.25, .12);
+  const z = kf(lt, [[0, 1.0], [5.3, 1.12]]) + hentak(lt, 2.68, .12);
   X.save(); kamera(540, 1150, z);
   tokoh('owner', {
     x: 540, y: 2420, s: 2.6, t, tanpaBayang: true, kaki: false,
@@ -414,14 +420,14 @@ function adegan10(t) {
   barisan(t, {
     wati: { e: { mata: 'titik', alis: 'datar', mulut: 'kecil' } }, sari: { e: Object.assign({ keringat: .8 }, netral, { alis: 'cemas' }) },
     rina: { e: netral }, dika: { e: netral },
-    owner: { e: { mata: 'sinis', alis: 'tegas', mulut: 'datar', lirik: [-1, 0], bicara: bicara(t, T.a10 + 1.8, T.a10 + 3.6) } },
+    owner: { e: { mata: 'sinis', alis: 'tegas', mulut: 'datar', lirik: [-1, 0], bicara: mulut(t, 'owner') } },
   }, { menit: 0 + detik * .1, jamKe: 8 });
   /* jarum detik */
   const ad = (detik / 60) * P * 2 - P / 2 + 1.2;
   garis([65, 520, 65 + Math.cos(ad) * 50, 520 + Math.sin(ad) * 50], 3, '#E8453C');
   X.restore();
   vinyet(.35);
-  balon({ x: 110, y: 300, w: 860, teks: 'Saya sudah tahu siapa orangnya.', nama: 'Owner', warna: CH.owner.tag, ekor: [880, 700], size: 58 }, muncul(t, T.a10 + 1.7, T.a11));
+  balon({ x: 110, y: 300, w: 860, teks: 'Saya sudah tahu siapa orangnya.', nama: 'Owner', warna: CH.owner.tag, ekor: [880, 700], size: 58 }, muncul(t, V('owner-03') - .2, T.a11));
 }
 
 /* =================== ADEGAN 11 · tatapan berhenti di Sari =================== */
@@ -431,18 +437,18 @@ function adegan11(t) {
   let gx, gy;
   const gerak = kf(lt, [[0, BARIS.dika], [.6, BARIS.dika], [.9, BARIS.rina], [1.4, BARIS.rina], [1.7, BARIS.sari]]);
   gx = gerak; gy = BARIS.y - 413 * BARIS.s;
-  const zoomK = E.io(seg(lt, 1.9, 2.4)) * (1 - E.io(seg(lt, 4.3, 4.8)));
+  const zoomK = E.io(seg(lt, 1.9, 2.4)) * (1 - E.io(seg(lt, 6.1, 6.6)));
   const z = lerp(1.0, 2.0, zoomK), cx = lerp(540, BARIS.sari + 20, zoomK), cy = lerp(1020, gy + 60, zoomK);
   X.save(); kamera(cx, cy, z);
   const lirikO = (gx - BARIS.ox) / 600;
-  const gulp = lt > 2.5 && lt < 4.5;
+  const gulp = lt > 2.5 && lt < 6;
   const leher = gulp ? Math.max(0, Math.sin((lt - 2.6) * 5)) : 0;
   barisan(t, {
     wati: { e: { mata: 'titik', alis: 'cemas', mulut: 'datar', lirik: [.5, .3], keringat: .6 } },
-    sari: { e: { mata: lt > 1.7 ? 'lebar' : 'titik', alis: 'cemas', mulut: gulp ? 'meringis' : 'datar', keringat: lt > 1.8 ? 2 : .5, lirik: [.6, 0] }, kepalaDY: -leher * 6, getar: lt > 1.8 && lt < 4.5 ? 2 : 0 },
+    sari: { e: { mata: lt > 1.7 ? 'lebar' : 'titik', alis: 'cemas', mulut: gulp ? 'meringis' : 'datar', keringat: lt > 1.8 ? 2 : .5, lirik: [.6, 0] }, kepalaDY: -leher * 6, getar: lt > 1.8 && lt < 6 ? 2 : 0 },
     rina: { e: { mata: 'titik', alis: 'cemas', mulut: 'datar', lirik: [.6, 0] } },
     dika: { e: { mata: 'titik', alis: 'cemas', mulut: 'datar', lirik: [.6, 0] } },
-    owner: { e: { mata: 'sinis', alis: 'marah', mulut: 'datar', lirik: [clamp(lirikO, -1, 0), -.2], bicara: bicara(t, T.a11 + .4, T.a11 + 1.8) + bicara(t, T.a11 + 2.6, T.a12 - .4) } },
+    owner: { e: { mata: 'sinis', alis: 'marah', mulut: 'datar', lirik: [clamp(lirikO, -1, 0), -.2], bicara: mulut(t, 'owner') } },
   });
   /* garis tatapan owner */
   const [ox, oy] = kp('owner');
@@ -459,8 +465,8 @@ function adegan11(t) {
 /* =================== ADEGAN 12 · tangan Wati gemetar =================== */
 function adegan12(t) {
   const lt = t - T.a12;
-  const z = kf(lt, [[0, 1.0], [3, 1.12]]);
-  X.save(); kamera(540, 1060, z, kf(lt, [[0, -.03], [3, .03]]));
+  const z = kf(lt, [[0, 1.0], [5.4, 1.12]]);
+  X.save(); kamera(540, 1060, z, kf(lt, [[0, -.03], [5.4, .03]]));
   X.fillStyle = '#B7A88E'; X.fillRect(-600, -600, 2400, 3200);
   const gem = n => nz(t * 26, n) * 9;
   tokoh('wati', {
@@ -484,23 +490,23 @@ function adegan12(t) {
 /* =================== ADEGAN 13 · Wati mengaku =================== */
 function adegan13(t) {
   const lt = t - T.a13;
-  const z = kf(lt, [[0, 1.0], [3, 1.1]]);
+  const z = kf(lt, [[0, 1.0], [4.1, 1.1]]);
   X.save(); kamera(540, 1150, z);
   interior({});
   X.fillStyle = 'rgba(30,30,60,.35)'; X.fillRect(-600, -600, 2400, 3200);
   tokoh('wati', {
     x: 540, y: 2080, s: 2.4, t, kaki: false, tanpaBayang: true, pose: 'remas', kepalaDY: 14, miring: -.08,
-    e: { mata: 'berkaca', alis: 'cemas', mulut: 'goyang', lirik: [0, .6], air: kf(lt, [[0, 0], [.6, .3], [2.5, 1]]), murung: 1, bicara: bicara(t, T.a13 + .7, T.a14 - .3) * .5 },
+    e: { mata: 'berkaca', alis: 'cemas', mulut: 'goyang', lirik: [0, .6], air: kf(lt, [[0, 0], [.6, .3], [2.5, 1]]), murung: 1, bicara: mulut(t, 'wati') * .6 },
   });
   X.restore();
   vinyet(.5);
-  balon({ x: 140, y: 300, w: 800, teks: 'Maaf, bu… saya khilaf.', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [560, 570], size: 64 }, muncul(t, T.a13 + .5, T.a14));
+  balon({ x: 140, y: 300, w: 800, teks: 'Maaf, bu… saya khilaf.', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [560, 570], size: 64 }, muncul(t, V('wati-02') - .2, T.a14));
 }
 
 /* =================== ADEGAN 14 · semua menoleh kaget =================== */
 function adegan14(t) {
   const lt = t - T.a14;
-  const zk = E.io(seg(lt, 1.0, 1.25));
+  const zk = E.io(seg(lt, 1.7, 1.95));
   const [sx, sy] = kp('sari');
   const z = lerp(1.0, 2.1, zk), cx = lerp(540, sx - 40, zk), cy = lerp(1020, sy + 140, zk);
   if (zk > .5) { X.fillStyle = '#F4E8D4'; }
@@ -549,7 +555,7 @@ function adegan15(t) {
   const lt = t - T.a15;
   X.fillStyle = '#3B3B3B'; X.fillRect(0, 0, W, H);
   X.fillStyle = '#4A4A4A'; X.fillRect(0, 1500, W, 420);
-  const z = kf(lt, [[0, 1.08], [5, 1.0]]);
+  const z = kf(lt, [[0, 1.08], [9, 1.0]]);
   X.save(); kamera(540, 980, z);
   hp(240, 470, 600, 980, 1, () => {
     const off = lt * 150;
@@ -557,48 +563,49 @@ function adegan15(t) {
   });
   tokoh('wati', {
     x: 250, y: 2020, s: 1.45, t, kaki: false, tanpaBayang: true, pose: [[-82, -142], [150, -330]],
-    e: { mata: 'sayu', alis: 'cemas', mulut: 'cemberut', lirik: [.8, -.6], bicara: bicara(t, T.a15 + .9, T.a16 - .3) * .6 },
+    e: { mata: 'sayu', alis: 'cemas', mulut: 'cemberut', lirik: [.8, -.6], bicara: mulut(t, 'wati') * .7 },
   });
   X.restore();
-  balon({ x: 50, y: 150, w: 980, teks: 'Teman-teman saya liburan, nongkrong, beli barang baru terus. Saya cuma… pengin kayak mereka.', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [230, 1450], size: 50 }, muncul(t, T.a15 + .6, T.a16));
+  balon({ x: 50, y: 150, w: 980, teks: 'Teman-teman saya liburan, nongkrong, beli barang baru terus. Saya cuma… pengin kayak mereka.', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [230, 1450], size: 50 }, muncul(t, V('wati-03') - .2, T.a16));
 }
 
 /* =================== ADEGAN 16 · kilas balik: tiga trik =================== */
 function trikHarga(t, lt) {
   X.save(); kamera(540, 1040, kf(lt, [[0, 1.0], [4.3, 1.1]]));
   interior({});
-  tokoh('wati', { x: 650, y: 1560, s: 1.45, t, pose: [[-230, -420], [82, -142]], e: { mata: 'titik', alis: 'naik', mulut: 'senyum', pipi: .3, lirik: [-.8, .2], bicara: bicara(t, T.a16 + .3, T.a16 + 3.9, 4) } });
+  tokoh('wati', { x: 650, y: 1560, s: 1.45, t, pose: [[-230, -420], [82, -142]], e: { mata: 'titik', alis: 'naik', mulut: 'senyum', pipi: .3, lirik: [-.8, .2], bicara: bicara(t, T.a16 + .3, T.a16 + 5.6, 4) } });
   mejaKasir({ printer: false });
   /* kotak obat di meja */
   rr(330, 1180, 150, 120, 12); fs('#5A9BE0', 6); rr(350, 1210, 110, 30, 6); fs('#FFFFFF', 4);
   tokoh('pak', { x: 240, y: 1920, s: 1.4, t, kaki: false, tanpaBayang: true, e: { mata: 'titik', alis: 'datar', mulut: 'datar', lirik: [.9, -.3] } });
   X.restore();
   /* label harga */
-  const kn = seg(lt, 1.7, 2.0);
+  const kn = seg(lt, 2.8, 3.1);
   X.save(); X.translate(330, 560); X.rotate(-.06);
   rr(-230, -110, 460, 220, 26); fs('#FFFFFF', 7);
   teks('Rp45.000', 0, -42, 76, kn > 0 ? '#9AA0A8' : INK);
   if (kn > 0) garis([-160, -38, lerp(-160, 160, E.out(kn)), -48], 10, '#E8453C');
   X.restore();
-  angka('Rp60.000', 310, 630, 96, '#E8453C', seg(lt, 2.0, 2.3), lt, 0);
-  const ka = E.back(seg(lt, 2.1, 2.4));
+  angka('Rp60.000', 310, 630, 96, '#E8453C', seg(lt, 3.1, 3.4), lt, 0);
+  const ka = E.back(seg(lt, 3.2, 3.5));
   if (ka > 0) { X.save(); X.translate(600, 620 - Math.sin(lt * 5) * 10); X.scale(ka, ka); X.beginPath(); X.moveTo(0, -70); X.lineTo(50, -10); X.lineTo(20, -10); X.lineTo(20, 60); X.lineTo(-20, 60); X.lineTo(-20, -10); X.lineTo(-50, -10); X.closePath(); fs('#E8453C', 6); X.restore(); }
 }
 function trikStruk(t, lt) {
   X.save(); kamera(540, 1040, kf(lt, [[0, 1.0], [4.3, 1.1]]));
   interior({});
-  tokoh('wati', { x: 380, y: 1560, s: 1.45, t, miring: Math.sin(lt * 11) * .1 * (lt > .4 && lt < 3 ? 1 : 0), pose: [[-82, -142], [200, -150]], e: { mata: 'titik', alis: 'cemas', mulut: 'datar', lirik: [.6, .4] } });
+  tokoh('wati', { x: 380, y: 1560, s: 1.45, t, miring: Math.sin(lt * 11) * .1 * (lt > .4 && lt < 3 ? 1 : 0), pose: [[-82, -142], [200, -150]], e: { mata: 'titik', alis: 'cemas', mulut: 'datar', lirik: [.6, .4], bicara: mulut(t, 'wati') } });
   mejaKasir({ kasir: false, lampuMerah: Math.floor(lt * 4) % 2 === 0 });
   tokoh('bu', { x: 830, y: 1930, s: 1.4, t, kaki: false, tanpaBayang: true, e: { mata: 'titik', alis: 'naik', mulut: 'datar', lirik: [-.8, -.2] } });
   const [bx, by] = kepala('bu', 830, 1930, 1.4);
   tanya(bx + 110, by - 140, seg(lt, .9, 1.2), .9);
   X.restore();
-  balon({ x: 70, y: 500, w: 560, teks: 'struknya error', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [380, 730], size: 56 }, muncul(t, T.a16 + 4.8, T.a16 + 6.9));
+  balon({ x: 70, y: 500, w: 560, teks: 'struknya error', nama: 'Mbak Wati', warna: CH.wati.tag, ekor: [380, 730], size: 56 }, muncul(t, V('wati-04') - .2, V('narator-22') - .35));
 }
 function trikSaku(t, lt) {
+  const M = V('narator-25') - (V('narator-22') - .3);
   X.save(); kamera(600, 1040, kf(lt, [[0, 1.0], [4.3, 1.1]]));
   interior({});
-  const ambil = E.io(seg(lt, .6, 2.2));
+  const ambil = lt < 2.3 ? E.io(seg(lt, .6, 2.2)) : lt < 3.0 ? 1 - E.io(seg(lt, 2.3, 2.9)) : E.io(seg(lt, 3.1, 4.7));
   const hx = lerp(70, 24, ambil), hy = lerp(-250, -175, ambil);
   tokoh('wati', {
     x: 820, y: 1560, s: 1.45, t, pose: [[-82, -142], [hx, hy]],
@@ -612,11 +619,11 @@ function trikSaku(t, lt) {
   if (ambil > .9) kilau(720, 1030, 24, t);
   X.restore();
   /* kekurangan ditanggung semua karyawan: 600 ribu dibagi 4 */
-  for (let i = 0; i < 4; i++) angka('-Rp150.000', [270, 810, 270, 810][i], [330, 330, 470, 470][i], 66, '#E8453C', seg(lt, 3.5 + i * .25, 3.8 + i * .25), lt, 1);
+  for (let i = 0; i < 4; i++) angka('-Rp150.000', [270, 810, 270, 810][i], [330, 330, 470, 470][i], 66, '#E8453C', seg(lt, M + i * .25, M + .3 + i * .25), lt, 1);
 }
 function adegan16(t) {
   const lt = t - T.a16;
-  const bagian = [[0, trikHarga], [4.3, trikStruk], [7.0, trikSaku]];
+  const bagian = [[0, trikHarga], [V('wati-04') - .35 - T.a16, trikStruk], [V('narator-22') - .3 - T.a16, trikSaku]];
   let idx = 0; for (let i = 0; i < 3; i++) if (lt >= bagian[i][0]) idx = i;
   const a = bagian[idx][0], k = E.io(seg(lt, a, a + .28));
   if (idx > 0 && k < 1) {
@@ -628,13 +635,13 @@ function adegan16(t) {
 /* =================== ADEGAN 17 · Sari menatap Wati =================== */
 function adegan17(t) {
   const lt = t - T.a17;
-  const z = kf(lt, [[0, 1.0], [6, 1.22]], E.lin);
+  const z = kf(lt, [[0, 1.0], [8.1, 1.24]], E.lin);
   X.save(); kamera(560, 1120, z);
   interior({});
   X.fillStyle = 'rgba(40,50,80,.42)'; X.fillRect(-600, -600, 2400, 3200);
   tokoh('sari', {
     x: 600, y: 2090, s: 2.4, t, kaki: false, tanpaBayang: true, pose: 'remas',
-    e: { mata: 'berkaca', alis: 'cemas', mulut: 'datar', lirik: [-.8, 0], air: kf(lt, [[0, 0], [3.4, 0], [5.2, .85]]) },
+    e: { mata: 'berkaca', alis: 'cemas', mulut: 'datar', lirik: [-.8, 0], air: kf(lt, [[0, 0], [5.0, 0], [6.8, .85]]) },
   });
   X.save(); X.filter = 'blur(14px) brightness(.55)';
   tokoh('wati', { x: -60, y: 2350, s: 2.9, t, kaki: false, tanpaBayang: true, miring: .1, kepalaDY: 20, e: { mata: 'tutup', alis: 'cemas', mulut: 'cemberut' } });
@@ -651,17 +658,17 @@ function adegan18(t) {
   X.save(); X.globalCompositeOperation = 'screen'; X.globalAlpha = .5;
   for (let i = 0; i < 5; i++) { X.save(); X.translate(980, -100); X.rotate(.45 + i * .14 + Math.sin(t * .5 + i) * .02); X.fillStyle = 'rgba(255,230,160,.35)'; X.fillRect(-30, 0, 60 + i * 10, 2600); X.restore(); }
   X.restore();
-  const z = kf(lt, [[0, 1.12], [4, 1.0]]);
+  const z = kf(lt, [[0, 1.12], [4.6, 1.0]]);
   X.save(); kamera(540, 1010, z);
   tokoh('sari', {
     x: 540, y: 1330, s: 1.7, t, kaki: false, tanpaBayang: true, pose: [[-170, -330], [170, -330]],
-    e: lt > .8 ? { mata: 'senang', alis: 'naik', mulut: 'kecil', pipi: .8 } : { mata: 'titik', alis: 'datar', mulut: 'datar', lirik: [0, .7] },
+    e: lt > 2.9 ? { mata: 'senang', alis: 'naik', mulut: 'kecil', pipi: .8 } : { mata: 'titik', alis: 'datar', mulut: 'datar', lirik: [0, .7] },
   });
   slipGaji({
     x: 150, y: 760, w: 780, h: 700, rot: .015, bulan: 'November',
     isi: (x, y, w) => {
       teks('Rp1.500.000', x + w / 2, y + 470, 116, '#2F8F57');
-      const k = E.back(seg(lt, .9, 1.2));
+      const k = E.back(seg(lt, 3.0, 3.3));
       if (k > 0) { X.save(); X.translate(x + w - 120, y + 600); X.scale(k, k); X.rotate(-.15); circ(0, 0, 70); fs('rgba(87,178,124,.15)', 8, '#2F8F57'); garis([-32, 0, -8, 26, 36, -26], 14, '#2F8F57'); X.restore(); }
     },
   });
@@ -674,7 +681,7 @@ function adegan18(t) {
 function adegan19(t) {
   const lt = t - T.a19;
   /* latar apotek, kamera mundur pelan */
-  X.save(); kamera(540, kf(lt, [[0, 1000], [6, 980]]), kf(lt, [[0, 1.1], [6, 1.0]]));
+  X.save(); kamera(540, kf(lt, [[0, 1000], [8.6, 980]]), kf(lt, [[0, 1.1], [8.6, 1.0]]));
   interior({});
   tokoh('rina', { x: 230, y: 1560, s: 1.2, t, e: { mata: 'senang', alis: 'naik', mulut: 'senyum', pipi: .5 } });
   tokoh('dika', { x: 850, y: 1560, s: 1.2, t, e: { mata: 'senang', alis: 'naik', mulut: 'senyum', pipi: .3 } });
