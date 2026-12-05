@@ -7,9 +7,18 @@ import json, pathlib, subprocess
 import numpy as np
 
 SR = 44100
-DUR = 70.0
+_W = json.load(open(pathlib.Path(__file__).resolve().parent / 'warp.json'))
+DUR = _W['dur']
 N = int(SR * DUR)
-DIR = pathlib.Path(__file__).resolve().parent / 'assets' / 'audio'
+_WN = np.array([w[0] for w in _W['warp']]); _WO = np.array([w[1] for w in _W['warp']])
+
+
+def M(lama):
+    """detik animasi lama -> detik video baru"""
+    return float(np.interp(lama, _WO, _WN))
+
+P0 = pathlib.Path(__file__).resolve().parent
+DIR = P0 / 'assets' / 'audio'
 DIR.mkdir(parents=True, exist_ok=True)
 rs = np.random.default_rng(7)
 
@@ -97,7 +106,7 @@ A = [('A2', ['A3', 'C4', 'E4'], 'E5'), ('F2', ['F3', 'A3', 'C4'], 'C5'), ('C3', 
      ('A2', ['A3', 'C4', 'E4'], 'E5'), ('F2', ['F3', 'A3', 'C4'], 'C5'), ('A2', ['A3', 'C4', 'E4'], 'A4')]
 for i, (bas, ak, mel) in enumerate(A):
     t0 = 0.2 + i * 4.0
-    if t0 > 41:
+    if t0 > M(41.3) - 1.0:
         break
     v = 0.55 if i else 0.4
     taruh(mus, piano(midi(nm(bas)), 4.6, v * 0.9), t0, -0.2)
@@ -111,7 +120,8 @@ for i, (bas, ak, mel) in enumerate(A):
         taruh(mus, pad(midi(nm(ak[0])), 4.2, 0.8), t0, 0)
 fadeA = np.ones(N)
 tt = np.arange(N) / SR
-fadeA[(tt > 39.8)] = np.clip(1 - (tt[tt > 39.8] - 39.8) / 2.1, 0, 1)
+F0 = M(41.3) - 1.6
+fadeA[(tt > F0)] = np.clip(1 - (tt[tt > F0] - F0) / (M(42.0) - F0), 0, 1)
 mus *= fadeA
 
 # Bagian B (47–70 dtk): hangat & lebih cerah, 76 bpm, C mayor
@@ -119,7 +129,9 @@ musB = np.zeros((2, N))
 beat = 60 / 76
 B = [('F2', ['F4', 'A4', 'C5'], 'A5'), ('C3', ['E4', 'G4', 'C5'], 'G5'), ('G2', ['D4', 'G4', 'B4'], 'D5'), ('A2', ['C4', 'E4', 'A4'], 'E5'),
      ('F2', ['F4', 'A4', 'C5'], 'F5'), ('G2', ['D4', 'G4', 'B4'], 'G5'), ('C3', ['E4', 'G4', 'C5'], 'C6')]
-t0 = 47.15
+t0 = M(47.0) + 0.15
+_n = max(len(B), int(round((DUR - t0 - 4 * beat * 2.2) / (4 * beat))) + 1)
+B = (B[:-1] * 4)[:_n - 1] + [B[-1]]
 for i, (bas, ak, mel) in enumerate(B):
     akhir = i == len(B) - 1
     pjg = 4 * beat * (2.2 if akhir else 1)
@@ -134,10 +146,10 @@ for i, (bas, ak, mel) in enumerate(B):
     if i % 2 == 0 or akhir:
         taruh(musB, bel(midi(nm(mel) + 12), 2.5, .5), t0, 0.35)
     t0 += 4 * beat
-envB = np.clip((tt - 47.0) / 0.9, 0, 1) * np.clip((DUR - 0.2 - tt) / 1.8, 0, 1)
+envB = np.clip((tt - M(47.0)) / 0.9, 0, 1) * np.clip((DUR - 0.2 - tt) / 1.8, 0, 1)
 mus += musB * envB * 0.62
 mus = reverb(mus, 2.6, 0.32)
-mus[:, (tt > 42.0) & (tt < 47.0)] = 0.0          # hening total di adegan 8
+mus[:, (tt > M(42.0)) & (tt < M(47.0))] = 0.0          # hening total di adegan 8
 mus *= np.clip((tt - 0.0) / 0.6, 0, 1)
 
 # ------------------------------------------------------------------ SFX
@@ -237,36 +249,43 @@ def kicau(v=0.05):
     return np.concatenate(out)
 
 
+_taruh = taruh
+
+
+def taruhS(buf, sig, at, pan=0.0):
+    _taruh(buf, sig, M(at), pan)
+
+
 for at in (4.8, 9.0, 13.0, 21.5, 26.8, 30.1, 59.9, 64.7):
-    taruh(sfx, whoosh(.75, .16), at - .1)
-taruh(sfx, whoosh(1.1, .2, 1.6), 46.6)
-taruh(sfx, spidol(.8, .07), 5.7, .2)
+    taruhS(sfx, whoosh(.75, .16), at - .1)
+taruhS(sfx, whoosh(1.1, .2, 1.6), 46.6)
+taruhS(sfx, spidol(.8, .07), 5.7, .2)
 for i in range(15):
-    taruh(sfx, kertas(.07 + .01 * (i % 3)), 9.3 + i * .1 + .3, -.2)
-taruh(sfx, luncur(520, 260, 3.9, .045), 13.7)
-taruh(sfx, pop(220, .18, .2), 17.6)
+    taruhS(sfx, kertas(.07 + .01 * (i % 3)), 9.3 + i * .1 + .3, -.2)
+taruhS(sfx, luncur(520, 260, 3.9, .045), 13.7)
+taruhS(sfx, pop(220, .18, .2), 17.6)
 for i in range(3):
-    taruh(sfx, pop(700 + i * 90, .1), 18.15 + i * .2, -.3 + .3 * i)
-taruh(sfx, luncur(420, 200, 1.4, .03), 19.2)
-taruh(sfx, pop(480, .14), 23.2, .2)
-taruh(sfx, klik(.14), 27.75)
-taruh(sfx, pop(900, .06, .08), 28.7)
-taruh(sfx, pop(480, .14), 30.5, .2)
+    taruhS(sfx, pop(700 + i * 90, .1), 18.15 + i * .2, -.3 + .3 * i)
+taruhS(sfx, luncur(420, 200, 1.4, .03), 19.2)
+taruhS(sfx, pop(480, .14), 23.2, .2)
+taruhS(sfx, klik(.14), 27.75)
+taruhS(sfx, pop(900, .06, .08), 28.7)
+taruhS(sfx, pop(480, .14), 30.5, .2)
 for s in range(33, 41):
-    taruh(sfx, tik(.075 if s < 39 else .05), s + .02, .4)
-taruh(sfx, boom(.22), 41.3)
-taruh(sfx, spidol(.6, .05), 47.2, .2)
+    taruhS(sfx, tik(.075 if s < 39 else .05), s + .02, .4)
+taruhS(sfx, boom(.22), 41.3)
+taruhS(sfx, spidol(.6, .05), 47.2, .2)
 for at, pn in ((47.4, -.6), (47.9, -.4), (48.3, -.7)):
-    taruh(sfx, kicau(.045), at, pn)
+    taruhS(sfx, kicau(.045), at, pn)
 for at, f in zip((48.6, 49.1, 49.6), (1568, 1760, 2093)):
-    taruh(sfx, ting(f, .2), at, {1568: -.35, 1760: .35, 2093: 0}[f])
-taruh(sfx, pop(560, .14), 50.2, -.2)
-taruh(sfx, pop(620, .14), 52.7, .2)
-taruh(sfx, luncur(500, 1100, .25, .08), 60.6)
-taruh(sfx, pop(1200, .05, .06), 61.6)
-taruh(sfx, pop(760, .14), 63.3, -.2)
-taruh(sfx, pop(520, .16), 66.0)
-taruh(sfx, pop(680, .1), 66.5, .3)
+    taruhS(sfx, ting(f, .2), at, {1568: -.35, 1760: .35, 2093: 0}[f])
+taruhS(sfx, pop(560, .14), 50.2, -.2)
+taruhS(sfx, pop(620, .14), 52.7, .2)
+taruhS(sfx, luncur(500, 1100, .25, .08), 60.6)
+taruhS(sfx, pop(1200, .05, .06), 61.6)
+taruhS(sfx, pop(760, .14), 63.3, -.2)
+taruhS(sfx, pop(520, .16), 66.0)
+taruhS(sfx, pop(680, .1), 66.5, .3)
 
 
 def tulis(path, buf):
@@ -297,5 +316,20 @@ tulis(DIR / 'musik.wav', mus)
 tulis(DIR / 'sfx.wav', sfx)
 latar = mus + sfx
 tulis(DIR / 'latar.wav', latar)
-print('musik LUFS:', round(ukur_lufs(DIR / 'musik.wav'), 1), '· latar LUFS:', round(ukur_lufs(DIR / 'latar.wav'), 1),
-      '· puncak latar dBFS:', round(20 * np.log10(np.max(np.abs(latar)) + 1e-9), 1))
+# VO (dari susun_vo.py) + ducking musik saat ada suara
+vo = np.load(P0 / 'assets' / 'audio' / '.vo.npy')[:N]
+vo = np.pad(vo, (0, N - len(vo)))
+env = np.abs(vo)
+k = int(.25 * SR)
+env = np.convolve(env, np.ones(k) / k, mode='same')
+env = np.clip(env / (np.percentile(env[env > 1e-4], 60) + 1e-9), 0, 1)
+duck = 1 - 0.45 * env
+akhir = mus * duck + sfx + np.vstack([vo, vo]) * 0.95
+tulis(DIR / 'vo.wav', np.vstack([vo, vo]))
+tulis(DIR / '.final-mentah.wav', akhir * 0.5)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(DIR / '.final-mentah.wav'), '-af', 'volume=2.0,alimiter=limit=0.89:level=false:attack=3:release=60',
+                str(DIR / 'final.wav')], check=True)
+(DIR / '.final-mentah.wav').unlink()
+akhir = akhir * 0 + 0.89
+print('musik LUFS:', round(ukur_lufs(DIR / 'musik.wav'), 1), '· VO LUFS:', round(ukur_lufs(DIR / 'vo.wav'), 1),
+      '· final LUFS:', round(ukur_lufs(DIR / 'final.wav'), 1), '· puncak final dBFS:', round(20 * np.log10(np.max(np.abs(akhir)) + 1e-9), 1))

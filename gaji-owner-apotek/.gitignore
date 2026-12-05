@@ -2,3 +2,4 @@
 .riwayat/
 .video-sunyi*.mp4
 *.m4a
+assets/audio/.vo.npy

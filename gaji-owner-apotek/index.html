@@ -147,7 +147,7 @@ const WAKTU = {
   toleh: 21.3,
   pikir1: [23.2, 27.0],
   hp: [26.8, 30.4],
-  pikir2: [30.5, 33.0],
+  pikir2: [30.5, 33.3],
   sandar: 35.2,
   lagi: 41.3,
   senyum8: 45.0,
@@ -591,7 +591,7 @@ function balon(o, t) {
   x.font = `700 ${fs}px ${FONT}`;
   const lines = bungkus(o.teks, o.w - (pikir ? 150 : 90)), lh = fs * 1.2;
   const w = o.w, h = lines.length * lh + (pikir ? 90 : 56);
-  const jarak = pikir ? 170 : 62;
+  const jarak = pikir ? 120 : 62;
   const cx = clamp(o.ax, w / 2 + 40, W - w / 2 - 40), cy = Math.max(AMAN.atas + h / 2 + 30, o.ay - jarak - h / 2);
   const tx = o.ax - cx, ty = o.ay - cy;
   x.save(); x.globalAlpha = Math.min(1, seg(t, o.a, o.a + .12) * 1.2) * kOut;
@@ -604,7 +604,7 @@ function balon(o, t) {
     path(); x.lineWidth = 14; x.strokeStyle = OUT; x.stroke(); path(); x.fillStyle = '#fff'; x.fill();
   } else {
     /* awan: gumpalan rata di keliling kotak bulat */
-    const bumps = [], r = 46, iw = w / 2 - r * .7, ih = h / 2 - r * .7;
+    const bumps = [], r = pikir && fs < 50 ? 36 : 46, iw = w / 2 - r * .7, ih = h / 2 - r * .7;
     const nx = Math.max(3, Math.round(iw * 2 / (r * 1.25))), ny = Math.max(1, Math.round(ih * 2 / (r * 1.25)));
     for (let i = 0; i <= nx; i++) { const px = -iw + i * iw * 2 / nx; bumps.push([px, -ih]); bumps.push([px, ih]); }
     for (let j = 1; j < ny; j++) { const py = -ih + j * ih * 2 / ny; bumps.push([-iw, py]); bumps.push([iw, py]); }
@@ -771,12 +771,16 @@ function notif(cx, cy, k, sub) {
 /* =====================================================================
    FRAME
    ===================================================================== */
+/* peta waktu: [detik video baru, detik animasi] — diisi susun_vo.py mengikuti panjang VO */
+const WARP = [[0.0, 0.0], [0.8, 0.8], [2.91, 2.5], [5.71, 5.3], [7.28, 6.5], [11.34, 9.3], [15.73, 13.4], [17.83, 15.5], [21.16, 18.2], [25.61, 21.4], [28.61, 23.4], [30.37, 25.0], [32.99, 27.4], [36.43, 30.6], [40.44, 33.5], [41.94, 35.0], [44.18, 36.9], [46.55, 38.9], [51.7, 41.3], [53.4, 43.0], [56.85, 45.6], [61.65, 50.4], [65.3, 52.9], [67.87, 55.3], [69.68, 57.0], [74.36, 60.4], [77.71, 63.1], [80.11, 65.5], [85.78, 70.0]];
+function keLama(tb) { let i = 0; while (i < WARP.length - 2 && WARP[i + 1][0] <= tb) i++; const a = WARP[i], b = WARP[i + 1]; return lerp(a[1], b[1], clamp((tb - a[0]) / (b[0] - a[0]))); }
 const SCENE = {
-  dur: WAKTU.dur,
+  dur: WARP[WARP.length - 1][0],
   kata: [],
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
-  frame(t) {
+  frame(tBaru) {
+    const t = keLama(tBaru);
     T = t;
     kamera(t);
     const p = pagiK(t);
@@ -816,8 +820,8 @@ const SCENE = {
     /* balon */
     const [ohx, ohy] = w2s(own.x, own.hip - 225);
     const ohTop = ohy - 66 * C.z;
-    balon({a: WAKTU.pikir1[0], b: WAKTU.pikir1[1], teks: 'Uangnya ada di sana. Cuma perputarannya lagi lambat.', jenis: 'pikir', w: 820, ax: ohx, ay: ohTop, kecK: .2}, t);
-    balon({a: WAKTU.pikir2[0], b: WAKTU.pikir2[1], teks: 'Kayaknya belum cukup buat gaji dan faktur bulan ini.', jenis: 'pikir', w: 860, ax: ohx, ay: ohTop, kecK: .2}, t);
+    balon({a: WAKTU.pikir1[0], b: WAKTU.pikir1[1], teks: 'Uangnya ada di sana. Cuma perputarannya lagi lambat.', jenis: 'pikir', w: 600, fs: 42, ax: ohx, ay: ohTop, kecK: .2}, t);
+    balon({a: WAKTU.pikir2[0], b: WAKTU.pikir2[1], teks: 'Kayaknya belum cukup buat gaji dan faktur bulan ini.', jenis: 'pikir', w: 620, fs: 42, ax: ohx, ay: ohTop, kecK: .2}, t);
     if (t > 49) { const [ax, ay] = w2s(800, 1000), [bx, by] = w2s(1085, 1000);
       balon({a: WAKTU.kata1[0], b: WAKTU.kata1[1], teks: 'Alhamdulillah, akhirnya gajian!', nama: 'Rina', w: 660, ax: ax, ay: ay - 80 * C.z}, t);
       balon({a: WAKTU.kata2[0], b: WAKTU.kata2[1], teks: 'Langsung transfer ke ibu di kampung, ah.', nama: 'Dimas', warnaNama: '#3D8B6E', w: 700, ax: bx, ay: by - 66 * C.z}, t); }
