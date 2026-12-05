@@ -1,0 +1,90 @@
+TIMING VO · Uang Kasir Selalu Kurang
+Video 1080x1920, 30 fps, durasi 109 detik (1:49)
+Format: mulai – selesai (detik)  |  [NARASI] atau [nama tokoh]  |  kalimat
+Catatan: detik adalah posisi ideal sesuai visual. Kalau rekamanmu sedikit lebih
+panjang/pendek, geser di CapCut. Patokan visual ditulis di baris "(visual: ...)".
+
+ADEGAN 1 · Slip gaji (0 – 6)
+0.2 – 2.0    [NARASI]     Gaji Sari 1,5 juta.
+2.0 – 3.4    [NARASI]     Tapi yang dia terima nggak pernah utuh.
+3.4 – 5.9    [NARASI]     Bahkan pernah hampir dipotong 600 ribu.
+             (visual: angka dicoret 1.35 · muncul Rp900.000?! 3.45)
+
+ADEGAN 2 · Tutup shift, uang kurang (6 – 11)
+6.2 – 7.4    [NARASI]     Masalahnya selalu sama.
+7.4 – 9.1    [NARASI]     Tiap tutup shift, uang kasir kurang.
+9.1 – 10.8   [NARASI]     Kadang 50 ribu, kadang 100 ribu.
+             (visual: -Rp50.000 muncul 9.2 · -Rp100.000 muncul 10.1)
+
+ADEGAN 3 · Owner (11 – 15)
+11.3 – 14.8  [Owner]      Kurang lagi ya? Seperti perjanjian awal kita, tanggung bareng ya. Semua yang jaga shift ganti.
+
+ADEGAN 4 · Mbak Wati menenangkan (15 – 24)
+15.2 – 17.0  [NARASI]     Untungnya Sari punya senior yang baik, Mbak Wati.
+17.0 – 20.8  [NARASI]     Sudah 5 tahun kerja di situ, paling hafal harga, paling cepat melayani.
+21.0 – 23.8  [Mbak Wati]  Sabar, Sar. Namanya kerja di apotek, ya begini.
+
+ADEGAN 5 · Kalender & owner curiga (24 – 30)
+24.2 – 27.0  [NARASI]     Sampai akhir bulan, kurangnya tembus 600 ribu.
+27.2 – 29.8  [NARASI]     Dan karena Sari paling baru, owner mulai curiga sama dia.
+             (visual: -Rp600.000 menghentak 26.95 · ganti ke owner menatap 27.2)
+
+ADEGAN 6 · Notifikasi ulasan (30 – 35)
+30.1 – 32.6  [NARASI]     Lalu suatu malam, masuk satu ulasan baru di Google.
+             (visual: "ting!" 30.55 · kartu ulasan muncul 31.5)
+
+ADEGAN 7 · Owner kaget (35 – 39)
+35.3 – 36.4  [NARASI]     Owner kaget.
+36.5 – 38.9  [NARASI]     Di apotek itu, setiap transaksi harusnya selalu ada struknya.
+
+ADEGAN 8 · Bertanya ke Nenek (39 – 52)
+39.2 – 42.9  [NARASI]     Dia mulai bertanya ke pelanggan itu, lalu ke beberapa pelanggan langganan.
+43.0 – 45.5  [Owner]      Bu, waktu itu yang melayani siapa?
+45.7 – 51.8  [Nenek]      Yang sudah lama itu lho, Bu. Katanya sistemnya lagi rusak, struknya nggak bisa dicetak. Harganya juga naik, katanya dari distributor.
+
+ADEGAN 9 · Wajah owner berubah serius (52 – 56)
+52.3 – 55.6  [NARASI]     Jawabannya hampir selalu sama. Orangnya sama, alasannya juga sama.
+
+ADEGAN 10 · Semua dikumpulkan (56 – 60)
+56.1 – 57.6  [NARASI]     Besok paginya, owner mengumpulkan semua karyawan.
+57.8 – 59.8  [Owner]      Saya sudah tahu siapa orangnya.
+             (SFX detak jam tik... tik... sepanjang adegan 10–11)
+
+ADEGAN 11 · Tatapan berhenti di Sari (60 – 65)
+60.4 – 64.6  [Owner]      Saya kasih kesempatan sekarang. Kalau nggak ada yang ngaku, saya terpaksa langsung pecat.
+             (visual: zoom ke Sari 61.9 – 64.3 · Sari menelan ludah 62.6)
+
+ADEGAN 12 · Tangan Mbak Wati gemetar (65 – 68)
+65.2 – 67.8  [NARASI]     Ruangan sunyi. Sampai terdengar suara pelan dari ujung barisan.
+
+ADEGAN 13 · Pengakuan (68 – 71)
+68.6 – 70.6  [Mbak Wati]  Maaf, bu… saya khilaf.
+
+ADEGAN 14 · Semua kaget (71 – 75)
+71.3 – 74.8  [NARASI]     Semua kaget. Senior yang paling dipercaya, yang selalu menyuruh Sari sabar.
+
+ADEGAN 15 · Kilas balik hitam-putih (75 – 80)
+75.7 – 79.8  [Mbak Wati]  Teman-teman saya liburan, nongkrong, beli barang baru terus. Saya cuma… pengin kayak mereka.
+
+ADEGAN 16 · Kilas balik sepia, tiga trik (80 – 93)
+80.1 – 81.5  [NARASI]     Ternyata triknya sederhana.
+81.5 – 84.0  [NARASI]     Harga dinaikkan dengan alasan "naik dari distributor".
+             (visual: harga dicoret 81.7 · Rp60.000 muncul 82.0)
+84.3 – 87.1  [NARASI]     Struk sengaja nggak dicetak, supaya pelanggan nggak tahu harga aslinya.
+             (visual: balon "struknya error" 84.8 – 86.9)
+87.2 – 88.3  [NARASI]     Selisihnya masuk kantong.
+88.4 – 90.4  [NARASI]     Kalau lagi ramai, uang di laci juga ikut diambil.
+90.5 – 91.3  [NARASI]     Dan kekurangannya?
+91.3 – 92.9  [NARASI]     Ditanggung semua karyawan. Berbulan-bulan.
+             (visual: empat angka -Rp150.000 muncul 90.5 – 91.5)
+
+ADEGAN 17 · Sari menatap Mbak Wati (93 – 99)
+93.0 – 95.0  (HENING · musik berhenti)
+95.0 – 98.8  [NARASI]     Senior yang selama ini menyuruh Sari sabar… ternyata orang yang bikin gajinya dipotong.
+
+ADEGAN 18 · Gaji utuh (99 – 103)
+99.2 – 102.6 [NARASI]     Bulan berikutnya, untuk pertama kalinya, gaji Sari utuh.
+
+ADEGAN 19 · End card (103 – 109)
+103.2 – 106.6 [NARASI]    Jadi, terkadang orang yang sudah kita percaya justru yang membuat kita kecewa.
+106.7 – 108.6 [NARASI]    Pernah mengalami hal serupa?
