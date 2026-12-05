@@ -285,13 +285,19 @@ def blip(v=1.0):
     t = tt(.12); return np.sin(2 * np.pi * 1200 * t) * np.exp(-t * 30) * v
 
 
-A = lambda k, d: T[k] + d
+LAMA = {'a6': 6.22, 'a7': 5.32, 'a9': 5.33, 'a11': 6.92, 'a12': 5.38, 'a14': 5.59, 'a17': 8.1, 'a18': 4.64}
+URUT = [k for k in T if k != 'akhir']
+def R(k):
+    i = URUT.index(k); nx = T[URUT[i + 1]] if i + 1 < len(URUT) else T['akhir']
+    return LAMA[k] / (nx - T[k]) if k in LAMA else 1.0
+A = lambda k, d: T[k] + d / R(k)
 V = lambda k: POS[k][0]
 VE = lambda k: POS[k][1]
 VS = lambda k, i: POS[k][0] + (SUB.get(k, [0]) + [0, 0, 0])[i]
 # transisi geser -> whoosh
 for k in ['a2', 'a4', 'a5', 'a8', 'a10', 'a16', 'a18', 'a19']: add(sfx, T[k] - .05, whoosh(.34), .55)
 pisah5 = V('narator-10') - .25
+K5 = (pisah5 - T['a5']) / 4.41
 add(sfx, pisah5 - .05, whoosh(.34), .5)
 pb, pc = V('wati-04') - .35, V('narator-22') - .3
 add(sfx, pb - .05, whoosh(.34), .5); add(sfx, pc - .05, whoosh(.34), .5)
@@ -312,14 +318,14 @@ add(sfx, V('narator-08'), kilau_sfx(), .3); add(sfx, V('wati-01') - .2, pop(), .
 # adegan 5: kalender + pukulan
 for k in range(30):
     tk = 2.9 * (k / 30) ** (1 / 3)
-    add(sfx, A('a5', tk), kertas(), .3)
-add(sfx, A('a5', 2.95), stinger(), .55)
+    add(sfx, T['a5'] + tk * K5, kertas(), .3)
+add(sfx, T['a5'] + 2.95 * K5, stinger(), .55)
 add(sfx, pisah5 + .35, whoosh(.5, 120, 900), .5)
 # adegan 6: ting! notifikasi (adegan digeser 1,2 dtk)
-s6 = T['a6'] + 1.2
-add(sfx, s6 + .5, getar(.6), .4)
-add(sfx, s6 + .55, bell([88, 93], 1.4, 1, .12), .5)
-add(sfx, s6 + 1.25, blip(), .35); add(sfx, s6 + 1.45, whoosh(.4, 400, 5000), .4); add(sfx, s6 + 2.5, pop(), .4)
+S6 = lambda d: T['a6'] + (1.2 + d) / R('a6')
+add(sfx, S6(.5), getar(.6), .4)
+add(sfx, S6(.55), bell([88, 93], 1.4, 1, .12), .5)
+add(sfx, S6(1.25), blip(), .35); add(sfx, S6(1.45), whoosh(.4, 400, 5000), .4); add(sfx, S6(2.5), pop(), .4)
 # adegan 7
 add(sfx, A('a7', .1), stinger(), .45); add(sfx, A('a7', 3.9), blip(), .35)
 # adegan 8: nada sambung, langkah nenek
@@ -345,10 +351,13 @@ add(sfx, A('a14', .25), stinger(), .5); add(sfx, A('a14', 1.7), whoosh(.25, 300,
 add(sfx, T['a15'] - .6, rewind(), .45)
 for k in range(7): add(sfx, A('a15', .8 + k * 1.1), whoosh(.18, 1500, 6000), .18)
 # adegan 16: tiga trik
-add(sfx, A('a16', 2.8), coret(.3), .35); add(sfx, A('a16', 3.1), kring(), .3)
+h0 = V('narator-20') - 2.43
+add(sfx, h0 + 2.8, coret(.3), .35); add(sfx, h0 + 3.1, kring(), .3)
 for k in range(3): add(sfx, pb + .9 + k * .25, buzz(), .2)
-add(sfx, pc + .6, kertas(), .4); add(sfx, pc + 2.1, kertas(), .4); add(sfx, pc + 2.3, kilau_sfx(), .2)
-add(sfx, pc + 3.1, kertas(), .4); add(sfx, pc + 4.6, kertas(), .4)
+g2 = V('narator-23') - pc + .8
+U = lambda u: pc + (u * g2 / 3.1 if u < 3.1 else u - 3.1 + g2)
+add(sfx, U(.6), kertas(), .4); add(sfx, U(2.1), kertas(), .4); add(sfx, U(2.3), kilau_sfx(), .2)
+add(sfx, U(3.1), kertas(), .4); add(sfx, U(4.6), kertas(), .4)
 for k in range(4): add(sfx, V('narator-25') + k * .25, pop(), .3)
 # adegan 17: kembali berwarna, lalu hening
 add(sfx, T['a17'], whoosh(.4, 600, 7000), .4)

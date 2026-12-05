@@ -10,10 +10,11 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 44100
 VO = ROOT / 'assets' / 'audio' / 'vo'
+TEMPO = 1.1   # VO dipercepat (pitch tetap)
 
 
 def baca(f):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-af', f'atempo={TEMPO}', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
     return np.frombuffer(raw, '<i2').astype(np.float32) / 32768
 
 
@@ -28,6 +29,7 @@ KLIP['wati-03'] = [9.47, 17.47]
 # owner-04 dipecah dua supaya ada jeda tegang di tengah ancaman
 KLIP['owner-04a'] = [12.12, 13.60]
 KLIP['owner-04b'] = [14.11, 16.95]
+KLIP = {k: [a / TEMPO, b / TEMPO] for k, (a, b) in KLIP.items()}
 
 
 def sumber(nama): return nama.split('-')[0]

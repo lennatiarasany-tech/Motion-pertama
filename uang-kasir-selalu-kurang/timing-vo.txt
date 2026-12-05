@@ -1,82 +1,82 @@
 TIMING VO · Uang Kasir Selalu Kurang
-Video 1080x1920, 30 fps, durasi 164.0 detik (2:44)
+Video 1080x1920, 30 fps, durasi 151.6 detik (2:31)
 Format: mulai – selesai (detik)  |  [NARASI] atau [nama tokoh]  |  kalimat
 Catatan: VO dari ElevenLabs sudah dimasukkan ke video sesuai waktu di bawah.
 
-ADEGAN 1 · Slip gaji (0.0 – 9.2)
-0.2 – 2.2     [NARASI]     Gaji Sari satu setengah juta.
-2.4 – 4.9     [NARASI]     Tapi yang dia terima nggak pernah utuh.
-5.0 – 8.7     [NARASI]     Bahkan pernah hampir dipotong... enam ratus ribu.
+ADEGAN 1 · Slip gaji (0.0 – 8.4)
+0.2 – 2.0     [NARASI]     Gaji Sari satu setengah juta.
+2.2 – 4.5     [NARASI]     Tapi yang dia terima nggak pernah utuh.
+4.6 – 8.0     [NARASI]     Bahkan pernah hampir dipotong... enam ratus ribu.
 
-ADEGAN 2 · Tutup shift, uang kurang (9.2 – 16.5)
-9.3 – 10.9    [NARASI]     Masalahnya selalu sama.
-11.1 – 13.1   [NARASI]     Tiap tutup shift, uang kasir kurang.
-13.4 – 16.0   [NARASI]     Kadang lima puluh ribu, kadang seratus ribu.
+ADEGAN 2 · Tutup shift, uang kurang (8.4 – 15.2)
+8.6 – 10.0    [NARASI]     Masalahnya selalu sama.
+10.2 – 12.1   [NARASI]     Tiap tutup shift, uang kasir kurang.
+12.3 – 14.7   [NARASI]     Kadang lima puluh ribu, kadang seratus ribu.
 
-ADEGAN 3 · Owner (16.5 – 24.2)
-16.8 – 23.7   [Owner]      Kurang lagi ya? Seperti perjanjian awal kita, tanggung bareng ya. Semua yang jaga shift ganti.
+ADEGAN 3 · Owner (15.2 – 22.2)
+15.5 – 21.8   [Owner]      Kurang lagi ya? Seperti perjanjian awal kita, tanggung bareng ya. Semua yang jaga shift ganti.
 
-ADEGAN 4 · Mbak Wati menenangkan (24.2 – 38.8)
-24.4 – 27.7   [NARASI]     Untungnya Sari punya senior yang baik, Mbak Wati.
-28.0 – 32.5   [NARASI]     Sudah lima tahun kerja di situ, paling hafal harga, paling cepat melayani.
-32.9 – 38.4   [Mbak Wati]  Sabar, Sar. Namanya kerja di apotek, ya begini.
+ADEGAN 4 · Mbak Wati menenangkan (22.2 – 35.6)
+22.4 – 25.5   [NARASI]     Untungnya Sari punya senior yang baik, Mbak Wati.
+25.8 – 29.9   [NARASI]     Sudah lima tahun kerja di situ, paling hafal harga, paling cepat melayani.
+30.2 – 35.2   [Mbak Wati]  Sabar, Sar. Namanya kerja di apotek, ya begini.
 
-ADEGAN 5 · Kalender & owner curiga (38.8 – 47.4)
-39.0 – 42.8   [NARASI]     Sampai akhir bulan, kurangnya tembus... enam ratus ribu.
-43.4 – 47.0   [NARASI]     Dan karena Sari paling baru, owner mulai curiga sama dia.
+ADEGAN 5 · Kalender & owner curiga (35.6 – 43.5)
+35.8 – 39.3   [NARASI]     Sampai akhir bulan, kurangnya tembus... enam ratus ribu.
+39.9 – 43.1   [NARASI]     Dan karena Sari paling baru, owner mulai curiga sama dia.
 
-ADEGAN 6 · Notifikasi ulasan (47.4 – 53.6)
-47.5 – 51.0   [NARASI]     Lalu suatu malam, masuk satu ulasan baru di Google.
+ADEGAN 6 · Notifikasi ulasan (43.5 – 49.5)
+43.7 – 46.9   [NARASI]     Lalu suatu malam, masuk satu ulasan baru di Google.
 
-ADEGAN 7 · Owner kaget (53.6 – 58.9)
-53.7 – 54.5   [NARASI]     Owner kaget.
-54.9 – 58.5   [NARASI]     Di apotek itu, setiap transaksi harusnya selalu ada struknya.
+ADEGAN 7 · Owner kaget (49.5 – 54.4)
+49.6 – 50.3   [NARASI]     Owner kaget.
+50.7 – 54.0   [NARASI]     Di apotek itu, setiap transaksi harusnya selalu ada struknya.
 
-ADEGAN 8 · Bertanya ke Nenek (58.9 – 75.6)
-59.1 – 62.8   [NARASI]     Dia mulai bertanya ke pelanggan itu, lalu ke beberapa pelanggan langganan.
-63.2 – 65.5   [Owner]      Bu, waktu itu yang melayani siapa?
-65.8 – 75.2   [Nenek]      Yang sudah lama itu lho, Bu. Katanya sistemnya lagi rusak, struknya nggak bisa dicetak. Harganya juga naik, katanya dari distributor.
+ADEGAN 8 · Bertanya ke Nenek (54.4 – 69.7)
+54.6 – 57.9   [NARASI]     Dia mulai bertanya ke pelanggan itu, lalu ke beberapa pelanggan langganan.
+58.3 – 60.5   [Owner]      Bu, waktu itu yang melayani siapa?
+60.8 – 69.3   [Nenek]      Yang sudah lama itu lho, Bu. Katanya sistemnya lagi rusak, struknya nggak bisa dicetak. Harganya juga naik, katanya dari distributor.
 
-ADEGAN 9 · Wajah owner berubah serius (75.6 – 80.9)
-75.8 – 80.5   [NARASI]     Jawabannya hampir selalu sama. Orangnya sama, alasannya juga sama.
+ADEGAN 9 · Wajah owner berubah serius (69.7 – 74.6)
+69.9 – 74.2   [NARASI]     Jawabannya hampir selalu sama. Orangnya sama, alasannya juga sama.
 
-ADEGAN 10 · Semua dikumpulkan (80.9 – 88.1)
-82.5 – 85.7   [NARASI]     Besok paginya, owner mengumpulkan semua karyawan.
-86.0 – 87.6   [Owner]      Saya sudah tahu siapa orangnya.
+ADEGAN 10 · Semua dikumpulkan (74.6 – 81.3)
+76.2 – 79.1   [NARASI]     Besok paginya, owner mengumpulkan semua karyawan.
+79.3 – 80.8   [Owner]      Saya sudah tahu siapa orangnya.
 
-ADEGAN 11 · Tatapan berhenti di Sari (88.1 – 95.0)
-88.4 – 89.9   [Owner]      Saya kasih kesempatan sekarang.
-91.5 – 94.3   [Owner]      Kalau nggak ada yang ngaku, saya terpaksa langsung pecat.
+ADEGAN 11 · Tatapan berhenti di Sari (81.3 – 87.8)
+81.6 – 83.0   [Owner]      Saya kasih kesempatan sekarang.
+84.6 – 87.2   [Owner]      Kalau nggak ada yang ngaku, saya terpaksa langsung pecat.
 
-ADEGAN 12 · Tangan Mbak Wati gemetar (95.0 – 100.4)
-95.3 – 100.1  [NARASI]     Ruangan sunyi. Sampai terdengar suara pelan... dari ujung barisan.
+ADEGAN 12 · Tangan Mbak Wati gemetar (87.8 – 92.8)
+88.2 – 92.5   [NARASI]     Ruangan sunyi. Sampai terdengar suara pelan... dari ujung barisan.
 
-ADEGAN 13 · Pengakuan (100.4 – 104.5)
-100.8 – 104.0 [Mbak Wati]  Maaf, Bu... saya khilaf.
+ADEGAN 13 · Pengakuan (92.8 – 96.6)
+93.2 – 96.1   [Mbak Wati]  Maaf, Bu... saya khilaf.
 
-ADEGAN 14 · Semua kaget (104.5 – 110.1)
-104.8 – 109.7 [NARASI]     Semua kaget. Senior yang paling dipercaya, yang selalu menyuruh Sari sabar.
+ADEGAN 14 · Semua kaget (96.6 – 101.8)
+96.9 – 101.3  [NARASI]     Semua kaget. Senior yang paling dipercaya, yang selalu menyuruh Sari sabar.
 
-ADEGAN 15 · Kilas balik hitam-putih (110.1 – 119.1)
-110.7 – 118.7 [Mbak Wati]  Teman-teman saya liburan, nongkrong, beli barang baru terus. Saya cuma... pengin kayak mereka.
+ADEGAN 15 · Kilas balik hitam-putih (101.8 – 110.0)
+102.3 – 109.6 [Mbak Wati]  Teman-teman saya liburan, nongkrong, beli barang baru terus. Saya cuma... pengin kayak mereka.
 
-ADEGAN 16 · Kilas balik sepia, tiga trik (119.1 – 142.7)
-119.3 – 121.2 [NARASI]     Ternyata, triknya sederhana.
-121.5 – 125.1 [NARASI]     Harga dinaikkan, dengan alasan "naik dari distributor".
-125.4 – 127.4 [Mbak Wati]  Aduh, struknya error, Bu.
-127.6 – 131.6 [NARASI]     Struk sengaja nggak dicetak, supaya pelanggan nggak tahu harga aslinya.
-131.9 – 133.6 [NARASI]     Selisihnya masuk kantong.
-133.9 – 136.9 [NARASI]     Kalau lagi ramai, uang di laci juga ikut diambil.
-137.2 – 138.3 [NARASI]     Dan kekurangannya?
-138.6 – 142.3 [NARASI]     Ditanggung semua karyawan. Berbulan-bulan.
+ADEGAN 16 · Kilas balik sepia, tiga trik (110.0 – 131.7)
+110.2 – 112.0 [NARASI]     Ternyata, triknya sederhana.
+112.3 – 115.5 [NARASI]     Harga dinaikkan, dengan alasan "naik dari distributor".
+115.8 – 117.6 [Mbak Wati]  Aduh, struknya error, Bu.
+117.9 – 121.5 [NARASI]     Struk sengaja nggak dicetak, supaya pelanggan nggak tahu harga aslinya.
+121.8 – 123.3 [NARASI]     Selisihnya masuk kantong.
+123.7 – 126.3 [NARASI]     Kalau lagi ramai, uang di laci juga ikut diambil.
+126.6 – 127.7 [NARASI]     Dan kekurangannya?
+128.0 – 131.3 [NARASI]     Ditanggung semua karyawan. Berbulan-bulan.
 
-ADEGAN 17 · Sari menatap Mbak Wati (142.7 – 150.8)
-142.7 – 144.7  (HENING · musik berhenti)
-144.7 – 150.3 [NARASI]     Senior yang selama ini menyuruh Sari sabar... ternyata orang yang bikin gajinya dipotong.
+ADEGAN 17 · Sari menatap Mbak Wati (131.7 – 139.3)
+131.7 – 133.7  (HENING · musik berhenti)
+133.7 – 138.8 [NARASI]     Senior yang selama ini menyuruh Sari sabar... ternyata orang yang bikin gajinya dipotong.
 
-ADEGAN 18 · Gaji utuh (150.8 – 155.4)
-151.1 – 155.0 [NARASI]     Bulan berikutnya, untuk pertama kalinya... gaji Sari utuh.
+ADEGAN 18 · Gaji utuh (139.3 – 143.6)
+139.6 – 143.2 [NARASI]     Bulan berikutnya, untuk pertama kalinya... gaji Sari utuh.
 
-ADEGAN 19 · End card (155.4 – 164.0)
-155.7 – 160.8 [NARASI]     Jadi, terkadang orang yang sudah kita percaya, justru yang membuat kita kecewa.
-161.1 – 162.6 [NARASI]     Pernah mengalami hal serupa?
+ADEGAN 19 · End card (143.6 – 151.6)
+143.8 – 148.4 [NARASI]     Jadi, terkadang orang yang sudah kita percaya, justru yang membuat kita kecewa.
+148.8 – 150.2 [NARASI]     Pernah mengalami hal serupa?
