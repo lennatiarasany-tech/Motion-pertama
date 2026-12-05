@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uang Kasir Selalu Kurang</title>
+<style>
+@font-face{font-family:'Baloo';src:url(assets/font/Baloo2-800.ttf);font-weight:800}
+@font-face{font-family:'Baloo';src:url(assets/font/Baloo2-700.ttf);font-weight:700}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+#info{position:fixed;left:8px;bottom:8px;color:#fff;font:13px monospace}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="info"></div>
+<script src="karakter.js"></script>
+<script src="adegan.js"></script>
+<script>
+/* Pratinjau: buka file ini di browser. ?t=12.5 = berhenti di detik 12,5. Spasi = jeda. */
+(function(){
+  const c=document.getElementById('c');
+  function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);c.style.transform=`translate(-50%,-50%) scale(${s})`;}
+  addEventListener('resize',fit);fit();
+  const q=new URLSearchParams(location.search);
+  window.READY.then(()=>{
+    if(q.has('render'))return;
+    if(q.has('t')){drawAt(parseFloat(q.get('t')));return;}
+    let t0=null,jeda=false,tj=0;
+    addEventListener('keydown',e=>{if(e.code==='Space'){jeda=!jeda;}});
+    function loop(now){if(t0===null)t0=now;if(jeda){t0=now-tj*1000;}tj=((now-t0)/1000)%DUR;drawAt(tj);
+      document.getElementById('info').textContent=tj.toFixed(2)+' / '+DUR;requestAnimationFrame(loop);}
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
