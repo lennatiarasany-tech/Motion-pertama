@@ -1,0 +1,63 @@
+TIMING VO - gaji-owner-apotek.mp4
+Video: 1080x1920 (9:16), 30 fps, durasi 70 detik
+Format tiap baris:  mulai - selesai (detik)  |  siapa  |  kalimat
+Waktu ini sudah dipakai untuk animasi (balon teks, ekspresi, gerak kamera).
+Kalau rekamanmu sedikit lebih cepat/lambat, geser klip VO di CapCut ke detik "mulai".
+
+ADEGAN 1 (0-5 dtk) - Malam, apotek tutup
+  0.8 -  2.2  | Narasi | Apotek sudah tutup.
+  2.5 -  4.6  | Narasi | Tapi aku masih duduk di sini.
+
+ADEGAN 2 (5-9 dtk) - Zoom ke kalender, tanggal 23 dilingkari
+  5.3 -  6.3  | Narasi | Tanggal 23.
+  6.5 -  8.8  | Narasi | Artinya, dua hari lagi tim apotek harus gajian.
+
+ADEGAN 3 (9-13 dtk) - Tumpukan faktur
+  9.3 - 12.8  | Narasi | Dan di sebelahnya, tumpukan faktur yang harus dibayar bulan ini.
+
+ADEGAN 4 (13-21 dtk) - Grafik penjualan turun
+ 13.4 - 15.2  | Narasi | Bulan ini apotek lagi sepi.
+ 15.5 - 18.0  | Narasi | Aku sudah lupa kapan terakhir kali menyentuh target.
+ 18.2 - 20.8  | Narasi | Ditambah persaingan harga di sekitar sini, margin makin tipis.
+
+ADEGAN 5 (21-27 dtk) - Owner menatap rak obat
+ 21.4 - 23.0  | Narasi | Aku lihat rak-rak obat itu.
+ 23.4 - 24.8  | Owner (suara hati) | Uangnya ada di sana.
+ 25.0 - 26.8  | Owner (suara hati) | Cuma perputarannya lagi lambat.
+              (balon awan tampil 23.2 - 27.0)
+
+ADEGAN 6 (27-33 dtk) - Layar m-banking
+ 27.4 - 30.0  | Narasi | Aku buka m-banking, cek saldo rekening apotek.
+ 30.6 - 32.8  | Owner (suara hati) | Kayaknya belum cukup buat gaji dan faktur bulan ini.
+              (owner menghela napas 30.6 - 31.9; balon awan tampil 30.5 - 33.0)
+
+ADEGAN 7 (33-42 dtk) - Bersandar, jam 23.40
+ 33.5 - 34.6  | Narasi | Terus gimana?
+ 35.0 - 36.6  | Narasi | Anak-anak tetap harus gajian.
+ 36.9 - 38.5  | Narasi | Tagihan tetap harus dibayar.
+ 38.9 - 41.8  | Narasi | Jadi ya... gaji bagianku, bulan ini nggak aku ambil lagi.
+              (kata "lagi" sekitar 41.3 - teks "lagi." muncul di 41.3)
+
+ADEGAN 8 (42-47 dtk) - Hening, owner tersenyum tipis (musik berhenti)
+ 43.0 - 45.3  | Narasi | Tapi anehnya... aku justru merasa senang.
+ 45.6 - 46.9  | Narasi | Saat notif gajian itu masuk.
+              (senyum tipis mulai 45.0)
+
+ADEGAN 9 (47-50 dtk) - Pagi, tanggal 25, notifikasi
+              Tidak ada narasi. SFX "ting" di 48.6, 49.1, 49.6
+
+ADEGAN 10 (50-55 dtk) - Karyawan mengobrol
+ 50.4 - 52.4  | Karyawan 1 (Rina) | Alhamdulillah, akhirnya gajian!
+ 52.9 - 54.9  | Karyawan 2 (Dimas) | Langsung transfer ke ibu di kampung, ah.
+
+ADEGAN 11 (55-60 dtk) - Owner memperhatikan dari jauh
+ 55.3 - 56.8  | Narasi | Lihat senyum lega mereka...
+ 57.0 - 59.9  | Narasi | rasanya langsung membayar lunas cemas yang semalam bikin aku susah tidur.
+
+ADEGAN 12 (60-65 dtk) - Chat ke ibu, centang dua
+ 60.4 - 62.8  | Narasi | Karena bukan cuma mereka yang menunggu gajian ini.
+ 63.1 - 64.6  | Narasi | Ada keluarga di baliknya.
+
+ADEGAN 13 (65-70 dtk) - Owner menatap kamera
+ 65.5 - 68.6  | Narasi | Jadi, kapan terakhir kamu ambil gaji di apotekmu sendiri?
+              (mulut owner bergerak 65.5 - 68.6; teks ajakan muncul 66.0)
