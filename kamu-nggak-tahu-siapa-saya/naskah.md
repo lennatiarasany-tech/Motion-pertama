@@ -11,9 +11,9 @@ Musik + SFX di video sudah ±-20 LUFS, jadi VO bisa langsung ditumpuk (VO sekita
 | 1 | 6,2–8 | Ibu mengangguk, duduk, melihat HP | Narasi: Ibunya mengangguk, lalu duduk sambil terus melihat HP. |
 | 2 | 8,4–11,87 | Close-up Nara membaca resep: puyer "No. XIV" dilingkari "= 14 bungkus", lalu muncul sirup vitamin & sirup antibiotik | Narasi: Resepnya puyer untuk anak, 14 bungkus. Ditambah sirup vitamin dan antibiotik. |
 | 3 | 12,1–13,5 | Jarum jam berputar cepat, "+10 menit" | Narasi: Sepuluh menit berlalu. |
-| 3 | 13,6–14,8 | Kakek masuk & duduk, nomor 1–4 muncul di atas kepala | Narasi: Antrean makin panjang. |
+| 3 | 13,6–14,8 | Nenek (A-03) sedang dilayani di etalase: Nara mengedukasi obat (kartu "3× sehari, sesudah makan"). Kakek masuk & duduk, nomor 1–4 muncul di atas kepala | Narasi: Antrean makin panjang. |
 | 3 | 14,8–16 | Pintu terbuka, cahaya dari luar | Narasi: Lalu pintu apotek terbuka. |
-| 4 | 16–17,9 | Bapak berseragam berjalan cepat melewati semua orang | (musik tegang) |
+| 4 | 16–17,9 | Bapak berseragam berjalan cepat melewati semua orang, menyela di samping nenek yang sedang diedukasi | (musik tegang) |
 | 4 | 18–20,3 | Bapak di etalase | Bapak: Mbak, saya duluan, ya. Cuma beli obat maag. Buru-buru. |
 | 4 | 20,3–22,5 | Nara tersenyum, menunjuk mesin antrean | Nara: Mohon maaf, Pak. Ambil nomor antrean dulu, ya. Masih ada 4 pasien sebelum Bapak. |
 | 4 | 22,5–22,9 | Bapak menepuk dada 2x | (SFX tepukan) |
