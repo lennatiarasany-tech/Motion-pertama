@@ -10,7 +10,7 @@
      ?clean=1 = diam untuk render. Tombol: R = ulang, Spasi = jeda. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="assets/lib/gsap.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>#stage{background:#F6EEDF}</style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -130,7 +130,7 @@ const ctx = CV.getContext('2d');
 const INK = '#1E1E24', SKIN = '#F2D2B6', WHITE = '#FFFFFF';
 const FLOOR = 1300;
 const EMO = "'Noto Color Emoji'";
-const F = (w, px, fam) => `${w} ${px}px ${fam || 'Fredoka'}, ${EMO}`;
+const F = (w, px, fam) => fam ? `${w} ${px}px ${fam}, ${EMO}` : `${({500: 700, 600: 800, 700: 900})[w] || w} ${px}px Nunito, ${EMO}`;
 
 /* ---------- posisi dunia ---------- */
 const POS = { pintu: 250, mesin: 450, c5: 620, c4: 800, c3: 980, c2: 1160, c1: 1340, loket: 1630, nara: 1980, jam: [990, 250] };
@@ -835,7 +835,7 @@ function keLama(t) {
 /* ---------- frame ---------- */
 const SCENE = {
   dur: 57,
-  muat: () => Promise.all(['600 52px Fredoka', '700 52px Fredoka', '500 40px Fredoka', '700 38px Nunito', '800 40px Nunito', '600 30px Nunito'].map(f => document.fonts.load(f, 'Aa'))),
+  muat: () => Promise.all(['600 30px Nunito', '700 38px Nunito', '800 40px Nunito', '900 52px Nunito'].map(f => document.fonts.load(f, 'Aa'))),
   frame(tBaru) {
     const t = keLama(tBaru);
     ctx.setTransform(1, 0, 0, 1, 0, 0);

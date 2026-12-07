@@ -3,7 +3,7 @@
 - Tokoh: kepala bulat kulit #F2D2B6, mata titik, alis & mulut garis; tangan = bulatan putih bergaris; kaki stick + sepatu oval hitam
 - Nara (apoteker): rambut hitam cepol kanan, poni samping, jas putih, kemeja hijau #59B37F, ikat pinggang navy #34406B
 - Palet interior: dinding krem #F6EEDF · lis mint #CDE7D8 · lantai #E6D7BD · hijau apotek #4FAE78 · rak obat pink/biru/kuning/hijau/oranye
-- Font: Fredoka 600/700 (balon, narasi, end card) + Nunito (layar HP)
+- Font: Nunito 800/900 untuk semua teks (balon, narasi, end card, layar HP), sama seperti contoh seri
 - Balon dialog: kotak putih sudut bulat, garis tebal, label nama berwarna (Ibu pink, Nara hijau, Bapak biru-abu); bentakan = balon bergerigi + huruf besar tebal
 - Narasi: teks putih bergaris hitam tebal di bawah (±y 1570), kata muncul satu-satu, kata kunci kuning #FFD54A
 - Kamera: geser (pan) mengikuti tokoh, zoom in/out halus, punch-zoom di momen emosi, whip-slide antaradegan
