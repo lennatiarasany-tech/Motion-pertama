@@ -28,4 +28,4 @@ Musik + SFX di video sudah ±-20 LUFS, jadi VO bisa langsung ditumpuk (VO sekita
 | 8 | 42,3–43,8 | Bapak terdiam, keringat, menoleh ke antrean (krik… krik…) | Narasi: Bapak itu diam. |
 | 8 | 44–48 | Bapak ke mesin, tiket "A-07", duduk di kursi paling ujung | Narasi: Lalu mengambil nomor antrean, dan duduk di kursi paling ujung. |
 | 9 | 48,42–52,83 | Wide shot: semua duduk rapi, Nara meracik, layar antrean jadi A-03 | Narasi: Karena di apotek, semua pasien antre di barisan yang sama. |
-| 10 | 53–57 | End card polos | Kamuu pernah ketemu pasien yang minta didahulukan? Coba cerita di komen 👇 |
+| 10 | 53–57 | Kamera zoom ke Nara di etalase, Nara melambai; pertanyaan muncul (54,0) lalu ajakan komen (54,7) | Kamuu pernah ketemu pasien yang minta didahulukan? Coba cerita di komen 👇 |
