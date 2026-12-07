@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Musik latar + SFX sintetis untuk 'Kamu nggak tahu siapa saya?' (tanpa VO).
-Hasil: assets/audio/musik.wav, assets/audio/sfx.wav, assets/audio/mix.wav
-Musik ±-20 dB (RMS) supaya VO bisa ditumpuk di atasnya."""
+"""Musik latar + SFX sintetis + VO (Dhawa & Mahaputra) untuk 'Kamu nggak tahu siapa saya?'.
+Hasil: assets/audio/musik.wav, sfx.wav, vo.wav, mix.wav (musik mengecil otomatis saat ada suara)."""
+import subprocess
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 57.0
+DUR = 83.6
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 OUT = pathlib.Path(__file__).resolve().parent / 'assets' / 'audio'
@@ -26,13 +26,18 @@ def env(n, a=.005, d=.3, kurva=4.0):
     return e
 
 
+# jangkar waktu (baru, lama) — SAMA dengan JANGKAR di scene.html: adegan diregangkan mengikuti VO
+JANGKAR = [(0,0),(4.0,2.5),(6.2,4.0),(10.1,6.2),(13.8,8.0),(14.1,8.3),(15.6,9.0),(17.7,9.65),(18.9,10.1),(20.3,11.0),(20.5,11.1),(22.0,12.6),(24.1,13.8),(26.4,15.0),(28.3,16.9),(28.4,17.0),(31.9,19.3),(36.9,21.4),(37.45,21.95),(39.9,22.88),(40.05,23.05),(41.0,24.0),(41.3,24.3),(47.3,28.0),(47.5,28.2),(49.8,30.5),(54.9,33.6),(55.3,34.0),(55.6,34.3),(58.7,37.0),(63.8,41.0),(64.1,41.3),(65.9,43.0),(71.0,47.0),(76.6,53.0),(77.3,54.0),(83.6,57.0)]
+
+
 def W(o):
-    """waktu lama -> waktu baru (adegan resep +1 dtk, adegan 9 -1 dtk)"""
-    if o < 8: return o
-    if o < 11: return 8 + (o - 8) / .75
-    if o < 47: return o + 1
-    if o < 53: return 48 + (o - 47) * 5 / 6
-    return o
+    """waktu desain lama -> waktu video baru"""
+    return float(np.interp(o, [b for a, b in JANGKAR], [a for a, b in JANGKAR]))
+
+
+def K(n):
+    """waktu video baru -> waktu desain lama"""
+    return float(np.interp(n, [a for a, b in JANGKAR], [b for a, b in JANGKAR]))
 
 
 WARP = [True]
@@ -434,7 +439,7 @@ langkah(45.4, 46.2, .34, .3, berat=True); thump(46.3, .3)
 whoosh(46.8, .4, .3)
 chime(49.0, .45); kertas(9.7, .3, .2); pop(9.75, 760, .25); pop(10.15, 880, .25)
 whoosh(53.0, .9, .22, True)
-pop(54.0, 700); pop(54.7, 900); kilau(55.0, .15)
+pop(K(77.3), 700); pop(K(79.7), 800); pop(K(81.4), 900); kilau(K(81.6), .15)
 
 # ---------------------------------------------------------------- tulis
 def simpan(nama, x):
@@ -444,13 +449,39 @@ def simpan(nama, x):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes())
 
 
+# ---------------------------------------------------------------- VO
+def baca(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype='<f4').astype(float)
+
+
+VOD = OUT / 'vo'
+dhawa, maha = baca(VOD / 'dhawa-semua.mp3'), baca(VOD / 'mahaputra-bapak.mp3')
+# (sumber, potong dari, potong sampai, mulai di video)
+KLIP = [(dhawa, 0.00, 3.47, 0.3), (dhawa, 3.92, 5.90, 4.0), (dhawa, 6.22, 9.97, 6.2), (dhawa, 10.32, 13.93, 10.1),
+        (dhawa, 14.29, 20.24, 14.1), (dhawa, 20.59, 21.81, 20.5), (dhawa, 22.20, 23.98, 22.0), (dhawa, 24.34, 26.42, 24.1),
+        (maha, 0.00, 3.20, 28.4), (dhawa, 26.79, 31.60, 31.9), (maha, 3.50, 6.05, 37.45), (dhawa, 31.96, 37.65, 41.3),
+        (maha, 6.30, 8.20, 47.5), (dhawa, 37.98, 42.80, 49.8), (dhawa, 43.14, 45.92, 55.6), (dhawa, 46.27, 51.00, 58.7),
+        (dhawa, 51.35, 52.91, 64.1), (dhawa, 53.27, 57.69, 65.9), (dhawa, 57.99, 62.68, 71.4), (dhawa, 63.08, 68.36, 77.3)]
+vo = np.zeros(N)
+for src, a0, a1, at in KLIP:
+    i0, i1 = max(0, int((a0 - .06) * SR)), min(len(src), int((a1 + .12) * SR))
+    c = src[i0:i1].copy()
+    f = int(.012 * SR); c[:f] *= np.linspace(0, 1, f); c[-f:] *= np.linspace(1, 0, f)
+    j = int((at - .06) * SR); vo[j:j + len(c)] += c[:N - j]
+vo *= db(-17) / (np.sqrt(np.mean(vo[np.abs(vo) > 1e-3] ** 2)) + 1e-9)
+# musik mengecil -9 dB saat VO bicara (halus)
+aktif = (np.abs(lp_cepat(np.abs(vo), 8)) > db(-45)).astype(float)
+lebar = int(.25 * SR); aktif = np.convolve(aktif, np.ones(lebar) / lebar, mode='same') > 0
+duck = lp_cepat(np.where(aktif, db(-9), 1.0), 3)
 # SFX dijaga di bawah ±-12 dBFS puncak
 pk = np.max(np.abs(sfx)) + 1e-9
 sfx *= db(-12) / pk
-mix = mus + sfx
+mix = mus * duck + sfx * np.where(aktif, db(-3), 1.0) + vo
 pk = np.max(np.abs(mix))
-if pk > db(-3):
-    mix *= db(-3) / pk
+if pk > db(-1.5):
+    mix *= db(-1.5) / pk
+simpan('vo.wav', vo)
 simpan('musik.wav', mus)
 simpan('sfx.wav', sfx)
 simpan('mix.wav', mix)

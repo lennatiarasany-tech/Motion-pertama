@@ -20,30 +20,30 @@ const POS = { pintu: 250, mesin: 450, c5: 620, c4: 800, c3: 980, c2: 1160, c1: 1
 
 /* ---------- narasi (subtitle) ---------- */
 const NARASI = [
-  [0.3, 2.6, 'Siang itu, seorang ibu datang membawa resep.'],
-  [6.2, 8.0, 'Ibunya mengangguk, lalu duduk sambil terus melihat HP.'],
-  [8.3, 10.9, 'Resepnya puyer untuk anak, 14 bungkus. Ditambah sirup vitamin dan antibiotik.'],
-  [11.1, 12.5, 'Sepuluh menit berlalu.'],
-  [12.6, 13.8, 'Antrean makin panjang.'],
-  [13.8, 15.0, 'Lalu pintu apotek terbuka.'],
-  [34.3, 36.9, 'Ibu itu sejak tadi sibuk dengan HP-nya.'],
-  [37.0, 41.0, 'Ternyata dia terus membalas pesan dari rumah, menanyakan panas anaknya.'],
-  [41.3, 42.8, 'Bapak itu diam.'],
-  [43.0, 47.0, 'Lalu mengambil nomor antrean, dan duduk di kursi paling ujung.'],
-  [47.5, 52.8, 'Karena di apotek, semua pasien antre di barisan yang sama.'],
+  [0.3, 3.9, 'Sore itu, seorang ibu datang membawa resep.'],
+  [10.1, 13.8, 'Ibunya mengangguk, lalu duduk sambil terus melihat HP.'],
+  [14.1, 20.25, 'Resepnya puyer untuk anak, 14 bungkus. Ditambah sirup vitamin dan antibiotik.'],
+  [20.5, 21.9, 'Sepuluh menit berlalu.'],
+  [22.0, 23.95, 'Antrean makin panjang.'],
+  [24.1, 26.3, 'Lalu pintu apotek terbuka.'],
+  [55.6, 58.55, 'Ibu itu sejak tadi sibuk dengan HP-nya.'],
+  [58.7, 63.6, 'Ternyata dia terus membalas pesan dari rumah, menanyakan panas anaknya.'],
+  [64.1, 65.8, 'Bapak itu diam.'],
+  [65.9, 70.5, 'Lalu mengambil nomor antrean, dan duduk di kursi paling ujung.'],
+  [71.4, 76.3, 'Karena di apotek, semua pasien antre di barisan yang sama.'],
 ];
 const KUNCI = new Set(['resep.', 'puyer', '14', 'bungkus.', 'vitamin', 'antibiotik.', 'sepuluh', 'panjang.', 'terbuka.', 'hp-nya.', 'panas', 'anaknya.', 'diam.', 'nomor', 'antrean,', 'ujung.', 'semua', 'sama.']);
 
 /* ---------- balon dialog ---------- */
 const BALON = [
-  { a: 2.5, b: 4.1, who: 'ibu', teks: 'Mbak, mau tebus resep ini, ya.' },
-  { a: 4.0, b: 6.3, who: 'nara', teks: 'Baik, Bu. Masih ada 2 antrean sebelum Ibu. Silakan duduk dulu, ya.' },
-  { a: 17.0, b: 19.3, who: 'bapak', teks: 'Mbak, saya duluan, ya. Cuma beli obat maag. Buru-buru.' },
-  { a: 19.3, b: 21.5, who: 'nara', teks: 'Mohon maaf, Pak. Ambil nomor antrean dulu, ya. Masih ada 4 pasien sebelum Bapak.' },
-  { a: 21.95, b: 24.0, who: 'bapak', teks: 'Masih nunggu juga? Kamu nggak tahu siapa saya?', besar: 1 },
-  { a: 24.3, b: 27.95, who: 'nara', teks: 'Tahu, Pak. Bapak pasien kami. Sama seperti bapak-ibu yang sudah menunggu dari tadi.' },
-  { a: 28.2, b: 30.4, who: 'bapak', teks: 'Saya ini ada urusan penting!', teriak: 1 },
-  { a: 30.5, b: 33.6, who: 'nara', teks: 'Ibu itu juga, Pak. Anaknya demam di rumah, dan obatnya sedang kami racik.' },
+  { a: 4.0, b: 6.1, who: 'ibu', teks: 'Mbak, mau tebus resep ini, ya.' },
+  { a: 6.2, b: 10.05, who: 'nara', teks: 'Baik, Bu. Masih ada 2 antrean sebelum Ibu. Silakan duduk dulu, ya.' },
+  { a: 28.4, b: 31.75, who: 'bapak', teks: 'Mbak, saya duluan, ya. Cuma beli obat maag. Buru-buru.' },
+  { a: 31.9, b: 36.85, who: 'nara', teks: 'Mohon maaf, Pak. Ambil nomor antrean dulu, ya. Masih ada 4 pasien sebelum Bapak.' },
+  { a: 37.45, b: 41.0, who: 'bapak', teks: 'Masih nunggu juga? Kamu nggak tahu siapa saya?', besar: 1 },
+  { a: 41.3, b: 47.15, who: 'nara', teks: 'Tahu, Pak. Bapak pasien kami. Sama seperti bapak-ibu yang sudah menunggu dari tadi.' },
+  { a: 47.5, b: 49.5, who: 'bapak', teks: 'Saya ini ada urusan penting!', teriak: 1 },
+  { a: 49.8, b: 54.85, who: 'nara', teks: 'Ibu itu juga, Pak. Anaknya demam di rumah, dan obatnya sedang kami racik.' },
 ];
 const TAG = { ibu: ['Ibu', '#E8628A'], nara: ['Nara', '#3FA66C'], bapak: ['Bapak', '#5E7389'] };
 
@@ -391,7 +391,7 @@ function jalanDari(t, a, b, x0, x1) {
   return { x: lerp(x0, x1, k), jalan: k > 0 && k < 1 ? 1 : 0, fase: Math.abs(x1 - x0) * k / 95 };
 }
 const kedip = (t, s) => ((t + s * 1.7) % 3.7) < .12;
-function wajahBicara(t, who) { const b = BALON.find(b => b.who === who && t > b.a + .1 && t < b.b - .2); return b ? (Math.sin(t * 22) > 0 ? 1 : 0) : 0; }
+function wajahBicara(t, who) { t = TN; const b = BALON.find(b => b.who === who && t > b.a + .1 && t < b.b - .2); return b ? (Math.sin(t * 22) > 0 ? 1 : 0) : 0; }
 function seruPada(t) { return t > 23.05 && t < 24 ? seg(t, 23.05, 23.35) : 0; }
 function lihatKe(t) { return t > 23.05 && t < 24 ? E.back(seg(t, 23.05, 23.25)) : 0; }
 
@@ -536,7 +536,7 @@ function teksTebal(s, x, y, isiW, garisW, lebar) { ctx.lineJoin = 'round'; ctx.l
 function narasi(t) {
   const n = NARASI.find(n => t >= n[0] - .05 && t < n[1]); if (!n) return;
   const [a, b, teks] = n, font = F(700, 60), baris = bungkus(teks, font, 860);
-  const semua = teks.split(' '), dur = Math.max(.6, (b - a) * .6);
+  const semua = teks.split(' '), dur = Math.max(.6, (b - a) * .85);
   const keluar = 1 - seg(t, b - .2, b);
   ctx.save(); ctx.globalAlpha = keluar; ctx.font = font; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   const lh = 76, y0 = 1560 - (baris.length - 1) * lh / 2;
@@ -711,37 +711,39 @@ function krik(t) {
     ctx.save(); ctx.globalAlpha = o * k; ctx.translate(x, y - k * 20); ctx.rotate(-.08); ctx.font = F(600, 56); ctx.textAlign = 'left'; teksTebal('krik… krik…', 0, 0, '#B8C2CC', '#2B2F38', 10); ctx.restore();
   });
 }
-function endCard(t) {
-  if (t < 53.9) return 0;
-  const g = seg(t, 53.9, 54.3);
-  let v = ctx.createLinearGradient(0, 0, 0, 760); v.addColorStop(0, `rgba(20,24,34,${.55 * g})`); v.addColorStop(1, 'rgba(20,24,34,0)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, 760);
+function endCard() {
+  const t = TN;
+  if (t < 77.0) return 0;
+  const g = seg(t, 77.0, 77.4);
+  let v = ctx.createLinearGradient(0, 0, 0, 800); v.addColorStop(0, `rgba(20,24,34,${.6 * g})`); v.addColorStop(1, 'rgba(20,24,34,0)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, 800);
   v = ctx.createLinearGradient(0, 1250, 0, H); v.addColorStop(0, 'rgba(20,24,34,0)'); v.addColorStop(1, `rgba(20,24,34,${.6 * g})`); ctx.fillStyle = v; ctx.fillRect(0, 1250, W, H - 1250);
-  const a = E.back(seg(t, 54.0, 54.4)), b = E.back(seg(t, 54.7, 55.1));
+  const a = E.back(seg(t, 77.3, 77.7)), b = E.back(seg(t, 79.7, 80.1)), c = E.back(seg(t, 81.4, 81.8));
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  if (a > 0) { ctx.save(); ctx.translate(500, 420); ctx.scale(a, a); ctx.font = F(700, 78);
-    ['Kamuu pernah ketemu', 'pasien yang minta', 'didahulukan?'].forEach((s, i) => teksTebal(s, 0, i * 98 - 98, i === 2 ? '#FFD54A' : WHITE, INK, 16));
-    ctx.restore(); }
-  if (b > 0) { ctx.save(); ctx.translate(500, 1440); ctx.scale(b, b); ctx.font = F(700, 72);
-    teksTebal('Coba cerita di komen', 0, 0, WHITE, INK, 14);
-    ctx.font = F(700, 100); ctx.fillText('👇', 0, 120 + Math.abs(Math.sin(t * 5)) * 24);
-    ctx.restore(); }
+  if (a > 0) { ctx.save(); ctx.translate(500, 300); ctx.scale(a, a); ctx.font = F(700, 72);
+    teksTebal('Pernah ketemu pasien yang', 0, -44, WHITE, INK, 15); teksTebal('minta didahulukan?', 0, 46, WHITE, INK, 15); ctx.restore(); }
+  if (b > 0) { ctx.save(); ctx.translate(500, 540); ctx.scale(b, b); ctx.font = F(700, 80);
+    teksTebal('Bagaimana kamu', 0, -46, '#FFD54A', INK, 16); teksTebal('menyikapinya?', 0, 48, '#FFD54A', INK, 16); ctx.restore(); }
+  if (c > 0) { ctx.save(); ctx.translate(500, 1440); ctx.scale(c, c); ctx.font = F(700, 74);
+    teksTebal('Cerita di komentar', 0, 0, WHITE, INK, 14);
+    ctx.font = F(700, 100); ctx.fillText('👇', 0, 120 + Math.abs(Math.sin(t * 5)) * 24); ctx.restore(); }
   return 1;
 }
 function hitungJumlah(t) { }
 
 /* ---------- peta waktu: adegan resep diperpanjang 1 dtk, adegan 9 dipadatkan 1 dtk ---------- */
+const JANGKAR = [[0,0],[4.0,2.5],[6.2,4.0],[10.1,6.2],[13.8,8.0],[14.1,8.3],[15.6,9.0],[17.7,9.65],[18.9,10.1],[20.3,11.0],[20.5,11.1],[22.0,12.6],[24.1,13.8],[26.4,15.0],[28.3,16.9],[28.4,17.0],[31.9,19.3],[36.9,21.4],[37.45,21.95],[39.9,22.88],[40.05,23.05],[41.0,24.0],[41.3,24.3],[47.3,28.0],[47.5,28.2],[49.8,30.5],[54.9,33.6],[55.3,34.0],[55.6,34.3],[58.7,37.0],[63.8,41.0],[64.1,41.3],[65.9,43.0],[71.0,47.0],[76.6,53.0],[77.3,54.0],[83.6,57.0]];
 function keLama(t) {
-  if (t < 8) return t;
-  if (t < 12) return 8 + (t - 8) * .75;
-  if (t < 48) return t - 1;
-  if (t < 53) return 47 + (t - 48) * 1.2;
-  return t;
+  let i = 0; while (i < JANGKAR.length - 2 && JANGKAR[i + 1][0] <= t) i++;
+  const [n0, o0] = JANGKAR[i], [n1, o1] = JANGKAR[i + 1];
+  return o0 + (o1 - o0) * clamp((t - n0) / (n1 - n0));
 }
+let TN = 0;
 /* ---------- frame ---------- */
 const SCENE = {
-  dur: 57,
+  dur: 83.6,
   muat: () => Promise.all(['600 30px Nunito', '700 38px Nunito', '800 40px Nunito', '900 52px Nunito'].map(f => document.fonts.load(f, 'Aa'))),
   frame(tBaru) {
+    TN = tBaru;
     const t = keLama(tBaru);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#F6EEDF'; ctx.fillRect(0, 0, W, H);
@@ -772,12 +774,12 @@ const SCENE = {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (blur > 0) { ctx.save(); ctx.globalAlpha = blur * .7; ctx.strokeStyle = WHITE; ctx.lineWidth = 10; for (let i = 0; i < 18; i++) { const y = hash(i + 3) * H, l = 300 + hash(i) * 500, x = hash(i + 7) * W; ctx.beginPath(); ctx.moveTo(x - l / 2, y); ctx.lineTo(x + l / 2, y); ctx.stroke(); } ctx.restore(); }
     sisipResep(t); sisipJam(t);
-    BALON.forEach(b => balon(t, b));
+    BALON.forEach(b => balon(TN, b));
     krik(t);
     sisipHP(t); sisipTiket(t);
-    narasi(t);
+    narasi(TN);
     /* vinyet lembut */
     const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(60,40,20,.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-    endCard(t);
+    endCard();
   },
 };

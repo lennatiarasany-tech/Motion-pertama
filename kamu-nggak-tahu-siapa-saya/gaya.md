@@ -8,4 +8,4 @@
 - Narasi: teks putih bergaris hitam tebal di bawah (±y 1570), kata muncul satu-satu, kata kunci kuning #FFD54A
 - Kamera: geser (pan) mengikuti tokoh, zoom in/out halus, punch-zoom di momen emosi, whip-slide antaradegan
 - Tanda tangan gerak: punch-zoom + goyang saat bentakan, lalu snap zoom-out ke semua pasien menoleh bersamaan
-- Suara: musik & SFX sintetis (tanpa VO), bed musik ±-20 dB supaya VO bisa ditumpuk
+- Suara: VO ElevenLabs (Dhawa: narator/Nara/Ibu · Mahaputra: Bapak), musik & SFX sintetis yang mengecil saat ada suara, total -14 LUFS
