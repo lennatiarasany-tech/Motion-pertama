@@ -26,7 +26,21 @@ def env(n, a=.005, d=.3, kurva=4.0):
     return e
 
 
+def W(o):
+    """waktu lama -> waktu baru (adegan resep +1 dtk, adegan 9 -1 dtk)"""
+    if o < 8: return o
+    if o < 11: return 8 + (o - 8) / .75
+    if o < 47: return o + 1
+    if o < 53: return 48 + (o - 47) * 5 / 6
+    return o
+
+
+WARP = [True]
+
+
 def taruh(buf, sig, t0, g=1.0):
+    if WARP[0]:
+        t0 = W(t0)
     i = int(t0 * SR)
     if i >= len(buf):
         return
@@ -209,6 +223,8 @@ def bagian_hangat(t0, t1):
 
 def bagian(fn, t0, t1, fi=.3, fo=.4, *a, keras=False):
     global mus
+    t0, t1 = W(t0), W(t1)
+    WARP[0] = False
     simpan = mus
     mus = np.zeros(N)
     fn(t0, t1, *a)
@@ -226,6 +242,7 @@ def bagian(fn, t0, t1, fi=.3, fo=.4, *a, keras=False):
     seg *= db(-21.5) / rms
     mus = simpan
     taruh(mus, seg, t0)
+    WARP[0] = True
 
 
 bagian(bagian_santai, 0.0, 15.0, .2, .5)
@@ -415,7 +432,7 @@ beep(44.15, 1500); printer(44.3); pop(44.55, 700, .3); kertas(44.55, .25, .2)
 langkah(45.4, 46.2, .34, .3, berat=True); thump(46.3, .3)
 # --- adegan 9 + 10
 whoosh(46.8, .4, .3)
-chime(49.0, .45)
+chime(49.0, .45); kertas(9.7, .3, .2); pop(9.75, 760, .25); pop(10.15, 880, .25)
 whoosh(52.55, .45, .3, True)
 pop(53.2, 700); pop(53.5, 900); kilau(53.9, .15)
 

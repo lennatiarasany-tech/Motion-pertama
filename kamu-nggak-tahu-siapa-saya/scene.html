@@ -22,7 +22,7 @@ const POS = { pintu: 250, mesin: 450, c5: 620, c4: 800, c3: 980, c2: 1160, c1: 1
 const NARASI = [
   [0.3, 2.6, 'Siang itu, seorang ibu datang membawa resep.'],
   [6.2, 8.0, 'Ibunya mengangguk, lalu duduk sambil terus melihat HP.'],
-  [8.3, 10.9, 'Resepnya puyer untuk anak. 30 bungkus.'],
+  [8.3, 10.9, 'Resepnya puyer untuk anak, 14 bungkus. Ditambah sirup vitamin dan antibiotik.'],
   [11.1, 12.5, 'Sepuluh menit berlalu.'],
   [12.6, 13.8, 'Antrean makin panjang.'],
   [13.8, 15.0, 'Lalu pintu apotek terbuka.'],
@@ -32,7 +32,7 @@ const NARASI = [
   [43.0, 47.0, 'Lalu mengambil nomor antrean, dan duduk di kursi paling ujung.'],
   [47.5, 52.8, 'Karena di apotek, semua pasien antre di barisan yang sama.'],
 ];
-const KUNCI = new Set(['resep.', 'puyer', '30', 'bungkus.', 'sepuluh', 'panjang.', 'terbuka.', 'hp-nya.', 'panas', 'anaknya.', 'diam.', 'nomor', 'antrean,', 'ujung.', 'semua', 'sama.']);
+const KUNCI = new Set(['resep.', 'puyer', '14', 'bungkus.', 'vitamin', 'antibiotik.', 'sepuluh', 'panjang.', 'terbuka.', 'hp-nya.', 'panas', 'anaknya.', 'diam.', 'nomor', 'antrean,', 'ujung.', 'semua', 'sama.']);
 
 /* ---------- balon dialog ---------- */
 const BALON = [
@@ -584,16 +584,22 @@ function sisipResep(t) {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = INK;
   ctx.font = F(700, 44); ctx.fillText('RESEP', -240, -250);
   ln(-240, -230, 240, -230, 4);
-  ctx.font = 'italic 700 88px Georgia, serif'; ctx.fillText('R/', -240, -130);
-  ctx.font = F(600, 50); ctx.fillText('Puyer anak', -110, -140);
-  ctx.font = F(500, 40); ctx.fillStyle = '#555'; ctx.fillText('m.f. pulv. d.t.d', -110, -70);
-  ctx.font = F(700, 64); ctx.fillStyle = INK; ctx.fillText('No. XXX', -110, 20);
-  const lingkar = seg(t, 9.4, 9.9);
-  if (lingkar > 0) { ctx.strokeStyle = '#E2453C'; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(10, 0, 150, 58, -.05, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lingkar); ctx.stroke(); }
-  const tl = E.back(seg(t, 9.8, 10.1));
-  if (tl > 0) { ctx.save(); ctx.translate(40, 120); ctx.rotate(-.06); ctx.scale(tl, tl); ctx.font = F(700, 62); ctx.fillStyle = '#3F9A68'; ctx.textAlign = 'center'; ctx.fillText('= 30 bungkus', 0, 0); ctx.restore(); }
-  ctx.font = F(500, 34); ctx.fillStyle = '#777'; ctx.textAlign = 'left'; ctx.fillText('S. 3 dd pulv. I', -110, 210);
-  garis(4); ctx.beginPath(); ctx.moveTo(80, 270); ctx.bezierCurveTo(120, 220, 140, 300, 170, 250); ctx.bezierCurveTo(190, 230, 200, 280, 240, 260); ctx.stroke();
+  const rx = (y) => { ctx.font = 'italic 700 64px Georgia, serif'; ctx.fillStyle = INK; ctx.fillText('R/', -250, y); };
+  /* 1. puyer */
+  rx(-150); ctx.font = F(600, 46); ctx.fillStyle = INK; ctx.fillText('Puyer anak', -150, -158);
+  ctx.font = F(500, 32); ctx.fillStyle = '#666'; ctx.fillText('m.f. pulv. d.t.d', -150, -116);
+  ctx.font = F(700, 48); ctx.fillStyle = INK; ctx.fillText('No. XIV', 110 - 20, -116);
+  const lingkar = seg(t, 9.0, 9.4);
+  if (lingkar > 0) { ctx.strokeStyle = '#E2453C'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(170, -132, 100, 40, -.05, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lingkar); ctx.stroke(); }
+  const tl = E.back(seg(t, 9.3, 9.6));
+  if (tl > 0) { ctx.save(); ctx.translate(110, -55); ctx.rotate(-.04); ctx.scale(tl, tl); ctx.font = F(700, 46); ctx.fillStyle = '#3F9A68'; ctx.textAlign = 'center'; ctx.fillText('= 14 bungkus', 0, 0); ctx.restore(); }
+  ctx.textAlign = 'left';
+  /* 2. sirup vitamin, 3. sirup antibiotik */
+  const botol = (x, y, warna, k) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); rr(-26, -40, 52, 80, 10); isi(warna, 5); rr(-14, -62, 28, 24, 5); isi('#FFFFFF', 5); rr(-18, -14, 36, 26, 4); isi('#FFFFFF', 3); ctx.restore(); };
+  const k2 = E.back(seg(t, 9.7, 9.95)), k3 = E.back(seg(t, 10.1, 10.35));
+  if (k2 > 0) { ctx.save(); ctx.globalAlpha = clamp(k2); rx(40); ctx.font = F(600, 46); ctx.fillStyle = INK; ctx.fillText('Sirup vitamin', -150, 32); ctx.font = F(500, 32); ctx.fillStyle = '#666'; ctx.fillText('fl. No. I', -150, 74); ctx.restore(); botol(215, 30, '#F7CF4A', k2); }
+  if (k3 > 0) { ctx.save(); ctx.globalAlpha = clamp(k3); rx(180); ctx.font = F(600, 46); ctx.fillStyle = INK; ctx.fillText('Sirup antibiotik', -150, 172); ctx.font = F(500, 32); ctx.fillStyle = '#666'; ctx.fillText('fl. No. I', -150, 214); ctx.restore(); botol(215, 170, '#F08FB0', k3); }
+  garis(4); ctx.beginPath(); ctx.moveTo(80, 280); ctx.bezierCurveTo(120, 230, 140, 310, 170, 260); ctx.bezierCurveTo(190, 240, 200, 290, 240, 270); ctx.stroke();
   ctx.restore();
 }
 function sisipJam(t) {
@@ -701,11 +707,20 @@ function endCard(t) {
 }
 function hitungJumlah(t) { }
 
+/* ---------- peta waktu: adegan resep diperpanjang 1 dtk, adegan 9 dipadatkan 1 dtk ---------- */
+function keLama(t) {
+  if (t < 8) return t;
+  if (t < 12) return 8 + (t - 8) * .75;
+  if (t < 48) return t - 1;
+  if (t < 53) return 47 + (t - 48) * 1.2;
+  return t;
+}
 /* ---------- frame ---------- */
 const SCENE = {
   dur: 57,
   muat: () => Promise.all(['600 52px Fredoka', '700 52px Fredoka', '500 40px Fredoka', '700 38px Nunito', '800 40px Nunito', '600 30px Nunito'].map(f => document.fonts.load(f, 'Aa'))),
-  frame(t) {
+  frame(tBaru) {
+    const t = keLama(tBaru);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#F6EEDF'; ctx.fillRect(0, 0, W, H);
     const cam = kamera(t);
@@ -737,7 +752,6 @@ const SCENE = {
     BALON.forEach(b => balon(t, b));
     krik(t);
     sisipHP(t); sisipTiket(t);
-    judulHook(t);
     narasi(t);
     /* vinyet lembut */
     const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(60,40,20,.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
