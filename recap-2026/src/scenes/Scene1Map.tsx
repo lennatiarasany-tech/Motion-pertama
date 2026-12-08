@@ -5,154 +5,236 @@ import {IndonesiaMap, MAP_H, MAP_W, project} from '../components/IndonesiaMap';
 import {clamp, ease, pop, smooth} from '../components/anim';
 import {SCENE1} from '../data';
 import {S1, SCENES} from '../timing';
-import {COLORS, FONT} from '../theme';
+import {COLORS, FONT, SAFE} from '../theme';
 
-const FIT = 930 / MAP_W; // skala peta penuh (lebar 930 px, tetap di luar safe zone kanan)
+const FIT = 930 / MAP_W; // peta penuh selebar 930 px (di luar safe zone kanan)
+const SCREEN_X = 475; // tengah peta di layar
+const SCREEN_Y = 1210;
 const MAP_CENTER = {x: MAP_W / 2, y: MAP_H / 2};
-const SCREEN_X = 500; // titik fokus kamera di layar (sedikit ke kiri karena safe zone kanan)
-const SCREEN_Y = 800;
+// titik awal zoom in: sekitar Jawa
+const START_FOCUS = project(110, -5);
 
-const PIN_XY = SCENE1.pins.map((p) => project(p.lon, p.lat));
-const PIN_T = SCENE1.pins.map((_, i) => S1.firstPin + i * S1.pinStep);
+// posisi pin di layar saat peta penuh
+const PINS = SCENE1.pins.map((p) => {
+  const u = project(p.lon, p.lat);
+  return {...p, u, sx: SCREEN_X + (u.x - MAP_CENTER.x) * FIT, sy: SCREEN_Y + (u.y - MAP_CENTER.y) * FIT};
+});
+// Tinggi tiang tag dihitung otomatis: tiap tag dinaikkan satu tingkat
+// sampai tidak menabrak tag lain (perkiraan ukuran tag di layar).
+const TAG_H = 50;
+const LEVEL_STEP = 58;
+const tagWidth = (p: {apotek: string; kota: string}) => Math.max(p.apotek.length * 12.5, p.kota.length * 9) + 30;
+const anchorOf = (x: number) => (x > SAFE.maxX - 110 ? 'right' : x < 90 ? 'left' : 'center');
+const tagSpanX = (x: number, w: number) => {
+  const a = anchorOf(x);
+  return a === 'right' ? [x - w + 14, x + 14] : a === 'left' ? [x - 14, x - 14 + w] : [x - w / 2, x + w / 2];
+};
+const STEM: number[] = [];
+{
+  const placed: {x0: number; x1: number; y0: number; y1: number}[] = [];
+  PINS.map((p, i) => ({p, i}))
+    .sort((a, b) => a.p.sx - b.p.sx)
+    .forEach(({p, i}) => {
+      const [x0, x1] = tagSpanX(p.sx, tagWidth(p));
+      for (let lvl = 0; lvl < 12; lvl++) {
+        const stem = 36 + lvl * LEVEL_STEP;
+        const y1 = p.sy - stem;
+        const y0 = y1 - TAG_H;
+        const hit = placed.some((r) => x0 < r.x1 + 6 && x1 > r.x0 - 6 && y0 < r.y1 + 6 && y1 > r.y0 - 6);
+        if (!hit) {
+          STEM[i] = stem;
+          placed.push({x0, x1, y0, y1});
+          break;
+        }
+      }
+    });
+}
 
 export const Scene1Map: React.FC = () => {
   const frame = useCurrentFrame();
   const dur = SCENES.scene1Map;
 
-  // ---- Kamera: pan kiri → kanan melewati tiap kota ----
-  const panEase = Easing.inOut(Easing.quad);
-  const camKeys = [0, ...PIN_T];
-  const xs = [PIN_XY[0].x - 250, ...PIN_XY.map((p) => p.x)];
-  const ys = [PIN_XY[0].y, ...PIN_XY.map((p) => p.y * 0.5 + MAP_CENTER.y * 0.5)];
-  const panX = interpolate(frame, camKeys, xs, {...clamp, easing: panEase});
-  const panY = interpolate(frame, camKeys, ys, {...clamp, easing: panEase});
-
-  const zoomOut = ease(frame, [S1.zoomOutStart, S1.zoomOutStart + S1.zoomOutDur], [0, 1], Easing.inOut(Easing.cubic));
-  const zoomIn = ease(frame, [0, PIN_T[0] + 10], [1.15, 1], Easing.out(Easing.cubic)); // sedikit push di awal
-  const scale = FIT * interpolate(zoomOut, [0, 1], [S1.mapZoom * zoomIn, 1]);
-  const camX = interpolate(zoomOut, [0, 1], [panX, MAP_CENTER.x]);
-  const camY = interpolate(zoomOut, [0, 1], [panY, MAP_CENTER.y]);
-  const screenX = interpolate(zoomOut, [0, 1], [SCREEN_X, 475]);
-  // drift halus setelah zoom out agar tidak statis
-  const drift = interpolate(frame, [S1.zoomOutStart + S1.zoomOutDur, dur], [1, 1.04], clamp);
+  // ---- Kamera: zoom in → zoom out ----
+  const z = ease(frame, [S1.zoomOutStart, S1.zoomOutStart + S1.zoomOutDur], [0, 1], Easing.inOut(Easing.cubic));
+  const settle = interpolate(frame, [S1.zoomOutStart + S1.zoomOutDur, dur], [1, 1.03], clamp); // drift halus
+  const scale = FIT * interpolate(z, [0, 1], [S1.startZoom, 1]) * settle;
+  const camX = interpolate(z, [0, 1], [START_FOCUS.x, MAP_CENTER.x]);
+  const camY = interpolate(z, [0, 1], [START_FOCUS.y, MAP_CENTER.y]);
+  const camScreenY = interpolate(z, [0, 1], [1000, SCREEN_Y]);
 
   const glow = ease(frame, [S1.glowStart, S1.glowStart + S1.glowDur], [0, 1]);
   const fill = interpolateColors(glow, [0, 1], [COLORS.mapIdle, COLORS.teal]);
 
-  const pinR = 26 / (scale * drift); // ukuran pin konstan di layar
+  // posisi layar mengikuti kamera (untuk pin & tag yang digambar di luar SVG)
+  const toScreen = (u: {x: number; y: number}) => ({
+    x: SCREEN_X + (u.x - camX) * scale,
+    y: camScreenY + (u.y - camY) * scale,
+  });
+
+  // ---- Header: cahaya putih dari atas ----
+  const hdr = ease(frame, [S1.headerIn, S1.headerIn + S1.headerDur], [0, 1], Easing.out(Easing.cubic));
+  const count = Math.round(
+    ease(frame, [S1.headlineIn + 4, S1.headlineIn + 4 + S1.counterDur], [0, SCENE1.headline.count], Easing.out(Easing.cubic)),
+  );
+  const words = [
+    SCENE1.headline.before,
+    `${count.toLocaleString('id-ID')}${SCENE1.headline.countSuffix}`,
+    ...SCENE1.headline.after.split(' '),
+  ];
+  const subP = smooth(frame, S1.sublineIn, 18);
 
   return (
     <SceneFade fadeIn={false}>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 42%, #243A50 0%, ${COLORS.navy} 70%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 45% 58%, #243A50 0%, ${COLORS.navy} 70%)`}} />
 
-      {/* Peta + pin */}
+      {/* Peta */}
       <div
         style={{
           position: 'absolute',
           left: 0,
           top: 0,
           transformOrigin: '0 0',
-          transform: `translate(${screenX}px, ${SCREEN_Y}px) scale(${scale * drift}) translate(${-camX}px, ${-camY}px)`,
+          transform: `translate(${SCREEN_X}px, ${camScreenY}px) scale(${scale}) translate(${-camX}px, ${-camY}px)`,
         }}
       >
-        <IndonesiaMap fill={fill} glow={glow}>
-          {PIN_XY.map((p, i) => {
-            const s = pop(frame, PIN_T[i] - 4, {damping: 9, stiffness: 180});
-            const ring = interpolate(frame - PIN_T[i], [0, 25], [0, 1], clamp);
-            return (
-              <g key={i} transform={`translate(${p.x}, ${p.y})`}>
-                <circle r={pinR * (1 + ring * 2.2)} fill="none" stroke={COLORS.orange} strokeWidth={pinR * 0.25} opacity={(1 - ring) * (s > 0.05 ? 1 : 0)} />
-                <g transform={`scale(${s})`}>
-                  <path
-                    d={`M0,0 C${-pinR},${-pinR * 1.2} ${-pinR},${-pinR * 2.4} 0,${-pinR * 2.4} C${pinR},${-pinR * 2.4} ${pinR},${-pinR * 1.2} 0,0 Z`}
-                    fill={COLORS.orange}
-                    stroke="#fff"
-                    strokeWidth={pinR * 0.18}
-                  />
-                  <circle cy={-pinR * 1.65} r={pinR * 0.38} fill="#fff" />
-                </g>
-              </g>
-            );
-          })}
-        </IndonesiaMap>
+        <IndonesiaMap fill={fill} glow={glow} />
       </div>
 
-      {/* "2026" di atas */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 190,
-          width: 950,
-          textAlign: 'center',
-          fontFamily: FONT,
-          fontWeight: 800,
-          fontSize: 150,
-          letterSpacing: 4,
-          color: '#fff',
-          opacity: interpolate(frame, [0, 12], [0, 1], clamp),
-          transform: `translateY(${(1 - smooth(frame, 0, 25)) * -30}px)`,
-          textShadow: '0 10px 30px rgba(0,0,0,0.4)',
-        }}
-      >
-        {SCENE1.yearLabel}
-      </div>
-
-      {/* Kartu nama apotek di sepertiga bawah */}
-      {SCENE1.pins.map((p, i) => {
-        const tin = PIN_T[i];
-        const tout = i < PIN_T.length - 1 ? PIN_T[i + 1] : S1.zoomOutStart;
-        if (frame < tin - 2 || frame > tout + 14) return null;
-        const inP = smooth(frame, tin, 14);
-        const outP = smooth(frame, tout, 12);
+      {/* Pin + tag nama apotek */}
+      {PINS.map((p, i) => {
+        const t = S1.firstPin + i * S1.pinStagger;
+        if (frame < t - 2) return null;
+        const pos = toScreen(p.u);
+        const s = pop(frame, t, {damping: 9, stiffness: 190});
+        const ring = interpolate((frame - t) % 45, [0, 30], [0, 1], clamp);
+        const tagP = pop(frame, t + S1.tagDelay, {damping: 13, stiffness: 170});
+        const stem = STEM[i] * tagP;
+        // tag di dekat tepi kanan rata kanan, supaya tidak masuk safe zone
+        const anchor = anchorOf(p.sx);
+        const anchorRight = anchor === 'right';
+        const anchorLeft = anchor === 'left';
         return (
-          <div
-            key={i}
-            style={{
-              position: 'absolute',
-              left: 70,
-              top: 1200,
-              width: 810,
-              height: 150,
-              borderRadius: 24,
-              background: 'rgba(255,255,255,0.1)',
-              border: '2px solid rgba(255,255,255,0.18)',
-              backdropFilter: 'blur(8px)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 28,
-              padding: '0 36px',
-              boxSizing: 'border-box',
-              fontFamily: FONT,
-              color: '#fff',
-              opacity: inP * (1 - outP),
-              transform: `translateY(${(1 - inP) * 90 - outP * 140}px)`,
-            }}
-          >
-            <div style={{width: 64, height: 64, borderRadius: 32, background: COLORS.orange, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 30}}>
-              {i + 1}
+          <div key={i} style={{position: 'absolute', left: pos.x, top: pos.y}}>
+            {/* gelombang */}
+            <div
+              style={{
+                position: 'absolute',
+                left: -24,
+                top: -24,
+                width: 48,
+                height: 48,
+                borderRadius: 24,
+                border: `3px solid ${COLORS.orange}`,
+                transform: `scale(${0.4 + ring * 1.4})`,
+                opacity: (1 - ring) * 0.8 * s,
+              }}
+            />
+            {/* tiang */}
+            <div
+              style={{
+                position: 'absolute',
+                left: -1.5,
+                top: -stem,
+                width: 3,
+                height: stem,
+                background: 'rgba(255,255,255,0.75)',
+              }}
+            />
+            {/* tag nama apotek */}
+            <div
+              style={{
+                position: 'absolute',
+                zIndex: 3,
+                top: -stem,
+                left: 0,
+                transformOrigin: anchorRight ? '100% 100%' : anchorLeft ? '0% 100%' : '50% 100%',
+                transform: `translate(${anchorRight ? 'calc(-100% + 14px)' : anchorLeft ? '-14px' : '-50%'}, -100%) scale(${tagP})`,
+                opacity: interpolate(frame, [t + S1.tagDelay, t + S1.tagDelay + 5], [0, 1], clamp),
+                background: '#fff',
+                color: COLORS.navy,
+                fontFamily: FONT,
+                fontWeight: 800,
+                fontSize: 21,
+                padding: '7px 13px',
+                borderRadius: 10,
+                whiteSpace: 'nowrap',
+                boxShadow: '0 6px 16px rgba(0,0,0,0.35)',
+                lineHeight: 1.1,
+              }}
+            >
+              {p.apotek}
+              <div style={{fontSize: 15, fontWeight: 600, color: COLORS.darkBlue}}>{p.kota}</div>
             </div>
-            <div>
-              <div style={{fontSize: 44, fontWeight: 800}}>{p.apotek}</div>
-              <div style={{fontSize: 32, fontWeight: 600, color: COLORS.teal}}>{p.kota}</div>
-            </div>
+            {/* pin */}
+            <svg width={40} height={52} viewBox="-20 -50 40 52" style={{position: 'absolute', zIndex: 2, left: -20, top: -50, transform: `scale(${s})`, transformOrigin: '50% 96%', overflow: 'visible'}}>
+              <path d="M0,0 C-16,-18 -16,-46 0,-46 C16,-46 16,-18 0,0 Z" fill={COLORS.orange} stroke="#fff" strokeWidth={3} />
+              <circle cy={-30} r={6} fill="#fff" />
+            </svg>
           </div>
         );
       })}
 
-      {/* Counter akhir */}
-      <div style={{position: 'absolute', top: 1110, left: 60, width: 830, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
-        {SCENE1.stats.map((st, i) => {
-          const start = S1.counterStart + i * 12;
-          const p = pop(frame, start, {damping: 14});
-          const o = interpolate(frame, [start, start + 8], [0, 1], clamp);
-          const n = st.value === null ? 0 : Math.round(ease(frame, [start, start + S1.counterDur - i * 10], [0, st.value], Easing.out(Easing.cubic)));
-          return (
-            <div key={i} style={{fontFamily: FONT, color: '#fff', opacity: o, transform: `translateY(${(1 - p) * 40}px)`, display: 'flex', alignItems: 'baseline', gap: 18}}>
-              <span style={{fontSize: 92, fontWeight: 800, color: i === 0 ? '#fff' : COLORS.teal, fontVariantNumeric: 'tabular-nums'}}>{st.format(n)}</span>
-              <span style={{fontSize: 52, fontWeight: 700}}>{st.suffix}</span>
-            </div>
-          );
-        })}
+      {/* Cahaya putih dari atas (latar keterangan) */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 820,
+          transformOrigin: '50% 0%',
+          transform: `translateY(${(hdr - 1) * 260}px) scaleY(${0.7 + 0.3 * hdr})`,
+          opacity: hdr,
+          background: `linear-gradient(to bottom,
+            #FFFFFF 0%,
+            #FFFFFF 30%,
+            rgba(244,248,255,0.96) 40%,
+            rgba(206,224,250,0.8) 50%,
+            rgba(132,170,232,0.55) 60%,
+            rgba(72,128,206,0.32) 70%,
+            rgba(60,130,170,0.16) 80%,
+            rgba(40,70,95,0.06) 90%,
+            rgba(27,43,59,0) 100%)`,
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Keterangan */}
+      <div style={{position: 'absolute', top: 190, left: 50, width: 850, fontFamily: FONT, textAlign: 'center'}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, fontSize: 70, fontWeight: 800, lineHeight: 1.12, color: COLORS.navy, letterSpacing: -1}}>
+          {words.map((w, i) => {
+            const st = S1.headlineIn + i * 4;
+            const p = pop(frame, st, {damping: 14, stiffness: 140});
+            const isCount = i === 1;
+            return (
+              <span
+                key={i}
+                style={{
+                  display: 'inline-block',
+                  opacity: interpolate(frame, [st, st + 6], [0, 1], clamp),
+                  transform: `translateY(${(1 - p) * 40}px)`,
+                  color: isCount ? COLORS.blue : undefined,
+                  fontVariantNumeric: 'tabular-nums',
+                  minWidth: isCount ? 205 : undefined,
+                }}
+              >
+                {w}
+              </span>
+            );
+          })}
+        </div>
+        <div
+          style={{
+            marginTop: 14,
+            fontSize: 36,
+            fontWeight: 600,
+            color: COLORS.darkBlue,
+            opacity: subP,
+            transform: `translateY(${(1 - subP) * 20}px)`,
+          }}
+        >
+          {SCENE1.subline}
+        </div>
       </div>
     </SceneFade>
   );

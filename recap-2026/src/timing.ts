@@ -50,15 +50,19 @@ export const SCENE_FADE = 8;
 // ---------- Detail internal per scene (relatif terhadap awal scene) ----------
 
 export const S1 = {
-  firstPin: 20, // pin pertama (Aceh) muncul
-  pinStep: 22, // jarak antar pin (±0,7 dtk)
-  zoomOutStart: 200,
-  zoomOutDur: 50,
-  glowStart: 235, // peta berubah teal
-  glowDur: 30,
-  counterStart: 255,
-  counterDur: 60,
-  mapZoom: 2.8, // zoom saat pan (relatif ke peta penuh)
+  startZoom: 2.6, // zoom awal (relatif ke peta penuh)
+  zoomOutStart: 12,
+  zoomOutDur: 90,
+  firstPin: 95, // pin pertama muncul
+  pinStagger: 7, // jeda antar pin (±0,23 dtk)
+  tagDelay: 4, // tag nama muncul sesudah pin
+  glowStart: 100, // peta berubah teal
+  glowDur: 70,
+  headerIn: 175, // cahaya putih turun dari atas
+  headerDur: 28,
+  headlineIn: 188, // kata-kata judul muncul
+  counterDur: 55, // angka 0 → 2000+
+  sublineIn: 228,
 };
 
 export const S2 = {

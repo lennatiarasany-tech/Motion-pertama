@@ -34,25 +34,33 @@ export const SCENE_LABELS = {
 };
 
 // ---------- Scene 1: Peta ----------
-// lon/lat dipakai untuk posisi pin di peta
+// Tag lokasi di berbagai provinsi (14 kota). lon/lat = posisi pin di peta.
+// Nama apotek tampil di atas tiap pin.
 export const SCENE1 = {
-  yearLabel: '2026',
   pins: [
-    {apotek: '[Nama Apotek 1]', kota: 'Banda Aceh', lon: 95.32, lat: 5.55},
-    {apotek: '[Nama Apotek 2]', kota: 'Medan', lon: 98.67, lat: 3.6},
-    {apotek: '[Nama Apotek 3]', kota: 'Padang', lon: 100.35, lat: -0.95},
-    {apotek: '[Nama Apotek 4]', kota: 'Jakarta', lon: 106.85, lat: -6.2},
-    {apotek: '[Nama Apotek 5]', kota: 'Surabaya', lon: 112.75, lat: -7.25},
-    {apotek: '[Nama Apotek 6]', kota: 'Makassar', lon: 119.42, lat: -5.14},
-    {apotek: '[Nama Apotek 7]', kota: 'Ambon', lon: 128.18, lat: -3.7},
-    {apotek: '[Nama Apotek 8]', kota: 'Jayapura', lon: 140.7, lat: -2.53},
+    {apotek: '[Apotek 1]', kota: 'Banda Aceh', lon: 95.32, lat: 5.55},
+    {apotek: '[Apotek 2]', kota: 'Medan', lon: 98.67, lat: 3.6},
+    {apotek: '[Apotek 3]', kota: 'Padang', lon: 100.35, lat: -0.95},
+    {apotek: '[Apotek 4]', kota: 'Palembang', lon: 104.75, lat: -2.98},
+    {apotek: '[Apotek 5]', kota: 'Jakarta', lon: 106.85, lat: -6.2},
+    {apotek: '[Apotek 6]', kota: 'Pontianak', lon: 109.33, lat: -0.03},
+    {apotek: '[Apotek 7]', kota: 'Surabaya', lon: 112.75, lat: -7.25},
+    {apotek: '[Apotek 8]', kota: 'Denpasar', lon: 115.2, lat: -8.65},
+    {apotek: '[Apotek 9]', kota: 'Balikpapan', lon: 116.83, lat: -1.27},
+    {apotek: '[Apotek 10]', kota: 'Makassar', lon: 119.42, lat: -5.14},
+    {apotek: '[Apotek 11]', kota: 'Kupang', lon: 123.6, lat: -10.17},
+    {apotek: '[Apotek 12]', kota: 'Manado', lon: 124.84, lat: 1.47},
+    {apotek: '[Apotek 13]', kota: 'Ambon', lon: 128.18, lat: -3.7},
+    {apotek: '[Apotek 14]', kota: 'Jayapura', lon: 140.7, lat: -2.53},
   ],
-  // Counter akhir scene. `value` dipakai untuk animasi angka (null = teks statis)
-  stats: [
-    {value: 2000, format: (n: number) => `${n.toLocaleString('id-ID')}+`, suffix: 'apotek'},
-    {value: null, format: () => 'puluhan', suffix: 'PBF'},
-    {value: 38, format: (n: number) => `${n}`, suffix: 'provinsi'},
-  ],
+  // Keterangan di atas peta: "Digunakan {angka}{suffix} Apotek & Puluhan PBF"
+  headline: {
+    before: 'Digunakan',
+    count: 2000, // angka yang dianimasikan naik
+    countSuffix: '+',
+    after: 'Apotek & Puluhan PBF',
+  },
+  subline: 'tersebar di seluruh provinsi Indonesia',
 };
 
 // ---------- Scene 2: Testimoni ----------
@@ -63,21 +71,21 @@ export const SCENE2 = {
       video: 'assets/testimoni-1.mp4',
       quote: '"[Kutipan testimoni mitra pertama di sini]"',
       nama: '[Nama 1]',
-      apotek: '[Apotek 1]',
+      apotek: '[Apotek 15]',
       kota: '[Kota 1]',
     },
     {
       video: 'assets/testimoni-2.mp4',
       quote: '"[Kutipan testimoni mitra kedua di sini]"',
       nama: '[Nama 2]',
-      apotek: '[Apotek 2]',
+      apotek: '[Apotek 16]',
       kota: '[Kota 2]',
     },
     {
       video: 'assets/testimoni-3.mp4',
       quote: '"[Kutipan testimoni mitra ketiga di sini]"',
       nama: '[Nama 3]',
-      apotek: '[Apotek 3]',
+      apotek: '[Apotek 17]',
       kota: '[Kota 3]',
     },
   ],
