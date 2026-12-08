@@ -117,7 +117,7 @@ export const Scene1Map: React.FC = () => {
 
   return (
     <SceneFade fadeIn={false}>
-      <AbsoluteFill style={{backgroundColor: COLORS.paper}} />
+      <AbsoluteFill style={{background: `linear-gradient(to bottom, ${COLORS.skyTop} 0%, ${COLORS.skyBottom} 100%)`}} />
 
       {/* ===== Dunia (grid + peta) — seluruhnya ikut zoom ===== */}
       <div
@@ -159,56 +159,65 @@ export const Scene1Map: React.FC = () => {
       {/* vignette biru tipis di tepi layar */}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 120% 90% at 50% 45%, rgba(255,255,255,0) 55%, rgba(48,100,209,0.08) 100%)'}} />
 
+      {/* ===== Siluet putih dari atas (muncul bersama tulisan) ===== */}
+      <div
+        style={{
+          position: 'absolute',
+          left: -200,
+          right: -200,
+          top: -250,
+          height: 1250,
+          background:
+            'linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 28%, rgba(255,255,255,0.88) 42%, rgba(255,255,255,0.55) 58%, rgba(255,255,255,0.22) 74%, rgba(255,255,255,0) 100%)',
+          filter: 'blur(40px)',
+          opacity: hdr,
+          transform: `translateY(${(1 - hdr) * -450}px)`,
+          pointerEvents: 'none',
+        }}
+      />
+
       {/* ===== Pin merah: muncul satu per satu ===== */}
       {PINS.map((u, i) => {
         const pos = toScreen(u);
         return <Pin key={i} frame={frame} start={S1.firstPin + i * S1.pinStagger} x={pos.x} y={pos.y} />;
       })}
 
-      {/* Cahaya putih lembut di belakang keterangan (tanpa batas tegas) */}
-      <div
-        style={{
-          position: 'absolute',
-          left: -100,
-          right: -100,
-          top: 370,
-          height: 520,
-          background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 100%)',
-          opacity: hdr,
-          transform: `scale(${0.85 + 0.15 * hdr})`,
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Keterangan */}
-      <div style={{position: 'absolute', top: 500, left: 50, width: 850, fontFamily: FONT, textAlign: 'center'}}>
-        <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, fontSize: 70, fontWeight: 800, lineHeight: 1.12, color: COLORS.navy, letterSpacing: -1}}>
-          {words.map((w, i) => {
-            const st = S1.headlineIn + i * 4;
-            const p = pop(frame, st, {damping: 14, stiffness: 140});
-            const isCount = i === 1;
-            return (
-              <span
-                key={i}
-                style={{
-                  display: 'inline-block',
-                  opacity: interpolate(frame, [st, st + 6], [0, 1], clamp),
-                  transform: `translateY(${(1 - p) * 40}px)`,
-                  color: isCount ? COLORS.blue : undefined,
-                  fontVariantNumeric: 'tabular-nums',
-                  minWidth: isCount ? 205 : undefined,
-                }}
-              >
-                {w}
-              </span>
-            );
-          })}
-        </div>
+      {/* Keterangan: baris 1 = "Digunakan 2.000+", baris 2 = sisanya */}
+      <div style={{position: 'absolute', top: 320, left: 25, width: 900, fontFamily: FONT, textAlign: 'center'}}>
+        {[words.slice(0, 2), words.slice(2)].map((line, li) => (
+          <div
+            key={li}
+            style={{display: 'flex', flexWrap: 'nowrap', justifyContent: 'center', columnGap: 20, fontSize: 80, fontWeight: 700, lineHeight: 1.15, color: COLORS.navy, letterSpacing: -1.5, whiteSpace: 'nowrap'}}
+          >
+            {line.map((w, wi) => {
+              const i = li === 0 ? wi : wi + 2;
+              const st = S1.headlineIn + i * 4;
+              const p = pop(frame, st, {damping: 14, stiffness: 140});
+              const isCount = i === 1;
+              return (
+                <span
+                  key={i}
+                  style={{
+                    display: 'inline-block',
+                    opacity: interpolate(frame, [st, st + 6], [0, 1], clamp),
+                    transform: `translateY(${(1 - p) * 40}px)`,
+                    color: isCount ? COLORS.blue : undefined,
+                    fontVariantNumeric: 'tabular-nums',
+                    minWidth: isCount ? 225 : undefined,
+                    textAlign: 'left',
+                  }}
+                >
+                  {w}
+                </span>
+              );
+            })}
+          </div>
+        ))}
         <div
           style={{
             marginTop: 14,
-            fontSize: 40,
-            fontWeight: 600,
+            fontSize: 44,
+            fontWeight: 500,
             color: COLORS.darkBlue,
             opacity: subP,
             transform: `translateY(${(1 - subP) * 20}px)`,

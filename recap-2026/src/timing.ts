@@ -57,11 +57,11 @@ export const S1 = {
   pinStagger: 4, // jeda antar pin ("tung tung tung"), 4 frame ≈ 0,13 dtk
   glowStart: 90, // peta berubah teal
   glowDur: 120,
-  headerIn: 200, // cahaya lembut di belakang keterangan
-  headerDur: 28,
-  headlineIn: 210, // kata-kata judul muncul
-  counterDur: 55, // angka 0 → 2000+
-  sublineIn: 250,
+  headerIn: 50, // siluet putih turun dari atas
+  headerDur: 35,
+  headlineIn: 60, // kata-kata judul muncul (detik ke-2)
+  counterDur: 60, // angka 0 → 2000+
+  sublineIn: 100,
 };
 
 export const S2 = {

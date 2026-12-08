@@ -1,13 +1,13 @@
 import {loadFont} from '@remotion/fonts';
 import {staticFile} from 'remotion';
 
-// Font disimpan lokal di public/fonts (tidak butuh internet saat render)
-const FAMILY = 'Plus Jakarta Sans';
-for (const weight of ['400', '600', '700', '800']) {
-  loadFont({family: FAMILY, url: staticFile(`fonts/PlusJakartaSans-${weight}.woff2`), weight});
+// Font Ubuntu disimpan lokal di public/fonts (tidak butuh internet saat render)
+const FAMILY = 'Ubuntu';
+for (const weight of ['300', '400', '500', '700']) {
+  loadFont({family: FAMILY, url: staticFile(`fonts/Ubuntu-${weight}.woff2`), weight});
 }
 
-export const FONT = `'${FAMILY}', Inter, system-ui, sans-serif`;
+export const FONT = `'${FAMILY}', system-ui, sans-serif`;
 
 export const COLORS = {
   blue: '#3064D1',
@@ -21,8 +21,10 @@ export const COLORS = {
   white: '#FFFFFF',
   textMuted: 'rgba(255,255,255,0.65)',
   mapIdle: '#5D7189', // abu-abu kebiruan (latar gelap)
-  mapIdleLight: '#C3D1E0', // abu-abu kebiruan (latar terang)
+  mapIdleLight: '#A3B6CE', // abu-abu kebiruan (latar terang)
   paper: '#F7FAFD', // latar putih adegan terang
+  skyTop: '#E4EEFB', // latar biru muda (atas)
+  skyBottom: '#BCD3F2', // latar biru muda (bawah)
   gridLine: 'rgba(48,100,209,0.09)',
   placeholder: '#56606B',
   placeholderStroke: '#8A949E',
