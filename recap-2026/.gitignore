@@ -2,3 +2,4 @@ node_modules
 out/*.mp4
 !out/animatic-recap-2026.mp4
 .DS_Store
+!out/animatic-recap-2026-bersih.mp4
