@@ -8,17 +8,17 @@ import {SCENE2} from '../data';
 import {S2} from '../timing';
 import {COLORS, FONT, SKY_BG} from '../theme';
 
-const COLS = 2;
-const CELL_W = 410;
-const CELL_H = 200;
-const GAP = 20;
-const GRID_W = CELL_W * COLS + GAP;
-const GRID_LEFT = 475 - GRID_W / 2; // tengah area aman
+// Grid penuh sampai pinggir layar: 3 kolom, tinggi baris mengisi seluruh layar
+const COLS = 3;
+const GAP = 12;
 const ROWS = Math.ceil(SCENE2.photos.length / COLS);
-const GRID_H = ROWS * CELL_H + (ROWS - 1) * GAP;
-const GRID_TOP = 860 - GRID_H / 2;
-const SPLIT = 185; // jarak geser baris atas/bawah saat grid terbelah
-const MID_Y = 860; // tengah celah (posisi tulisan & awal cuplikan 1)
+const CELL_W = (1080 - (COLS - 1) * GAP) / COLS;
+const CELL_H = (1920 - (ROWS - 1) * GAP) / ROWS;
+const GRID_LEFT = 0;
+const GRID_TOP = 0;
+const GRID_W = 1080;
+const MID_Y = GRID_TOP + Math.floor(ROWS / 2) * (CELL_H + GAP) - GAP / 2; // garis belah grid
+const SPLIT = 190; // jarak geser baris atas/bawah saat grid terbelah
 
 export const Scene2Testimoni: React.FC = () => {
   const frame = useCurrentFrame();
@@ -37,14 +37,14 @@ export const Scene2Testimoni: React.FC = () => {
 
       {/* ===== Grid foto testimoni ===== */}
       {grow < 1 && (
-        <AbsoluteFill style={{transform: `scale(${breathe})`, transformOrigin: `475px ${MID_Y}px`}}>
+        <AbsoluteFill style={{transform: `scale(${breathe})`, transformOrigin: `540px ${MID_Y}px`}}>
           {SCENE2.photos.map((src, i) => {
             const start = i * S2.photoStagger;
             const p = pop(frame, start, {damping: 14, stiffness: 170});
             const o = interpolate(frame, [start, start + S2.photoAnim], [0, 1], clamp);
             const col = i % COLS;
             const row = Math.floor(i / COLS);
-            const dir = row < ROWS / 2 ? -1 : 1;
+            const dir = row < Math.floor(ROWS / 2) ? -1 : 1;
             return (
               <div
                 key={src}
@@ -56,11 +56,10 @@ export const Scene2Testimoni: React.FC = () => {
                   height: CELL_H,
                   opacity: o,
                   transform: `scale(${0.6 + 0.4 * p})`,
-                  boxShadow: '0 10px 24px rgba(27,43,59,0.18)',
-                  borderRadius: 18,
+                  borderRadius: 10,
                 }}
               >
-                <AssetOrPlaceholder src={src} labelSize={20} radius={18} />
+                <AssetOrPlaceholder src={src} labelSize={18} radius={10} />
               </div>
             );
           })}

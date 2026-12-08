@@ -15,7 +15,7 @@ Format yang dikenali: gambar `.jpg .png .webp`, video `.mp4 .mov .webm`.
 
 | Scene | Nama file | Isi | Ukuran/rasio disarankan | Field di `data.ts` |
 |---|---|---|---|---|
-| 2 | `foto-testimoni-01.jpg` … `foto-testimoni-12.jpg` | 12 foto testimoni mitra untuk grid | landscape ±2:1 (mis. 800×380) | `SCENE2.photos` (otomatis 01–12) |
+| 2 | `foto-testimoni-01.jpg` … `foto-testimoni-12.jpg` | 12 foto testimoni mitra untuk grid 3 kolom penuh layar | potret ±3:4 (mis. 750×1000) | `SCENE2.photos` (otomatis 01–12) |
 | 2 | `testimoni-1.mp4`, `testimoni-2.mp4`, `testimoni-3.mp4` | cuplikan video testimoni, full screen | 1080×1920 (9:16), minimal ±3,5 dtk | `SCENE2.clips[n].video` |
 | 3 | `screen-record-aplikasi.mp4` | rekaman layar aplikasi di dalam laptop | 16:10 (mis. 1920×1200), ±10 dtk | `SCENE3.screenRecord` |
 | 4 | `event-webinar.jpg` | foto Webinar Bisnis Apotek | ±3:2 | `SCENE4.strips[0].foto` |
