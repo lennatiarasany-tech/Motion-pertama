@@ -41,3 +41,6 @@ export const SAFE = {
   // titik tengah area aman horizontal (untuk teks penting)
   centerX: (1080 * 0.88) / 2 + 40, // ±515
 };
+
+// Latar biru muda bergradasi (gaya adegan terang)
+export const SKY_BG = `linear-gradient(to bottom, ${COLORS.skyTop} 0%, ${COLORS.skyBottom} 100%)`;

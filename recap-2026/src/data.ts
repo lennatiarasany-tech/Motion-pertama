@@ -89,27 +89,31 @@ export const SCENE1 = {
 
 // ---------- Scene 2: Testimoni ----------
 export const SCENE2 = {
-  photos: Array.from({length: 12}, (_, i) => `assets/foto-mitra-${String(i + 1).padStart(2, '0')}.jpg`),
+  // Grid foto testimoni mitra (2 kolom × 6 baris)
+  photos: Array.from({length: 12}, (_, i) => `assets/foto-testimoni-${String(i + 1).padStart(2, '0')}.jpg`),
+  // Tulisan di tengah grid
+  introLine1: 'Beberapa testimoni setelah menggunakan',
+  introLine2: 'Apotek Digital',
   clips: [
     {
       video: 'assets/testimoni-1.mp4',
       quote: '"[Kutipan testimoni mitra pertama di sini]"',
       nama: '[Nama 1]',
-      apotek: '[Apotek 15]',
+      apotek: '[Apotek 1]',
       kota: '[Kota 1]',
     },
     {
       video: 'assets/testimoni-2.mp4',
       quote: '"[Kutipan testimoni mitra kedua di sini]"',
       nama: '[Nama 2]',
-      apotek: '[Apotek 16]',
+      apotek: '[Apotek 2]',
       kota: '[Kota 2]',
     },
     {
       video: 'assets/testimoni-3.mp4',
       quote: '"[Kutipan testimoni mitra ketiga di sini]"',
       nama: '[Nama 3]',
-      apotek: '[Apotek 17]',
+      apotek: '[Apotek 3]',
       kota: '[Kota 3]',
     },
   ],

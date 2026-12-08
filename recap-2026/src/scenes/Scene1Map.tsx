@@ -116,7 +116,7 @@ export const Scene1Map: React.FC = () => {
   const subP = smooth(frame, S1.sublineIn, 18);
 
   return (
-    <SceneFade fadeIn={false}>
+    <SceneFade fadeIn={false} fadeOut={false}>
       <AbsoluteFill style={{background: `linear-gradient(to bottom, ${COLORS.skyTop} 0%, ${COLORS.skyBottom} 100%)`}} />
 
       {/* ===== Dunia (grid + peta) — seluruhnya ikut zoom ===== */}

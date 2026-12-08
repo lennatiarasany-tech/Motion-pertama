@@ -9,15 +9,29 @@ export const HEIGHT = 1920;
 
 export const sec = (s: number) => Math.round(s * FPS);
 
+// Adegan 2 dihitung dari bagian-bagiannya (lihat S2 di bawah)
+export const S2 = {
+  photoStagger: 6, // jeda mulai antar foto (0,2 dtk)
+  photoAnim: 9, // durasi animasi tiap foto (0,3 dtk)
+  splitStart: 82, // grid terbelah di tengah
+  splitDur: 22,
+  introIn: 92, // tulisan "Beberapa testimoni..." muncul
+  introEnd: 195, // cuplikan pertama mulai membesar dari tengah
+  firstClipGrow: 22, // durasi cuplikan 1 membesar
+  clipDur: 105, // durasi tiap cuplikan (3,5 dtk)
+  clipTransition: 8, // transisi cepat antar cuplikan 2 & 3
+  clipCount: 3,
+};
+
 // Durasi tiap scene
 export const SCENES = {
-  scene1Map: sec(12), //  0–12 dtk
-  scene2Testimoni: sec(13), // 12–25 dtk
-  scene3Fitur: sec(15), // 25–40 dtk
-  scene4Event: sec(15), // 40–55 dtk
-  scene5Rating: sec(13), // 55–68 dtk
-  scene6Ekosistem: sec(10), // 68–78 dtk
-  scene7Penutup: sec(7), // 78–85 dtk
+  scene1Map: sec(12),
+  scene2Testimoni: S2.introEnd + S2.clipCount * S2.clipDur, // ±16,5 dtk (otomatis)
+  scene3Fitur: sec(15),
+  scene4Event: sec(15),
+  scene5Rating: sec(13),
+  scene6Ekosistem: sec(10),
+  scene7Penutup: sec(7),
 } as const;
 
 export type SceneKey = keyof typeof SCENES;
@@ -62,14 +76,6 @@ export const S1 = {
   headlineIn: 60, // kata-kata judul muncul (detik ke-2)
   counterDur: 60, // angka 0 → 2000+
   sublineIn: 100,
-};
-
-export const S2 = {
-  photoStagger: 6, // jeda mulai antar foto (0,2 dtk)
-  photoAnim: 9, // durasi animasi tiap foto (0,3 dtk)
-  gridHold: 12, // diam sebentar setelah foto terakhir
-  clipTransition: 8, // transisi cepat antar cuplikan
-  // durasi tiap cuplikan dihitung otomatis dari sisa durasi scene
 };
 
 export const S3 = {
