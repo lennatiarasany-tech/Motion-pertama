@@ -1,0 +1,37 @@
+import {loadFont} from '@remotion/fonts';
+import {staticFile} from 'remotion';
+
+// Font disimpan lokal di public/fonts (tidak butuh internet saat render)
+const FAMILY = 'Plus Jakarta Sans';
+for (const weight of ['400', '600', '700', '800']) {
+  loadFont({family: FAMILY, url: staticFile(`fonts/PlusJakartaSans-${weight}.woff2`), weight});
+}
+
+export const FONT = `'${FAMILY}', Inter, system-ui, sans-serif`;
+
+export const COLORS = {
+  blue: '#3064D1',
+  teal: '#4BA299',
+  navy: '#1B2B3B', // latar utama
+  darkBlue: '#2C59AE',
+  green: '#5BAC72',
+  orange: '#F28C28', // pin peta
+  purple: '#6B5BD6', // balon "kebutuhan mitra"
+  white: '#FFFFFF',
+  textMuted: 'rgba(255,255,255,0.65)',
+  mapIdle: '#5D7189', // abu-abu kebiruan
+  placeholder: '#56606B',
+  placeholderStroke: '#8A949E',
+  card: 'rgba(255,255,255,0.08)',
+};
+
+// Safe zone: 20% bawah & 12% kanan
+export const SAFE = {
+  bottom: 0.2,
+  right: 0.12,
+  // batas area aman (px, untuk 1080×1920)
+  maxY: 1920 * 0.8, // 1536
+  maxX: 1080 * 0.88, // 950
+  // titik tengah area aman horizontal (untuk teks penting)
+  centerX: (1080 * 0.88) / 2 + 40, // ±515
+};
