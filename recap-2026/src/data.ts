@@ -90,8 +90,8 @@ export const SCENE1 = {
 // ---------- Scene 2: Testimoni ----------
 export const SCENE2 = {
   // Grid 3 × 3 penuh layar. Satu kotak berisi tulisan, sisanya foto testimoni.
-  textTile: 6, // kotak ke-berapa (1–9, dihitung kiri→kanan, atas→bawah) yang berisi tulisan
-  textLines: ['Testimoni', 'Aplikasi', 'Apotek Digital'],
+  textTile: 5, // kotak ke-berapa (1–9, dihitung kiri→kanan, atas→bawah) yang berisi tulisan
+  textLines: ['Testimoni', 'Mitra'], // baris terakhir berwarna biru
   photos: Array.from({length: 8}, (_, i) => `assets/foto-testimoni-${String(i + 1).padStart(2, '0')}.jpg`),
   clips: [
     {

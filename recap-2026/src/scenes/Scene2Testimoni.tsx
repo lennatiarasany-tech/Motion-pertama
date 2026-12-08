@@ -30,10 +30,18 @@ const TILES = Array.from({length: COLS * ROWS}, (_, i) => {
 
 // tulisan di kotak teks tetap di kiri garis safe zone
 const TEXT_RECT = cellRect(TEXT_IDX);
-const TEXT_PAD = 26;
+const TEXT_PAD = 20;
 const TEXT_MAX_W = Math.min(TEXT_RECT.x + CELL_W, SAFE.maxX) - TEXT_RECT.x - TEXT_PAD * 2;
 const longest = Math.max(...SCENE2.textLines.flatMap((l) => l.split(' ')).map((w) => w.length));
-const TEXT_SIZE = Math.min(64, Math.floor(TEXT_MAX_W / (longest * 0.56)));
+const TEXT_SIZE = Math.min(72, Math.floor(TEXT_MAX_W / (longest * 0.56)));
+const TEXT_CENTERED = TEXT_RECT.x + CELL_W <= SAFE.maxX; // kotak di area aman → tulisan rata tengah
+
+// urutan muncul: kotak tulisan dulu, lalu foto-foto berurutan
+const startOf = (i: number) => {
+  if (i === TEXT_IDX) return S2.textTileIn;
+  const order = i < TEXT_IDX ? i : i - 1;
+  return S2.photosIn + order * S2.photoStagger;
+};
 
 export const Scene2Testimoni: React.FC = () => {
   const frame = useCurrentFrame();
@@ -53,7 +61,7 @@ export const Scene2Testimoni: React.FC = () => {
       {grow < 1 && (
         <AbsoluteFill style={{transform: `scale(${breathe})`, transformOrigin: origin}}>
           {TILES.map((t, i) => {
-            const start = i * S2.photoStagger;
+            const start = startOf(i);
             const p = pop(frame, start, {damping: 14, stiffness: 170});
             const o = interpolate(frame, [start, start + S2.photoAnim], [0, 1], clamp);
             const r = cellRect(i);
@@ -88,7 +96,7 @@ export const Scene2Testimoni: React.FC = () => {
                       fontFamily: FONT,
                     }}
                   >
-                    <div style={{width: TEXT_MAX_W}}>
+                    <div style={{width: TEXT_MAX_W, textAlign: TEXT_CENTERED ? 'center' : 'left'}}>
                       {SCENE2.textLines.map((line, li) => {
                         const isBrand = li === SCENE2.textLines.length - 1;
                         return (
@@ -102,12 +110,13 @@ export const Scene2Testimoni: React.FC = () => {
                               color: isBrand ? COLORS.blue : COLORS.navy,
                               display: 'flex',
                               flexWrap: 'wrap',
+                              justifyContent: TEXT_CENTERED ? 'center' : 'flex-start',
                               columnGap: TEXT_SIZE * 0.25,
-                              marginTop: isBrand ? 10 : 0,
+                              marginTop: isBrand ? 6 : 0,
                             }}
                           >
                             {line.split(' ').map((w) => {
-                              const st = S2.textIn + wordIdx++ * 5;
+                              const st = S2.textIn + wordIdx++ * 6;
                               const wp = pop(frame, st, {damping: 13, stiffness: 150});
                               return (
                                 <span
