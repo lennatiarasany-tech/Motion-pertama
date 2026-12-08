@@ -15,7 +15,8 @@ export const COLORS = {
   navy: '#1B2B3B', // latar utama
   darkBlue: '#2C59AE',
   green: '#5BAC72',
-  orange: '#F28C28', // pin peta
+  orange: '#F28C28',
+  pinRed: '#E5373A', // tag lokasi di peta
   purple: '#6B5BD6', // balon "kebutuhan mitra"
   white: '#FFFFFF',
   textMuted: 'rgba(255,255,255,0.65)',

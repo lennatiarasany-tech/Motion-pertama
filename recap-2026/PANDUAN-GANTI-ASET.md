@@ -35,7 +35,7 @@ Format yang dikenali: gambar `.jpg .png .webp`, video `.mp4 .mov .webm`.
 | Scene | Yang diganti | Field |
 |---|---|---|
 | Semua | Teks VO (caption atas) | `VO.scene1Map` … `VO.scene7Penutup` |
-| 1 | Nama apotek + kota di tiap tag lokasi (16 provinsi). `lon`/`lat` = posisi pin di peta. Tambah/kurangi baris untuk mengubah jumlah tag | `SCENE1.pins[n].apotek`, `.kota`, `.lon`, `.lat` |
+| 1 | Lokasi pin merah (38 provinsi). `lon`/`lat` = posisi pin di peta. Tambah/hapus baris untuk mengubah jumlah pin | `SCENE1.pins[n].kota`, `.lon`, `.lat` |
 | 1 | Keterangan "Digunakan 2000+ Apotek & Puluhan PBF" + teks kecil di bawahnya | `SCENE1.headline` (`count` = angka yang naik), `SCENE1.subline` |
 | 2 | Kutipan & label "[Nama], [Apotek], [Kota]" | `SCENE2.clips[n].quote`, `.nama`, `.apotek`, `.kota` |
 | 3 | Nama fitur & kategori (`'mitra'` = ungu, `'regulasi'` = teal) | `SCENE3.features[n].label`, `.kategori` |
