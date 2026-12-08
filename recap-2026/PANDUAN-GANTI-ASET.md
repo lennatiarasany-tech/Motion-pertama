@@ -15,7 +15,7 @@ Format yang dikenali: gambar `.jpg .png .webp`, video `.mp4 .mov .webm`.
 
 | Scene | Nama file | Isi | Ukuran/rasio disarankan | Field di `data.ts` |
 |---|---|---|---|---|
-| 2 | `foto-testimoni-01.jpg` … `foto-testimoni-12.jpg` | 12 foto testimoni mitra untuk grid 3 kolom penuh layar | potret ±3:4 (mis. 750×1000) | `SCENE2.photos` (otomatis 01–12) |
+| 2 | `foto-testimoni-01.jpg` … `foto-testimoni-08.jpg` | 8 foto testimoni mitra untuk grid 3 × 3 penuh layar (1 kotak lagi berisi tulisan) | tegak 9:16 (mis. 720×1280) | `SCENE2.photos` (otomatis 01–08) |
 | 2 | `testimoni-1.mp4`, `testimoni-2.mp4`, `testimoni-3.mp4` | cuplikan video testimoni, full screen | 1080×1920 (9:16), minimal ±3,5 dtk | `SCENE2.clips[n].video` |
 | 3 | `screen-record-aplikasi.mp4` | rekaman layar aplikasi di dalam laptop | 16:10 (mis. 1920×1200), ±10 dtk | `SCENE3.screenRecord` |
 | 4 | `event-webinar.jpg` | foto Webinar Bisnis Apotek | ±3:2 | `SCENE4.strips[0].foto` |
@@ -37,7 +37,7 @@ Format yang dikenali: gambar `.jpg .png .webp`, video `.mp4 .mov .webm`.
 | Semua | Teks VO (caption atas) | `VO.scene1Map` … `VO.scene7Penutup` |
 | 1 | Lokasi pin merah (38 provinsi). `lon`/`lat` = posisi pin di peta. Tambah/hapus baris untuk mengubah jumlah pin | `SCENE1.pins[n].kota`, `.lon`, `.lat` |
 | 1 | Keterangan "Digunakan 2000+ Apotek & Puluhan PBF" + teks kecil di bawahnya | `SCENE1.headline` (`count` = angka yang naik), `SCENE1.subline` |
-| 2 | Tulisan di tengah grid | `SCENE2.introLine1`, `SCENE2.introLine2` |
+| 2 | Tulisan di kotak grid & posisi kotaknya (1–9) | `SCENE2.textLines`, `SCENE2.textTile` |
 | 2 | Kutipan & label "[Nama], [Apotek], [Kota]" | `SCENE2.clips[n].quote`, `.nama`, `.apotek`, `.kota` |
 | 3 | Nama fitur & kategori (`'mitra'` = ungu, `'regulasi'` = teal) | `SCENE3.features[n].label`, `.kategori` |
 | 3 | Teks penutup | `SCENE3.closing` |

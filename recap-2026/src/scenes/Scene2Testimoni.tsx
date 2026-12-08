@@ -6,126 +6,132 @@ import {AssetOrPlaceholder} from '../components/AssetOrPlaceholder';
 import {clamp, ease, pop, smooth} from '../components/anim';
 import {SCENE2} from '../data';
 import {S2} from '../timing';
-import {COLORS, FONT, SKY_BG} from '../theme';
+import {COLORS, FONT, SAFE, SKY_BG} from '../theme';
 
-// Grid penuh sampai pinggir layar: 3 kolom, tinggi baris mengisi seluruh layar
+// Grid 3 × 3 penuh sampai pinggir layar
 const COLS = 3;
+const ROWS = 3;
 const GAP = 12;
-const ROWS = Math.ceil(SCENE2.photos.length / COLS);
 const CELL_W = (1080 - (COLS - 1) * GAP) / COLS;
 const CELL_H = (1920 - (ROWS - 1) * GAP) / ROWS;
-const GRID_LEFT = 0;
-const GRID_TOP = 0;
-const GRID_W = 1080;
-const MID_Y = GRID_TOP + Math.floor(ROWS / 2) * (CELL_H + GAP) - GAP / 2; // garis belah grid
-const SPLIT = 190; // jarak geser baris atas/bawah saat grid terbelah
+const TEXT_IDX = SCENE2.textTile - 1;
+
+const cellRect = (i: number) => ({
+  x: (i % COLS) * (CELL_W + GAP),
+  y: Math.floor(i / COLS) * (CELL_H + GAP),
+});
+
+// isi tiap kotak: foto (berurutan) atau kotak tulisan
+const TILES = Array.from({length: COLS * ROWS}, (_, i) => {
+  if (i === TEXT_IDX) return {kind: 'text' as const};
+  const photoIdx = i < TEXT_IDX ? i : i - 1;
+  return {kind: 'photo' as const, src: SCENE2.photos[photoIdx]};
+});
+
+// tulisan di kotak teks tetap di kiri garis safe zone
+const TEXT_RECT = cellRect(TEXT_IDX);
+const TEXT_PAD = 26;
+const TEXT_MAX_W = Math.min(TEXT_RECT.x + CELL_W, SAFE.maxX) - TEXT_RECT.x - TEXT_PAD * 2;
+const longest = Math.max(...SCENE2.textLines.flatMap((l) => l.split(' ')).map((w) => w.length));
+const TEXT_SIZE = Math.min(64, Math.floor(TEXT_MAX_W / (longest * 0.56)));
 
 export const Scene2Testimoni: React.FC = () => {
   const frame = useCurrentFrame();
-
-  const split = ease(frame, [S2.splitStart, S2.splitStart + S2.splitDur], [0, 1], Easing.inOut(Easing.cubic));
-  const breathe = interpolate(frame, [0, S2.introEnd], [1.0, 1.04], clamp); // grid perlahan mendekat
-  const haze = ease(frame, [S2.splitStart + 4, S2.splitStart + 30], [0, 1]);
-
-  // cuplikan 1 membesar dari celah tengah
+  const breathe = interpolate(frame, [0, S2.introEnd], [1.0, 1.05], clamp); // grid perlahan mendekat
   const grow = ease(frame, [S2.introEnd, S2.introEnd + S2.firstClipGrow], [0, 1], Easing.inOut(Easing.cubic));
-  const introOut = ease(frame, [S2.introEnd - 6, S2.introEnd + 6], [0, 1]);
+  // pusat zoom = kotak teks, supaya terasa "masuk" ke kotak itu
+  const origin = `${TEXT_RECT.x + CELL_W / 2}px ${TEXT_RECT.y + CELL_H / 2}px`;
+
+  // kata-kata di kotak teks (tiap kata muncul bergantian)
+  let wordIdx = 0;
 
   return (
     <SceneFade bg={SKY_BG}>
       <SkyGrid drift={frame} />
 
-      {/* ===== Grid foto testimoni ===== */}
+      {/* ===== Grid 3 × 3 ===== */}
       {grow < 1 && (
-        <AbsoluteFill style={{transform: `scale(${breathe})`, transformOrigin: `540px ${MID_Y}px`}}>
-          {SCENE2.photos.map((src, i) => {
+        <AbsoluteFill style={{transform: `scale(${breathe})`, transformOrigin: origin}}>
+          {TILES.map((t, i) => {
             const start = i * S2.photoStagger;
             const p = pop(frame, start, {damping: 14, stiffness: 170});
             const o = interpolate(frame, [start, start + S2.photoAnim], [0, 1], clamp);
-            const col = i % COLS;
-            const row = Math.floor(i / COLS);
-            const dir = row < Math.floor(ROWS / 2) ? -1 : 1;
+            const r = cellRect(i);
             return (
               <div
-                key={src}
+                key={i}
                 style={{
                   position: 'absolute',
-                  left: GRID_LEFT + col * (CELL_W + GAP),
-                  top: GRID_TOP + row * (CELL_H + GAP) + dir * split * SPLIT,
+                  left: r.x,
+                  top: r.y,
                   width: CELL_W,
                   height: CELL_H,
                   opacity: o,
                   transform: `scale(${0.6 + 0.4 * p})`,
-                  borderRadius: 10,
+                  borderRadius: 12,
+                  overflow: 'hidden',
                 }}
               >
-                <AssetOrPlaceholder src={src} labelSize={18} radius={10} />
+                {t.kind === 'photo' ? (
+                  <AssetOrPlaceholder src={t.src} labelSize={18} radius={12} />
+                ) : (
+                  <div
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      background: 'linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 45%, #E6EFFC 100%)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'center',
+                      padding: `0 ${TEXT_PAD}px`,
+                      boxSizing: 'border-box',
+                      fontFamily: FONT,
+                    }}
+                  >
+                    <div style={{width: TEXT_MAX_W}}>
+                      {SCENE2.textLines.map((line, li) => {
+                        const isBrand = li === SCENE2.textLines.length - 1;
+                        return (
+                          <div
+                            key={li}
+                            style={{
+                              fontSize: isBrand ? TEXT_SIZE * 1.08 : TEXT_SIZE,
+                              fontWeight: 700,
+                              lineHeight: 1.08,
+                              letterSpacing: -1,
+                              color: isBrand ? COLORS.blue : COLORS.navy,
+                              display: 'flex',
+                              flexWrap: 'wrap',
+                              columnGap: TEXT_SIZE * 0.25,
+                              marginTop: isBrand ? 10 : 0,
+                            }}
+                          >
+                            {line.split(' ').map((w) => {
+                              const st = S2.textIn + wordIdx++ * 5;
+                              const wp = pop(frame, st, {damping: 13, stiffness: 150});
+                              return (
+                                <span
+                                  key={w}
+                                  style={{
+                                    display: 'inline-block',
+                                    opacity: interpolate(frame, [st, st + 6], [0, 1], clamp),
+                                    transform: `translateY(${(1 - wp) * 30}px)`,
+                                  }}
+                                >
+                                  {w}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
         </AbsoluteFill>
-      )}
-
-      {/* Siluet putih lembut di belakang tulisan */}
-      <div
-        style={{
-          position: 'absolute',
-          left: -200,
-          right: -200,
-          top: MID_Y - 260,
-          height: 520,
-          background: 'radial-gradient(ellipse 50% 50% at 50% 50%, #FFFFFF 0%, rgba(255,255,255,0.85) 40%, rgba(255,255,255,0) 100%)',
-          filter: 'blur(20px)',
-          opacity: haze * (1 - grow),
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* ===== Tulisan di tengah grid ===== */}
-      {frame >= S2.introIn - 1 && grow < 1 && (
-        <div
-          style={{
-            position: 'absolute',
-            left: 25,
-            width: 900,
-            top: MID_Y - 120,
-            fontFamily: FONT,
-            textAlign: 'center',
-            opacity: 1 - introOut,
-            transform: `scale(${1 - introOut * 0.1})`,
-          }}
-        >
-          <div style={{display: 'flex', justifyContent: 'center', flexWrap: 'nowrap', whiteSpace: 'nowrap', columnGap: 12, fontSize: 43, fontWeight: 500, color: COLORS.navy}}>
-            {SCENE2.introLine1.split(' ').map((w, i) => {
-              const st = S2.introIn + i * 4;
-              const p = pop(frame, st, {damping: 14, stiffness: 140});
-              return (
-                <span key={i} style={{display: 'inline-block', opacity: interpolate(frame, [st, st + 6], [0, 1], clamp), transform: `translateY(${(1 - p) * 30}px)`}}>
-                  {w}
-                </span>
-              );
-            })}
-          </div>
-          {(() => {
-            const st = S2.introIn + SCENE2.introLine1.split(' ').length * 4 + 4;
-            const p = pop(frame, st, {damping: 11, stiffness: 160});
-            return (
-              <div
-                style={{
-                  marginTop: 6,
-                  fontSize: 104,
-                  fontWeight: 700,
-                  letterSpacing: -2,
-                  color: COLORS.blue,
-                  opacity: interpolate(frame, [st, st + 6], [0, 1], clamp),
-                  transform: `scale(${0.7 + 0.3 * p})`,
-                }}
-              >
-                {SCENE2.introLine2}
-              </div>
-            );
-          })()}
-        </div>
       )}
 
       {/* ===== Cuplikan testimoni ===== */}
@@ -136,7 +142,7 @@ export const Scene2Testimoni: React.FC = () => {
         const isLast = i === SCENE2.clips.length - 1;
         if (frame < start - (isFirst ? 0 : S2.clipTransition) || frame > end + S2.clipTransition) return null;
 
-        // cuplikan 1: membesar dari celah tengah; cuplikan 2–3: masuk dari kanan
+        // cuplikan 1: membesar dari kotak teks; cuplikan 2–3: masuk dari kanan
         const inP = isFirst ? grow : ease(frame, [start - S2.clipTransition, start], [0, 1], Easing.out(Easing.cubic));
         const outP = isLast ? 0 : ease(frame, [end - S2.clipTransition, end], [0, 1], Easing.in(Easing.cubic));
         const kenBurns = interpolate(frame, [start, end], [1.08, 1.0], clamp);
@@ -144,14 +150,22 @@ export const Scene2Testimoni: React.FC = () => {
         const quoteP = smooth(frame, textStart, 14);
         const labelP = smooth(frame, textStart + 8, 14);
 
+        // kotak awal cuplikan 1 = posisi kotak teks (memperhitungkan scale grid)
+        const b = interpolate(S2.introEnd, [0, S2.introEnd], [1.0, 1.05], clamp);
+        const cx = TEXT_RECT.x + CELL_W / 2;
+        const cy = TEXT_RECT.y + CELL_H / 2;
+        const from = {x: cx - (CELL_W / 2) * b, y: cy - (CELL_H / 2) * b, w: CELL_W * b, h: CELL_H * b};
+        const w = isFirst ? interpolate(inP, [0, 1], [from.w, 1080]) : 1080;
+        const h = isFirst ? interpolate(inP, [0, 1], [from.h, 1920]) : 1920;
+
         const box: React.CSSProperties = isFirst
           ? {
-              left: interpolate(inP, [0, 1], [GRID_LEFT, 0]),
-              top: interpolate(inP, [0, 1], [MID_Y - 140, 0]),
-              width: interpolate(inP, [0, 1], [GRID_W, 1080]),
-              height: interpolate(inP, [0, 1], [280, 1920]),
-              borderRadius: interpolate(inP, [0, 1], [24, 0]),
-              opacity: interpolate(inP, [0, 0.15], [0, 1], clamp),
+              left: interpolate(inP, [0, 1], [from.x, 0]),
+              top: interpolate(inP, [0, 1], [from.y, 0]),
+              width: w,
+              height: h,
+              borderRadius: interpolate(inP, [0, 1], [12, 0]),
+              opacity: interpolate(inP, [0, 0.12], [0, 1], clamp),
             }
           : {left: 0, top: 0, width: 1080, height: 1920, transform: `translateX(${(1 - inP) * 1080}px)`};
 
@@ -166,7 +180,16 @@ export const Scene2Testimoni: React.FC = () => {
               ...(outP > 0 ? {transform: `translateX(${-outP * 300}px)`, opacity: 1 - outP * 0.6} : {}),
             }}
           >
-            <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${isFirst ? (interpolate(inP, [0, 1], [GRID_W, 1080]) - 1080) / 2 : 0}px, ${isFirst ? (interpolate(inP, [0, 1], [280, 1920]) - 1920) / 2 : 0}px) scale(${kenBurns})`}}>
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: 1080,
+                height: 1920,
+                transform: `translate(${(w - 1080) / 2}px, ${(h - 1920) / 2}px) scale(${kenBurns})`,
+              }}
+            >
               <AssetOrPlaceholder src={c.video} radius={0} labelSize={44} hint={`cuplikan ${i + 1} · ±${(S2.clipDur / 30).toFixed(1)} dtk`} />
               <AbsoluteFill style={{background: 'linear-gradient(transparent 50%, rgba(10,20,30,0.85) 82%)'}} />
             </div>

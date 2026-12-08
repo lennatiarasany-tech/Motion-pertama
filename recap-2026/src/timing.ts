@@ -11,12 +11,10 @@ export const sec = (s: number) => Math.round(s * FPS);
 
 // Adegan 2 dihitung dari bagian-bagiannya (lihat S2 di bawah)
 export const S2 = {
-  photoStagger: 6, // jeda mulai antar foto (0,2 dtk)
-  photoAnim: 9, // durasi animasi tiap foto (0,3 dtk)
-  splitStart: 82, // grid terbelah di tengah
-  splitDur: 22,
-  introIn: 92, // tulisan "Beberapa testimoni..." muncul
-  introEnd: 195, // cuplikan pertama mulai membesar dari tengah
+  photoStagger: 6, // jeda mulai antar kotak grid (0,2 dtk)
+  photoAnim: 9, // durasi animasi tiap kotak (0,3 dtk)
+  textIn: 60, // tulisan di kotak teks muncul (setelah grid lengkap)
+  introEnd: 150, // cuplikan pertama mulai membesar dari kotak teks
   firstClipGrow: 22, // durasi cuplikan 1 membesar
   clipDur: 105, // durasi tiap cuplikan (3,5 dtk)
   clipTransition: 8, // transisi cepat antar cuplikan 2 & 3
@@ -26,7 +24,7 @@ export const S2 = {
 // Durasi tiap scene
 export const SCENES = {
   scene1Map: sec(12),
-  scene2Testimoni: S2.introEnd + S2.clipCount * S2.clipDur, // ±16,5 dtk (otomatis)
+  scene2Testimoni: S2.introEnd + S2.clipCount * S2.clipDur, // ±15,5 dtk (otomatis)
   scene3Fitur: sec(15),
   scene4Event: sec(15),
   scene5Rating: sec(13),

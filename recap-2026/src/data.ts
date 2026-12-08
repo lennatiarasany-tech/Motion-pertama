@@ -89,11 +89,10 @@ export const SCENE1 = {
 
 // ---------- Scene 2: Testimoni ----------
 export const SCENE2 = {
-  // Grid foto testimoni mitra (2 kolom × 6 baris)
-  photos: Array.from({length: 12}, (_, i) => `assets/foto-testimoni-${String(i + 1).padStart(2, '0')}.jpg`),
-  // Tulisan di tengah grid
-  introLine1: 'Beberapa testimoni setelah menggunakan',
-  introLine2: 'Apotek Digital',
+  // Grid 3 × 3 penuh layar. Satu kotak berisi tulisan, sisanya foto testimoni.
+  textTile: 6, // kotak ke-berapa (1–9, dihitung kiri→kanan, atas→bawah) yang berisi tulisan
+  textLines: ['Testimoni', 'Aplikasi', 'Apotek Digital'],
+  photos: Array.from({length: 8}, (_, i) => `assets/foto-testimoni-${String(i + 1).padStart(2, '0')}.jpg`),
   clips: [
     {
       video: 'assets/testimoni-1.mp4',
