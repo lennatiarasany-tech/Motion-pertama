@@ -89,12 +89,7 @@ export const SCENE1 = {
 
 // ---------- Scene 2: Testimoni ----------
 export const SCENE2 = {
-  // Rekaman layar scrolling testimoni (sudah dipotong: tanpa status bar & menu HP)
-  scrollVideo: 'assets/scroll-testimoni.mp4',
-  scrollSpeed: 2, // kecepatan scroll (2 = dua kali lebih cepat dari rekaman asli)
-  // Tulisan besar di tengah, langsung di atas video
-  title: 'TESTIMONI MITRA',
-  subtitle: 'Apotek Digital', // tulisan tangan di bawah judul
+  photos: Array.from({length: 12}, (_, i) => `assets/foto-mitra-${String(i + 1).padStart(2, '0')}.jpg`),
   clips: [
     {
       video: 'assets/testimoni-1.mp4',

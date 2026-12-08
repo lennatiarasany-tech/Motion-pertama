@@ -9,10 +9,6 @@ for (const weight of ['300', '400', '500', '700']) {
 
 export const FONT = `'${FAMILY}', system-ui, sans-serif`;
 
-// Font tulisan tangan (aksen, seperti subjudul di konten Reels)
-loadFont({family: 'Caveat Brush', url: staticFile('fonts/CaveatBrush-400.woff2'), weight: '400'});
-export const FONT_SCRIPT = `'Caveat Brush', cursive`;
-
 export const COLORS = {
   blue: '#3064D1',
   teal: '#4BA299',
@@ -21,7 +17,6 @@ export const COLORS = {
   green: '#5BAC72',
   orange: '#F28C28',
   pinRed: '#E5373A', // tag lokasi di peta
-  yellow: '#F2D35B', // judul besar di atas video (gaya Reels)
   purple: '#6B5BD6', // balon "kebutuhan mitra"
   white: '#FFFFFF',
   textMuted: 'rgba(255,255,255,0.65)',

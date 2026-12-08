@@ -9,25 +9,10 @@ export const HEIGHT = 1920;
 
 export const sec = (s: number) => Math.round(s * FPS);
 
-// Adegan 2 dihitung dari bagian-bagiannya (lihat S2 di bawah)
-export const S2 = {
-  scrollIn: 0, // rekaman scrolling testimoni terbuka dari tengah
-  scrollReveal: 20,
-  titleIn: 10, // judul besar muncul kata per kata
-  titleWordStep: 7,
-  subtitleIn: 30, // tulisan tangan "tertulis" dari kiri ke kanan
-  subtitleDur: 22,
-  introEnd: 135, // cuplikan pertama mulai membesar dari tengah
-  firstClipGrow: 22, // durasi cuplikan 1 membesar
-  clipDur: 105, // durasi tiap cuplikan (3,5 dtk)
-  clipTransition: 8, // transisi cepat antar cuplikan 2 & 3
-  clipCount: 3,
-};
-
 // Durasi tiap scene
 export const SCENES = {
   scene1Map: sec(12),
-  scene2Testimoni: S2.introEnd + S2.clipCount * S2.clipDur, // ±15 dtk (otomatis)
+  scene2Testimoni: sec(13),
   scene3Fitur: sec(15),
   scene4Event: sec(15),
   scene5Rating: sec(13),
@@ -77,6 +62,14 @@ export const S1 = {
   headlineIn: 60, // kata-kata judul muncul (detik ke-2)
   counterDur: 60, // angka 0 → 2000+
   sublineIn: 100,
+};
+
+export const S2 = {
+  photoStagger: 6, // jeda mulai antar foto (0,2 dtk)
+  photoAnim: 9, // durasi animasi tiap foto (0,3 dtk)
+  gridHold: 12, // diam sebentar setelah foto terakhir
+  clipTransition: 8, // transisi cepat antar cuplikan
+  // durasi tiap cuplikan dihitung otomatis dari sisa durasi scene
 };
 
 export const S3 = {
