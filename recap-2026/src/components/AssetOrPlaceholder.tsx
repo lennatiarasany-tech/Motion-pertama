@@ -24,6 +24,8 @@ type Props = {
   /** teks tambahan di bawah nama file */
   hint?: string;
   radius?: number;
+  /** kecepatan putar video (1 = normal, 2 = dua kali lebih cepat) */
+  playbackRate?: number;
 };
 
 /**
@@ -37,6 +39,7 @@ export const AssetOrPlaceholder: React.FC<Props> = ({
   labelSize = 22,
   hint,
   radius = 16,
+  playbackRate = 1,
 }) => {
   const base: React.CSSProperties = {
     width: '100%',
@@ -52,7 +55,7 @@ export const AssetOrPlaceholder: React.FC<Props> = ({
     return (
       <div style={base}>
         {VIDEO_EXT.test(src) ? (
-          <OffthreadVideo src={staticFile(src)} muted style={media} />
+          <OffthreadVideo src={staticFile(src)} muted playbackRate={playbackRate} style={media} />
         ) : (
           <Img src={staticFile(src)} style={media} />
         )}
