@@ -33,7 +33,7 @@ export const IndonesiaMap: React.FC<{fill: string; glow: number; children?: Reac
   <svg width={MAP_W} height={MAP_H} viewBox={`0 0 ${MAP_W} ${MAP_H}`} style={{overflow: 'visible'}}>
     <defs>
       <filter id="mapGlow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="40" result="b" />
+        <feGaussianBlur stdDeviation="30" result="b" />
         <feMerge>
           <feMergeNode in="b" />
           <feMergeNode in="SourceGraphic" />
@@ -42,7 +42,7 @@ export const IndonesiaMap: React.FC<{fill: string; glow: number; children?: Reac
     </defs>
     <g filter={glow > 0.01 ? 'url(#mapGlow)' : undefined}>
       {PATHS.map((d, i) => (
-        <path key={i} d={d} fill={fill} stroke="rgba(255,255,255,0.25)" strokeWidth={6} strokeLinejoin="round" />
+        <path key={i} d={d} fill={fill} stroke="rgba(255,255,255,0.9)" strokeWidth={6} strokeLinejoin="round" />
       ))}
     </g>
     {children}

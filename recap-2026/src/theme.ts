@@ -19,7 +19,10 @@ export const COLORS = {
   purple: '#6B5BD6', // balon "kebutuhan mitra"
   white: '#FFFFFF',
   textMuted: 'rgba(255,255,255,0.65)',
-  mapIdle: '#5D7189', // abu-abu kebiruan
+  mapIdle: '#5D7189', // abu-abu kebiruan (latar gelap)
+  mapIdleLight: '#C3D1E0', // abu-abu kebiruan (latar terang)
+  paper: '#F7FAFD', // latar putih adegan terang
+  gridLine: 'rgba(48,100,209,0.09)',
   placeholder: '#56606B',
   placeholderStroke: '#8A949E',
   card: 'rgba(255,255,255,0.08)',

@@ -63,7 +63,7 @@ export const Scene1Map: React.FC = () => {
   const camScreenY = interpolate(z, [0, 1], [1000, SCREEN_Y]);
 
   const glow = ease(frame, [S1.glowStart, S1.glowStart + S1.glowDur], [0, 1]);
-  const fill = interpolateColors(glow, [0, 1], [COLORS.mapIdle, COLORS.teal]);
+  const fill = interpolateColors(glow, [0, 1], [COLORS.mapIdleLight, COLORS.teal]);
 
   // posisi layar mengikuti kamera (untuk pin & tag yang digambar di luar SVG)
   const toScreen = (u: {x: number; y: number}) => ({
@@ -85,7 +85,22 @@ export const Scene1Map: React.FC = () => {
 
   return (
     <SceneFade fadeIn={false}>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 45% 58%, #243A50 0%, ${COLORS.navy} 70%)`}} />
+      {/* Latar putih bergaris kotak halus (bergeser pelan) */}
+      <AbsoluteFill style={{backgroundColor: COLORS.paper}} />
+      <AbsoluteFill
+        style={{
+          backgroundImage: `linear-gradient(${COLORS.gridLine} 2px, transparent 2px), linear-gradient(90deg, ${COLORS.gridLine} 2px, transparent 2px)`,
+          backgroundSize: '64px 64px',
+          backgroundPosition: `${-frame * 0.25}px ${-frame * 0.4}px`,
+        }}
+      />
+      {/* tint lembut supaya tidak datar: teal samar di sekitar peta, biru samar di tepi */}
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse 80% 45% at 48% 62%, rgba(75,162,153,${0.06 + 0.08 * glow}) 0%, rgba(75,162,153,0) 70%),
+            radial-gradient(ellipse 120% 90% at 50% 45%, rgba(255,255,255,0) 55%, rgba(48,100,209,0.08) 100%)`,
+        }}
+      />
 
       {/* Peta */}
       <div
@@ -137,7 +152,7 @@ export const Scene1Map: React.FC = () => {
                 top: -stem,
                 width: 3,
                 height: stem,
-                background: 'rgba(255,255,255,0.75)',
+                background: 'rgba(27,43,59,0.45)',
               }}
             />
             {/* tag nama apotek */}
@@ -150,20 +165,20 @@ export const Scene1Map: React.FC = () => {
                 transformOrigin: anchorRight ? '100% 100%' : anchorLeft ? '0% 100%' : '50% 100%',
                 transform: `translate(${anchorRight ? 'calc(-100% + 14px)' : anchorLeft ? '-14px' : '-50%'}, -100%) scale(${tagP})`,
                 opacity: interpolate(frame, [t + S1.tagDelay, t + S1.tagDelay + 5], [0, 1], clamp),
-                background: '#fff',
-                color: COLORS.navy,
+                background: COLORS.navy,
+                color: '#fff',
                 fontFamily: FONT,
                 fontWeight: 800,
                 fontSize: 21,
                 padding: '7px 13px',
                 borderRadius: 10,
                 whiteSpace: 'nowrap',
-                boxShadow: '0 6px 16px rgba(0,0,0,0.35)',
+                boxShadow: '0 6px 16px rgba(27,43,59,0.25)',
                 lineHeight: 1.1,
               }}
             >
               {p.apotek}
-              <div style={{fontSize: 15, fontWeight: 600, color: COLORS.darkBlue}}>{p.kota}</div>
+              <div style={{fontSize: 15, fontWeight: 600, color: '#8FD6CD'}}>{p.kota}</div>
             </div>
             {/* pin */}
             <svg width={40} height={52} viewBox="-20 -50 40 52" style={{position: 'absolute', zIndex: 2, left: -20, top: -50, transform: `scale(${s})`, transformOrigin: '50% 96%', overflow: 'visible'}}>
@@ -174,33 +189,23 @@ export const Scene1Map: React.FC = () => {
         );
       })}
 
-      {/* Cahaya putih dari atas (latar keterangan) */}
+      {/* Cahaya putih lembut di belakang keterangan (tanpa batas tegas) */}
       <div
         style={{
           position: 'absolute',
-          left: 0,
-          right: 0,
-          top: 0,
-          height: 820,
-          transformOrigin: '50% 0%',
-          transform: `translateY(${(hdr - 1) * 260}px) scaleY(${0.7 + 0.3 * hdr})`,
+          left: -100,
+          right: -100,
+          top: 200,
+          height: 520,
+          background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 100%)',
           opacity: hdr,
-          background: `linear-gradient(to bottom,
-            #FFFFFF 0%,
-            #FFFFFF 30%,
-            rgba(244,248,255,0.96) 40%,
-            rgba(206,224,250,0.8) 50%,
-            rgba(132,170,232,0.55) 60%,
-            rgba(72,128,206,0.32) 70%,
-            rgba(60,130,170,0.16) 80%,
-            rgba(40,70,95,0.06) 90%,
-            rgba(27,43,59,0) 100%)`,
+          transform: `scale(${0.85 + 0.15 * hdr})`,
           pointerEvents: 'none',
         }}
       />
 
       {/* Keterangan */}
-      <div style={{position: 'absolute', top: 190, left: 50, width: 850, fontFamily: FONT, textAlign: 'center'}}>
+      <div style={{position: 'absolute', top: 330, left: 50, width: 850, fontFamily: FONT, textAlign: 'center'}}>
         <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, fontSize: 70, fontWeight: 800, lineHeight: 1.12, color: COLORS.navy, letterSpacing: -1}}>
           {words.map((w, i) => {
             const st = S1.headlineIn + i * 4;
@@ -226,7 +231,7 @@ export const Scene1Map: React.FC = () => {
         <div
           style={{
             marginTop: 14,
-            fontSize: 36,
+            fontSize: 40,
             fontWeight: 600,
             color: COLORS.darkBlue,
             opacity: subP,
