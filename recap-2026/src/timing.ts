@@ -11,11 +11,13 @@ export const sec = (s: number) => Math.round(s * FPS);
 
 // Adegan 2 dihitung dari bagian-bagiannya (lihat S2 di bawah)
 export const S2 = {
-  cardIn: 0, // kartu "Testimoni Mitra" muncul paling dulu
-  textIn: 6, // kata-kata di kartu
-  scrollIn: 26, // rekaman scrolling testimoni muncul di belakang kartu
-  scrollReveal: 22, // durasi rekaman membuka
-  introEnd: 150, // cuplikan pertama mulai membesar dari kartu
+  scrollIn: 0, // rekaman scrolling testimoni terbuka dari tengah
+  scrollReveal: 20,
+  titleIn: 10, // judul besar muncul kata per kata
+  titleWordStep: 7,
+  subtitleIn: 30, // tulisan tangan "tertulis" dari kiri ke kanan
+  subtitleDur: 22,
+  introEnd: 135, // cuplikan pertama mulai membesar dari tengah
   firstClipGrow: 22, // durasi cuplikan 1 membesar
   clipDur: 105, // durasi tiap cuplikan (3,5 dtk)
   clipTransition: 8, // transisi cepat antar cuplikan 2 & 3
@@ -25,7 +27,7 @@ export const S2 = {
 // Durasi tiap scene
 export const SCENES = {
   scene1Map: sec(12),
-  scene2Testimoni: S2.introEnd + S2.clipCount * S2.clipDur, // ±15,5 dtk (otomatis)
+  scene2Testimoni: S2.introEnd + S2.clipCount * S2.clipDur, // ±15 dtk (otomatis)
   scene3Fitur: sec(15),
   scene4Event: sec(15),
   scene5Rating: sec(13),

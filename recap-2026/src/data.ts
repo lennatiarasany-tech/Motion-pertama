@@ -92,8 +92,9 @@ export const SCENE2 = {
   // Rekaman layar scrolling testimoni (sudah dipotong: tanpa status bar & menu HP)
   scrollVideo: 'assets/scroll-testimoni.mp4',
   scrollSpeed: 2, // kecepatan scroll (2 = dua kali lebih cepat dari rekaman asli)
-  // Tulisan di kartu putih tengah (baris terakhir berwarna biru)
-  textLines: ['Testimoni', 'Mitra'],
+  // Tulisan besar di tengah, langsung di atas video
+  title: 'TESTIMONI MITRA',
+  subtitle: 'Apotek Digital', // tulisan tangan di bawah judul
   clips: [
     {
       video: 'assets/testimoni-1.mp4',
