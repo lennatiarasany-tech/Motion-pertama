@@ -126,6 +126,8 @@
 .meetTool{height:120px;display:flex;justify-content:center;align-items:center;gap:30px}
 .tb{width:78px;height:78px;border-radius:50%;background:#3A465C;display:flex;align-items:center;justify-content:center}
 .tb svg{width:42px;height:42px}.tb.merah{background:#E5484D}
+.trPanel{position:absolute;inset:0}
+.trCap{top:1262px;left:75px;width:880px}
 .tangan{position:absolute;width:190px;height:250px;z-index:20}
 </style>
 <style>
@@ -254,6 +256,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <!-- ===== D. TRAINING: cuplikan training online (video call) ===== -->
   <div class="adegan" id="sTrain">
     <div class="kiri disp" id="tJudul" style="top:200px;font-size:84px">Tim kamu belum ngerti<br>cara pakainya?</div>
+    <div class="trPanel" id="trA">
     <div class="meet" id="meet">
       <div class="meetBar"><i id="rec"></i>Training Online · Apotek Digital<span id="meetJam">00:12:04</span></div>
       <div class="meetIsi">
@@ -265,8 +268,23 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
         <b class="tb"><svg viewBox="0 0 40 40"><rect x="5" y="11" width="21" height="18" rx="4" fill="#fff"/><path d="M27 17 L36 12 V28 L27 23 Z" fill="#fff"/></svg></b>
         <b class="tb merah"><svg viewBox="0 0 40 40"><path d="M6 23 q14 -12 28 0 l-4 5 l-5 -3 v-4 q-5 -2 -10 0 v4 l-5 3 Z" fill="#fff"/></svg></b></div>
     </div>
-    <div class="kiri" id="tSub" style="top:1255px;font:800 58px/1.18 'Plus Jakarta Sans';letter-spacing:-.02em">Langsung tanya tim support<br>atau jadwalkan <span style="color:var(--aksen)">training online!</span></div>
-    <div class="stempel" id="tStempel" style="left:75px;top:1415px">Semua GRATIS!</div>
+    <div class="cap trCap" id="capA"><div class="no">1</div><p>Jadwalkan <em>training online</em> untuk tim kamu</p></div>
+    </div>
+    <div class="trPanel" id="trB">
+      <div class="hp" id="hpB" style="left:250px;top:420px;width:580px;height:800px;border-radius:60px">
+        <div class="hpLayar" style="border-radius:44px"><div class="chat">
+          <div class="chatHead" style="height:150px;padding-top:44px"><img class="ava" src="assets/gambar/foto-support.png" style="background:#fff;object-fit:cover"><div><b style="font-size:30px">Tim Support Apotek Digital</b><i>online</i></div></div>
+          <div class="chatBody" style="gap:20px">
+            <div class="bub kan" id="b1">Kak, cara cek stok obat yang mau habis gimana ya? 🙏<small>10.21</small></div>
+            <div class="bub kir ketik" id="bK"><i></i><i></i><i></i></div>
+            <div class="bub kir" id="b2c">Bisa kak! Aku kirimin panduannya ya 😊<small>10.22</small></div>
+            <div class="bub kan" id="b3">Siap, makasih kak! 🙌<small>10.22</small></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="cap trCap" id="capB"><div class="no">2</div><p>Tanya <em>tim support</em> kapan aja lewat chat</p></div>
+    </div>
+    <div class="stempel" id="tStempel" style="left:130px;top:1410px">Semua GRATIS!</div>
   </div>
 
   <!-- ===== E. CTA ===== -->
@@ -388,8 +406,9 @@ function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEa
 </script>
 <script>
 /* ================= 1. WAKTU (semua detik di sini) ================= */
-const WAKTU = {hook: 0, jawab: 3.4, langkah: 6.3, per: 3.5, train: 20.4, cta: 25.9, dur: 29.6};
-WAKTU.langkahAkhir = WAKTU.langkah + 4 * WAKTU.per;
+const WAKTU = {hook: 0, jawab: 3.2, langkah: 5.8, per: 3.4, tahan4: .6, bagi: 3.0, dur: 30.0};
+WAKTU.langkahAkhir = WAKTU.langkah + 4 * WAKTU.per + WAKTU.tahan4;
+WAKTU.train = WAKTU.langkahAkhir + .1; WAKTU.cta = WAKTU.train + WAKTU.bagi + 3.3;
 const T = WAKTU;
 
 /* ================= 2. gambar opsional: logo & layar aplikasi asli ================= */
@@ -622,21 +641,30 @@ const SCENE = {
     }
     /* C · 4 langkah */
     if (adegan(SA.lk, t, T.langkah, T.langkahAkhir + .2)) langkah(t);
-    /* D · training online */
+    /* D · training: 1) training online (video call) -> geser -> 2) chat tim support */
     if (adegan(SA.tr, t, T.train, T.cta + .15)) {
-      const l = t - T.train;
-      muncul($('#meet'), l, .35, {y: 260, s: .92, d: .6});
-      muncul($('#tileS'), l, .75, {s: .7}); muncul($('#tileK1'), l, .95, {s: .7}); muncul($('#tileK2'), l, 1.12, {s: .7});
+      const l = t - T.train, gs = E.io(seg(l, T.bagi - .5, T.bagi)), lb = l - T.bagi;
+      const geser = (el, x, o) => { el.style.transform = `translateX(${x}px)`; el.style.filter = gs > .02 && gs < .98 ? `blur(${Math.sin(gs * Math.PI) * 10}px)` : 'none'; el.style.opacity = o; };
+      geser($('#trA'), -gs * 1000, 1 - gs); geser($('#trB'), (1 - gs) * 1000, gs);
+      /* 1 - video call */
+      muncul($('#meet'), l, .3, {y: 260, s: .92, d: .6});
+      muncul($('#tileS'), l, .7, {s: .7}); muncul($('#tileK1'), l, .9, {s: .7}); muncul($('#tileK2'), l, 1.05, {s: .7});
+      muncul($('#capA'), l, 1.2, {s: .9, y: 30});
       $('#rec').style.opacity = .4 + .6 * (Math.sin(l * 6) > 0 ? 1 : 0);
-      const dtk = 4 + Math.floor(Math.max(0, l)); $('#meetJam').textContent = '00:12:' + String(dtk).padStart(2, '0');
-      /* tim support sedang bicara: bingkai hijau berdenyut + batang suara */
+      $('#meetJam').textContent = '00:12:' + String(4 + Math.floor(Math.max(0, l))).padStart(2, '0');
       $('#tileS').style.boxShadow = `inset 0 0 0 ${5 + 3 * Math.abs(Math.sin(l * 5))}px #6EDB9A`;
       $$('#bars i').forEach((b, i) => b.style.height = (10 + 28 * Math.abs(Math.sin(l * 9 + i * 1.7) * Math.sin(l * 3.3 + i))) + 'px');
       $('#tileS .fotoS').style.transform = `translateY(${Math.sin(l * 4) * 3}px) rotate(${Math.sin(l * 2.2) * 1.5}deg)`;
-      /* karyawan mengangguk */
-      $$('.org').forEach((o, i) => o.style.transform = `translateY(${Math.max(0, Math.sin(l * 3.2 + i * 1.4)) * 6}px)`);
-      muncul($('#tSub'), l, 1.9, {s: .9, y: 40});
-      muncul($('#tStempel'), l, 3.3, {s: 2.6, y: 0, d: .3, post: ` rotate(-4deg)`});
+      $$('.meet .org').forEach((o, i) => o.style.transform = `translateY(${Math.max(0, Math.sin(l * 3.2 + i * 1.4)) * 6}px)`);
+      /* 2 - chat tim support di HP */
+      muncul($('#hpB'), lb, -.4, {y: 120, s: .95, d: .5});
+      muncul($('#capB'), lb, .1, {s: .9, y: 30});
+      muncul($('#b1'), lb, .3, {y: 30});
+      const kk = $('#bK');
+      if (lb > .95 && lb < 1.5) { kk.style.display = 'flex'; muncul(kk, lb, .95, {s: .8}); [...kk.children].forEach((d, i) => d.style.transform = `translateY(${-8 * Math.max(0, Math.sin(lb * 12 - i))}px)`); } else kk.style.display = 'none';
+      muncul($('#b2c'), lb, 1.5, {y: 30});
+      muncul($('#b3'), lb, 2.1, {y: 30});
+      muncul($('#tStempel'), lb, 2.5, {s: 2.6, y: 0, d: .3, post: ` rotate(-5deg)`});
     }
     /* E · CTA */
     if (adegan(SA.cta, t, T.cta, T.dur + 1)) {
