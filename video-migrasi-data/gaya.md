@@ -9,6 +9,7 @@ Acuan: frame contoh seri "Dashboard Penjualan" dari user ("Kamu buka laptop,").
 - Mockup: laptop bezel #334257, keyboard tuts putih (aksen tuts biru muda), HP bezel gelap; chat header biru.
 - Kamera: dorong pelan + goyang halus. Tanda tangan gerak: GESER KE SAMPING + blur arah.
 - Tutorial: kotak bergambar + nomor biru + keterangan di bawah, bergeser per langkah, titik progres.
-- Logo: slot assets/gambar/logo.png (apa adanya). Layar aplikasi: assets/gambar/layar-app.png (sementara: crop dari frame contoh).
+- Logo: assets/gambar/logo.png (Apotek Digital) + logo-lengkap.png (Apotek Digital + digikes, di CTA), dipotong dari file user tanpa diubah.
 - Subtitle: mati di versi tanpa VO; versi VO → pil, y .80, maks 3 kata.
 - Avatar kontak support: assets/gambar/foto-support.png (foto profil WA admin apotekdigital, dipotong bulat).
+- Training: cuplikan video call generik (bukan UI Zoom asli): bar biru 'Training Online · Apotek Digital', tile Tim Support (foto) berbingkai hijau saat bicara, 2 tile karyawan ilustrasi.

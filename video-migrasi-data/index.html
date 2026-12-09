@@ -110,6 +110,22 @@
 .kb{position:absolute;left:40px;right:40px;height:190px;border-radius:26px;background:linear-gradient(#EEF2F9,#E1E8F3);padding:18px 22px;
   background-image:radial-gradient(circle,transparent 0,transparent 0);display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:34px;gap:10px}
 .kb i{background:#fff;border-radius:8px;box-shadow:0 3px 0 #CBD3E0}.kb i.b{background:var(--muda)}
+.meet{position:absolute;left:70px;top:430px;width:940px;height:780px;background:#1A2232;border-radius:54px;padding:24px;
+  box-shadow:0 40px 80px rgba(28,46,60,.28),inset 0 0 0 3px #2B3548}
+.meetBar{height:70px;border-radius:18px 18px 0 0;background:var(--aksen);color:#fff;font:800 32px/70px 'Plus Jakarta Sans';padding:0 26px;display:flex;align-items:center;gap:16px}
+.meetBar i{width:16px;height:16px;border-radius:50%;background:#FB7768;display:block}
+.meetBar span{margin-left:auto;font-weight:700;font-size:28px;opacity:.85}
+.meetIsi{position:relative;height:500px;margin-top:14px}
+.tile{position:absolute;border-radius:26px;overflow:hidden}
+.tile.besar{left:0;top:0;width:560px;height:500px;background:#DCEBFF;box-shadow:inset 0 0 0 6px #6EDB9A}
+.tile.kecil{left:574px;width:318px;height:246px}
+.fotoS{position:absolute;left:105px;top:40px;width:350px;height:350px;border-radius:50%}
+.nama{position:absolute;left:18px;bottom:16px;background:rgba(28,46,60,.72);color:#fff;font:700 28px 'Plus Jakarta Sans';padding:8px 18px;border-radius:12px}
+.bars{position:absolute;right:22px;bottom:22px;display:flex;gap:6px;align-items:flex-end;height:40px}
+.bars i{display:block;width:9px;background:#2C9E5F;border-radius:5px}
+.meetTool{height:120px;display:flex;justify-content:center;align-items:center;gap:30px}
+.tb{width:78px;height:78px;border-radius:50%;background:#3A465C;display:flex;align-items:center;justify-content:center}
+.tb svg{width:42px;height:42px}.tb.merah{background:#E5484D}
 .tangan{position:absolute;width:190px;height:250px;z-index:20}
 </style>
 <style>
@@ -229,26 +245,27 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
     <div class="titik" id="titik"><i></i><i></i><i></i><i></i></div>
   </div>
 
-  <!-- ===== D. TRAINING: chat dengan tim support ===== -->
+  <!-- ===== D. TRAINING: cuplikan training online (video call) ===== -->
   <div class="adegan" id="sTrain">
     <div class="kiri disp" id="tJudul" style="top:200px;font-size:84px">Tim kamu belum ngerti<br>cara pakainya?</div>
-    <div class="hp" id="hpT" style="left:170px;top:440px;width:740px;height:1300px">
-      <div class="hpLayar"><div class="chat">
-        <div class="chatHead" style="height:150px;padding-top:40px"><img class="ava" src="assets/gambar/foto-support.png" style="background:#fff;object-fit:cover"><div><b>Tim Support Apotek Digital</b><i>online</i></div></div>
-        <div class="chatBody" style="gap:22px">
-          <div class="bub kan" id="t1">Kak, tim aku belum ngerti cara pakai aplikasinya 😅<small>14.02</small></div>
-          <div class="bub kir" id="t2">Tenang kak! Tanya aja di sini kapan pun 🙌<small>14.03</small></div>
-          <div class="bub kir" id="t3">Atau mau jadwalkan training untuk tim?<br><span class="chip" id="tChip">📅 Jadwalkan training</span><small>14.03</small></div>
-          <div class="bub kan" id="t4">✅ Training dijadwalkan · Sabtu, 10.00<small>14.04</small></div>
-        </div>
-      </div></div>
+    <div class="meet" id="meet">
+      <div class="meetBar"><i id="rec"></i>Training Online · Apotek Digital<span id="meetJam">00:12:04</span></div>
+      <div class="meetIsi">
+        <div class="tile besar" id="tileS"><img src="assets/gambar/foto-support.png" class="fotoS"><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div><span class="nama">Tim Support</span></div>
+        <div class="tile kecil" id="tileK1" style="top:0;background:#E3F6E8"><span class="nama">Karyawan 1</span></div>
+        <div class="tile kecil" id="tileK2" style="top:254px;background:#E4E6FB"><span class="nama">Karyawan 2</span></div>
+      </div>
+      <div class="meetTool"><b class="tb"><svg viewBox="0 0 40 40"><rect x="14" y="5" width="12" height="20" rx="6" fill="#fff"/><path d="M9 19 q11 14 22 0 M20 30 v6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></b>
+        <b class="tb"><svg viewBox="0 0 40 40"><rect x="5" y="11" width="21" height="18" rx="4" fill="#fff"/><path d="M27 17 L36 12 V28 L27 23 Z" fill="#fff"/></svg></b>
+        <b class="tb merah"><svg viewBox="0 0 40 40"><path d="M6 23 q14 -12 28 0 l-4 5 l-5 -3 v-4 q-5 -2 -10 0 v4 l-5 3 Z" fill="#fff"/></svg></b></div>
     </div>
-    <div class="stempel" id="tStempel" style="left:100px;top:1330px">Semua GRATIS!</div>
+    <div class="kiri" id="tSub" style="top:1255px;font:800 58px/1.18 'Plus Jakarta Sans';letter-spacing:-.02em">Langsung tanya tim support<br>atau jadwalkan <span style="color:var(--aksen)">training online!</span></div>
+    <div class="stempel" id="tStempel" style="left:75px;top:1415px">Semua GRATIS!</div>
   </div>
 
   <!-- ===== E. CTA ===== -->
   <div class="adegan" id="sCta">
-    <div class="logoSlot logoPasang" id="cLogo" style="position:absolute;left:75px;top:300px;width:500px;height:220px;font-size:34px">LOGO Apotek Digital<br>(file asli)</div>
+    <div class="logoSlot logoLengkap" id="cLogo" style="position:absolute;left:75px;top:330px;width:700px;height:110px;font-size:34px;justify-content:flex-start">LOGO Apotek Digital<br>(file asli)</div>
     <div class="kiri disp" id="cTeks" style="top:650px;font-size:110px">Mau konsultasi<br>lebih lanjut?</div>
     <div id="cBtn" style="position:absolute;left:75px;top:1010px;width:740px;height:170px;border-radius:99px;background:var(--aksen);color:#fff;
       font:800 66px/170px 'Plus Jakarta Sans';text-align:center;padding-right:110px;box-shadow:0 24px 50px rgba(44,99,215,.45)">Klik link di Bio!</div>
@@ -374,6 +391,7 @@ const IMG = {};
 const muatGambar = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = r; i.src = src; });
 function pasangGambar() {
   if (IMG.logo) $$('.logoPasang').forEach(el => { el.innerHTML = ''; el.classList.add('ada'); el.appendChild(IMG.logo.cloneNode()); });
+  if (IMG.lengkap) $$('.logoLengkap').forEach(el => { el.innerHTML = ''; el.classList.add('ada'); el.appendChild(IMG.lengkap.cloneNode()); });
   if (IMG.layar) $$('.layarPasang').forEach(el => { el.innerHTML = ''; el.appendChild(IMG.layar.cloneNode()); });
 }
 
@@ -507,6 +525,18 @@ function svgTanganKetik() {
   return `<svg viewBox="0 0 600 360" width="600" height="360" style="overflow:visible">${satu(130, false)}${satu(470, true)}</svg>`;
 }
 $$('.tk').forEach(el => el.innerHTML = svgTanganKetik());
+/* karyawan di video call: ilustrasi flat, kulit sesuai style guide */
+function svgOrang(o) {
+  const kepala = o.hijab
+    ? `<path d="M80 150 Q80 52 160 52 Q240 52 240 150 L256 300 L64 300 Z" fill="${o.hijab}"/><circle cx="160" cy="124" r="52" fill="#B98361"/><path d="M108 112 Q112 64 160 64 Q208 64 212 112 Q186 88 160 88 Q134 88 108 112 Z" fill="${o.hijab}" opacity=".85"/>`
+    : `<rect x="146" y="166" width="28" height="22" fill="#A16F4C"/><circle cx="160" cy="124" r="52" fill="#B98361"/><path d="M106 120 Q104 66 160 64 Q218 66 214 120 Q200 92 160 92 Q122 92 106 120 Z" fill="#2A2320"/>`;
+  return `<svg class="org" viewBox="-70 30 350 269" style="position:absolute;left:0;top:0;width:100%;height:100%">
+    <path d="M60 300 Q64 190 160 184 Q256 190 260 300 Z" fill="${o.baju}"/>${kepala}
+    <path d="M138 122 q6 -6 12 0 M170 122 q6 -6 12 0" stroke="#3B2A20" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M146 146 q14 12 28 0" stroke="#3B2A20" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+}
+$('#tileK1').insertAdjacentHTML('afterbegin', svgOrang({hijab: '#3E9C64', baju: '#3E9C64'}));
+$('#tileK2').insertAdjacentHTML('afterbegin', svgOrang({baju: '#4A6FD8'}));
 $$('.kb').forEach(el => { for (let i = 0; i < 48; i++) mk('i', i === 15 || i === 30 ? 'b' : '', el); });
 function ketik(el, l, aktif) { $$('.jr', el).forEach((j, i) => { const k = aktif ? Math.max(0, Math.sin(l * 11 + i * 2.1 + (i > 3 ? 1.3 : 0))) : 0; j.style.transform = `translateY(${-k * 12}px)`; }); }
 function tangan(t, x, y, ketuk, a, b) {
@@ -521,7 +551,7 @@ function tangan(t, x, y, ketuk, a, b) {
 const SA = {hook: $('#sHook'), jawab: $('#sJawab'), lk: $('#sLangkah'), tr: $('#sTrain'), cta: $('#sCta')};
 const SCENE = {
   dur: T.dur,
-  muat: () => Promise.all([muatGambar('foto', 'assets/gambar/foto-support.png'), muatGambar('logo', 'assets/gambar/logo.png'), muatGambar('layar', 'assets/gambar/layar-app.png').then(() => IMG.layar || muatGambar('layar', 'assets/gambar/layar-app-sementara.png'))]).then(pasangGambar),
+  muat: () => Promise.all([muatGambar('lengkap', 'assets/gambar/logo-lengkap.png'), muatGambar('foto', 'assets/gambar/foto-support.png'), muatGambar('logo', 'assets/gambar/logo.png'), muatGambar('layar', 'assets/gambar/layar-app.png').then(() => IMG.layar || muatGambar('layar', 'assets/gambar/layar-app-sementara.png'))]).then(pasangGambar),
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   build(tl) {
@@ -560,14 +590,21 @@ const SCENE = {
     }
     /* C · 4 langkah */
     if (adegan(SA.lk, t, T.langkah, T.langkahAkhir + .2)) langkah(t);
-    /* D · training */
+    /* D · training online */
     if (adegan(SA.tr, t, T.train, T.cta + .15)) {
       const l = t - T.train;
-      muncul($('#hpT'), l, .1, {y: 300, s: .95, d: .6});
-      muncul($('#t1'), l, .7, {y: 30}); muncul($('#t2'), l, 1.6, {y: 30}); muncul($('#t3'), l, 2.4, {y: 30});
-      const tc = Math.max(0, Math.sin(clamp((l - 3.3) / .3) * Math.PI)); $('#tChip').style.transform = `scale(${1 - .08 * tc})`; $('#tChip').style.background = l > 3.45 ? 'var(--tua)' : '';
-      muncul($('#t4'), l, 3.6, {y: 30});
-      muncul($('#tStempel'), l, 4.0, {s: 2.6, y: 0, d: .3, post: ` rotate(-8deg)`});
+      muncul($('#meet'), l, .35, {y: 260, s: .92, d: .6});
+      muncul($('#tileS'), l, .75, {s: .7}); muncul($('#tileK1'), l, .95, {s: .7}); muncul($('#tileK2'), l, 1.12, {s: .7});
+      $('#rec').style.opacity = .4 + .6 * (Math.sin(l * 6) > 0 ? 1 : 0);
+      const dtk = 4 + Math.floor(Math.max(0, l)); $('#meetJam').textContent = '00:12:' + String(dtk).padStart(2, '0');
+      /* tim support sedang bicara: bingkai hijau berdenyut + batang suara */
+      $('#tileS').style.boxShadow = `inset 0 0 0 ${5 + 3 * Math.abs(Math.sin(l * 5))}px #6EDB9A`;
+      $$('#bars i').forEach((b, i) => b.style.height = (10 + 28 * Math.abs(Math.sin(l * 9 + i * 1.7) * Math.sin(l * 3.3 + i))) + 'px');
+      $('#tileS .fotoS').style.transform = `translateY(${Math.sin(l * 4) * 3}px) rotate(${Math.sin(l * 2.2) * 1.5}deg)`;
+      /* karyawan mengangguk */
+      $$('.org').forEach((o, i) => o.style.transform = `translateY(${Math.max(0, Math.sin(l * 3.2 + i * 1.4)) * 6}px)`);
+      muncul($('#tSub'), l, 1.9, {s: .9, y: 40});
+      muncul($('#tStempel'), l, 3.3, {s: 2.6, y: 0, d: .3, post: ` rotate(-4deg)`});
     }
     /* E · CTA */
     if (adegan(SA.cta, t, T.cta, T.dur + 1)) {
@@ -578,8 +615,7 @@ const SCENE = {
       const rk = seg(l, 2.25, 2.95); const ring = $('#cRing'); ring.style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; ring.style.transform = `translate(-50%,-50%) scale(${1 + rk * 26})`;
     }
     /* tangan: ketuk chip training, lalu ketuk tombol CTA */
-    if (t < T.cta) tangan(t, 395, 1150, T.train + 3.3, T.train + 2.7, T.train + 4.0);
-    else tangan(t, 705, 1110, T.cta + 2.1, T.cta + 1.5, T.dur + 1);
+    tangan(t, 705, 1110, T.cta + 2.1, T.cta + 1.5, T.dur + 1);
   }
 };
 </script>
