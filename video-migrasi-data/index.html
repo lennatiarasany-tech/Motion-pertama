@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apotek Digital — Penjelasan Migrasi Data</title>
+<!-- Motion Format · mesin adegan. File ini DIRAKIT oleh `python3 scripts/mf.py rakit <proyek>`
+     dari scene.html + assets/mesin/core.html. Jangan edit index.html langsung: edit scene.html lalu rakit ulang.
+     Buka di browser: autoplay + loop. ?debug=1 = penggeser waktu · ?t=4.2 = berhenti di detik 4,2 ·
+     ?clean=1 = diam untuk render. Tombol: R = ulang, Spasi = jeda. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+<style>
+#stage{--tua:#0B2B3C;--krem:#F6FAF8;--aksen:#0FB5A6;--aksen2:#FF8A3D;--emas:#FFD166;--merah:#E5484D;
+  background:#E7F4F1;font-family:'Plus Jakarta Sans',sans-serif;color:var(--tua)}
+#bg{position:absolute;left:-90px;top:-120px}
+#dunia{position:absolute;inset:0;transform-origin:50% 50%}
+#depan{position:absolute;inset:0;pointer-events:none;z-index:60}
+.adegan{position:absolute;inset:0;opacity:0;will-change:transform,filter}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.ctr{position:absolute;left:0;width:100%;text-align:center}
+.hl{position:relative;z-index:0;display:inline-block;color:#fff;padding:0 .14em}
+.hl::before{content:'';position:absolute;left:0;right:0;top:.12em;bottom:.02em;background:var(--aksen);border-radius:.16em;z-index:-1;
+  transform-origin:0 50%;transform:scaleX(var(--k,1))}
+.hl.oren::before{background:var(--aksen2)}
+.pil{display:inline-block;padding:.28em .8em;border-radius:99px;font-weight:800}
+.kartu{position:absolute;background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(11,43,60,.18),0 6px 16px rgba(11,43,60,.10);overflow:hidden}
+/* slot logo: diganti otomatis oleh assets/gambar/logo.png bila ada */
+.logoSlot{display:flex;align-items:center;justify-content:center;border:4px dashed rgba(11,43,60,.35);border-radius:22px;
+  font:800 26px/1.1 'Plus Jakarta Sans';color:rgba(11,43,60,.55);text-align:center;background:rgba(255,255,255,.6)}
+.logoSlot img{max-width:100%;max-height:100%;object-fit:contain}
+.logoSlot.ada{border:none;background:none}
+/* chat */
+.chat{position:absolute;inset:0;background:#EAF2EF;display:flex;flex-direction:column}
+.chatHead{height:118px;background:var(--tua);color:#fff;display:flex;align-items:center;gap:20px;padding:0 30px;flex:none}
+.ava{width:70px;height:70px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:800 30px 'Plus Jakarta Sans';color:#fff}
+.chatHead b{display:block;font-size:32px;line-height:1.15}.chatHead i{font-style:normal;font-size:24px;color:#8FE3D9;font-weight:600}
+.chatBody{position:relative;flex:1;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.bub{max-width:82%;padding:20px 26px;border-radius:30px;font-size:32px;line-height:1.3;font-weight:600;opacity:0;box-shadow:0 4px 10px rgba(11,43,60,.08);transform-origin:100% 100%}
+.bub.kan{align-self:flex-end;background:#D3F5EE;border-bottom-right-radius:8px}
+.bub.kir{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;transform-origin:0 100%}
+.bub small{display:block;text-align:right;font-size:20px;color:#6B8792;font-weight:600;margin-top:4px}
+.file{display:flex;gap:18px;align-items:center}
+.xls{width:76px;height:92px;border-radius:12px;background:#1F9D5B;position:relative;flex:none;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.xls::before{content:'';position:absolute;left:14px;right:14px;top:18px;bottom:24px;background:
+  linear-gradient(#fff 0 0) 0 0/100% 3px,linear-gradient(#fff 0 0) 0 33%/100% 3px,linear-gradient(#fff 0 0) 0 66%/100% 3px,linear-gradient(#fff 0 0) 0 100%/100% 3px,
+  linear-gradient(#fff 0 0) 0 0/3px 100%,linear-gradient(#fff 0 0) 50% 0/3px 100%,linear-gradient(#fff 0 0) 100% 0/3px 100%;background-repeat:no-repeat;opacity:.9}
+.xls::after{content:'XLSX';position:absolute;left:0;right:0;bottom:4px;text-align:center;font:800 15px 'Plus Jakarta Sans';color:#fff}
+.file b{display:block;font-size:30px}.file span{font-size:24px;color:#5B7884;font-weight:600}
+.ketik{display:flex;gap:10px;padding:26px 30px}.ketik i{width:16px;height:16px;border-radius:50%;background:#8AA3AD;display:block}
+/* carousel */
+#track{position:absolute;left:0;top:0;width:100%;height:100%}
+.slide{position:absolute;top:350px;width:820px;height:1230px;left:130px;transform-origin:50% 40%}
+.box{position:absolute;left:0;top:0;width:820px;height:900px;border-radius:48px;overflow:hidden;background:#fff;
+  box-shadow:0 36px 80px rgba(11,43,60,.22),0 8px 18px rgba(11,43,60,.10);border:6px solid #fff}
+.cap{position:absolute;left:0;top:930px;width:820px;display:flex;gap:26px;align-items:flex-start}
+.no{width:96px;height:96px;flex:none;border-radius:30px;background:var(--aksen);color:#fff;font:800 58px/96px 'Bricolage Grotesque';text-align:center;
+  box-shadow:0 10px 24px rgba(15,181,166,.35)}
+.cap p{margin:0;font:800 50px/1.16 'Plus Jakarta Sans';color:var(--tua);padding-top:4px}
+.cap p em{font-style:normal;color:var(--aksen)}
+.titik{position:absolute;top:1590px;left:0;width:100%;display:flex;justify-content:center;gap:16px}
+.titik i{display:block;height:18px;width:18px;border-radius:9px;background:rgba(11,43,60,.2)}
+/* laptop */
+.meja{position:absolute;inset:0;background:linear-gradient(#DDF0EC,#C7E6E0)}
+.lap{position:absolute;left:50px;top:120px;width:708px}
+.lapLayar{position:relative;height:470px;background:#14212A;border-radius:28px 28px 8px 8px;padding:18px}
+.lapIsi{position:relative;height:100%;background:#fff;border-radius:10px;overflow:hidden}
+.lapBase{height:34px;margin:0 -46px;background:linear-gradient(#D5DEE2,#A9B7BE);border-radius:4px 4px 28px 28px;position:relative}
+.lapBase::after{content:'';position:absolute;left:50%;top:0;width:150px;height:12px;margin-left:-75px;background:#93A4AC;border-radius:0 0 12px 12px}
+.sheetTop{height:56px;background:#1F9D5B;color:#fff;font:800 26px/56px 'Plus Jakarta Sans';padding-left:18px}
+.row{display:grid;grid-template-columns:1.7fr .7fr 1fr 48px;align-items:center;height:56px;padding:0 14px;border-bottom:2px solid #E6EEF0;
+  font:600 25px 'Plus Jakarta Sans';color:#28414C;position:relative}
+.row.h{font-weight:800;background:#F1F6F7;color:#0B2B3C}
+.cek{width:38px;height:38px;border-radius:50%;background:var(--aksen);color:#fff;font:800 26px/38px sans-serif;text-align:center;opacity:0}
+.scan{position:absolute;left:0;right:0;height:56px;background:rgba(255,209,102,.38);border-left:6px solid var(--emas)}
+.lup{position:absolute;width:170px;height:170px}
+.badge{position:absolute;left:50%;top:690px;transform:translateX(-50%);white-space:nowrap;background:var(--tua);color:#fff;
+  font:800 38px 'Plus Jakarta Sans';padding:22px 38px;border-radius:99px;box-shadow:0 14px 30px rgba(11,43,60,.3)}
+.badge b{color:#8FE3D9}
+/* malam & pagi */
+.langit{position:absolute;inset:0}
+.toko{position:absolute;left:150px;width:520px;height:360px;bottom:0}
+.atap{position:absolute;left:-30px;right:-30px;top:0;height:86px;border-radius:14px 14px 0 0;
+  background:repeating-linear-gradient(90deg,var(--aksen) 0 52px,#fff 52px 104px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.dinding{position:absolute;left:0;right:0;top:86px;bottom:0;background:#F3EFE6}
+.papan{position:absolute;left:50%;top:-74px;transform:translateX(-50%);background:var(--tua);color:#fff;font:800 30px/1 'Plus Jakarta Sans';padding:16px 30px;border-radius:14px;white-space:nowrap}
+.pintu{position:absolute;left:150px;width:220px;top:120px;bottom:0;background:#9FB3BB;overflow:hidden}
+.rolling{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(#B9C7CD 0 16px,#8EA1A9 16px 20px)}
+.gantung{position:absolute;left:50%;top:34px;transform-origin:50% -30px;margin-left:-80px;width:160px;height:62px;border-radius:12px;
+  font:800 30px/62px 'Plus Jakarta Sans';text-align:center;color:#fff}
+.jendela{position:absolute;top:130px;width:110px;height:120px;background:linear-gradient(160deg,#BFE5F0,#8CC5D6);border:8px solid #fff;border-radius:6px}
+.appTile{position:absolute;top:150px;width:250px;height:250px;border-radius:44px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:800 28px/1.1 'Plus Jakarta Sans';text-align:center}
+.prog{position:absolute;left:90px;right:90px;top:470px;height:34px;border-radius:20px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--aksen),#7EF0DE);border-radius:20px}
+.progT{position:absolute;left:90px;right:90px;top:518px;display:flex;justify-content:space-between;font:700 30px 'Plus Jakarta Sans';color:#DDEFF5}
+.jam{position:absolute;right:40px;top:40px;background:rgba(255,255,255,.14);color:#fff;font:800 40px 'Plus Jakarta Sans';padding:14px 28px;border-radius:99px}
+.hp{position:absolute;background:#0E1B22;border-radius:64px;padding:18px;box-shadow:0 40px 80px rgba(11,43,60,.35),inset 0 0 0 3px #2A3A42}
+.hpLayar{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:#fff}
+.hpLayar::before{content:'';position:absolute;left:50%;top:16px;width:120px;height:32px;margin-left:-60px;border-radius:20px;background:#0E1B22;z-index:9}
+.layarSlot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;
+  background:repeating-linear-gradient(135deg,#F1F6F7 0 22px,#E4EDEF 22px 44px);font:800 30px/1.25 'Plus Jakarta Sans';color:#5B7884}
+.layarSlot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.siap{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);white-space:nowrap;background:var(--aksen);color:#fff;
+  font:800 34px 'Plus Jakarta Sans';padding:18px 34px;border-radius:99px;box-shadow:0 12px 26px rgba(15,181,166,.45)}
+.chip{display:inline-block;margin-top:14px;background:var(--aksen);color:#fff;border-radius:99px;padding:14px 26px;font-weight:800;font-size:30px}
+.stempel{position:absolute;white-space:nowrap;font:800 120px/1 'Bricolage Grotesque';color:var(--aksen2);border:12px solid var(--aksen2);
+  border-radius:36px;padding:18px 40px 26px;background:rgba(255,255,255,.92);box-shadow:0 20px 50px rgba(255,138,61,.35)}
+.tangan{position:absolute;width:190px;height:250px;z-index:20}
+</style>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:50% 50%;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage *{box-sizing:border-box}
+.abs{position:absolute}
+.wd{display:inline-block;white-space:nowrap}.wi{display:inline-block;will-change:transform}
+#grain{position:absolute;inset:-64px;pointer-events:none;z-index:90;mix-blend-mode:overlay;opacity:0}
+#mfSub{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:80;text-align:center}
+#mfSub .sw{display:inline-block;margin:0 .14em;transform-origin:50% 85%}
+#mfLab{position:absolute;inset:0;pointer-events:none;z-index:70;overflow:visible}
+#dbg{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;align-items:center;padding:8px 12px;background:rgba(0,0,0,.75);color:#fff;font:13px/1 monospace;z-index:999}
+#dbg input{flex:1}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="bg"></canvas>
+<div id="dunia">
+
+  <!-- ===== A. HOOK: balon pertanyaan calon pengguna ===== -->
+  <div class="adegan" id="sHook">
+    <div class="ctr" style="top:240px"><span class="pil" id="hTag" style="font-size:40px;background:var(--tua);color:#fff">Pertanyaan calon pengguna</span></div>
+    <div id="hBub" class="kartu" style="left:90px;top:400px;width:900px;height:640px;border-radius:64px;padding:70px 70px;overflow:visible">
+      <div id="hTeks" class="disp" style="font-size:96px;color:var(--tua)">Berapa <span class="hl oren" id="hKunci">lama</span> pindahin data dari aplikasi lama ke Apotek Digital?</div>
+      <svg style="position:absolute;left:170px;bottom:-78px" width="120" height="90"><path d="M0 0 L120 0 L18 88 Z" fill="#fff"/></svg>
+    </div>
+    <div id="hAva" style="position:absolute;left:150px;top:1150px;width:250px;height:250px;border-radius:50%;background:#FFE8C7;
+      box-shadow:0 24px 50px rgba(11,43,60,.2);display:flex;align-items:center;justify-content:center;font-size:160px">🤷‍♀️</div>
+    <div id="hNama" style="position:absolute;left:430px;top:1215px;font:800 46px 'Plus Jakarta Sans'">Owner apotek<br><span style="font-weight:600;font-size:36px;color:#47707F">yang mau pindah aplikasi</span></div>
+  </div>
+
+  <!-- ===== B. JAWAB: tidak perlu tutup apotek ===== -->
+  <div class="adegan" id="sJawab">
+    <div class="ctr disp" id="jTeks" style="top:300px;font-size:128px">Ga perlu sampai<br><span class="hl" id="jKunci" style="--k:0">tutup apotek!</span></div>
+    <div id="jPapanWrap" style="position:absolute;left:290px;top:820px;width:500px;height:560px">
+      <svg width="500" height="200" style="position:absolute;left:0;top:0"><path d="M250 20 L80 190 M250 20 L420 190" stroke="#0B2B3C" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="250" cy="20" r="18" fill="#0B2B3C"/></svg>
+      <div id="jPapan" style="position:absolute;left:30px;top:180px;width:440px;height:260px;transform-style:preserve-3d;transform-origin:50% 0">
+        <div id="jTutup" style="position:absolute;inset:0;border-radius:36px;background:var(--merah);color:#fff;font:800 110px/260px 'Bricolage Grotesque';text-align:center;backface-visibility:hidden;box-shadow:0 26px 50px rgba(0,0,0,.25)">TUTUP</div>
+        <div id="jBuka" style="position:absolute;inset:0;border-radius:36px;background:var(--aksen);color:#fff;font:800 110px/260px 'Bricolage Grotesque';text-align:center;backface-visibility:hidden;transform:rotateX(180deg);box-shadow:0 26px 50px rgba(0,0,0,.25)">BUKA</div>
+      </div>
+      <svg id="jSilang" width="520" height="320" style="position:absolute;left:-10px;top:150px;overflow:visible">
+        <path id="jX1" d="M40 40 L480 280" stroke="#0B2B3C" stroke-width="28" stroke-linecap="round" fill="none"/>
+        <path id="jX2" d="M480 40 L40 280" stroke="#0B2B3C" stroke-width="28" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===== C. 4 LANGKAH: kotak bergeser ke samping ===== -->
+  <div class="adegan" id="sLangkah">
+    <div class="ctr disp" id="lJudul" style="top:200px;font-size:84px">Cara pindah datanya:</div>
+    <div id="track">
+      <!-- 1. kirim data -->
+      <div class="slide" id="sl0"><div class="box">
+        <div class="chat">
+          <div class="chatHead"><div class="ava logoMini" style="background:var(--aksen)">AD</div><div><b>Tim Support Apotek Digital</b><i>online</i></div></div>
+          <div class="chatBody">
+            <div class="bub kan" id="c1a">Halo kak, aku mau pindah ke Apotek Digital 🙏<small>09.12</small></div>
+            <div class="bub kan" id="c1b"><div class="file"><div class="xls"></div><div><b>data_apotek_sehat.xlsx</b><span>Stok, harga, pelanggan · 2,4 MB</span></div></div><small>09.12</small></div>
+            <div class="bub kir ketik" id="c1k"><i></i><i></i><i></i></div>
+            <div class="bub kir" id="c1c">Siap kak, datanya sudah kami terima! 👍<small>09.13</small></div>
+          </div>
+        </div>
+      </div><div class="cap"><div class="no">1</div><p>Kamu cukup <em>kirim data</em> ke tim support</p></div></div>
+
+      <!-- 2. dicek tim support -->
+      <div class="slide" id="sl1"><div class="box">
+        <div class="meja"></div>
+        <div style="position:absolute;left:0;right:0;top:40px;text-align:center;font:800 30px 'Plus Jakarta Sans';color:#2E5A68">💻 Laptop Tim Support</div>
+        <div class="lap"><div class="lapLayar"><div class="lapIsi">
+          <div class="sheetTop">data_apotek_sehat.xlsx</div>
+          <div class="row h"><span>Nama obat</span><span>Stok</span><span>Harga</span><span></span></div>
+          <div class="row"><span>Paracetamol 500</span><span>240</span><span>Rp4.500</span><span class="cek">✓</span></div>
+          <div class="row"><span>Amoxicillin 500</span><span>96</span><span>Rp12.000</span><span class="cek">✓</span></div>
+          <div class="row"><span>Vitamin C 1000</span><span>150</span><span>Rp25.000</span><span class="cek">✓</span></div>
+          <div class="row"><span>Antasida Doen</span><span>80</span><span>Rp6.000</span><span class="cek">✓</span></div>
+          <div class="row"><span>Minyak Kayu Putih</span><span>64</span><span>Rp18.500</span><span class="cek">✓</span></div>
+          <div class="scan" id="scan"></div>
+        </div></div><div class="lapBase"></div></div>
+        <svg class="lup" id="lup" viewBox="0 0 170 170"><circle cx="68" cy="68" r="52" fill="rgba(255,255,255,.25)" stroke="#0B2B3C" stroke-width="14"/><path d="M106 106 L156 156" stroke="#0B2B3C" stroke-width="22" stroke-linecap="round"/></svg>
+        <div class="badge" id="b2">✓ Data <b>lengkap & rapi</b></div>
+      </div><div class="cap"><div class="no">2</div><p>Data kamu <em>dicek</em> dulu oleh tim support</p></div></div>
+
+      <!-- 3. malam: migrasi -->
+      <div class="slide" id="sl2"><div class="box" style="background:#0D1F33">
+        <canvas class="langit" id="cvMalam" width="808" height="888"></canvas>
+        <div class="jam" id="jam">🌙 23.00</div>
+        <div class="appTile" style="left:70px;color:#3C4A52;background:#E3E7EA">
+          <div style="width:110px;height:86px;border-radius:12px;background:#9AA7AE;position:relative;box-shadow:inset 0 22px 0 #7D8B92"></div>Aplikasi<br>lama</div>
+        <div class="appTile" style="right:70px">
+          <div class="logoSlot logoPasang" style="width:170px;height:120px;font-size:20px">LOGO<br>Apotek Digital</div><span style="color:var(--aksen)">Apotek Digital</span></div>
+        <canvas id="cvPaket" width="808" height="460" style="position:absolute;left:0;top:0"></canvas>
+        <div class="prog"><i id="progI"></i></div>
+        <div class="progT"><span>Memindahkan data…</span><span id="progN">0%</span></div>
+        <div class="toko" style="height:300px">
+          <div class="atap"></div><div class="dinding" style="background:#2B3B4D"></div>
+          <div class="jendela" style="left:30px;top:120px;background:#1B2A3A;border-color:#3A4C60"></div>
+          <div class="jendela" style="right:30px;top:120px;background:#1B2A3A;border-color:#3A4C60"></div>
+          <div class="pintu" style="top:110px"><div class="rolling" style="bottom:0"></div><div class="gantung" style="background:var(--merah)">TUTUP</div></div>
+        </div>
+      </div><div class="cap"><div class="no">3</div><p><em>Malam hari</em> saat apotekmu tutup, data langsung dipindahkan</p></div></div>
+
+      <!-- 4. besok: siap dipakai -->
+      <div class="slide" id="sl3"><div class="box" style="background:#FFE9C9">
+        <canvas class="langit" id="cvPagi" width="808" height="888"></canvas>
+        <div class="toko" style="left:40px;height:330px">
+          <div class="atap"></div><div class="dinding"></div>
+          <div class="papan">Apotek Sehat</div>
+          <div class="jendela" style="left:30px"></div><div class="jendela" style="right:30px"></div>
+          <div class="pintu"><div class="rolling" id="roll4"></div><div class="gantung" id="gant4" style="background:var(--aksen)">BUKA</div></div>
+        </div>
+        <div class="hp" id="hp4" style="left:430px;top:110px;width:340px;height:640px;border-radius:52px;padding:14px">
+          <div class="hpLayar" style="border-radius:40px"><div class="layarSlot layarPasang" style="font-size:24px;padding:24px">Layar asli aplikasi<br>(dari screen record)</div>
+            <div class="siap" id="siap4" style="font-size:26px;bottom:40px;padding:14px 24px">✓ Siap dipakai!</div></div></div>
+        <canvas id="cvKonfeti" width="808" height="888" style="position:absolute;left:0;top:0"></canvas>
+        <div class="disp" id="yeay" style="position:absolute;left:40px;top:60px;font-size:120px;color:var(--aksen2);transform-origin:0 100%">Yeay! 🎉</div>
+      </div><div class="cap"><div class="no">4</div><p><em>Besoknya</em> aplikasinya sudah bisa langsung dipakai!</p></div></div>
+    </div>
+    <div class="titik" id="titik"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ===== D. TRAINING: chat dengan tim support ===== -->
+  <div class="adegan" id="sTrain">
+    <div class="ctr disp" id="tJudul" style="top:200px;font-size:84px">Tim kamu belum ngerti<br>cara pakainya?</div>
+    <div class="hp" id="hpT" style="left:170px;top:440px;width:740px;height:1300px">
+      <div class="hpLayar"><div class="chat">
+        <div class="chatHead" style="height:150px;padding-top:40px"><div class="ava" style="background:var(--aksen)">AD</div><div><b>Tim Support Apotek Digital</b><i>online</i></div></div>
+        <div class="chatBody" style="gap:22px">
+          <div class="bub kan" id="t1">Kak, tim aku belum ngerti cara pakai aplikasinya 😅<small>14.02</small></div>
+          <div class="bub kir" id="t2">Tenang kak! Tanya aja di sini kapan pun 🙌<small>14.03</small></div>
+          <div class="bub kir" id="t3">Atau mau jadwalkan training untuk tim?<br><span class="chip" id="tChip">📅 Jadwalkan training</span><small>14.03</small></div>
+          <div class="bub kan" id="t4">✅ Training dijadwalkan · Sabtu, 10.00<small>14.04</small></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="stempel" id="tStempel" style="left:110px;top:1330px">SEMUA GRATIS!</div>
+  </div>
+
+  <!-- ===== E. CTA ===== -->
+  <div class="adegan" id="sCta">
+    <div class="logoSlot logoPasang" id="cLogo" style="position:absolute;left:290px;top:300px;width:500px;height:220px;font-size:34px">LOGO Apotek Digital<br>(file asli)</div>
+    <div class="ctr disp" id="cTeks" style="top:650px;font-size:110px">Mau konsultasi<br>lebih lanjut?</div>
+    <div id="cBtn" style="position:absolute;left:170px;top:1010px;width:740px;height:170px;border-radius:99px;background:var(--aksen);color:#fff;
+      font:800 66px/170px 'Plus Jakarta Sans';text-align:center;padding-right:110px;box-shadow:0 24px 50px rgba(15,181,166,.45)">Klik link di Bio!</div>
+    <div id="cRing" style="position:absolute;left:800px;top:1095px;width:10px;height:10px;border-radius:50%;border:6px solid #fff;opacity:0"></div>
+  </div>
+
+  <!-- tangan menunjuk (dipakai di adegan training & CTA) -->
+  <svg class="tangan" id="tangan" viewBox="0 0 190 250">
+    <rect x="58" y="196" width="104" height="70" rx="14" fill="#0B2B3C"/>
+    <rect x="50" y="96" width="120" height="118" rx="44" fill="#F4C7A1" stroke="#C98F6A" stroke-width="4"/>
+    <rect x="70" y="8" width="42" height="140" rx="21" fill="#F4C7A1" stroke="#C98F6A" stroke-width="4"/>
+    <rect x="108" y="84" width="34" height="70" rx="17" fill="#F0BE96" stroke="#C98F6A" stroke-width="4"/>
+    <rect x="136" y="96" width="32" height="64" rx="16" fill="#F0BE96" stroke="#C98F6A" stroke-width="4"/>
+    <rect x="20" y="118" width="62" height="34" rx="17" transform="rotate(-28 50 135)" fill="#F4C7A1" stroke="#C98F6A" stroke-width="4"/>
+    <path d="M80 26 Q91 18 102 26" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+  </svg>
+</div>
+<canvas id="depan"></canvas>
+<svg id="mfLab" viewBox="0 0 1080 1920"></svg>
+<div id="mfSub"></div>
+<div id="grain"></div>
+</div>
+<div id="dbg"><button id="dPlay">⏯</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00</span></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="assets/vendor/gsap.min.js"><\/script>')</script>
+<script src="kata.js" onerror="window.KATA=window.KATA||null"></script>
+<script>
+/* ================= MESIN MOTION FORMAT =================
+   Aturan emas: semua gerak adalah fungsi dari waktu t (detik). Jangan pakai Date, performance.now,
+   requestAnimationFrame, setTimeout, atau Math.random tanpa benih: render MP4 = lompat ke tiap frame. */
+window.__errs=[];addEventListener('error',e=>__errs.push(String(e.message)));addEventListener('unhandledrejection',e=>__errs.push('Promise: '+String(e.reason&&e.reason.stack||e.reason)));
+const W=1080,H=1920,RASIO='9:16',TEGAK=H>W,q=new URLSearchParams(location.search);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ---------- matematika kecil ---------- */
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sstep=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k);};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));                 // 0..1 di rentang [a,b]
+const E={lin:k=>k,out:k=>1-Math.pow(1-k,3),in:k=>k*k*k,io:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,
+  s:k=>k*k*(3-2*k),ox:k=>k>=1?1:1-Math.pow(2,-10*k),
+  back:k=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);},
+  pegas:k=>k>=1?1:1-Math.exp(-6*k)*Math.cos(12*k)};
+const nz=(t,s=0)=>Math.sin(t*1.31+s*7.13)*.5+Math.sin(t*2.71+s*3.37)*.3+Math.sin(t*.613+s*1.71)*.2; // goyang halus -1..1
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const hash=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s);};
+
+/* ---------- DOM & SVG ---------- */
+function mk(tag,cls,parent,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;(parent||$('#stage')).appendChild(e);return e;}
+function svgEl(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function kanvas(w=W,h=H,parent){const c=document.createElement('canvas');c.width=w;c.height=h;if(parent){c.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px`;parent.appendChild(c);}return c;}
+
+/* ---------- teks per kata: masuk/keluar dengan blur berarah ---------- */
+function split(el){const out=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const frag=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(' '));return;}const wd=document.createElement('span');wd.className='wd';const wi=document.createElement('span');wi.className='wi';wi.textContent=p;wd.appendChild(wi);frag.appendChild(wd);out.push(wi);});c.replaceWith(frag);}else if(c.nodeType===1&&!c.classList.contains('wd'))walk(c);});})(el);return out;}
+const W8=el=>el._w||(el._w=split(el));
+function wIn(tl,el,at,o={}){const ws=W8(el);tl.set(el,{autoAlpha:1},at);tl.fromTo(ws,{yPercent:o.y??80,xPercent:o.x??0,opacity:0,filter:`blur(${o.b??12}px)`,scaleY:o.sy??1.25},{yPercent:0,xPercent:0,opacity:1,filter:'blur(0px)',scaleY:1,duration:o.d??.6,ease:o.ease??'power3.out',stagger:o.st??.07},at);return tl;}
+function wOut(tl,el,at,o={}){const ws=W8(el);tl.to(ws,{yPercent:o.y??-70,xPercent:o.x??0,opacity:0,filter:`blur(${o.b??10}px)`,duration:o.d??.35,ease:'power2.in',stagger:o.st??.025},at);tl.set(el,{autoAlpha:0},at+(o.d??.35)+ws.length*(o.st??.025));return tl;}
+
+/* ---------- butiran film ---------- */
+function grainOn(opacity=.3,blend='overlay'){const c=kanvas(220,220),x=c.getContext('2d'),d=x.createImageData(220,220),r=rng(7);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);const g=$('#grain');g.style.backgroundImage=`url(${c.toDataURL()})`;g.style.opacity=opacity;g.style.mixBlendMode=blend;}
+function grainFrame(t){const k=Math.floor(t*12);$('#grain').style.transform=`translate(${(k*37)%64-32}px,${(k*53)%64-32}px)`;}
+
+/* ---------- zona aman: tempat teks penting boleh berada ---------- */
+const AMAN=TEGAK?{atas:180,bawah:H-300,kiri:70,kanan:W-150}:{atas:70,bawah:H-90,kiri:110,kanan:W-110};
+
+/* ---------- LABEL PENUNJUK: titik + garis + teks, tanpa kotak ----------
+   const L=label({x:540,y:900,dx:180,dy:-160,teks:'pompa air',warna:'#FFD27A'});
+   di frame(t): L.atur(t, muncul, hilang)            -> garis menggambar, teks masuk
+   objek bergerak / 3D: L.atur(t, muncul, hilang, xLayar, yLayar)  -> titik ikut objek, sisi teks dijaga di zona aman */
+function label(o){const g=svgEl('g',{opacity:0},$('#mfLab'));const w=o.warna||'#FFE7B0',fs=o.ukuran||(TEGAK?54:44);
+  const halo=svgEl('circle',{r:22,fill:w,opacity:.25},g),dot=svgEl('circle',{r:8,fill:w},g);
+  const ln=svgEl('polyline',{fill:'none',stroke:w,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  const tt=svgEl('text',{fill:o.warnaTeks||'#FFFFFF','font-size':fs,'font-weight':o.tebal||800,style:'paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:10px;stroke-linejoin:round'},g);tt.textContent=o.teks;
+  let len=0,kunci='';
+  function tata(x,y){const kk=Math.round(x)+','+Math.round(y);if(kk===kunci)return;kunci=kk;
+    const d0=Math.abs(o.dx??160),lebar=fs*.58*String(o.teks).length+56;
+    const muatKanan=x+d0+lebar<=AMAN.kanan,muatKiri=x-d0-lebar>=AMAN.kiri;
+    let kanan=(o.dx??160)>=0?(muatKanan||!muatKiri&&AMAN.kanan-x>=x-AMAN.kiri):!(muatKiri||!muatKanan&&x-AMAN.kiri>=AMAN.kanan-x);
+    let tx=kanan?Math.min(x+d0,AMAN.kanan-lebar):Math.max(x-d0,AMAN.kiri+lebar);   // tak ada sisi lega: siku digeser ke dalam
+    const ty=clamp(y+(o.dy??-140),AMAN.atas+fs,AMAN.bawah-fs);
+    halo.setAttribute('cx',x);halo.setAttribute('cy',y);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    ln.setAttribute('points',`${x},${y} ${tx},${ty} ${tx+(kanan?40:-40)},${ty}`);len=Math.hypot(tx-x,ty-y)+40;ln.setAttribute('stroke-dasharray',len);
+    tt.setAttribute('x',tx+(kanan?56:-56));tt.setAttribute('y',ty+fs*.35);tt.setAttribute('text-anchor',kanan?'start':'end');}
+  tata(o.x??W/2,o.y??H/2);
+  return{g,atur(t,a,b=1e9,x,y){if(!tt._f){tt._f=1;tt.setAttribute('font-family',o.font||(SUB.cfg?SUB.cfg.font.replace(/^.*?\d+px\s*/,''):'system-ui,sans-serif'));}
+    if(x!=null)tata(x,y);const k=E.out(seg(t,a,a+.5)),h=1-seg(t,b,b+.3);g.setAttribute('opacity',Math.min(1,k*3)*h);
+    ln.setAttribute('stroke-dashoffset',len*(1-k));tt.setAttribute('opacity',E.out(seg(t,a+.25,a+.6)));halo.setAttribute('r',22+8*Math.sin(t*4));}};}
+
+const MFlabel=label;   // nama cadangan bila adegan memakai nama `label` sendiri
+
+/* ---------- SUBTITLE dinamis per kata ----------
+   Sumber kata: SCENE.kata, atau window.KATA dari kata.js (dibuat `mf.py kata`). Format [{w,t0,t1}] detik layar.
+   SCENE.sub = { gaya:'polos'|'pil'|'mati', maks:4, y:0.68 (pecahan tinggi) atau fungsi(t,frasa)->{x,y},
+                 font:"800 64px 'Plus Jakarta Sans'", warna:'#fff', aksen:'#FFB547', kunci:['kata','kunci'] } */
+const SUB={frasa:[],cfg:null};
+function subSiapkan(kata,cfg){SUB.cfg=Object.assign({gaya:'polos',maks:TEGAK?4:6,y:TEGAK?.68:.84,warna:'#FFFFFF',aksen:'#FFB547',kunci:[],
+  font:`800 ${TEGAK?64:52}px system-ui,sans-serif`},cfg||{});if(!kata||!kata.length||SUB.cfg.gaya==='mati')return;
+  const c=SUB.cfg,box=$('#mfSub');box.style.font=c.font;box.style.color=c.warna;
+  if(c.gaya==='pil'){box.style.textShadow='none';}else{box.style.textShadow='0 2px 2px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75),0 0 40px rgba(0,0,0,.5)';}
+  const norm=w=>String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),kunci=new Set(c.kunci.map(norm));let cur=[];
+  const tutup=()=>{if(cur.length)SUB.frasa.push(cur);cur=[];};
+  kata.forEach((k,i)=>{const prev=kata[i-1];if(cur.length&&(cur.length>=c.maks||/[.,!?;:…]$/.test(prev.w)||k.t0-prev.t1>.35))tutup();cur.push(k);});tutup();
+  SUB.frasa=SUB.frasa.map((ws,i)=>{const el=mk('div','sf',box);el.style.cssText=`position:absolute;left:0;width:100%;opacity:0;padding:0 ${W-AMAN.kanan}px 0 ${AMAN.kiri}px`;
+    const inner=c.gaya==='pil'?mk('span','',el):el;if(c.gaya==='pil')inner.style.cssText='display:inline-block;padding:.12em .5em .18em;border-radius:.6em;background:rgba(12,12,20,.72)';
+    const spans=ws.map(k=>{const s=mk('span','sw',inner);s.textContent=k.w;if(kunci.has(norm(k.w)))s.style.color=c.aksen;return s;});
+    const nxt=kata.indexOf(ws[ws.length-1])+1;const akhir=Math.min(ws[ws.length-1].t1+.35,kata[nxt]?kata[nxt].t0-.07:1e9);
+    return{el,spans,ws,a:ws[0].t0-.06,b:akhir};});}
+function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEach(f=>{const on=t>=f.a&&t<f.b;f.el.style.opacity=on?1:0;if(!on)return;
+  let p=typeof c.y==='function'?c.y(t,f):{x:W/2,y:H*c.y};f.el.style.top=(p.y-f.el.offsetHeight/2)+'px';
+  if(p.x!=null&&p.x!==W/2){f.el.style.left=(p.x-W/2)+'px';}else f.el.style.left='0px';
+  f.spans.forEach((s,i)=>{const k=f.ws[i],m=E.back(seg(t,k.t0-.04,k.t0+.14));s.style.opacity=t<k.t0-.04?(c.gaya==='pil'?.35:0):1;s.style.transform=`translateY(${(1-m)*18}px) scale(${.86+.14*m})`;});});}
+</script>
+<script>
+/* ================= 1. WAKTU (semua detik di sini) ================= */
+const WAKTU = {hook: 0, jawab: 3.4, langkah: 6.3, per: 3.5, train: 20.4, cta: 25.9, dur: 29.6};
+WAKTU.langkahAkhir = WAKTU.langkah + 4 * WAKTU.per;
+const T = WAKTU;
+
+/* ================= 2. gambar opsional: logo & layar aplikasi asli ================= */
+const IMG = {};
+const muatGambar = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = r; i.src = src; });
+function pasangGambar() {
+  if (IMG.logo) $$('.logoPasang').forEach(el => { el.innerHTML = ''; el.classList.add('ada'); el.appendChild(IMG.logo.cloneNode()); });
+  if (IMG.layar) $$('.layarPasang').forEach(el => { el.innerHTML = ''; el.appendChild(IMG.layar.cloneNode()); });
+  if (IMG.logo) $$('.logoMini').forEach(el => { el.textContent = ''; el.style.background = '#fff'; const i = IMG.logo.cloneNode(); i.style.cssText = 'width:80%;height:80%;object-fit:contain'; el.appendChild(i); });
+}
+
+/* ================= 3. latar: gradasi + grid titik + kapsul obat melayang (paralaks 0,35) ================= */
+const BG = $('#bg'); BG.width = 1260; BG.height = 2160; const bx = BG.getContext('2d');
+const R = rng(11);
+const KAPSUL = Array.from({length: 16}, (_, i) => ({x: i % 2 ? R() * 150 : 1110 + R() * 150, y: R() * 2160, s: 40 + R() * 60, a: R() * 6, v: 8 + R() * 16, w: R() < .5}));
+const POLA = (() => { const c = kanvas(48, 48), g = c.getContext('2d'); g.fillStyle = 'rgba(11,43,60,.10)'; g.beginPath(); g.arc(24, 24, 3, 0, 7); g.fill(); return c; })();
+function kapsul(g, x, y, s, a, warna) {
+  g.save(); g.translate(x, y); g.rotate(a); const w = s * 1.1, h = s * .48;
+  g.beginPath(); g.roundRect(-w, -h, w * 2, h * 2, h); g.clip();
+  g.fillStyle = warna[0]; g.fillRect(-w, -h, w, h * 2); g.fillStyle = warna[1]; g.fillRect(0, -h, w, h * 2);
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(-w * .8, -h * .62, w * 1.6, h * .3); g.restore();
+}
+function latar(t) {
+  const malam = sstep(T.langkah + 2 * T.per - .4, T.langkah + 2 * T.per + .4, t) * (1 - sstep(T.langkah + 3 * T.per - .4, T.langkah + 3 * T.per + .4, t));
+  const g = bx.createLinearGradient(0, 0, 0, 2160);
+  g.addColorStop(0, malam > 0 ? mix('#E9F6F3', '#C9D8E6', malam) : '#E9F6F3');
+  g.addColorStop(1, malam > 0 ? mix('#CBEBE4', '#9DB2C8', malam) : '#CBEBE4');
+  bx.fillStyle = g; bx.fillRect(0, 0, 1260, 2160);
+  const off = (t * 14) % 48;
+  bx.fillStyle = bx.createPattern(POLA, 'repeat'); bx.save(); bx.translate(-off, -off); bx.fillRect(0, 0, 1310, 2210); bx.restore();
+  /* cahaya lembut */
+  const rg = bx.createRadialGradient(900, 300, 0, 900, 300, 900); rg.addColorStop(0, 'rgba(255,255,255,.75)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  bx.fillStyle = rg; bx.fillRect(0, 0, 1260, 2160);
+  KAPSUL.forEach((k, i) => { const y = ((k.y - t * k.v) % 2300 + 2300) % 2300 - 70;
+    bx.globalAlpha = .45; kapsul(bx, k.x + nz(t * .4, i) * 20, y, k.s * .7, k.a + t * .15, k.w ? ['#0FB5A6', '#FFFFFF'] : ['#FF8A3D', '#FFFFFF']); });
+  bx.globalAlpha = 1;
+}
+function mix(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); }
+
+/* lapis depan: kapsul besar kabur melintas */
+const DP = $('#depan'); DP.width = W; DP.height = H; const dx = DP.getContext('2d');
+const DEPAN = [{x: -60, y: 1700, s: 120, v: 30, a: .5}, {x: 1120, y: 110, s: 90, v: -24, a: -.6}, {x: 1060, y: 1820, s: 70, v: -18, a: 1.2}];
+function depan(t) {
+  dx.clearRect(0, 0, W, H); dx.filter = 'blur(14px)'; dx.globalAlpha = .7;
+  DEPAN.forEach((d, i) => kapsul(dx, d.x + t * d.v * .6 + nz(t * .5, i) * 30, d.y + nz(t * .3, i + 4) * 40, d.s, d.a + t * .2, i % 2 ? ['#0FB5A6', '#E9FFFB'] : ['#FF8A3D', '#FFF3E8']));
+  dx.filter = 'none'; dx.globalAlpha = 1;
+  /* vinyet lembut */
+  const v = dx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(11,43,60,0)'); v.addColorStop(1, 'rgba(11,43,60,.16)');
+  dx.fillStyle = v; dx.fillRect(0, 0, W, H);
+}
+
+/* ================= 4. alat gerak ================= */
+/* adegan masuk/keluar = geser samping + blur arah (tanda tangan gerak video ini) */
+function adegan(el, t, a, b) {
+  const ki = a <= 0 ? 1 : E.out(seg(t, a, a + .55)), ko = E.in(seg(t, b - .45, b));
+  if (t < a || t > b) { el.style.opacity = 0; return false; }
+  const x = (1 - ki) * 900 - ko * 900, bl = (1 - ki) * 18 + ko * 18;
+  el.style.opacity = Math.min(1, ki * 2) * (1 - ko * .6);
+  el.style.transform = `translateX(${x}px) skewX(${((1 - ki) - ko) * -6}deg)`;
+  el.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+  return true;
+}
+/* elemen muncul: skala + blur → tajam (back.out) */
+function muncul(el, t, a, o = {}) {
+  const d = o.d ?? .42, k = seg(t, a, a + d), m = E.back(k), s0 = o.s ?? .6;
+  el.style.opacity = t < a ? 0 : Math.min(1, k * 2.5);
+  const s = lerp(s0, 1, m), y = (1 - m) * (o.y ?? 30);
+  el.style.transform = (o.pre || '') + `translateY(${y}px) scale(${s})` + (o.post || '');
+  el.style.filter = k < 1 ? `blur(${(1 - E.out(k)) * 12}px)` : 'none';
+  return k;
+}
+function tutup(el, t, a, d = .25) { const k = E.in(seg(t, a, a + d)); if (k > 0) { el.style.opacity = (1 - k) * parseFloat(el.style.opacity || 1); el.style.filter = `blur(${k * 10}px)`; } }
+
+/* ================= 5. isi tiap kotak langkah ================= */
+const cvM = $('#cvMalam'), mx = cvM.getContext('2d'), cvP = $('#cvPaket'), px = cvP.getContext('2d');
+const cvPg = $('#cvPagi'), pg = cvPg.getContext('2d'), cvK = $('#cvKonfeti'), kx = cvK.getContext('2d');
+const R2 = rng(5), BINTANG = Array.from({length: 60}, () => ({x: R2() * 808, y: R2() * 520, r: 1 + R2() * 2.4, f: R2() * 6}));
+const KONF = Array.from({length: 70}, () => ({a: R2() * Math.PI * 2, v: 300 + R2() * 520, s: 10 + R2() * 14, r: R2() * 6, c: ['#0FB5A6', '#FF8A3D', '#FFD166', '#E5484D', '#5B8DEF'][Math.floor(R2() * 5)]}));
+
+function malam(l) {
+  mx.clearRect(0, 0, 808, 888);
+  const g = mx.createLinearGradient(0, 0, 0, 888); g.addColorStop(0, '#0A1830'); g.addColorStop(1, '#203B5C'); mx.fillStyle = g; mx.fillRect(0, 0, 808, 888);
+  BINTANG.forEach(b => { mx.globalAlpha = .35 + .65 * Math.abs(Math.sin(l * 2 + b.f)); mx.fillStyle = '#fff'; mx.beginPath(); mx.arc(b.x, b.y, b.r, 0, 7); mx.fill(); });
+  mx.globalAlpha = 1;
+  const hg = mx.createRadialGradient(110, 110, 0, 110, 110, 150); hg.addColorStop(0, 'rgba(255,240,200,.5)'); hg.addColorStop(1, 'rgba(255,240,200,0)');
+  mx.fillStyle = hg; mx.fillRect(0, 0, 300, 300);
+  mx.fillStyle = '#FFF1C9'; mx.beginPath(); mx.arc(110, 110, 46, 0, 7); mx.fill();
+  mx.fillStyle = '#1A3150'; mx.beginPath(); mx.arc(130, 98, 42, 0, 7); mx.fill();
+  /* paket data terbang dari aplikasi lama ke Apotek Digital */
+  px.clearRect(0, 0, 808, 460);
+  const x0 = 195, x1 = 613, yb = 275;
+  px.strokeStyle = 'rgba(143,227,217,.5)'; px.lineWidth = 5; px.setLineDash([4, 16]); px.lineDashOffset = -l * 60;
+  px.beginPath(); px.moveTo(x0, yb - 120); px.quadraticCurveTo(404, -10, x1, yb - 120); px.stroke(); px.setLineDash([]);
+  for (let i = 0; i < 7; i++) { const p = ((l - .3) * .9 - i * .17); if (p < 0 || p > 1) continue; const q = p % 1;
+    const x = (1 - q) * (1 - q) * x0 + 2 * (1 - q) * q * 404 + q * q * x1, y = (1 - q) * (1 - q) * (yb - 120) + 2 * (1 - q) * q * -10 + q * q * (yb - 120);
+    px.save(); px.translate(x, y); px.rotate(Math.sin(l * 4 + i) * .25); px.fillStyle = '#fff'; px.beginPath(); px.roundRect(-22, -28, 44, 56, 8); px.fill();
+    px.fillStyle = i % 2 ? '#1F9D5B' : '#0FB5A6'; px.fillRect(-14, -16, 28, 5); px.fillRect(-14, -6, 28, 5); px.fillRect(-14, 4, 18, 5); px.restore(); }
+}
+function pagi(l) {
+  pg.clearRect(0, 0, 808, 888);
+  const g = pg.createLinearGradient(0, 0, 0, 888); g.addColorStop(0, '#FFD9A0'); g.addColorStop(.6, '#FFF1DC'); g.addColorStop(1, '#E8F5F0'); pg.fillStyle = g; pg.fillRect(0, 0, 808, 888);
+  const sy = lerp(520, 330, E.out(seg(l, 0, 1.6)));
+  const hg = pg.createRadialGradient(560, sy, 0, 560, sy, 360); hg.addColorStop(0, 'rgba(255,200,110,.9)'); hg.addColorStop(1, 'rgba(255,200,110,0)');
+  pg.fillStyle = hg; pg.fillRect(0, 0, 808, 888); pg.fillStyle = '#FFC56B'; pg.beginPath(); pg.arc(560, sy, 90, 0, 7); pg.fill();
+  pg.strokeStyle = 'rgba(255,190,90,.5)'; pg.lineWidth = 10; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + l * .3; pg.beginPath(); pg.moveTo(560 + Math.cos(a) * 120, sy + Math.sin(a) * 120); pg.lineTo(560 + Math.cos(a) * 160, sy + Math.sin(a) * 160); pg.stroke(); }
+  /* konfeti meledak saat "siap dipakai" */
+  kx.clearRect(0, 0, 808, 888); const kt = l - 1.3; if (kt > 0) KONF.forEach(k => { const x = 600 + Math.cos(k.a) * k.v * kt * .9, y = 300 + Math.sin(k.a) * k.v * kt * .9 + 420 * kt * kt;
+    kx.save(); kx.translate(x, y); kx.rotate(k.r + kt * 8); kx.globalAlpha = clamp(2.4 - kt); kx.fillStyle = k.c; kx.fillRect(-k.s / 2, -k.s / 4, k.s, k.s / 2); kx.restore(); });
+}
+
+const SL = [0, 1, 2, 3].map(i => $('#sl' + i)), DOT = $$('#titik i');
+function langkah(t) {
+  /* posisi carousel: geser 1 kotak tiap WAKTU.per detik */
+  let pos = 0; for (let i = 1; i < 4; i++) pos += E.io(seg(t, T.langkah + i * T.per - .55, T.langkah + i * T.per));
+  const v = Math.abs(pos - Math.round(pos)) > .02;
+  SL.forEach((s, i) => { const d = i - pos, ad = Math.abs(d);
+    s.style.transform = `translateX(${d * 900}px) scale(${1 - .12 * Math.min(1, ad)}) rotate(${d * 2}deg)`;
+    s.style.opacity = clamp(1.25 - ad * .75); s.style.filter = v && ad < 1.2 ? `blur(${Math.min(8, Math.abs(Math.sin(pos * Math.PI)) * 8)}px)` : (ad > .5 ? 'blur(3px)' : 'none'); });
+  DOT.forEach((d, i) => { const on = clamp(1 - Math.abs(i - pos)); d.style.width = (18 + 42 * on) + 'px'; d.style.background = on > .5 ? 'var(--aksen)' : 'rgba(11,43,60,.2)'; });
+  const L = i => t - (T.langkah + i * T.per);
+  /* 1 · chat kirim data */
+  const l1 = L(0) + .2;
+  muncul($('#c1a'), l1, .35, {y: 30}); muncul($('#c1b'), l1, 1.0, {y: 30});
+  const k1 = $('#c1k'); if (l1 > 1.7 && l1 < 2.3) { k1.style.display = 'flex'; muncul(k1, l1, 1.7, {s: .8}); [...k1.children].forEach((d, i) => d.style.transform = `translateY(${-8 * Math.max(0, Math.sin(l1 * 12 - i))}px)`); } else k1.style.display = 'none';
+  muncul($('#c1c'), l1, 2.3, {y: 30});
+  /* 2 · laptop dicek */
+  const l2 = L(1) + .3, rows = $$('#sl1 .row:not(.h)');
+  const sc = clamp((l2 - .4) / 1.9) * 4.99; $('#scan').style.top = (112 + Math.floor(sc) * 56 + (sc % 1 > .7 ? 0 : 0)) + 'px'; $('#scan').style.opacity = l2 > .3 && l2 < 2.5 ? 1 : 0;
+  rows.forEach((r, i) => { const c = r.querySelector('.cek'); muncul(c, l2, .4 + i * .38 + .3, {s: .2, y: 0}); });
+  const lp = $('#lup'); const lk = clamp((l2 - .3) / 2.1); lp.style.left = (430 + Math.sin(lk * 9) * 160) + 'px'; lp.style.top = (330 + lk * 260) + 'px'; lp.style.opacity = l2 < 2.6 ? 1 : 1 - seg(l2, 2.6, 2.9);
+  muncul($('#b2'), l2, 2.5, {pre: 'translateX(-50%) ', s: .5});
+  /* 3 · malam migrasi */
+  const l3 = L(2) + .2; malam(Math.max(0, l3));
+  const pr = E.io(seg(l3, .4, 2.8)); $('#progI').style.width = (pr * 100) + '%'; $('#progN').textContent = Math.round(pr * 100) + '%';
+  const menit = Math.round(lerp(23 * 60, 26 * 60, pr)); $('#jam').textContent = '🌙 ' + String(Math.floor(menit / 60) % 24).padStart(2, '0') + '.' + String(Math.floor(menit % 60 / 15) * 15).padStart(2, '0');
+  /* 4 · pagi siap dipakai */
+  const l4 = L(3) + .2; pagi(Math.max(0, l4));
+  $('#roll4').style.height = (1 - E.io(seg(l4, .2, 1.1))) * 100 + '%';
+  $('#gant4').style.transform = `rotate(${Math.sin(l4 * 5) * 8 * Math.exp(-l4 * .8)}deg)`;
+  muncul($('#hp4'), l4, .25, {y: 120, s: .9});
+  muncul($('#siap4'), l4, 1.2, {pre: 'translateX(-50%) ', s: .4});
+  muncul($('#yeay'), l4, 1.35, {s: .3, y: 0, post: ` rotate(${-6 + Math.sin(l4 * 6) * 3}deg)`});
+}
+
+/* ================= 6. tangan ================= */
+const TG = $('#tangan');
+function tangan(t, x, y, ketuk, a, b) {
+  if (t < a || t > b) { TG.style.opacity = 0; return; }
+  const ki = E.out(seg(t, a, a + .5)), ko = E.in(seg(t, b - .3, b)), tk = Math.max(0, Math.sin(clamp((t - ketuk) / .3) * Math.PI));
+  TG.style.opacity = 1 - ko; TG.style.left = (x - 70 + nz(t, 3) * 6) + 'px';
+  TG.style.top = (y + (1 - ki) * 500 + ko * 400 + nz(t, 5) * 6) + 'px';
+  TG.style.transform = `scale(${1 - .1 * tk}) rotate(${-8 + 4 * tk}deg)`;
+}
+
+/* ================= 7. SCENE ================= */
+const SA = {hook: $('#sHook'), jawab: $('#sJawab'), lk: $('#sLangkah'), tr: $('#sTrain'), cta: $('#sCta')};
+const SCENE = {
+  dur: T.dur,
+  muat: () => Promise.all([muatGambar('logo', 'assets/gambar/logo.png'), muatGambar('layar', 'assets/gambar/layar-app.png')]).then(pasangGambar),
+  sub: {gaya: 'mati'},
+  audio: {vo: [], sfx: [], music: null},
+  build(tl) {
+    wIn(tl, $('#hTeks'), .15, {st: .06, d: .45});
+    wIn(tl, $('#jTeks'), T.jawab + .3, {st: .07});
+    wIn(tl, $('#lJudul'), T.langkah + .2, {st: .07});
+    wIn(tl, $('#tJudul'), T.train + .25, {st: .06});
+    wIn(tl, $('#cTeks'), T.cta + .5, {st: .08});
+  },
+  frame(t) {
+    latar(t); depan(t);
+    /* kamera: dorong pelan + goyang halus, sentak kecil di tiap kata kunci */
+    const hent = [T.hook + .9, T.jawab + 1.0, T.train + 4.0].reduce((s, a) => s + Math.exp(-((t - a) ** 2) / .004) * 1, 0);
+    $('#dunia').style.transform = `translate(${nz(t * .35, 1) * 7 + hent * 6}px,${nz(t * .35, 2) * 7}px) scale(${1.0 + .025 * ((t * .12) % 1) + hent * .01})`;
+    $('#bg').style.transform = `translate(${nz(t * .2, 7) * 30 - t * 1.2}px,${nz(t * .2, 8) * 20}px)`;
+
+    /* A · hook */
+    if (adegan(SA.hook, t, -1, T.jawab + .2)) {
+      muncul($('#hBub'), t, -.12, {s: .75, y: 60, d: .55});
+      muncul($('#hTag'), t, .05, {s: .6});
+      $('#hKunci').style.setProperty('--k', E.out(seg(t, .85, 1.2)));
+      $('#hKunci').style.transform = `scale(${lerp(1.6, 1, E.back(seg(t, .8, 1.15)))})`;
+      muncul($('#hAva'), t, .35, {s: .3, y: 80, post: ` rotate(${Math.sin(t * 3) * 6}deg)`});
+      muncul($('#hNama'), t, .6, {s: .9, y: 20});
+    }
+    /* B · jawab */
+    if (adegan(SA.jawab, t, T.jawab, T.langkah + .1)) {
+      const l = t - T.jawab;
+      $('#jKunci').style.setProperty('--k', E.out(seg(l, 1.0, 1.35)));
+      $('#jKunci').style.transform = `scale(${lerp(2.2, 1, E.back(seg(l, .85, 1.2)))})`;
+      muncul($('#jPapanWrap'), l, .2, {y: -300, s: 1});
+      const fl = E.back(seg(l, 1.6, 2.15));
+      $('#jPapan').style.transform = `rotateX(${fl * 180}deg) rotateZ(${Math.sin(l * 3) * 4 * (1 - seg(l, 0, 2.5))}deg)`;
+      const x1 = $('#jX1'), x2 = $('#jX2'); [x1, x2].forEach((p, i) => { p.style.strokeDasharray = 520; p.style.strokeDashoffset = 520 * (1 - E.out(seg(l, .95 + i * .15, 1.25 + i * .15))); });
+      $('#jSilang').style.opacity = 1 - seg(l, 1.5, 1.7);
+    }
+    /* C · 4 langkah */
+    if (adegan(SA.lk, t, T.langkah, T.langkahAkhir + .2)) langkah(t);
+    /* D · training */
+    if (adegan(SA.tr, t, T.train, T.cta + .15)) {
+      const l = t - T.train;
+      muncul($('#hpT'), l, .1, {y: 300, s: .95, d: .6});
+      muncul($('#t1'), l, .7, {y: 30}); muncul($('#t2'), l, 1.6, {y: 30}); muncul($('#t3'), l, 2.4, {y: 30});
+      const tc = Math.max(0, Math.sin(clamp((l - 3.3) / .3) * Math.PI)); $('#tChip').style.transform = `scale(${1 - .08 * tc})`; $('#tChip').style.background = l > 3.45 ? 'var(--tua)' : '';
+      muncul($('#t4'), l, 3.6, {y: 30});
+      muncul($('#tStempel'), l, 4.0, {s: 2.6, y: 0, d: .3, post: ` rotate(-8deg)`});
+    }
+    /* E · CTA */
+    if (adegan(SA.cta, t, T.cta, T.dur + 1)) {
+      const l = t - T.cta;
+      muncul($('#cLogo'), l, .2, {s: .5});
+      const tb = Math.max(0, Math.sin(clamp((l - 2.1) / .3) * Math.PI));
+      muncul($('#cBtn'), l, 1.1, {s: .5, post: ` scale(${(1 - .07 * tb) * (1 + .03 * Math.sin(l * 5) * seg(l, 2.6, 3))})`});
+      const rk = seg(l, 2.25, 2.95); const ring = $('#cRing'); ring.style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; ring.style.transform = `translate(-50%,-50%) scale(${1 + rk * 26})`;
+    }
+    /* tangan: ketuk chip training, lalu ketuk tombol CTA */
+    if (t < T.cta) tangan(t, 395, 1150, T.train + 3.3, T.train + 2.7, T.train + 4.0);
+    else tangan(t, 800, 1110, T.cta + 2.1, T.cta + 1.5, T.dur + 1);
+  }
+};
+</script>
+<script>
+/* ---------- boot: timeline, audio pratinjau, autoplay + loop, penggeser debug, API render ---------- */
+(function(){
+const DUR=SCENE.dur;const tl=gsap.timeline({paused:true});
+if(SCENE.build)SCENE.build(tl);tl.set({},{},DUR);
+window.AUDIO_PLAN=Object.assign({dur:DUR,vo:[],sfx:[],music:null,loops:[]},SCENE.audio||{});
+subSiapkan(SCENE.kata||window.KATA,SCENE.sub);
+const P=window.AUDIO_PLAN,EV=[];const A=src=>{const a=new Audio(src);a.preload='auto';return a;};
+P.vo.forEach(v=>EV.push({at:v.at,el:A(v.src),vol:v.vol??1}));
+if(P.music)EV.push({at:P.music.at||0,el:A(P.music.src),vol:Math.min(1,P.music.vol??.15),music:1});
+P.sfx.forEach(s=>EV.push({at:s.at,el:A(s.src),vol:Math.min(1,s.vol??.5)}));
+let live=false,lastT=0;const dbgOn=q.has('debug');
+function frame(t){SCENE.frame&&SCENE.frame(t);subFrame(t);grainFrame(t);}
+tl.eventCallback('onUpdate',()=>{const t=tl.time();frame(t);
+  if(live&&!tl.paused())EV.forEach(e=>{if(e.at>=lastT&&e.at<t&&t-e.at<.25){e.el.volume=e.vol;e.el.currentTime=0;e.el.play().catch(()=>{});}});
+  lastT=t;if(dbgOn){$('#dScrub').value=t/DUR*1000;$('#dClock').textContent=t.toFixed(2);}});
+const stopAudio=()=>EV.forEach(e=>e.el.pause());
+function start(){stopAudio();lastT=-1;live=true;tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+async function seek(t){live=false;tl.pause(t,true);frame(t);if(SCENE.siap)await SCENE.siap(t);}
+window.MF={W,H,RASIO,DURATION:DUR,tl,ready:false,seek,play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();if(tl.paused())tl.play();else{tl.pause();stopAudio();}}});
+if(dbgOn){$('#dbg').style.display='flex';const sc=$('#dScrub');sc.addEventListener('input',()=>{live=false;stopAudio();tl.pause();tl.time(sc.value/1000*DUR);frame(tl.time());});$('#dPlay').onclick=()=>{if(tl.paused()){live=true;lastT=tl.time();tl.play();}else{tl.pause();stopAudio();}};}
+const muatAwal=SCENE.muat?Promise.resolve(SCENE.muat()):Promise.resolve();
+Promise.all([document.fonts.ready,muatAwal]).then(()=>new Promise(r=>setTimeout(r,80))).then(()=>{
+  try{tl.pause(0,true);frame(0);}catch(err){__errs.push('frame(0): '+String(err&&err.stack||err));}window.MF.ready=true;
+  if(q.has('t')){seek(parseFloat(q.get('t'))||0);return;}
+  if(q.has('clean'))return;
+  const probe=EV.find(e=>e.music)||EV[0];if(!probe){start();return;}
+  probe.el.volume=0;probe.el.play().then(()=>{probe.el.pause();start();}).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);start();};addEventListener('pointerdown',go);addEventListener('keydown',go);});
+});
+})();
+</script>
+</body>
+</html>
