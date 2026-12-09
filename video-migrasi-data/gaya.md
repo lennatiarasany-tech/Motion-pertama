@@ -1,15 +1,13 @@
 # Lembar gaya — Apotek Digital · Penjelasan Migrasi Data (9:16, 1080×1920, 30 fps, ≤30 dtk)
 
-> SEMENTARA: style guide seri "Dashboard Penjualan", logo, dan screen record belum ada di proyek.
-> Begitu masuk, palet/font/tangan/struktur di bawah DISESUAIKAN ke style guide itu (style guide menang).
+Acuan: frame contoh seri "Dashboard Penjualan" dari user ("Kamu buka laptop,").
 
-- Gaya: racikan "bersih premium" (dasar 2d, DOM + canvas), studio mint terang, ilustrasi flat + mockup UI.
-- Palet (sementara, ganti dari logo): tua #0B2B3C · krem #F6FAF8 · aksen #0FB5A6 · aksen2 #FF8A3D · emas #FFD166 · merah #E5484D
-- Font: Bricolage Grotesque 800 (judul) + Plus Jakarta Sans 600–800 (kalimat & UI). Judul 84–128 px, caption 50 px, UI ≥ 30 px.
-- Latar: gradasi mint + grid titik + kapsul obat melayang di tepi (paralaks); lapis depan kapsul kabur; vinyet.
-- Kamera: dorong pelan + goyang halus; sentak kecil di kata kunci.
-- Tanda tangan gerak: GESER KE SAMPING + blur arah (antar-adegan & carousel 4 langkah).
-- Tutorial: kotak bergambar + nomor + keterangan di bawah, bergeser per langkah, titik progres di bawah.
-- Logo: slot assets/gambar/logo.png (dipakai apa adanya, tidak digambar ulang/diubah warna).
-- Layar aplikasi: slot assets/gambar/layar-app.png (frame asli dari screen record; tidak dibangun ulang).
+- Latar: putih #FFFFFF + grid garis biru pucat #EDF1F8 (sel 92 px, bergeser pelan) + titik biru muda #BDDBFD melayang; bawah memudar ke meja #DEE6F1.
+- Palet: teks navy #1C2E3C · aksen biru #2C63D7 (blok sorot, tombol, nomor) · biru muda #85BFFF / #DCEBFF · oranye #F5A524 (botol/matahari) · coral #FB7768 (tanda TUTUP).
+- Font: Plus Jakarta Sans saja. Judul 800, rata kiri di x=75, letter-spacing -0.03em; kata kunci = teks putih di blok biru bersudut.
+- Tangan: kulit sawo matang #B98361 / sisi gelap #A16F4C, lengan jas putih #F6F9FE + manset #CBD3E0, gaya flat tanpa garis tepi.
+- Mockup: laptop bezel #334257, keyboard tuts putih (aksen tuts biru muda), HP bezel gelap; chat header biru.
+- Kamera: dorong pelan + goyang halus. Tanda tangan gerak: GESER KE SAMPING + blur arah.
+- Tutorial: kotak bergambar + nomor biru + keterangan di bawah, bergeser per langkah, titik progres.
+- Logo: slot assets/gambar/logo.png (apa adanya). Layar aplikasi: assets/gambar/layar-app.png (sementara: crop dari frame contoh).
 - Subtitle: mati di versi tanpa VO; versi VO → pil, y .80, maks 3 kata.
