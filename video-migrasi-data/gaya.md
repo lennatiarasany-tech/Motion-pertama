@@ -13,3 +13,4 @@ Acuan: frame contoh seri "Dashboard Penjualan" dari user ("Kamu buka laptop,").
 - Subtitle: mati di versi tanpa VO; versi VO → pil, y .80, maks 3 kata.
 - Avatar kontak support: assets/gambar/foto-support.png (foto profil WA admin apotekdigital, dipotong bulat).
 - Training: cuplikan video call generik (bukan UI Zoom asli): bar biru 'Training Online · Apotek Digital', tile Tim Support (foto) berbingkai hijau saat bicara, 2 tile karyawan ilustrasi.
+- Langkah 4: POV dari belakang meja kasir; monitor memutar layar kasir ASLI dari screen record (assets/gambar/kasir/*.jpg, 20 fps, sumber 0,5–4,4 dtk, diputar ±1,3x), tanpa diubah. Toast '✓ Transaksi berhasil!' + konfeti saat dialog Berhasil.

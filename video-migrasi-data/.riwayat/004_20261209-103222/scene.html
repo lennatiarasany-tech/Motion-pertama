@@ -1,0 +1,502 @@
+<!--@TITLE Apotek Digital — Penjelasan Migrasi Data-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+#stage{--tua:#1C2E3C;--krem:#FFFFFF;--aksen:#2C63D7;--aksen2:#F5A524;--muda:#85BFFF;--pucat:#DCEBFF;--meja:#DEE6F1;--merah:#FB7768;
+  background:#FFFFFF;font-family:'Plus Jakarta Sans',sans-serif;color:var(--tua)}
+#bg{position:absolute;left:-90px;top:-120px}
+#dunia{position:absolute;inset:0;transform-origin:50% 50%}
+#depan{position:absolute;inset:0;pointer-events:none;z-index:60}
+.adegan{position:absolute;inset:0;opacity:0;will-change:transform,filter}
+.disp{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.03em;word-spacing:.06em;line-height:1.04}
+.kiri{position:absolute;left:75px;right:70px;text-align:left}
+.ctr{position:absolute;left:0;width:100%;text-align:center}
+.hl{position:relative;z-index:0;display:inline-block;color:#fff;padding:0 .16em 0 .12em}
+.hl::before{content:'';position:absolute;left:0;right:0;top:.1em;bottom:-.04em;background:var(--aksen);border-radius:.14em;z-index:-1;
+  transform-origin:0 50%;transform:scaleX(var(--k,1))}
+.hl.oren::before{background:var(--aksen2)}
+.pil{display:inline-block;padding:.28em .8em;border-radius:99px;font-weight:800}
+.kartu{position:absolute;background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(28,46,60,.18),0 6px 16px rgba(28,46,60,.10);overflow:hidden}
+/* slot logo: diganti otomatis oleh assets/gambar/logo.png bila ada */
+.logoSlot{display:flex;align-items:center;justify-content:center;border:4px dashed rgba(28,46,60,.35);border-radius:22px;
+  font:800 26px/1.1 'Plus Jakarta Sans';color:rgba(28,46,60,.55);text-align:center;background:rgba(255,255,255,.6)}
+.logoSlot img{max-width:100%;max-height:100%;object-fit:contain}
+.logoSlot.ada{border:none;background:none}
+/* chat */
+.chat{position:absolute;inset:0;background:#F1F5FB;display:flex;flex-direction:column}
+.chatHead{height:118px;background:var(--aksen);color:#fff;display:flex;align-items:center;gap:20px;padding:0 30px;flex:none}
+.ava{width:70px;height:70px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:800 30px 'Plus Jakarta Sans';color:#fff}
+.chatHead b{display:block;font-size:32px;line-height:1.15}.chatHead i{font-style:normal;font-size:24px;color:#CFE0FF;font-weight:600}
+.chatBody{position:relative;flex:1;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.bub{max-width:82%;padding:20px 26px;border-radius:30px;font-size:32px;line-height:1.3;font-weight:600;opacity:0;box-shadow:0 4px 10px rgba(28,46,60,.08);transform-origin:100% 100%}
+.bub.kan{align-self:flex-end;background:var(--pucat);border-bottom-right-radius:8px}
+.bub.kir{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;transform-origin:0 100%}
+.bub small{display:block;text-align:right;font-size:20px;color:#6B8792;font-weight:600;margin-top:4px}
+.file{display:flex;gap:18px;align-items:center}
+.xls{width:76px;height:92px;border-radius:12px;background:#1F9D5B;position:relative;flex:none;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.xls::before{content:'';position:absolute;left:14px;right:14px;top:18px;bottom:24px;background:
+  linear-gradient(#fff 0 0) 0 0/100% 3px,linear-gradient(#fff 0 0) 0 33%/100% 3px,linear-gradient(#fff 0 0) 0 66%/100% 3px,linear-gradient(#fff 0 0) 0 100%/100% 3px,
+  linear-gradient(#fff 0 0) 0 0/3px 100%,linear-gradient(#fff 0 0) 50% 0/3px 100%,linear-gradient(#fff 0 0) 100% 0/3px 100%;background-repeat:no-repeat;opacity:.9}
+.xls::after{content:'XLSX';position:absolute;left:0;right:0;bottom:4px;text-align:center;font:800 15px 'Plus Jakarta Sans';color:#fff}
+.file b{display:block;font-size:30px}.file span{font-size:24px;color:#5B7884;font-weight:600}
+.ketik{display:flex;gap:10px;padding:26px 30px}.ketik i{width:16px;height:16px;border-radius:50%;background:#8AA3AD;display:block}
+/* carousel */
+#track{position:absolute;left:0;top:0;width:100%;height:100%}
+.slide{position:absolute;top:350px;width:820px;height:1230px;left:130px;transform-origin:50% 40%}
+.box{position:absolute;left:0;top:0;width:820px;height:900px;border-radius:48px;overflow:hidden;background:#fff;
+  box-shadow:0 36px 80px rgba(28,46,60,.22),0 8px 18px rgba(28,46,60,.10);border:6px solid #fff}
+.cap{position:absolute;left:0;top:930px;width:820px;display:flex;gap:26px;align-items:flex-start}
+.no{width:96px;height:96px;flex:none;border-radius:30px;background:var(--aksen);color:#fff;font:800 58px/96px 'Plus Jakarta Sans';text-align:center;
+  box-shadow:0 10px 24px rgba(44,99,215,.35)}
+.cap p{margin:0;font:800 50px/1.16 'Plus Jakarta Sans';color:var(--tua);padding-top:4px}
+.cap p em{font-style:normal;color:var(--aksen)}
+.titik{position:absolute;top:1590px;left:0;width:100%;display:flex;justify-content:center;gap:16px}
+.titik i{display:block;height:18px;width:18px;border-radius:9px;background:rgba(28,46,60,.2)}
+/* laptop */
+.meja{position:absolute;inset:0;background:linear-gradient(#F4F7FC,var(--meja))}
+.lap{position:absolute;left:50px;top:96px;width:708px}
+.lapLayar{position:relative;height:470px;background:#334257;border-radius:28px 28px 8px 8px;padding:18px}
+.lapIsi{position:relative;height:100%;background:#fff;border-radius:10px;overflow:hidden}
+.lapBase{height:34px;margin:0 -46px;background:linear-gradient(#E9EEF6,#C3CDDC);border-radius:4px 4px 28px 28px;position:relative}
+.lapBase::after{content:'';position:absolute;left:50%;top:0;width:150px;height:12px;margin-left:-75px;background:#93A4AC;border-radius:0 0 12px 12px}
+.sheetTop{height:56px;background:#1F9D5B;color:#fff;font:800 26px/56px 'Plus Jakarta Sans';padding-left:18px}
+.row{display:grid;grid-template-columns:1.7fr .7fr 1fr 48px;align-items:center;height:56px;padding:0 14px;border-bottom:2px solid #E6EEF0;
+  font:600 25px 'Plus Jakarta Sans';color:#28414C;position:relative}
+.row.h{font-weight:800;background:#F1F6F7;color:#1C2E3C}
+.cek{width:38px;height:38px;border-radius:50%;background:var(--aksen);color:#fff;font:800 26px/38px sans-serif;text-align:center;opacity:0}
+.scan{position:absolute;left:0;right:0;height:56px;background:rgba(133,191,255,.32);border-left:6px solid var(--aksen)}
+.lup{position:absolute;width:170px;height:170px}
+.badge{position:absolute;left:50%;top:300px;transform:translateX(-50%);white-space:nowrap;background:var(--tua);color:#fff;
+  font:800 38px 'Plus Jakarta Sans';padding:22px 38px;border-radius:99px;box-shadow:0 14px 30px rgba(28,46,60,.3)}
+.badge b{color:var(--muda)}
+/* malam & pagi */
+.langit{position:absolute;inset:0}
+.toko{position:absolute;left:150px;width:520px;height:360px;bottom:0}
+.atap{position:absolute;left:-30px;right:-30px;top:0;height:86px;border-radius:14px 14px 0 0;
+  background:repeating-linear-gradient(90deg,var(--aksen) 0 52px,#fff 52px 104px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.dinding{position:absolute;left:0;right:0;top:86px;bottom:0;background:#F3EFE6}
+.papan{position:absolute;left:50%;top:-74px;transform:translateX(-50%);background:var(--tua);color:#fff;font:800 30px/1 'Plus Jakarta Sans';padding:16px 30px;border-radius:14px;white-space:nowrap}
+.pintu{position:absolute;left:150px;width:220px;top:120px;bottom:0;background:#9FB3BB;overflow:hidden}
+.rolling{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(#B9C7CD 0 16px,#8EA1A9 16px 20px)}
+.gantung{position:absolute;left:50%;top:34px;transform-origin:50% -30px;margin-left:-80px;width:160px;height:62px;border-radius:12px;
+  font:800 30px/62px 'Plus Jakarta Sans';text-align:center;color:#fff}
+.jendela{position:absolute;top:130px;width:110px;height:120px;background:linear-gradient(160deg,#BFE5F0,#8CC5D6);border:8px solid #fff;border-radius:6px}
+.appTile{position:absolute;top:150px;width:250px;height:250px;border-radius:44px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:800 28px/1.1 'Plus Jakarta Sans';text-align:center}
+.prog{position:absolute;left:90px;right:90px;top:470px;height:34px;border-radius:20px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--aksen),var(--muda));border-radius:20px}
+.progT{position:absolute;left:90px;right:90px;top:518px;display:flex;justify-content:space-between;font:700 30px 'Plus Jakarta Sans';color:#DDEFF5}
+.jam{position:absolute;right:40px;top:40px;background:rgba(255,255,255,.14);color:#fff;font:800 40px 'Plus Jakarta Sans';padding:14px 28px;border-radius:99px}
+.hp{position:absolute;background:#0E1B22;border-radius:64px;padding:18px;box-shadow:0 40px 80px rgba(28,46,60,.35),inset 0 0 0 3px #2A3A42}
+.hpLayar{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:#fff}
+.hpLayar::before{content:'';position:absolute;left:50%;top:16px;width:120px;height:32px;margin-left:-60px;border-radius:20px;background:#0E1B22;z-index:9}
+.layarSlot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;
+  background:repeating-linear-gradient(135deg,#F1F6F7 0 22px,#E4EDEF 22px 44px);font:800 30px/1.25 'Plus Jakarta Sans';color:#5B7884}
+.layarSlot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.siap{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);white-space:nowrap;background:var(--aksen);color:#fff;
+  font:800 34px 'Plus Jakarta Sans';padding:18px 34px;border-radius:99px;box-shadow:0 12px 26px rgba(44,99,215,.45)}
+.chip{display:inline-block;margin-top:14px;background:var(--aksen);color:#fff;border-radius:99px;padding:14px 26px;font-weight:800;font-size:30px}
+.stempel{position:absolute;white-space:nowrap;font:800 116px/1 'Plus Jakarta Sans';letter-spacing:-.04em;color:#fff;
+  border-radius:30px;padding:22px 44px 30px;background:var(--aksen);box-shadow:0 20px 50px rgba(44,99,215,.4)}
+.kb{position:absolute;left:40px;right:40px;height:190px;border-radius:26px;background:linear-gradient(#EEF2F9,#E1E8F3);padding:18px 22px;
+  background-image:radial-gradient(circle,transparent 0,transparent 0);display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:34px;gap:10px}
+.kb i{background:#fff;border-radius:8px;box-shadow:0 3px 0 #CBD3E0}.kb i.b{background:var(--muda)}
+.meet{position:absolute;left:70px;top:430px;width:940px;height:780px;background:#1A2232;border-radius:54px;padding:24px;
+  box-shadow:0 40px 80px rgba(28,46,60,.28),inset 0 0 0 3px #2B3548}
+.meetBar{height:70px;border-radius:18px 18px 0 0;background:var(--aksen);color:#fff;font:800 32px/70px 'Plus Jakarta Sans';padding:0 26px;display:flex;align-items:center;gap:16px}
+.meetBar i{width:16px;height:16px;border-radius:50%;background:#FB7768;display:block}
+.meetBar span{margin-left:auto;font-weight:700;font-size:28px;opacity:.85}
+.meetIsi{position:relative;height:500px;margin-top:14px}
+.tile{position:absolute;border-radius:26px;overflow:hidden}
+.tile.besar{left:0;top:0;width:560px;height:500px;background:#DCEBFF;box-shadow:inset 0 0 0 6px #6EDB9A}
+.tile.kecil{left:574px;width:318px;height:246px}
+.fotoS{position:absolute;left:105px;top:40px;width:350px;height:350px;border-radius:50%}
+.nama{position:absolute;left:18px;bottom:16px;background:rgba(28,46,60,.72);color:#fff;font:700 28px 'Plus Jakarta Sans';padding:8px 18px;border-radius:12px}
+.bars{position:absolute;right:22px;bottom:22px;display:flex;gap:6px;align-items:flex-end;height:40px}
+.bars i{display:block;width:9px;background:#2C9E5F;border-radius:5px}
+.meetTool{height:120px;display:flex;justify-content:center;align-items:center;gap:30px}
+.tb{width:78px;height:78px;border-radius:50%;background:#3A465C;display:flex;align-items:center;justify-content:center}
+.tb svg{width:42px;height:42px}.tb.merah{background:#E5484D}
+.tangan{position:absolute;width:190px;height:250px;z-index:20}
+</style>
+<!--@BODY-->
+<canvas id="bg"></canvas>
+<div id="dunia">
+
+  <!-- ===== A. HOOK: balon pertanyaan calon pengguna ===== -->
+  <div class="adegan" id="sHook">
+    <div class="ctr" style="top:240px"><span class="pil" id="hTag" style="font-size:40px;background:var(--tua);color:#fff">Pertanyaan calon pengguna</span></div>
+    <div id="hBub" class="kartu" style="left:90px;top:400px;width:900px;height:640px;border-radius:64px;padding:70px 70px;overflow:visible">
+      <div id="hTeks" class="disp" style="font-size:88px;color:var(--tua)">Berapa <span class="hl" id="hKunci">lama</span> pindahin data dari aplikasi lama ke Apotek Digital?</div>
+      <svg style="position:absolute;left:170px;bottom:-78px" width="120" height="90"><path d="M0 0 L120 0 L18 88 Z" fill="#fff"/></svg>
+    </div>
+    <div id="hAva" style="position:absolute;left:150px;top:1150px;width:250px;height:250px;border-radius:50%;background:#DCEBFF;
+      box-shadow:0 24px 50px rgba(28,46,60,.2);display:flex;align-items:center;justify-content:center;font-size:160px">🤷‍♀️</div>
+    <div id="hNama" style="position:absolute;left:430px;top:1215px;font:800 46px 'Plus Jakarta Sans'">Owner apotek<br><span style="font-weight:600;font-size:36px;color:#47707F">yang mau pindah aplikasi</span></div>
+  </div>
+
+  <!-- ===== B. JAWAB: tidak perlu tutup apotek ===== -->
+  <div class="adegan" id="sJawab">
+    <div class="kiri disp" id="jTeks" style="top:260px;font-size:136px">Ga perlu<br>sampai<br><span class="hl" id="jKunci" style="--k:0">tutup apotek!</span></div>
+    <div id="jPapanWrap" style="position:absolute;left:290px;top:900px;width:500px;height:560px">
+      <svg width="500" height="200" style="position:absolute;left:0;top:0"><path d="M250 20 L80 190 M250 20 L420 190" stroke="#1C2E3C" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="250" cy="20" r="18" fill="#1C2E3C"/></svg>
+      <div id="jPapan" style="position:absolute;left:30px;top:180px;width:440px;height:260px;transform-style:preserve-3d;transform-origin:50% 0">
+        <div id="jTutup" style="position:absolute;inset:0;border-radius:36px;background:var(--merah);color:#fff;font:800 110px/260px 'Plus Jakarta Sans';text-align:center;backface-visibility:hidden;box-shadow:0 26px 50px rgba(0,0,0,.25)">TUTUP</div>
+        <div id="jBuka" style="position:absolute;inset:0;border-radius:36px;background:var(--aksen);color:#fff;font:800 110px/260px 'Plus Jakarta Sans';text-align:center;backface-visibility:hidden;transform:rotateX(180deg);box-shadow:0 26px 50px rgba(0,0,0,.25)">BUKA</div>
+      </div>
+      <svg id="jSilang" width="520" height="320" style="position:absolute;left:-10px;top:150px;overflow:visible">
+        <path id="jX1" d="M40 40 L480 280" stroke="#1C2E3C" stroke-width="28" stroke-linecap="round" fill="none"/>
+        <path id="jX2" d="M480 40 L40 280" stroke="#1C2E3C" stroke-width="28" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===== C. 4 LANGKAH: kotak bergeser ke samping ===== -->
+  <div class="adegan" id="sLangkah">
+    <div class="kiri disp" id="lJudul" style="top:200px;font-size:84px">Cara pindah datanya:</div>
+    <div id="track">
+      <!-- 1. kirim data -->
+      <div class="slide" id="sl0"><div class="box">
+        <div class="chat">
+          <div class="chatHead"><img class="ava" src="assets/gambar/foto-support.png" style="background:#fff;object-fit:cover"><div><b>Tim Support Apotek Digital</b><i>online</i></div></div>
+          <div class="chatBody">
+            <div class="bub kan" id="c1a">Halo kak, aku mau pindah ke Apotek Digital 🙏<small>09.12</small></div>
+            <div class="bub kan" id="c1b"><div class="file"><div class="xls"></div><div><b>data_apotek_sehat.xlsx</b><span>Stok, harga, pelanggan · 2,4 MB</span></div></div><small>09.12</small></div>
+            <div class="bub kir ketik" id="c1k"><i></i><i></i><i></i></div>
+            <div class="bub kir" id="c1c">Siap kak, datanya sudah kami terima! 👍<small>09.13</small></div>
+          </div>
+        </div>
+      </div><div class="cap"><div class="no">1</div><p>Kamu cukup <em>kirim data</em> ke tim support</p></div></div>
+
+      <!-- 2. dicek tim support -->
+      <div class="slide" id="sl1"><div class="box">
+        <div class="meja"></div>
+        <div style="position:absolute;left:0;right:0;top:30px;text-align:center;font:800 30px 'Plus Jakarta Sans';color:#5A6F86">Laptop Tim Support</div>
+        <div class="lap"><div class="lapLayar"><div class="lapIsi">
+          <div class="sheetTop">data_apotek_sehat.xlsx</div>
+          <div class="row h"><span>Nama obat</span><span>Stok</span><span>Harga</span><span></span></div>
+          <div class="row"><span>Paracetamol 500</span><span>240</span><span>Rp4.500</span><span class="cek">✓</span></div>
+          <div class="row"><span>Amoxicillin 500</span><span>96</span><span>Rp12.000</span><span class="cek">✓</span></div>
+          <div class="row"><span>Vitamin C 1000</span><span>150</span><span>Rp25.000</span><span class="cek">✓</span></div>
+          <div class="row"><span>Antasida Doen</span><span>80</span><span>Rp6.000</span><span class="cek">✓</span></div>
+          <div class="row"><span>Minyak Kayu Putih</span><span>64</span><span>Rp18.500</span><span class="cek">✓</span></div>
+          <div class="scan" id="scan"></div>
+        </div></div><div class="lapBase"></div></div>
+        <svg class="lup" id="lup" viewBox="0 0 170 170"><circle cx="68" cy="68" r="52" fill="rgba(255,255,255,.25)" stroke="#1C2E3C" stroke-width="14"/><path d="M106 106 L156 156" stroke="#1C2E3C" stroke-width="22" stroke-linecap="round"/></svg>
+        <div class="kb" style="top:612px"></div><div class="tk" id="tk2" style="position:absolute;left:104px;top:650px;width:600px;height:360px"></div>
+        <div class="badge" id="b2">✓ Data <b>lengkap & rapi</b></div>
+      </div><div class="cap"><div class="no">2</div><p>Data kamu <em>dicek</em> dulu oleh tim support</p></div></div>
+
+      <!-- 3. malam: migrasi -->
+      <div class="slide" id="sl2"><div class="box" style="background:#13213D">
+        <canvas class="langit" id="cvMalam" width="808" height="888"></canvas>
+        <div class="jam" id="jam">🌙 23.00</div>
+        <div class="appTile" style="left:70px;color:#3C4A52;background:#E3E7EA">
+          <div style="width:110px;height:86px;border-radius:12px;background:#9AA7AE;position:relative;box-shadow:inset 0 22px 0 #7D8B92"></div>Aplikasi<br>lama</div>
+        <div class="appTile" style="right:70px">
+          <div class="logoSlot logoPasang" style="width:170px;height:120px;font-size:20px">LOGO<br>Apotek Digital</div><span style="color:var(--aksen)">Apotek Digital</span></div>
+        <canvas id="cvPaket" width="808" height="460" style="position:absolute;left:0;top:0"></canvas>
+        <div class="prog"><i id="progI"></i></div>
+        <div class="progT"><span>Memindahkan data…</span><span id="progN">0%</span></div>
+        <div class="toko" style="height:300px">
+          <div class="atap"></div><div class="dinding" style="background:#2B3B4D"></div>
+          <div class="jendela" style="left:30px;top:120px;background:#1B2A3A;border-color:#3A4C60"></div>
+          <div class="jendela" style="right:30px;top:120px;background:#1B2A3A;border-color:#3A4C60"></div>
+          <div class="pintu" style="top:110px"><div class="rolling" style="bottom:0"></div><div class="gantung" style="background:var(--merah)">TUTUP</div></div>
+        </div>
+      </div><div class="cap"><div class="no">3</div><p><em>Malam hari</em> saat apotekmu tutup, data langsung dipindahkan</p></div></div>
+
+      <!-- 4. besok: siap dipakai -->
+      <div class="slide" id="sl3"><div class="box" style="background:#EAF1FB">
+        <canvas class="langit" id="cvPagi" width="808" height="888"></canvas>
+        <div class="gantung" id="gant4" style="left:auto;right:60px;top:50px;margin:0;width:200px;height:76px;font-size:38px;line-height:76px;background:var(--aksen);box-shadow:0 10px 20px rgba(28,46,60,.2)">BUKA</div>
+        <div class="kb" style="top:648px"></div><div class="lap" id="lap4" style="left:60px;top:190px;width:688px">
+          <div class="lapLayar" style="height:400px;padding:14px"><div class="lapIsi"><div class="layarSlot layarPasang" style="font-size:26px">Layar asli aplikasi<br>(dari screen record)</div></div>
+            <div class="siap" id="siap4" style="bottom:26px;z-index:5">✓ Siap dipakai!</div></div><div class="lapBase"></div></div>
+        <div class="tk" id="tk4" style="position:absolute;left:104px;top:690px;width:600px;height:360px"></div>
+        <canvas id="cvKonfeti" width="808" height="888" style="position:absolute;left:0;top:0"></canvas>
+        <div class="disp" id="yeay" style="position:absolute;left:50px;top:30px;font-size:108px;color:var(--aksen);transform-origin:0 100%">Yeay! 🎉</div>
+      </div><div class="cap"><div class="no">4</div><p><em>Besoknya</em> aplikasinya sudah bisa langsung dipakai!</p></div></div>
+    </div>
+    <div class="titik" id="titik"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ===== D. TRAINING: cuplikan training online (video call) ===== -->
+  <div class="adegan" id="sTrain">
+    <div class="kiri disp" id="tJudul" style="top:200px;font-size:84px">Tim kamu belum ngerti<br>cara pakainya?</div>
+    <div class="meet" id="meet">
+      <div class="meetBar"><i id="rec"></i>Training Online · Apotek Digital<span id="meetJam">00:12:04</span></div>
+      <div class="meetIsi">
+        <div class="tile besar" id="tileS"><img src="assets/gambar/foto-support.png" class="fotoS"><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div><span class="nama">Tim Support</span></div>
+        <div class="tile kecil" id="tileK1" style="top:0;background:#E3F6E8"><span class="nama">Karyawan 1</span></div>
+        <div class="tile kecil" id="tileK2" style="top:254px;background:#E4E6FB"><span class="nama">Karyawan 2</span></div>
+      </div>
+      <div class="meetTool"><b class="tb"><svg viewBox="0 0 40 40"><rect x="14" y="5" width="12" height="20" rx="6" fill="#fff"/><path d="M9 19 q11 14 22 0 M20 30 v6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></b>
+        <b class="tb"><svg viewBox="0 0 40 40"><rect x="5" y="11" width="21" height="18" rx="4" fill="#fff"/><path d="M27 17 L36 12 V28 L27 23 Z" fill="#fff"/></svg></b>
+        <b class="tb merah"><svg viewBox="0 0 40 40"><path d="M6 23 q14 -12 28 0 l-4 5 l-5 -3 v-4 q-5 -2 -10 0 v4 l-5 3 Z" fill="#fff"/></svg></b></div>
+    </div>
+    <div class="kiri" id="tSub" style="top:1255px;font:800 58px/1.18 'Plus Jakarta Sans';letter-spacing:-.02em">Langsung tanya tim support<br>atau jadwalkan <span style="color:var(--aksen)">training online!</span></div>
+    <div class="stempel" id="tStempel" style="left:75px;top:1415px">Semua GRATIS!</div>
+  </div>
+
+  <!-- ===== E. CTA ===== -->
+  <div class="adegan" id="sCta">
+    <div class="logoSlot logoLengkap" id="cLogo" style="position:absolute;left:75px;top:330px;width:700px;height:110px;font-size:34px;justify-content:flex-start">LOGO Apotek Digital<br>(file asli)</div>
+    <div class="kiri disp" id="cTeks" style="top:650px;font-size:110px">Mau konsultasi<br>lebih lanjut?</div>
+    <div id="cBtn" style="position:absolute;left:75px;top:1010px;width:740px;height:170px;border-radius:99px;background:var(--aksen);color:#fff;
+      font:800 66px/170px 'Plus Jakarta Sans';text-align:center;padding-right:110px;box-shadow:0 24px 50px rgba(44,99,215,.45)">Klik link di Bio!</div>
+    <div id="cRing" style="position:absolute;left:705px;top:1095px;width:10px;height:10px;border-radius:50%;border:6px solid #fff;opacity:0"></div>
+  </div>
+
+  <!-- tangan menunjuk (dipakai di adegan training & CTA) -->
+  <svg class="tangan" id="tangan" viewBox="0 0 190 300" style="height:300px">
+    <path d="M58 300 L72 196 L148 196 L162 300 Z" fill="#F6F9FE"/><path d="M58 300 L72 196 L92 196 L84 300 Z" fill="#DCE4F1"/>
+    <rect x="62" y="186" width="96" height="26" rx="12" fill="#CBD3E0"/>
+    <rect x="58" y="92" width="104" height="104" rx="40" fill="#B98361"/>
+    <path d="M58 132 Q58 92 98 92 L98 196 L90 196 Q58 196 58 160 Z" fill="#A16F4C" opacity=".55"/>
+    <rect x="76" y="6" width="34" height="140" rx="17" fill="#B98361"/>
+    <rect x="108" y="80" width="28" height="62" rx="14" fill="#A16F4C"/>
+    <rect x="132" y="92" width="26" height="56" rx="13" fill="#A16F4C"/>
+    <rect x="22" y="112" width="58" height="28" rx="14" transform="rotate(-30 50 126)" fill="#B98361"/>
+  </svg>
+</div>
+<canvas id="depan"></canvas>
+<!--@SCRIPT-->
+/* ================= 1. WAKTU (semua detik di sini) ================= */
+const WAKTU = {hook: 0, jawab: 3.4, langkah: 6.3, per: 3.5, train: 20.4, cta: 25.9, dur: 29.6};
+WAKTU.langkahAkhir = WAKTU.langkah + 4 * WAKTU.per;
+const T = WAKTU;
+
+/* ================= 2. gambar opsional: logo & layar aplikasi asli ================= */
+const IMG = {};
+const muatGambar = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = r; i.src = src; });
+function pasangGambar() {
+  if (IMG.logo) $$('.logoPasang').forEach(el => { el.innerHTML = ''; el.classList.add('ada'); el.appendChild(IMG.logo.cloneNode()); });
+  if (IMG.lengkap) $$('.logoLengkap').forEach(el => { el.innerHTML = ''; el.classList.add('ada'); el.appendChild(IMG.lengkap.cloneNode()); });
+  if (IMG.layar) $$('.layarPasang').forEach(el => { el.innerHTML = ''; el.appendChild(IMG.layar.cloneNode()); });
+}
+
+/* ================= 3. latar: putih + grid biru muda lembut (sesuai style guide) ================= */
+const BG = $('#bg'); BG.width = 1260; BG.height = 2160; const bx = BG.getContext('2d');
+const R = rng(11);
+function latar(t) {
+  const malam = sstep(T.langkah + 2 * T.per - .4, T.langkah + 2 * T.per + .4, t) * (1 - sstep(T.langkah + 3 * T.per - .4, T.langkah + 3 * T.per + .4, t));
+  bx.fillStyle = mix('#FFFFFF', '#E3E9F4', malam); bx.fillRect(0, 0, 1260, 2160);
+  const sel = 92, off = (t * 10) % sel;
+  bx.strokeStyle = mix('#E6EEFA', '#D5DDEB', malam); bx.lineWidth = 2; bx.beginPath();
+  for (let x = -off; x < 1260; x += sel) { bx.moveTo(x, 0); bx.lineTo(x, 2160); }
+  for (let y = -off; y < 2160; y += sel) { bx.moveTo(0, y); bx.lineTo(1260, y); }
+  bx.stroke();
+}
+function mix(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); }
+
+/* lapis depan: kosong (latar bersih sesuai style guide) */
+const DP = $('#depan'); DP.width = W; DP.height = H; const dx = DP.getContext('2d');
+function depan(t) {
+  dx.clearRect(0, 0, W, H);
+}
+
+/* ================= 4. alat gerak ================= */
+/* adegan masuk/keluar = geser samping + blur arah (tanda tangan gerak video ini) */
+function adegan(el, t, a, b) {
+  const ki = a <= 0 ? 1 : E.out(seg(t, a, a + .55)), ko = E.in(seg(t, b - .45, b));
+  if (t < a || t > b) { el.style.opacity = 0; return false; }
+  const x = (1 - ki) * 900 - ko * 900, bl = (1 - ki) * 18 + ko * 18;
+  el.style.opacity = Math.min(1, ki * 2) * (1 - ko * .6);
+  el.style.transform = `translateX(${x}px) skewX(${((1 - ki) - ko) * -6}deg)`;
+  el.style.filter = bl > .3 ? `blur(${bl}px)` : 'none';
+  return true;
+}
+/* elemen muncul: skala + blur → tajam (back.out) */
+function muncul(el, t, a, o = {}) {
+  const d = o.d ?? .42, k = seg(t, a, a + d), m = E.back(k), s0 = o.s ?? .6;
+  el.style.opacity = t < a ? 0 : Math.min(1, k * 2.5);
+  const s = lerp(s0, 1, m), y = (1 - m) * (o.y ?? 30);
+  el.style.transform = (o.pre || '') + `translateY(${y}px) scale(${s})` + (o.post || '');
+  el.style.filter = k < 1 ? `blur(${(1 - E.out(k)) * 12}px)` : 'none';
+  return k;
+}
+function tutup(el, t, a, d = .25) { const k = E.in(seg(t, a, a + d)); if (k > 0) { el.style.opacity = (1 - k) * parseFloat(el.style.opacity || 1); el.style.filter = `blur(${k * 10}px)`; } }
+
+/* ================= 5. isi tiap kotak langkah ================= */
+const cvM = $('#cvMalam'), mx = cvM.getContext('2d'), cvP = $('#cvPaket'), px = cvP.getContext('2d');
+const cvPg = $('#cvPagi'), pg = cvPg.getContext('2d'), cvK = $('#cvKonfeti'), kx = cvK.getContext('2d');
+const R2 = rng(5), BINTANG = Array.from({length: 60}, () => ({x: R2() * 808, y: R2() * 520, r: 1 + R2() * 2.4, f: R2() * 6}));
+const KONF = Array.from({length: 70}, () => ({a: R2() * Math.PI * 2, v: 300 + R2() * 520, s: 10 + R2() * 14, r: R2() * 6, c: ['#2C63D7', '#85BFFF', '#F5A524', '#FB7768', '#429299'][Math.floor(R2() * 5)]}));
+
+function malam(l) {
+  mx.clearRect(0, 0, 808, 888);
+  const g = mx.createLinearGradient(0, 0, 0, 888); g.addColorStop(0, '#0A1830'); g.addColorStop(1, '#203B5C'); mx.fillStyle = g; mx.fillRect(0, 0, 808, 888);
+  BINTANG.forEach(b => { mx.globalAlpha = .35 + .65 * Math.abs(Math.sin(l * 2 + b.f)); mx.fillStyle = '#fff'; mx.beginPath(); mx.arc(b.x, b.y, b.r, 0, 7); mx.fill(); });
+  mx.globalAlpha = 1;
+  const hg = mx.createRadialGradient(110, 110, 0, 110, 110, 150); hg.addColorStop(0, 'rgba(255,240,200,.5)'); hg.addColorStop(1, 'rgba(255,240,200,0)');
+  mx.fillStyle = hg; mx.fillRect(0, 0, 300, 300);
+  mx.fillStyle = '#FFF1C9'; mx.beginPath(); mx.arc(110, 110, 46, 0, 7); mx.fill();
+  mx.fillStyle = '#1A3150'; mx.beginPath(); mx.arc(130, 98, 42, 0, 7); mx.fill();
+  /* paket data terbang dari aplikasi lama ke Apotek Digital */
+  px.clearRect(0, 0, 808, 460);
+  const x0 = 195, x1 = 613, yb = 275;
+  px.strokeStyle = 'rgba(133,191,255,.6)'; px.lineWidth = 5; px.setLineDash([4, 16]); px.lineDashOffset = -l * 60;
+  px.beginPath(); px.moveTo(x0, yb - 120); px.quadraticCurveTo(404, -10, x1, yb - 120); px.stroke(); px.setLineDash([]);
+  for (let i = 0; i < 7; i++) { const p = ((l - .3) * .9 - i * .17); if (p < 0 || p > 1) continue; const q = p % 1;
+    const x = (1 - q) * (1 - q) * x0 + 2 * (1 - q) * q * 404 + q * q * x1, y = (1 - q) * (1 - q) * (yb - 120) + 2 * (1 - q) * q * -10 + q * q * (yb - 120);
+    px.save(); px.translate(x, y); px.rotate(Math.sin(l * 4 + i) * .25); px.fillStyle = '#fff'; px.beginPath(); px.roundRect(-22, -28, 44, 56, 8); px.fill();
+    px.fillStyle = i % 2 ? '#1F9D5B' : '#2C63D7'; px.fillRect(-14, -16, 28, 5); px.fillRect(-14, -6, 28, 5); px.fillRect(-14, 4, 18, 5); px.restore(); }
+}
+function pagi(l) {
+  pg.clearRect(0, 0, 808, 888);
+  const g = pg.createLinearGradient(0, 0, 0, 888); g.addColorStop(0, '#CFE3FF'); g.addColorStop(.55, '#F4F8FE'); g.addColorStop(1, '#DEE6F1'); pg.fillStyle = g; pg.fillRect(0, 0, 808, 888);
+  const sy = lerp(330, 170, E.out(seg(l, 0, 1.6)));
+  const hg = pg.createRadialGradient(560, sy, 0, 560, sy, 300); hg.addColorStop(0, 'rgba(255,214,140,.85)'); hg.addColorStop(1, 'rgba(255,214,140,0)');
+  pg.fillStyle = hg; pg.fillRect(0, 0, 808, 888); pg.fillStyle = '#F5A524'; pg.beginPath(); pg.arc(560, sy, 70, 0, 7); pg.fill();
+  /* konfeti meledak saat "siap dipakai" */
+  kx.clearRect(0, 0, 808, 888); const kt = l - 1.3; if (kt > 0) KONF.forEach(k => { const x = 404 + Math.cos(k.a) * k.v * kt * .9, y = 400 + Math.sin(k.a) * k.v * kt * .9 + 420 * kt * kt;
+    kx.save(); kx.translate(x, y); kx.rotate(k.r + kt * 8); kx.globalAlpha = clamp(2.4 - kt); kx.fillStyle = k.c; kx.fillRect(-k.s / 2, -k.s / 4, k.s, k.s / 2); kx.restore(); });
+}
+
+const SL = [0, 1, 2, 3].map(i => $('#sl' + i)), DOT = $$('#titik i');
+function langkah(t) {
+  /* posisi carousel: geser 1 kotak tiap WAKTU.per detik */
+  let pos = 0; for (let i = 1; i < 4; i++) pos += E.io(seg(t, T.langkah + i * T.per - .55, T.langkah + i * T.per));
+  const v = Math.abs(pos - Math.round(pos)) > .02;
+  SL.forEach((s, i) => { const d = i - pos, ad = Math.abs(d);
+    s.style.transform = `translateX(${d * 900}px) scale(${1 - .12 * Math.min(1, ad)}) rotate(${d * 2}deg)`;
+    s.style.opacity = clamp(1.25 - ad * .75); s.style.filter = v && ad < 1.2 ? `blur(${Math.min(8, Math.abs(Math.sin(pos * Math.PI)) * 8)}px)` : (ad > .5 ? 'blur(3px)' : 'none'); });
+  DOT.forEach((d, i) => { const on = clamp(1 - Math.abs(i - pos)); d.style.width = (18 + 42 * on) + 'px'; d.style.background = on > .5 ? 'var(--aksen)' : 'rgba(28,46,60,.2)'; });
+  const L = i => t - (T.langkah + i * T.per);
+  /* 1 · chat kirim data */
+  const l1 = L(0) + .2;
+  muncul($('#c1a'), l1, .35, {y: 30}); muncul($('#c1b'), l1, 1.0, {y: 30});
+  const k1 = $('#c1k'); if (l1 > 1.7 && l1 < 2.3) { k1.style.display = 'flex'; muncul(k1, l1, 1.7, {s: .8}); [...k1.children].forEach((d, i) => d.style.transform = `translateY(${-8 * Math.max(0, Math.sin(l1 * 12 - i))}px)`); } else k1.style.display = 'none';
+  muncul($('#c1c'), l1, 2.3, {y: 30});
+  /* 2 · laptop dicek */
+  const l2 = L(1) + .3, rows = $$('#sl1 .row:not(.h)');
+  const sc = clamp((l2 - .4) / 1.9) * 4.99; $('#scan').style.top = (112 + Math.floor(sc) * 56 + (sc % 1 > .7 ? 0 : 0)) + 'px'; $('#scan').style.opacity = l2 > .3 && l2 < 2.5 ? 1 : 0;
+  rows.forEach((r, i) => { const c = r.querySelector('.cek'); muncul(c, l2, .4 + i * .38 + .3, {s: .2, y: 0}); });
+  const lp = $('#lup'); const lk = clamp((l2 - .3) / 2.1); lp.style.left = (430 + Math.sin(lk * 9) * 160) + 'px'; lp.style.top = (200 + lk * 230) + 'px'; ketik($('#tk2'), l2, l2 > .2 && l2 < 2.4); lp.style.opacity = l2 < 2.6 ? 1 : 1 - seg(l2, 2.6, 2.9);
+  muncul($('#b2'), l2, 2.5, {pre: 'translateX(-50%) ', s: .5});
+  /* 3 · malam migrasi */
+  const l3 = L(2) + .2; malam(Math.max(0, l3));
+  const pr = E.io(seg(l3, .4, 2.8)); $('#progI').style.width = (pr * 100) + '%'; $('#progN').textContent = Math.round(pr * 100) + '%';
+  const menit = Math.round(lerp(23 * 60, 26 * 60, pr)); $('#jam').textContent = '🌙 ' + String(Math.floor(menit / 60) % 24).padStart(2, '0') + '.' + String(Math.floor(menit % 60 / 15) * 15).padStart(2, '0');
+  /* 4 · pagi siap dipakai */
+  const l4 = L(3) + .2; pagi(Math.max(0, l4));
+  muncul($('#lap4'), l4, .2, {y: 80, s: .92});
+  $('#gant4').style.transform = `rotate(${Math.sin(l4 * 5) * 10 * Math.exp(-l4 * .8)}deg)`;
+  ketik($('#tk4'), l4, l4 > .6 && l4 < 1.4);
+  muncul($('#siap4'), l4, 1.2, {pre: 'translateX(-50%) ', s: .4});
+  muncul($('#yeay'), l4, 1.35, {s: .3, y: 0, post: ` rotate(${-6 + Math.sin(l4 * 6) * 3}deg)`});
+}
+
+/* ================= 6. tangan ================= */
+const TG = $('#tangan');
+/* tangan mengetik (gaya style guide): dua tangan, jari bergantian mengetuk */
+function svgTanganKetik() {
+  const satu = (cx, cermin) => `<g transform="translate(${cx},0) scale(${cermin ? -1 : 1},1)">
+    <path d="M-62 360 L-44 210 L44 210 L58 360 Z" fill="#F6F9FE"/><path d="M-62 360 L-44 210 L-18 210 L-30 360 Z" fill="#DCE4F1"/>
+    <rect x="-54" y="196" width="112" height="28" rx="13" fill="#CBD3E0"/>
+    <rect x="-50" y="96" width="100" height="112" rx="38" fill="#B98361"/>
+    <path d="M-50 140 Q-50 96 -10 96 L-10 208 L-18 208 Q-50 208 -50 170 Z" fill="#A16F4C"/>
+    <rect class="jr" x="-50" y="38" width="24" height="96" rx="12" fill="#A16F4C"/>
+    <rect class="jr" x="-24" y="14" width="24" height="110" rx="12" fill="#B98361"/>
+    <rect class="jr" x="2" y="18" width="24" height="106" rx="12" fill="#B98361"/>
+    <rect class="jr" x="27" y="40" width="22" height="90" rx="11" fill="#B98361"/>
+    <rect x="32" y="128" width="72" height="26" rx="13" transform="rotate(-36 40 140)" fill="#B98361"/></g>`;
+  return `<svg viewBox="0 0 600 360" width="600" height="360" style="overflow:visible">${satu(130, false)}${satu(470, true)}</svg>`;
+}
+$$('.tk').forEach(el => el.innerHTML = svgTanganKetik());
+/* karyawan di video call: ilustrasi flat, kulit sesuai style guide */
+function svgOrang(o) {
+  const kepala = o.hijab
+    ? `<path d="M80 150 Q80 52 160 52 Q240 52 240 150 L256 300 L64 300 Z" fill="${o.hijab}"/><circle cx="160" cy="124" r="52" fill="#B98361"/><path d="M108 112 Q112 64 160 64 Q208 64 212 112 Q186 88 160 88 Q134 88 108 112 Z" fill="${o.hijab}" opacity=".85"/>`
+    : `<rect x="146" y="166" width="28" height="22" fill="#A16F4C"/><circle cx="160" cy="124" r="52" fill="#B98361"/><path d="M106 120 Q104 66 160 64 Q218 66 214 120 Q200 92 160 92 Q122 92 106 120 Z" fill="#2A2320"/>`;
+  return `<svg class="org" viewBox="-70 30 350 269" style="position:absolute;left:0;top:0;width:100%;height:100%">
+    <path d="M60 300 Q64 190 160 184 Q256 190 260 300 Z" fill="${o.baju}"/>${kepala}
+    <path d="M138 122 q6 -6 12 0 M170 122 q6 -6 12 0" stroke="#3B2A20" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M146 146 q14 12 28 0" stroke="#3B2A20" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+}
+$('#tileK1').insertAdjacentHTML('afterbegin', svgOrang({hijab: '#3E9C64', baju: '#3E9C64'}));
+$('#tileK2').insertAdjacentHTML('afterbegin', svgOrang({baju: '#4A6FD8'}));
+$$('.kb').forEach(el => { for (let i = 0; i < 48; i++) mk('i', i === 15 || i === 30 ? 'b' : '', el); });
+function ketik(el, l, aktif) { $$('.jr', el).forEach((j, i) => { const k = aktif ? Math.max(0, Math.sin(l * 11 + i * 2.1 + (i > 3 ? 1.3 : 0))) : 0; j.style.transform = `translateY(${-k * 12}px)`; }); }
+function tangan(t, x, y, ketuk, a, b) {
+  if (t < a || t > b) { TG.style.opacity = 0; return; }
+  const ki = E.out(seg(t, a, a + .5)), ko = E.in(seg(t, b - .3, b)), tk = Math.max(0, Math.sin(clamp((t - ketuk) / .3) * Math.PI));
+  TG.style.opacity = 1 - ko; TG.style.left = (x - 70 + nz(t, 3) * 6) + 'px';
+  TG.style.top = (y + (1 - ki) * 500 + ko * 400 + nz(t, 5) * 6) + 'px';
+  TG.style.transform = `scale(${1 - .1 * tk}) rotate(${-8 + 4 * tk}deg)`;
+}
+
+/* ================= 7. SCENE ================= */
+const SA = {hook: $('#sHook'), jawab: $('#sJawab'), lk: $('#sLangkah'), tr: $('#sTrain'), cta: $('#sCta')};
+const SCENE = {
+  dur: T.dur,
+  muat: () => Promise.all([muatGambar('lengkap', 'assets/gambar/logo-lengkap.png'), muatGambar('foto', 'assets/gambar/foto-support.png'), muatGambar('logo', 'assets/gambar/logo.png'), muatGambar('layar', 'assets/gambar/layar-app.png').then(() => IMG.layar || muatGambar('layar', 'assets/gambar/layar-app-sementara.png'))]).then(pasangGambar),
+  sub: {gaya: 'mati'},
+  audio: {vo: [], sfx: [], music: null},
+  build(tl) {
+    wIn(tl, $('#hTeks'), .15, {st: .06, d: .45});
+    wIn(tl, $('#jTeks'), T.jawab + .3, {st: .07});
+    wIn(tl, $('#lJudul'), T.langkah + .2, {st: .07});
+    wIn(tl, $('#tJudul'), T.train + .25, {st: .06});
+    wIn(tl, $('#cTeks'), T.cta + .5, {st: .08});
+  },
+  frame(t) {
+    latar(t); depan(t);
+    /* kamera: dorong pelan + goyang halus, sentak kecil di tiap kata kunci */
+    const hent = [T.hook + .9, T.jawab + 1.0, T.train + 4.0].reduce((s, a) => s + Math.exp(-((t - a) ** 2) / .004) * 1, 0);
+    $('#dunia').style.transform = `translate(${nz(t * .35, 1) * 7 + hent * 6}px,${nz(t * .35, 2) * 7}px) scale(${1.0 + .025 * ((t * .12) % 1) + hent * .01})`;
+    $('#bg').style.transform = `translate(${nz(t * .2, 7) * 30 - t * 1.2}px,${nz(t * .2, 8) * 20}px)`;
+
+    /* A · hook */
+    if (adegan(SA.hook, t, -1, T.jawab + .2)) {
+      muncul($('#hBub'), t, -.12, {s: .75, y: 60, d: .55});
+      muncul($('#hTag'), t, .05, {s: .6});
+      $('#hKunci').style.setProperty('--k', E.out(seg(t, .85, 1.2)));
+      $('#hKunci').style.transform = `scale(${lerp(1.6, 1, E.back(seg(t, .8, 1.15)))})`;
+      muncul($('#hAva'), t, .35, {s: .3, y: 80, post: ` rotate(${Math.sin(t * 3) * 6}deg)`});
+      muncul($('#hNama'), t, .6, {s: .9, y: 20});
+    }
+    /* B · jawab */
+    if (adegan(SA.jawab, t, T.jawab, T.langkah + .1)) {
+      const l = t - T.jawab;
+      $('#jKunci').style.setProperty('--k', E.out(seg(l, 1.0, 1.35)));
+      $('#jKunci').style.transform = `scale(${lerp(2.2, 1, E.back(seg(l, .85, 1.2)))})`;
+      muncul($('#jPapanWrap'), l, .2, {y: -300, s: 1});
+      const fl = E.back(seg(l, 1.6, 2.15));
+      $('#jPapan').style.transform = `rotateX(${fl * 180}deg) rotateZ(${Math.sin(l * 3) * 4 * (1 - seg(l, 0, 2.5))}deg)`;
+      const x1 = $('#jX1'), x2 = $('#jX2'); [x1, x2].forEach((p, i) => { p.style.strokeDasharray = 520; p.style.strokeDashoffset = 520 * (1 - E.out(seg(l, .95 + i * .15, 1.25 + i * .15))); });
+      $('#jSilang').style.opacity = 1 - seg(l, 1.5, 1.7);
+    }
+    /* C · 4 langkah */
+    if (adegan(SA.lk, t, T.langkah, T.langkahAkhir + .2)) langkah(t);
+    /* D · training online */
+    if (adegan(SA.tr, t, T.train, T.cta + .15)) {
+      const l = t - T.train;
+      muncul($('#meet'), l, .35, {y: 260, s: .92, d: .6});
+      muncul($('#tileS'), l, .75, {s: .7}); muncul($('#tileK1'), l, .95, {s: .7}); muncul($('#tileK2'), l, 1.12, {s: .7});
+      $('#rec').style.opacity = .4 + .6 * (Math.sin(l * 6) > 0 ? 1 : 0);
+      const dtk = 4 + Math.floor(Math.max(0, l)); $('#meetJam').textContent = '00:12:' + String(dtk).padStart(2, '0');
+      /* tim support sedang bicara: bingkai hijau berdenyut + batang suara */
+      $('#tileS').style.boxShadow = `inset 0 0 0 ${5 + 3 * Math.abs(Math.sin(l * 5))}px #6EDB9A`;
+      $$('#bars i').forEach((b, i) => b.style.height = (10 + 28 * Math.abs(Math.sin(l * 9 + i * 1.7) * Math.sin(l * 3.3 + i))) + 'px');
+      $('#tileS .fotoS').style.transform = `translateY(${Math.sin(l * 4) * 3}px) rotate(${Math.sin(l * 2.2) * 1.5}deg)`;
+      /* karyawan mengangguk */
+      $$('.org').forEach((o, i) => o.style.transform = `translateY(${Math.max(0, Math.sin(l * 3.2 + i * 1.4)) * 6}px)`);
+      muncul($('#tSub'), l, 1.9, {s: .9, y: 40});
+      muncul($('#tStempel'), l, 3.3, {s: 2.6, y: 0, d: .3, post: ` rotate(-4deg)`});
+    }
+    /* E · CTA */
+    if (adegan(SA.cta, t, T.cta, T.dur + 1)) {
+      const l = t - T.cta;
+      muncul($('#cLogo'), l, .2, {s: .5});
+      const tb = Math.max(0, Math.sin(clamp((l - 2.1) / .3) * Math.PI));
+      muncul($('#cBtn'), l, 1.1, {s: .5, post: ` scale(${(1 - .07 * tb) * (1 + .03 * Math.sin(l * 5) * seg(l, 2.6, 3))})`});
+      const rk = seg(l, 2.25, 2.95); const ring = $('#cRing'); ring.style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; ring.style.transform = `translate(-50%,-50%) scale(${1 + rk * 26})`;
+    }
+    /* tangan: ketuk chip training, lalu ketuk tombol CTA */
+    tangan(t, 705, 1110, T.cta + 2.1, T.cta + 1.5, T.dur + 1);
+  }
+};
