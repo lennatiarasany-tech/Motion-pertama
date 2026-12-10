@@ -23,8 +23,8 @@
 #j2{top:258px;font:700 104px/1.1 'Ubuntu';opacity:0}
 #j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 26px 10px}
 #j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:22px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
-/* ponsel */
-#hp{position:absolute;left:160px;top:500px;width:760px;height:1600px;border-radius:96px;background:#1b2430;box-shadow:0 0 0 4px #3a4656 inset,0 0 0 10px #0f151d inset,0 40px 90px rgba(0,25,30,.5);will-change:transform}
+/* ponsel (diperkecil lewat skala Z di skrip) */
+#hp{position:absolute;left:160px;top:520px;width:760px;height:1600px;border-radius:96px;background:#1b2430;transform-origin:50% 0;box-shadow:0 0 0 4px #3a4656 inset,0 0 0 10px #0f151d inset,0 40px 90px rgba(0,25,30,.5);will-change:transform}
 #hp:before{content:'';position:absolute;right:-8px;top:300px;width:8px;height:150px;border-radius:0 6px 6px 0;background:#2a3442}
 #layar{position:absolute;left:30px;top:30px;width:700px;height:1540px;border-radius:70px;overflow:hidden;background:#fff}
 #isi{position:absolute;left:0;top:162px;width:700px;will-change:transform}
@@ -35,6 +35,20 @@
 .stab{position:absolute;left:0;top:0;border-radius:8px;background:rgba(255,214,0,.55);mix-blend-mode:multiply;transform-origin:0 50%}
 #fokus{position:absolute;left:0;top:0;border-radius:24px;box-shadow:0 0 0 3000px rgba(15,35,45,.42);opacity:0;z-index:2;pointer-events:none}
 #fokus:after{content:'';position:absolute;inset:-4px;border-radius:28px;border:5px solid #ffd600}
+/* kartu rating besar di awal */
+#kartu{position:absolute;left:0;top:0;width:820px;box-sizing:border-box;padding:34px 44px 38px;border-radius:44px;background:#fff;color:#14213a;opacity:0;box-shadow:0 30px 70px rgba(0,25,30,.45)}
+#kartu .hd{display:flex;align-items:center;gap:14px;font:700 34px 'Ubuntu'}
+#kartu .hd i{width:46px;height:46px;background:linear-gradient(135deg,#00c3ff 0%,#2b56c8 45%,#34a853 100%);clip-path:polygon(12% 4%,92% 50%,12% 96%)}
+#kartu .bd{display:flex;align-items:center;gap:40px;margin-top:22px}
+#kartu .ki{text-align:center;flex:none;width:280px}
+#kartu .ang{font:700 150px/1 'Ubuntu';color:#2b56c8;letter-spacing:-4px}
+#kartu .bin{position:relative;display:inline-block;font-size:44px;letter-spacing:3px;color:#dfe5f0;margin-top:6px}
+#kartu .bin span{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#2b56c8;width:var(--b,0%)}
+#kartu .jml{font:400 28px 'Ubuntu';color:#4b6170;margin-top:4px}
+#kartu .ba{flex:1;display:flex;flex-direction:column;gap:16px}
+#kartu .br{display:flex;align-items:center;gap:16px;font:500 26px 'Ubuntu';color:#4b6170}
+#kartu .br u{flex:1;height:18px;border-radius:10px;background:#e3eaf7;position:relative;overflow:hidden}
+#kartu .br u:before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);border-radius:10px;background:#2b56c8}
 /* lencana rating */
 #rating{position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;padding:16px 28px 16px 20px;border-radius:40px;background:#fff;color:#14213a;font:700 44px 'Ubuntu';opacity:0;box-shadow:0 16px 34px rgba(0,25,30,.35);white-space:nowrap}
 #rating .bt{color:#ffb400;font-size:46px}
@@ -68,7 +82,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div class="jud" id="j1">Karena kepuasan mitra</div>
 <div class="jud" id="j2">adalah <span class="sorot">prioritas</span></div>
 <div id="hp"><div id="layar"><div id="isi"><img src="assets/gambar/ulasan.jpg"><div id="fokus"></div></div><div id="kepala"></div><div id="lubang"></div></div></div>
-<div id="rating"><span class="bt">★</span>4,9 <s>di Play Store</s></div>
+<div id="kartu"><div class="hd"><i></i>Rating di Google Play</div><div class="bd"><div class="ki"><div class="ang">4,9</div><div class="bin">★★★★★<span>★★★★★</span></div><div class="jml"><b>242</b> ulasan</div></div>
+  <div class="ba"><div class="br">5<u></u></div><div class="br">4<u></u></div><div class="br">3<u></u></div><div class="br">2<u></u></div><div class="br">1<u></u></div></div></div></div>
+<div id="rating"><span class="bt">★</span>4,9 <s>· 242 ulasan Play Store</s></div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
 <div id="grain"></div>
@@ -164,20 +180,25 @@ function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEa
   f.spans.forEach((s,i)=>{const k=f.ws[i],m=E.back(seg(t,k.t0-.04,k.t0+.14));s.style.opacity=t<k.t0-.04?(c.gaya==='pil'?.35:0):1;s.style.transform=`translateY(${(1-m)*18}px) scale(${.86+.14*m})`;});});}
 </script>
 <script>
-/* Ulasan asli dari rekaman Play Store (gambar dijahit jadi satu halaman: assets/gambar/ulasan.jpg, lebar 1080).
+/* Isi layar = potongan rating (screenshot) + ulasan dari rekaman Play Store, dijahit jadi satu: assets/gambar/ulasan.jpg (lebar 1080).
    p = posisi baris "puas" (px gambar), [x0,x1] = rentang "sangat puas", [atas,bawah] = batas kartu ulasan. */
+const O = 510; /* tinggi potongan rating di atas ulasan */
 const UL = [
   {p: 1795, x0: 37, x1: 209, atas: 1605, bawah: 2084, n: 'apotek sadarraya', q: '<mark>Sangat puas</mark> menggunakan aplikasi ini. Dari segi tampilan sudah bagus, penggunaannya juga mudah dan tidak membingungkan.'},
   {p: 3198, x0: 37, x1: 206, atas: 3010, bawah: 3487, n: 'baba bobi', q: '<mark>sangat puas</mark> menggunakan apotik digital ini, karna dapat di akses dengan mudah dan jelas.'},
   {p: 5040, x0: 37, x1: 209, atas: 4850, bawah: 5497, n: 'Maman Uz', q: '<mark>Sangat puas</mark> menggunakan Apotek Digital. Fiturnya lengkap … Tim support juga responsif dan cepat membantu.'},
   {p: 6593, x0: 454, x1: 622, atas: 6357, bawah: 7074, n: 'Apotek Cipanas', q: 'Kami <mark>sangat puas</mark> dengan kelengkapan fitur-fitur yang ada dan sangat membantu untuk mengelola keuangan apotek.'},
-  {p: 7350, x0: 37, x1: 206, atas: 7160, bawah: 8078, n: 'Gempar Larusta', q: '<mark>sangat puas</mark> menggunakan apotek digital selama 5th ini, fiturnya lengkap, mudah digunakan dan jika ada kendala respon cepat.'}];
-const SK = 700 / 1080, HP = {x: 160, y: 500}, LAYAR = {x: HP.x + 30, y: HP.y + 30 + 162}, MAKS = 8791 - (1920 - LAYAR.y) / SK;
-const M0 = 1.7, LAMA = 1.8, AKHIR = M0 + UL.length * LAMA;
-const WAKTU = {hp: [0, .9], j1: .15, j2: .45, sorotJ: [.85, 1.25], rating: 1.05};
+  {p: 7350, x0: 37, x1: 206, atas: 7160, bawah: 8078, n: 'Gempar Larusta', q: '<mark>sangat puas</mark> menggunakan apotek digital selama 5th ini, fiturnya lengkap, mudah digunakan dan jika ada kendala respon cepat.'}
+].map(u => ({...u, p: u.p + O, atas: u.atas + O, bawah: u.bawah + O}));
+const SK = 700 / 1080, Z = .86, HPY = 520, MAKS = 9301 - (1920 - HPY) / Z / SK + 192 / SK;
+const RT = 1.0, M0 = 3.3, LAMA = 1.8, AKHIR = M0 + UL.length * LAMA;
+const WAKTU = {hp: [0, .9], j1: .15, j2: .45, sorotJ: [.85, 1.25], kartu: [RT, RT + .55], hitung: [RT + .2, RT + 1.2], ke: [M0 - .55, M0 - .1]};
+const BATANG = [97, 2.5, 1.5, 1, 2];
 const STAB = [], KUT = [];
-const tgt = u => Math.min(MAKS, u.p - 475 / SK);
+const tgt = u => Math.min(MAKS, u.p - 440 / SK);
 function gulir(t) { let s = 0; UL.forEach((u, i) => { const a = M0 + i * LAMA; s = lerp(s, tgt(u), E.io(seg(t, a - .05, a + .6))); }); return s; }
+/* titik di gambar isi -> titik di panggung */
+const ke = (cx, cy, S, z) => [540 - 380 * z + z * (30 + cx * SK), HPY + z * (30 + 162 + (cy - S) * SK)];
 const SCENE = {
   dur: AKHIR + 1.3,
   audio: {vo: [], sfx: [], music: null},
@@ -194,28 +215,39 @@ const SCENE = {
     if (!KUT.length) return;
     $('#grid').style.transform = `translateY(${t * -14}px)`;
     $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...WAKTU.sorotJ)));
-    const kh = E.out(seg(t, ...WAKTU.hp)), dor = 1 + .025 * seg(t, 0, SCENE.dur);
-    $('#hp').style.transform = `translateY(${(1 - kh) * 700}px) scale(${dor})`;
+    const kh = E.out(seg(t, ...WAKTU.hp)), z = Z * (1 + .025 * seg(t, 0, SCENE.dur));
+    $('#hp').style.transform = `translateY(${(1 - kh) * 800}px) scale(${z})`;
     const S = gulir(t); $('#isi').style.transform = `translateY(${-S * SK}px)`;
+    const akhir = E.io(seg(t, AKHIR - .1, AKHIR + .6));
+    $('#layar').style.filter = `brightness(${1 - .35 * akhir}) blur(${3 * akhir}px)`;
+    /* kartu rating besar: muncul dari angka 4,9 di layar, berhitung, lalu mengecil jadi lencana */
+    const kk = seg(t, ...WAKTU.kartu), mk2 = E.back ? E.back(kk) : E.out(kk), kp = E.io(seg(t, ...WAKTU.ke));
+    const [ax, ay] = ke(200, 330, S, z), kw = 820, kht = $('#kartu').offsetHeight;
+    const cx = lerp(ax, 540, E.out(kk)), cy = lerp(ay, 1100, E.out(kk));
+    const rw = $('#rating').offsetWidth, bx = AMAN.kanan - rw / 2 + 10, by = 480;
+    $('#kartu').style.opacity = clamp(kk * 5) * (1 - seg(t, M0 - .25, M0 - .1));
+    $('#kartu').style.transform = `translate(${lerp(cx, bx, kp) - kw / 2}px,${lerp(cy, by, kp) - kht / 2}px) scale(${lerp(lerp(.25, 1, mk2), .3, kp)}) rotate(${lerp(-2, 0, E.out(kk))}deg)`;
+    const kh2 = E.out(seg(t, ...WAKTU.hitung));
+    $('#kartu .ang').textContent = (4.9 * kh2).toFixed(1).replace('.', ',');
+    $('#kartu .jml b').textContent = Math.round(242 * kh2);
+    $('#kartu .bin').style.setProperty('--b', 98 * kh2 + '%');
+    document.querySelectorAll('#kartu .br u').forEach((u, i) => u.style.setProperty('--w', BATANG[i] * E.out(seg(t, RT + .35 + i * .08, RT + 1.15 + i * .08)) + '%'));
+    /* lencana 4,9: kanan atas ponsel, di akhir pindah ke tengah */
+    const kr = seg(t, M0 - .2, M0 + .25), mr = E.back ? E.back(kr) : E.out(kr);
+    const rx = lerp(bx - rw / 2, 540 - rw / 2, akhir), ry = lerp(by - 40, 1250, akhir);
+    $('#rating').style.opacity = clamp(kr * 4);
+    $('#rating').style.transform = `translate(${rx}px,${ry + Math.sin(t * 2) * 5}px) scale(${lerp(.6, 1, mr) * lerp(.9, 1.2, akhir)}) rotate(${lerp(3, 0, akhir)}deg)`;
     /* sorot kartu ulasan aktif */
     let fo = 0, fu = UL[0];
     UL.forEach((u, i) => { const a = M0 + i * LAMA, k = seg(t, a + .45, a + .7) * (1 - seg(t, a + LAMA - .2, a + LAMA + .05)); if (k > fo) { fo = k; fu = u; } });
     Object.assign($('#fokus').style, {opacity: E.io(fo), left: 10 * SK + 'px', top: (fu.atas - 28) * SK + 'px', width: 1060 * SK + 'px', height: (fu.bawah - fu.atas + 28) * SK + 'px'});
-    /* lencana 4,9 */
-    const kr = seg(t, WAKTU.rating, WAKTU.rating + .5), mr = E.back ? E.back(kr) : E.out(kr), w = $('#rating').offsetWidth;
-    const akhir = E.io(seg(t, AKHIR - .1, AKHIR + .6));
-    const rx = lerp(AMAN.kanan - w + 10, 540 - w / 2, akhir), ry = lerp(450, 1300, akhir);
-    $('#rating').style.opacity = clamp(kr * 4);
-    $('#layar').style.filter = `brightness(${1 - .35 * akhir}) blur(${3 * akhir}px)`;
-    $('#rating').style.transform = `translate(${rx}px,${ry + (1 - E.out(kr)) * 40 + Math.sin(t * 2) * 5}px) scale(${lerp(.5, 1, mr) * lerp(1, 1.35, akhir)}) rotate(${lerp(3, 0, akhir)}deg)`;
     /* per ulasan: stabilo menyapu "sangat puas", lalu kutipan besar meletup di bawahnya */
     UL.forEach((u, i) => {
       const a = M0 + i * LAMA, b = a + LAMA;
       STAB[i].style.transform = `scaleX(${E.out(seg(t, a + .55, a + .85))})`;
       const k = KUT[i], ki = seg(t, a + .7, a + 1.1), ko = seg(t, b - .2, b + .05), m = E.back ? E.back(ki) : E.out(ki), h = k.offsetHeight;
-      const hy = LAYAR.y + (u.p - S) * SK * dor, y = Math.min(AMAN.bawah - h, Math.max(hy + 110, 1230)), x = 540 - 440 + (i % 2 ? 14 : -14);
-      const ek = HP.x + 30 + (u.x0 + u.x1) / 2 * SK - x;
-      k.style.setProperty('--ek', clamp(ek, 60, 820) + 'px');
+      const [hx, hy] = ke((u.x0 + u.x1) / 2, u.p, S, z), y = Math.min(AMAN.bawah - h, Math.max(hy + 100, 1200)), x = 540 - 440 + (i % 2 ? 14 : -14);
+      k.style.setProperty('--ek', clamp(hx - x, 60, 820) + 'px');
       k.style.setProperty('--m', 100 * E.out(seg(t, a + 1.0, a + 1.3)) + '%');
       k.style.opacity = clamp(ki * 4) * (1 - ko);
       k.style.transform = `translate(${x}px,${y + (1 - E.out(ki)) * 70 - ko * 50}px) scale(${lerp(.6, 1, m) * lerp(1, .92, ko)}) rotate(${(i % 2 ? 1.2 : -1.2) * (1 - ko)}deg)`;
