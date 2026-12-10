@@ -1,21 +1,22 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {interpolate, useCurrentFrame} from 'remotion';
 import {SceneFade} from '../components/SceneFade';
+import {SkyGrid} from '../components/SkyGrid';
 import {AssetOrPlaceholder} from '../components/AssetOrPlaceholder';
 import {KineticText} from '../components/KineticText';
 import {clamp, ease, pop} from '../components/anim';
 import {BRAND, SCENE6} from '../data';
 import {S6} from '../timing';
-import {COLORS, FONT} from '../theme';
+import {COLORS, FONT, SKY_BG} from '../theme';
 
-const CX = 500;
+const CX = 475;
 const CY = 820;
 const ICON = 190;
 const POS = [
-  {x: 260, y: 470},
-  {x: 740, y: 470},
-  {x: 260, y: 1170},
-  {x: 740, y: 1170},
+  {x: 235, y: 470},
+  {x: 715, y: 470},
+  {x: 235, y: 1170},
+  {x: 715, y: 1170},
 ];
 
 export const Scene6Ekosistem: React.FC = () => {
@@ -24,8 +25,21 @@ export const Scene6Ekosistem: React.FC = () => {
   const breathe = 1 + 0.015 * Math.sin(frame / 10);
 
   return (
-    <SceneFade>
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${CX}px ${CY}px, ${COLORS.blue}40 0%, ${COLORS.navy} 55%)`}} />
+    <SceneFade bg={SKY_BG}>
+      <SkyGrid drift={frame} />
+      {/* cahaya putih lembut di belakang logo */}
+      <div
+        style={{
+          position: 'absolute',
+          left: CX - 450,
+          top: CY - 450,
+          width: 900,
+          height: 900,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 65%)',
+          opacity: logoP,
+        }}
+      />
 
       {/* Garis penghubung */}
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -41,8 +55,8 @@ export const Scene6Ekosistem: React.FC = () => {
               y1={CY}
               x2={p.x}
               y2={p.y}
-              stroke={soon ? 'rgba(255,255,255,0.35)' : COLORS.teal}
-              strokeWidth={4}
+              stroke={soon ? 'rgba(27,43,59,0.25)' : COLORS.teal}
+              strokeWidth={5}
               strokeDasharray={len}
               strokeDashoffset={len * (1 - draw)}
               strokeLinecap="round"
@@ -78,8 +92,8 @@ export const Scene6Ekosistem: React.FC = () => {
                 height: ICON,
                 borderRadius: 44,
                 filter: pr.soon ? 'blur(8px) grayscale(1)' : undefined,
-                opacity: pr.soon ? 0.55 : 1,
-                boxShadow: lit > 0 ? `0 0 ${60 * lit}px ${COLORS.teal}` : 'none',
+                opacity: pr.soon ? 0.5 : 1,
+                boxShadow: lit > 0 ? `0 0 ${50 * lit}px ${COLORS.teal}` : '0 14px 30px rgba(27,43,59,0.15)',
               }}
             >
               <AssetOrPlaceholder src={pr.icon} labelSize={15} radius={44} />
@@ -88,10 +102,10 @@ export const Scene6Ekosistem: React.FC = () => {
               style={{
                 marginTop: 18,
                 fontSize: pr.soon ? 28 : 32,
-                fontWeight: 800,
-                color: pr.soon ? COLORS.textMuted : '#fff',
+                fontWeight: 700,
+                color: pr.soon ? 'rgba(27,43,59,0.55)' : COLORS.navy,
                 whiteSpace: 'nowrap',
-                ...(pr.soon ? {padding: '6px 16px', border: '2px dashed rgba(255,255,255,0.4)', borderRadius: 20} : {}),
+                ...(pr.soon ? {padding: '6px 16px', border: '2px dashed rgba(27,43,59,0.35)', borderRadius: 20} : {}),
               }}
             >
               {pr.label}
@@ -114,9 +128,9 @@ export const Scene6Ekosistem: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: `0 0 60px ${COLORS.blue}aa`,
+          boxShadow: `0 20px 50px rgba(48,100,209,0.3)`,
           fontFamily: FONT,
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: 64,
           color: COLORS.blue,
           letterSpacing: 2,
@@ -126,8 +140,8 @@ export const Scene6Ekosistem: React.FC = () => {
       </div>
 
       {frame >= S6.textIn && (
-        <div style={{position: 'absolute', top: 1360, left: 60, width: 850}}>
-          <KineticText text={SCENE6.closing} start={S6.textIn} fontSize={64} />
+        <div style={{position: 'absolute', top: 1360, left: 50, width: 850}}>
+          <KineticText text={SCENE6.closing} start={S6.textIn} fontSize={64} color={COLORS.navy} highlight={['Digikes,']} />
         </div>
       )}
     </SceneFade>

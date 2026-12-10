@@ -9,6 +9,10 @@ for (const weight of ['300', '400', '500', '700']) {
 
 export const FONT = `'${FAMILY}', system-ui, sans-serif`;
 
+// Font tulisan tangan (hanya untuk adegan gaya Reels)
+loadFont({family: 'Caveat Brush', url: staticFile('fonts/CaveatBrush-400.woff2'), weight: '400'});
+export const FONT_SCRIPT = `'Caveat Brush', cursive`;
+
 export const COLORS = {
   blue: '#3064D1',
   teal: '#4BA299',
@@ -18,6 +22,7 @@ export const COLORS = {
   orange: '#F28C28',
   pinRed: '#E5373A', // tag lokasi di peta
   purple: '#6B5BD6', // balon "kebutuhan mitra"
+  yellow: '#F2D35B', // judul gaya Reels
   white: '#FFFFFF',
   textMuted: 'rgba(255,255,255,0.65)',
   mapIdle: '#5D7189', // abu-abu kebiruan (latar gelap)
@@ -44,3 +49,13 @@ export const SAFE = {
 
 // Latar biru muda bergradasi (gaya adegan terang)
 export const SKY_BG = `linear-gradient(to bottom, ${COLORS.skyTop} 0%, ${COLORS.skyBottom} 100%)`;
+
+// Kartu putih di latar biru muda
+export const LIGHT_CARD: Record<string, string | number> = {
+  background: 'rgba(255,255,255,0.92)',
+  boxShadow: '0 18px 40px rgba(27,43,59,0.14)',
+};
+
+// Bayangan tegas berlapis untuk judul gaya Reels
+export const HARD_SHADOW =
+  [1, 2, 3, 4, 5, 6, 7, 8].map((d) => `${d}px ${d}px 0 #2A1E10`).join(', ') + ', 0 14px 30px rgba(0,0,0,0.45)';

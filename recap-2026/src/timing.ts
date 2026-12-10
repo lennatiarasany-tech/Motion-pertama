@@ -65,20 +65,21 @@ export const S1 = {
 };
 
 export const S2 = {
-  photoStagger: 6, // jeda mulai antar foto (0,2 dtk)
-  photoAnim: 9, // durasi animasi tiap foto (0,3 dtk)
-  gridHold: 12, // diam sebentar setelah foto terakhir
-  clipTransition: 8, // transisi cepat antar cuplikan
-  // durasi tiap cuplikan dihitung otomatis dari sisa durasi scene
+  scrollReveal: 18, // rekaman scrolling terbuka melingkar dari tengah
+  titleIn: 8, // judul kuning muncul kata per kata
+  introEnd: 120, // cuplikan pertama mulai membesar dari tengah
+  firstClipGrow: 18,
+  clipDur: 90, // durasi tiap cuplikan (3 dtk) → 120 + 3 × 90 = 390 frame (13 dtk)
+  clipTransition: 8,
 };
 
 export const S3 = {
   laptopIn: 0,
-  zoomStart: 35,
+  zoomStart: 30,
   zoomDur: 55,
-  firstBubble: 110,
-  bubbleStep: 28,
-  outroStart: 320, // balon hilang, teks penutup muncul
+  firstBubble: 100,
+  bubbleStep: 30,
+  outroStart: 320, // balon hilang, siluet putih + teks penutup
 };
 
 export const S4 = {
@@ -87,16 +88,16 @@ export const S4 = {
   stripIn: 20,
   counterDelay: 10,
   counterDur: 40,
-  outroStart: 270, // teks penutup muncul
+  outroStart: 260, // siluet putih + teks penutup
 };
 
 export const S5 = {
   phoneIn: 0,
   highlights: [40, 100, 160], // frame mulai highlight ulasan 1–3
   highlightDur: 46,
-  phoneOut: 225,
-  cardsIn: 240,
-  textIn: 290,
+  phoneOut: 220,
+  cardsIn: 236,
+  textIn: 270, // siluet putih + teks penutup
 };
 
 export const S6 = {

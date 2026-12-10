@@ -1,20 +1,22 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {Easing, interpolate, useCurrentFrame} from 'remotion';
 import {SceneFade} from '../components/SceneFade';
+import {SkyGrid} from '../components/SkyGrid';
+import {Haze} from '../components/Haze';
 import {AssetOrPlaceholder} from '../components/AssetOrPlaceholder';
 import {LAPTOP_SCREEN_RATIO, LaptopMockup} from '../components/LaptopMockup';
 import {KineticText} from '../components/KineticText';
 import {clamp, ease, pop, smooth} from '../components/anim';
 import {SCENE3} from '../data';
 import {S3} from '../timing';
-import {COLORS, FONT} from '../theme';
+import {COLORS, FONT, SKY_BG} from '../theme';
 
 const SCREEN_W = 480; // lebar layar laptop saat kecil
 const BEZEL = SCREEN_W * 0.03;
-const CENTER_Y = 900; // tengah layar laptop di frame
+const CENTER_Y = 900;
 const FULL_SCALE = 1080 / SCREEN_W; // layar memenuhi lebar frame
 
-// posisi balon: 3 di atas layar, 3 di bawah (selang-seling)
+// 3 balon di atas layar, 3 di bawah (selang-seling)
 const SLOT = [
   {x: 60, y: 300},
   {x: 60, y: 1300},
@@ -30,23 +32,24 @@ export const Scene3Fitur: React.FC = () => {
   const appear = smooth(frame, S3.laptopIn, 20);
   const zoom = ease(frame, [S3.zoomStart, S3.zoomStart + S3.zoomDur], [0, 1], Easing.inOut(Easing.cubic));
   const outro = ease(frame, [S3.outroStart, S3.outroStart + 25], [0, 1]);
-  const scale = interpolate(zoom, [0, 1], [0.9 * appear + 0.1, FULL_SCALE]) * interpolate(outro, [0, 1], [1, 0.82]);
+  const scale = interpolate(zoom, [0, 1], [0.9 * appear + 0.1, FULL_SCALE]) * interpolate(outro, [0, 1], [1, 0.8]);
   const laptopW = SCREEN_W + BEZEL * 2;
   const screenH = SCREEN_W * LAPTOP_SCREEN_RATIO;
+  const laptopY = interpolate(outro, [0, 1], [0, 140]); // turun sedikit memberi ruang judul
 
   return (
-    <SceneFade>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 47%, ${COLORS.darkBlue}55 0%, ${COLORS.navy} 65%)`}} />
+    <SceneFade bg={SKY_BG}>
+      <SkyGrid drift={frame} />
 
-      {/* Laptop: zoom dari tengah layar */}
+      {/* Laptop: zoom sampai layar memenuhi lebar frame */}
       <div
         style={{
           position: 'absolute',
           left: 540 - laptopW / 2,
-          top: CENTER_Y - screenH / 2 - BEZEL,
+          top: CENTER_Y - screenH / 2 - BEZEL + laptopY,
           transformOrigin: `${laptopW / 2}px ${screenH / 2 + BEZEL}px`,
           transform: `scale(${scale})`,
-          opacity: interpolate(frame, [0, 10], [0, 1], clamp) * interpolate(outro, [0, 1], [1, 0.35]),
+          opacity: interpolate(frame, [0, 10], [0, 1], clamp),
         }}
       >
         <LaptopMockup screenWidth={SCREEN_W}>
@@ -75,22 +78,10 @@ export const Scene3Fitur: React.FC = () => {
               fontFamily: FONT,
             }}
           >
-            <div
-              style={{
-                background: color,
-                color: '#fff',
-                padding: '12px 26px',
-                borderRadius: 28,
-                boxShadow: '0 14px 30px rgba(0,0,0,0.35)',
-                minWidth: 260,
-              }}
-            >
-              <div style={{fontSize: 19, fontWeight: 600, opacity: 0.85, textTransform: 'uppercase', letterSpacing: 1.5}}>
-                {SCENE3.kategoriLabel[f.kategori]}
-              </div>
-              <div style={{fontSize: 38, fontWeight: 800}}>{f.label}</div>
+            <div style={{background: color, color: '#fff', padding: '12px 26px', borderRadius: 26, boxShadow: '0 14px 30px rgba(27,43,59,0.25)', minWidth: 260}}>
+              <div style={{fontSize: 19, fontWeight: 500, opacity: 0.9, textTransform: 'uppercase', letterSpacing: 1.5}}>{SCENE3.kategoriLabel[f.kategori]}</div>
+              <div style={{fontSize: 38, fontWeight: 700}}>{f.label}</div>
             </div>
-            {/* ekor balon */}
             <div
               style={{
                 position: 'absolute',
@@ -107,10 +98,11 @@ export const Scene3Fitur: React.FC = () => {
         );
       })}
 
-      {/* Teks penutup */}
+      {/* Siluet putih + judul penutup */}
+      <Haze progress={outro} />
       {frame >= S3.outroStart && (
-        <div style={{position: 'absolute', top: 1260, left: 70, width: 810}}>
-          <KineticText text={SCENE3.closing} start={S3.outroStart + 10} fontSize={78} />
+        <div style={{position: 'absolute', top: 300, left: 50, width: 850}}>
+          <KineticText text={SCENE3.closing} start={S3.outroStart + 8} fontSize={80} color={COLORS.navy} highlight={['mitra', 'regulasi']} />
         </div>
       )}
     </SceneFade>

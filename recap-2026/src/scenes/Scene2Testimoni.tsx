@@ -1,118 +1,156 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {SceneFade} from '../components/SceneFade';
+import {SkyGrid} from '../components/SkyGrid';
 import {AssetOrPlaceholder} from '../components/AssetOrPlaceholder';
+import {ReelsTitle} from '../components/ReelsTitle';
 import {clamp, ease, smooth} from '../components/anim';
 import {SCENE2} from '../data';
-import {S2, SCENES} from '../timing';
-import {COLORS, FONT} from '../theme';
+import {S2} from '../timing';
+import {COLORS, FONT, FONT_SCRIPT, HARD_SHADOW, SKY_BG} from '../theme';
 
-const COLS = 2;
-const CELL_W = 400;
-const CELL_H = 190;
-const GAP = 22;
-const GRID_LEFT = (950 - (CELL_W * COLS + GAP)) / 2 + 10;
-const GRID_TOP = 230;
+// Gaya Reels: video penuh layar + judul kuning di tengah
+const CENTER = {x: 475, y: 900};
+const START_BOX = {w: 820, h: 420}; // kotak awal cuplikan 1 membesar
 
-export const S2_GRID_END = S2.photoStagger * (SCENE2.photos.length - 1) + S2.photoAnim + S2.gridHold;
-export const S2_CLIP_DUR = Math.floor((SCENES.scene2Testimoni - S2_GRID_END) / SCENE2.clips.length);
+const Darken: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background: `radial-gradient(ellipse 85% 45% at ${CENTER.x}px ${CENTER.y}px, rgba(10,16,24,0.62) 0%, rgba(10,16,24,0.32) 75%)`,
+    }}
+  />
+);
 
 export const Scene2Testimoni: React.FC = () => {
   const frame = useCurrentFrame();
-
-  // ---- Bagian A: grid foto ----
-  const gridOut = ease(frame, [S2_GRID_END - 4, S2_GRID_END + S2.clipTransition], [0, 1]);
+  const grow = ease(frame, [S2.introEnd, S2.introEnd + S2.firstClipGrow], [0, 1], Easing.inOut(Easing.cubic));
+  const reveal = ease(frame, [0, S2.scrollReveal], [0, 1], Easing.inOut(Easing.cubic));
+  const titleOut = ease(frame, [S2.introEnd - 8, S2.introEnd + 6], [0, 1]);
+  const drift = interpolate(frame, [S2.titleIn, S2.introEnd], [1, 1.05], clamp);
 
   return (
-    <SceneFade>
-      {gridOut < 1 && (
-        <AbsoluteFill style={{opacity: 1 - gridOut, transform: `scale(${1 + gridOut * 0.25})`}}>
-          {SCENE2.photos.map((src, i) => {
-            const start = i * S2.photoStagger;
-            const p = smooth(frame, start, S2.photoAnim);
-            const o = interpolate(frame, [start, start + S2.photoAnim], [0, 1], clamp);
-            const col = i % COLS;
-            const row = Math.floor(i / COLS);
-            return (
-              <div
-                key={src}
-                style={{
-                  position: 'absolute',
-                  left: GRID_LEFT + col * (CELL_W + GAP),
-                  top: GRID_TOP + row * (CELL_H + GAP),
-                  width: CELL_W,
-                  height: CELL_H,
-                  opacity: o,
-                  transform: `scale(${0.6 + 0.4 * p})`,
-                }}
-              >
-                <AssetOrPlaceholder src={src} labelSize={22} />
-              </div>
-            );
-          })}
+    <SceneFade bg={SKY_BG} fadeIn={false}>
+      <SkyGrid drift={frame} />
+
+      {/* ===== Rekaman scrolling testimoni ===== */}
+      {grow < 1 && (
+        <AbsoluteFill
+          style={{
+            clipPath: `circle(${reveal * 1250}px at ${CENTER.x}px ${CENTER.y}px)`,
+            transform: `scale(${interpolate(reveal, [0, 1], [1.15, 1])})`,
+            transformOrigin: `${CENTER.x}px ${CENTER.y}px`,
+          }}
+        >
+          <AssetOrPlaceholder src={SCENE2.scrollVideo} radius={0} labelSize={40} playbackRate={SCENE2.scrollSpeed} />
+          <Darken />
         </AbsoluteFill>
       )}
 
-      {/* ---- Bagian B: 3 cuplikan video full screen ---- */}
+      {/* ===== Judul kuning gaya Reels ===== */}
+      {grow < 1 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: CENTER.x - 430,
+            top: CENTER.y - 210,
+            width: 860,
+            height: 420,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: 1 - titleOut,
+            transform: `scale(${drift * (1 + titleOut * 0.15)})`,
+          }}
+        >
+          <ReelsTitle title={SCENE2.title} script={SCENE2.script} start={S2.titleIn} />
+        </div>
+      )}
+
+      {/* ===== Cuplikan testimoni ===== */}
       {SCENE2.clips.map((c, i) => {
-        const start = S2_GRID_END + i * S2_CLIP_DUR;
-        const end = start + S2_CLIP_DUR;
-        if (frame < start - S2.clipTransition || frame > end + S2.clipTransition) return null;
-        const inP = ease(frame, [start - S2.clipTransition, start], [0, 1], Easing.out(Easing.cubic));
+        const start = S2.introEnd + i * S2.clipDur;
+        const end = start + S2.clipDur;
+        const isFirst = i === 0;
         const isLast = i === SCENE2.clips.length - 1;
+        if (frame < start - (isFirst ? 0 : S2.clipTransition) || frame > end + S2.clipTransition) return null;
+
+        // cuplikan 1 membesar dari tengah; cuplikan 2–3 masuk cepat dari kanan
+        const inP = isFirst ? grow : ease(frame, [start - S2.clipTransition, start], [0, 1], Easing.out(Easing.cubic));
         const outP = isLast ? 0 : ease(frame, [end - S2.clipTransition, end], [0, 1], Easing.in(Easing.cubic));
         const kenBurns = interpolate(frame, [start, end], [1.08, 1.0], clamp);
-        const quoteP = smooth(frame, start + 6, 14);
-        const labelP = smooth(frame, start + 14, 14);
+        const textStart = start + (isFirst ? S2.firstClipGrow : 6);
+        const quoteP = smooth(frame, textStart, 14);
+        const labelP = smooth(frame, textStart + 10, 14);
+
+        const w = isFirst ? interpolate(inP, [0, 1], [START_BOX.w, 1080]) : 1080;
+        const h = isFirst ? interpolate(inP, [0, 1], [START_BOX.h, 1920]) : 1920;
+        const box: React.CSSProperties = isFirst
+          ? {
+              left: interpolate(inP, [0, 1], [CENTER.x - START_BOX.w / 2, 0]),
+              top: interpolate(inP, [0, 1], [CENTER.y - START_BOX.h / 2, 0]),
+              width: w,
+              height: h,
+              borderRadius: interpolate(inP, [0, 1], [28, 0]),
+              opacity: interpolate(inP, [0, 0.12], [0, 1], clamp),
+            }
+          : {left: 0, top: 0, width: 1080, height: 1920, transform: `translateX(${(1 - inP) * 1080}px)`};
+
         return (
-          <AbsoluteFill
+          <div
             key={c.video}
             style={{
-              transform: `translateX(${(1 - inP) * 1080 - outP * 300}px)`,
-              opacity: 1 - outP * 0.6,
-              zIndex: i + 1,
+              position: 'absolute',
+              overflow: 'hidden',
+              zIndex: 10 + i,
+              ...box,
+              ...(outP > 0 ? {transform: `translateX(${-outP * 300}px)`, opacity: 1 - outP * 0.6} : {}),
             }}
           >
-            <AbsoluteFill style={{transform: `scale(${kenBurns})`}}>
-              <AssetOrPlaceholder src={c.video} radius={0} labelSize={44} hint={`cuplikan ${i + 1} · ±${(S2_CLIP_DUR / 30).toFixed(1)} dtk`} />
-            </AbsoluteFill>
-            <AbsoluteFill style={{background: 'linear-gradient(transparent 50%, rgba(10,20,30,0.85) 82%)'}} />
             <div
               style={{
                 position: 'absolute',
-                left: 70,
-                width: 820,
-                top: 1150,
-                fontFamily: FONT,
-                color: '#fff',
-                fontSize: 52,
-                fontWeight: 700,
-                lineHeight: 1.2,
-                opacity: quoteP,
-                transform: `translateY(${(1 - quoteP) * 30}px)`,
+                left: 0,
+                top: 0,
+                width: 1080,
+                height: 1920,
+                transform: `translate(${(w - 1080) / 2}px, ${(h - 1920) / 2}px) scale(${kenBurns})`,
               }}
             >
-              {c.quote}
+              <AssetOrPlaceholder src={c.video} radius={0} labelSize={44} hint={`cuplikan ${i + 1} · ${(S2.clipDur / 30).toFixed(1)} dtk`} />
+              <AbsoluteFill style={{background: 'linear-gradient(transparent 45%, rgba(10,16,24,0.75) 80%)'}} />
             </div>
-            <div
-              style={{
-                position: 'absolute',
-                left: 70,
-                top: 1400,
-                padding: '10px 20px',
-                borderRadius: 12,
-                background: COLORS.teal,
-                fontFamily: FONT,
-                color: '#fff',
-                fontSize: 30,
-                fontWeight: 700,
-                opacity: labelP,
-                transform: `translateX(${(1 - labelP) * -40}px)`,
-              }}
-            >
-              {c.nama}, {c.apotek}, {c.kota}
-            </div>
-          </AbsoluteFill>
+            {inP > 0.95 && (
+              <div style={{position: 'absolute', left: 60, width: 830, top: 1110, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
+                <div
+                  style={{
+                    fontFamily: FONT,
+                    fontWeight: 700,
+                    fontSize: 64,
+                    lineHeight: 1.1,
+                    color: COLORS.yellow,
+                    textShadow: HARD_SHADOW,
+                    opacity: quoteP,
+                    transform: `scale(${0.9 + 0.1 * quoteP})`,
+                  }}
+                >
+                  {c.quote}
+                </div>
+                <div
+                  style={{
+                    marginTop: 22,
+                    fontFamily: FONT_SCRIPT,
+                    fontSize: 52,
+                    color: '#fff',
+                    textShadow: '3px 3px 0 #2A1E10, 0 8px 20px rgba(0,0,0,0.5)',
+                    opacity: labelP,
+                    transform: `rotate(-2deg) translateY(${(1 - labelP) * 12}px)`,
+                  }}
+                >
+                  {c.nama}, {c.apotek}, {c.kota}
+                </div>
+              </div>
+            )}
+          </div>
         );
       })}
     </SceneFade>

@@ -89,25 +89,29 @@ export const SCENE1 = {
 
 // ---------- Scene 2: Testimoni ----------
 export const SCENE2 = {
-  photos: Array.from({length: 12}, (_, i) => `assets/foto-mitra-${String(i + 1).padStart(2, '0')}.jpg`),
+  // Rekaman layar scrolling testimoni (sudah dipotong: tanpa status bar & menu HP)
+  scrollVideo: 'assets/scroll-testimoni.mp4',
+  scrollSpeed: 2, // kecepatan scroll (2 = dua kali lebih cepat dari rekaman asli)
+  title: 'TESTIMONI MITRA', // judul kuning gaya Reels
+  script: 'Apotek Digital', // tulisan tangan di bawah judul
   clips: [
     {
       video: 'assets/testimoni-1.mp4',
-      quote: '"[Kutipan testimoni mitra pertama di sini]"',
+      quote: '"[Kutipan singkat mitra pertama]"',
       nama: '[Nama 1]',
       apotek: '[Apotek 1]',
       kota: '[Kota 1]',
     },
     {
       video: 'assets/testimoni-2.mp4',
-      quote: '"[Kutipan testimoni mitra kedua di sini]"',
+      quote: '"[Kutipan singkat mitra kedua]"',
       nama: '[Nama 2]',
       apotek: '[Apotek 2]',
       kota: '[Kota 2]',
     },
     {
       video: 'assets/testimoni-3.mp4',
-      quote: '"[Kutipan testimoni mitra ketiga di sini]"',
+      quote: '"[Kutipan singkat mitra ketiga]"',
       nama: '[Nama 3]',
       apotek: '[Apotek 3]',
       kota: '[Kota 3]',
