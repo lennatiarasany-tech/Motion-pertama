@@ -55,6 +55,8 @@
 #sebar{position:absolute;left:0;right:0;text-align:center;font-family:'Ubuntu';font-weight:400;font-size:42px;color:#ffffff;opacity:0;
   text-shadow:0 2px 0 rgba(6,22,36,.6),0 4px 18px rgba(4,18,32,.85)}
 #merek{font-size:170px}
+#guna{position:absolute;left:0;right:0;text-align:center;font-family:'Ubuntu';font-weight:500;font-size:52px;letter-spacing:.02em;color:#ffffff;opacity:0;
+  text-shadow:0 2px 0 rgba(6,22,36,.6),0 4px 18px rgba(4,18,32,.85)}
 </style>
 <!--@BODY-->
 <div id="angkasa"></div><div id="langit"></div>
@@ -67,6 +69,7 @@
 <div id="hit"><div class="num"><span id="nv">0</span></div><div class="cap">APOTEK</div></div>
 <div id="pbf"><b>&amp;</b> PULUHAN PBF</div>
 <div id="sebar">(tersebar di seluruh Indonesia)</div>
+<div id="guna">menggunakan</div>
 <div class="beb" id="merek">DIGIKES</div>
 <div id="galat">File <b>daratan-50m.js</b> belum ada di folder proyek.</div>
 <!--@SCRIPT-->
@@ -414,12 +417,12 @@ function gambarAwan(t) { AW.clearRect(0, 0, W, H); const tutup = sstep(.85, 1.25
 
 /* ---------------- [H] TEKS, SCENE ---------------- */
 /* waktu mengikuti VO (mulai di 0,3 dtk): '2026' 0,3–1,6 · 'lebih dari 2.000 apotek' 2,05–3,87 · 'dan puluhan PBF' 4,0–5,4 · 'yang tersebar…' 5,56–8,06 · 'menggunakan Digikes' 8,41–9,9 */
-const WAKTU = {hit: 1.85, hitung: [2.05, 3.9], pbf: 4.0, sebar: 5.6, merek: 8.9};
-const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), SB = $('#sebar'), MR = $('#merek');
-[TH, HIT, PB, SB, MR].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
+const WAKTU = {hit: 1.85, hitung: [2.05, 3.9], pbf: 4.0, sebar: 5.6, guna: 8.4, merek: 8.9};
+const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), SB = $('#sebar'), GN = $('#guna'), MR = $('#merek');
+[TH, HIT, PB, SB, GN, MR].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
 const TH_Y = 640;
 TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 352) + 'px'; SB.style.top = (AMAN.atas + 424) + 'px';
-MR.style.top = (AMAN.bawah - 330) + 'px'; HIT.style.transformOrigin = '50% 0';
+GN.style.top = (AMAN.bawah - 330) + 'px'; MR.style.top = (AMAN.bawah - 282) + 'px'; HIT.style.transformOrigin = '50% 0';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
 const SCENE = {
@@ -452,6 +455,7 @@ const SCENE = {
     $('#nv').textContent = (Math.round(n / 10) * 10).toLocaleString('id-ID') + (t >= WAKTU.hitung[1] ? '+' : '');
     const kp = E.out(seg(t, WAKTU.pbf, WAKTU.pbf + .5)); PB.style.opacity = kp; PB.style.transform = `translateY(${(1 - kp) * 30 - 72 * kc}px) scale(${lerp(1, .85, kc)})`; PB.style.filter = `blur(${(1 - kp) * 10}px)`;
     const ks = E.out(seg(t, WAKTU.sebar, WAKTU.sebar + .6)); SB.style.opacity = ks; SB.style.transform = `translateY(${(1 - ks) * 20}px)`; SB.style.filter = `blur(${(1 - ks) * 8}px)`;
+    const kg = E.out(seg(t, WAKTU.guna, WAKTU.guna + .5)); GN.style.opacity = kg; GN.style.transform = `translateY(${(1 - kg) * 24}px)`; GN.style.filter = `blur(${(1 - kg) * 8}px)`;
     /* DIGIKES */
     const km = E.out(seg(t, WAKTU.merek, WAKTU.merek + .6)); MR.style.opacity = km;
     MR.style.transform = `scale(${lerp(1.35, 1, km) * (1 + .015 * Math.sin(t * 3) * km)})`; MR.style.letterSpacing = lerp(.2, 0, km) + 'em';
