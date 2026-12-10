@@ -14,29 +14,30 @@ export const BRAND = {
 
 // Teks VO (tampil sebagai caption kecil di atas, selama audio belum ada)
 export const VO = {
-  scene1Map: 'Sepanjang 2026, perjalanan kami membentang dari Sabang sampai Merauke.',
-  scene2Testimoni: 'Dan inilah cerita mereka.',
-  scene3Fitur: 'Aplikasi kami terus bertumbuh, mengikuti kebutuhan mitra dan perubahan regulasi.',
-  scene4Event: 'Bukan cuma aplikasi. Kami mendampingi mitra mengembangkan bisnisnya.',
-  scene5Rating: 'Karena kepuasan pengguna adalah prioritas kami.',
-  scene6Ekosistem: 'Dan ini baru permulaan.',
-  scene7Penutup: '2027. Saatnya digitalkan dan tumbuhkan bisnismu bersama kami.',
+  scene1Map: '2026. 2.000+ apotek dan puluhan PBF di seluruh provinsi Indonesia menggunakan Digikes, part of Apotek Digital.',
+  scene2Testimoni: 'Kami berkembang bersama, dan ini kata mereka.',
+  scene3Fitur: 'Puluhan fitur baru diluncurkan.',
+  scene5Rating: 'Karena kepuasan mitra adalah prioritas.',
+  scene4Event: 'Kami juga mendukung pertumbuhan apotek mitra.',
+  scene6Ekosistem: 'Dan melebarkan sayap ke bisnis lainnya bersama Digikes.',
+  scene7Penutup: '2027. Saatnya bisnismu bertumbuh bersama Digikes!',
 };
 
 export const SCENE_LABELS = {
-  scene1Map: 'S1 · Sabang–Merauke',
-  scene2Testimoni: 'S2 · Cerita mitra',
-  scene3Fitur: 'S3 · Terus bertumbuh',
-  scene4Event: 'S4 · Pendampingan',
-  scene5Rating: 'S5 · Kepuasan pengguna',
-  scene6Ekosistem: 'S6 · Ekosistem',
-  scene7Penutup: 'S7 · Penutup 2027',
+  scene1Map: '1 · 2026 & peta',
+  scene2Testimoni: '2 · Ini kata mereka',
+  scene3Fitur: '3 · Fitur baru',
+  scene5Rating: '4 · Kepuasan mitra',
+  scene4Event: '5 · Pertumbuhan mitra',
+  scene6Ekosistem: '6 · Cabang Digikes',
+  scene7Penutup: '7 · 2027',
 };
 
 // ---------- Scene 1: Peta ----------
 // Tag lokasi (pin merah) di tiap provinsi, muncul berurutan dari atas daftar ke bawah.
 // lon/lat = posisi pin di peta. Tambah/hapus baris untuk mengubah jumlah pin.
 export const SCENE1 = {
+  year: '2026', // tampil besar di awal, lalu mengecil ke atas judul
   pins: [
     {kota: 'Banda Aceh', lon: 95.32, lat: 5.55},
     {kota: 'Medan', lon: 98.67, lat: 3.6},
@@ -85,6 +86,10 @@ export const SCENE1 = {
     after: 'Apotek & Puluhan PBF',
   },
   subline: 'tersebar di seluruh provinsi Indonesia',
+  // baris terakhir: "menggunakan Digikes · part of Apotek Digital"
+  usingText: 'menggunakan',
+  usingBrand: 'Digikes',
+  partOf: 'part of Apotek Digital',
 };
 
 // ---------- Scene 2: Testimoni ----------
@@ -92,8 +97,9 @@ export const SCENE2 = {
   // Rekaman layar scrolling testimoni (sudah dipotong: tanpa status bar & menu HP)
   scrollVideo: 'assets/scroll-testimoni.mp4',
   scrollSpeed: 2, // kecepatan scroll (2 = dua kali lebih cepat dari rekaman asli)
-  title: 'TESTIMONI MITRA', // judul kuning gaya Reels
-  script: 'Apotek Digital', // tulisan tangan di bawah judul
+  // Tulisan di siluet biru transparan (atas layar)
+  topLine: 'Kami berkembang bersama,',
+  mainLine: 'dan ini kata mereka',
   clips: [
     {
       video: 'assets/testimoni-1.mp4',
@@ -132,48 +138,48 @@ export const SCENE3 = {
     {label: '[Fitur 6]', kategori: 'regulasi' as FiturKategori},
   ],
   kategoriLabel: {mitra: 'Kebutuhan mitra', regulasi: 'Regulasi'},
-  closing: 'Terus bertumbuh bersama mitra & regulasi',
+  title: 'Puluhan fitur baru diluncurkan',
 };
 
 // ---------- Scene 4: Pendampingan ----------
 // `angka` = angka dummy untuk menguji animasi counter. Ganti dengan angka asli.
 export const SCENE4 = {
+  title: ['Kami juga mendukung', 'pertumbuhan apotek mitra'],
+  // foto ATAU video (.mp4) kegiatan
   strips: [
-    {foto: 'assets/event-webinar.jpg', judul: 'Webinar Bisnis Apotek', angka: 24, satuan: 'sesi'},
-    {foto: 'assets/event-biweekly.jpg', judul: 'Biweekly Training', angka: 26, satuan: 'sesi'},
-    {foto: 'assets/event-sharing.jpg', judul: 'Sharing Session', angka: 12, satuan: 'sesi'},
-    {foto: 'assets/event-konsultasi.jpg', judul: 'Konsultasi Privat', angka: 150, satuan: 'mitra'},
+    {foto: 'assets/kegiatan-biweekly-training.jpg', judul: 'Biweekly Training'},
+    {foto: 'assets/kegiatan-kelas-sharing.jpg', judul: 'Kelas Sharing'},
+    {foto: 'assets/kegiatan-konsultasi-privat.jpg', judul: 'Konsultasi Privat'},
+    {foto: 'assets/kegiatan-training-gratis.jpg', judul: 'Training Gratis'},
   ],
-  closing: 'Mendampingi mitra mengembangkan bisnisnya',
 };
 
 // ---------- Scene 5: Rating ----------
 export const SCENE5 = {
-  // jumlah kartu ulasan dummy di layar HP; index (0-based) yang di-highlight
-  reviewCount: 9,
-  highlighted: [1, 4, 7],
-  reviews: Array.from({length: 9}, (_, i) => ({
-    nama: `[Pengguna ${i + 1}]`,
-    bintang: 5,
-    teks: '[Teks ulasan dummy, dua sampai tiga baris singkat tentang aplikasi]',
-  })),
-  screenshot: 'assets/ulasan-playstore.png', // opsional: jika ada, menggantikan daftar ulasan dummy
+  title: 'Karena kepuasan mitra adalah prioritas',
+  // Dua HP berurutan: ulasan Play Store lalu App Store.
+  // `screenshot` = tangkapan layar halaman ulasan (tegak). Jika belum ada → daftar ulasan dummy.
+  stores: [
+    {toko: 'Play Store', screenshot: 'assets/ulasan-playstore.png', highlighted: [1, 3]},
+    {toko: 'App Store', screenshot: 'assets/ulasan-appstore.png', highlighted: [2]},
+  ],
+  reviews: Array.from({length: 7}, (_, i) => ({nama: `[Pengguna ${i + 1}]`, bintang: 5})),
   ratings: [
     {nilai: '[4,x]', toko: 'Play Store'},
     {nilai: '[4,x]', toko: 'App Store'},
   ],
-  closing: 'Kepuasan pengguna adalah prioritas kami',
 };
 
 // ---------- Scene 6: Ekosistem ----------
 export const SCENE6 = {
-  products: [
-    {label: 'Apotek Digital', icon: 'assets/ikon-apotek-digital.png', soon: false},
-    {label: 'Digikes Supplier', icon: 'assets/ikon-digikes-supplier.png', soon: false},
-    {label: 'Segera hadir', icon: 'assets/ikon-segera-1.png', soon: true},
-    {label: 'Segera hadir', icon: 'assets/ikon-segera-2.png', soon: true},
+  title: ['Melebarkan sayap ke bisnis lainnya', 'bersama Digikes'],
+  // Cabang Digikes: logo + nama + keterangan singkat
+  branches: [
+    {nama: 'Apotek Digital', ket: '[Keterangan singkat]', logo: 'assets/logo-apotek-digital.png'},
+    {nama: 'Digikes Supplier', ket: '[Keterangan singkat]', logo: 'assets/logo-digikes-supplier.png'},
+    {nama: '[Cabang Digikes 3]', ket: '[Keterangan singkat]', logo: 'assets/logo-cabang-3.png'},
+    {nama: '[Cabang Digikes 4]', ket: '[Keterangan singkat]', logo: 'assets/logo-cabang-4.png'},
   ],
-  closing: 'Digikes, solusi semua bisnis kesehatan!',
 };
 
 // ---------- Scene 7: Penutup ----------
@@ -181,5 +187,5 @@ export const SCENE7 = {
   from: '2026',
   to: '2027',
   // dipecah per baris supaya maksimal ±4 kata muncul sekaligus
-  ctaLines: ['Saatnya digitalkan dan tumbuhkan', 'bisnismu bersama kami!'],
+  ctaLines: ['Saatnya bisnismu bertumbuh', 'bersama Digikes!'],
 };

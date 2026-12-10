@@ -13,40 +13,42 @@ Format yang dikenali: gambar `.jpg .png .webp`, video `.mp4 .mov .webm`.
 
 ## Aset file (`public/assets/`)
 
-| Scene | Nama file | Isi | Ukuran/rasio disarankan | Field di `data.ts` |
+Urutan adegan mengikuti naskah: 1 Peta · 2 Ini kata mereka · 3 Fitur · 4 Kepuasan mitra · 5 Pertumbuhan mitra · 6 Cabang Digikes · 7 2027.
+
+| Adegan | Nama file | Isi | Ukuran/rasio disarankan | Field di `data.ts` |
 |---|---|---|---|---|
-| 2 | `foto-mitra-01.jpg` … `foto-mitra-12.jpg` | 12 foto mitra/apotek untuk grid | landscape ±2:1 (mis. 800×380) | `SCENE2.photos` (otomatis 01–12) |
-| 2 | `testimoni-1.mp4`, `testimoni-2.mp4`, `testimoni-3.mp4` | cuplikan video testimoni, full screen | 1080×1920 (9:16), minimal ±3,5 dtk | `SCENE2.clips[n].video` |
+| 2 | `scroll-testimoni.mp4` | rekaman layar video-video mitra (sudah terpasang) | 1080×1920 | `SCENE2.scrollVideo`, kecepatan `SCENE2.scrollSpeed` |
+| 2 | `testimoni-1.mp4`, `testimoni-2.mp4`, `testimoni-3.mp4` | cuplikan video testimoni, layar penuh | 1080×1920 (9:16), minimal ±3,5 dtk | `SCENE2.clips[n].video` |
 | 3 | `screen-record-aplikasi.mp4` | rekaman layar aplikasi di dalam laptop | 16:10 (mis. 1920×1200), ±10 dtk | `SCENE3.screenRecord` |
-| 4 | `event-webinar.jpg` | foto Webinar Bisnis Apotek | ±3:2 | `SCENE4.strips[0].foto` |
-| 4 | `event-biweekly.jpg` | foto Biweekly Training | ±3:2 | `SCENE4.strips[1].foto` |
-| 4 | `event-sharing.jpg` | foto Sharing Session | ±3:2 | `SCENE4.strips[2].foto` |
-| 4 | `event-konsultasi.jpg` | foto Konsultasi Privat | ±3:2 | `SCENE4.strips[3].foto` |
-| 5 | `ulasan-playstore.png` | (opsional, belum dipakai) screenshot halaman ulasan | 9:19,5 | `SCENE5.screenshot` |
-| 6 | `ikon-apotek-digital.png` | ikon produk Apotek Digital | persegi, PNG transparan, 512×512 | `SCENE6.products[0].icon` |
-| 6 | `ikon-digikes-supplier.png` | ikon Digikes Supplier | persegi, 512×512 | `SCENE6.products[1].icon` |
-| 6 | `ikon-segera-1.png`, `ikon-segera-2.png` | ikon produk "Segera hadir" (akan otomatis di-blur) | persegi, 512×512 | `SCENE6.products[2/3].icon` |
+| 4 | `ulasan-playstore.png` | tangkapan layar ulasan Play Store (tegak, boleh panjang) | lebar 1080 | `SCENE5.stores[0].screenshot` |
+| 4 | `ulasan-appstore.png` | tangkapan layar ulasan App Store | lebar 1080 | `SCENE5.stores[1].screenshot` |
+| 5 | `kegiatan-biweekly-training.jpg` | foto/video Biweekly Training | ±2:1 | `SCENE4.strips[0].foto` |
+| 5 | `kegiatan-kelas-sharing.jpg` | foto/video Kelas Sharing | ±2:1 | `SCENE4.strips[1].foto` |
+| 5 | `kegiatan-konsultasi-privat.jpg` | foto/video Konsultasi Privat | ±2:1 | `SCENE4.strips[2].foto` |
+| 5 | `kegiatan-training-gratis.jpg` | foto/video Training Gratis | ±2:1 | `SCENE4.strips[3].foto` |
+| 6 | `logo-apotek-digital.png`, `logo-digikes-supplier.png`, `logo-cabang-3.png`, `logo-cabang-4.png` | logo tiap cabang Digikes | persegi, PNG transparan 512×512 | `SCENE6.branches[n].logo` |
 | 7 | `logo-digikes.png` | logo Digikes untuk penutup | PNG transparan ±3:1 | `BRAND.logo` |
 
-> Catatan: logo "DIGIKES" di tengah scene 6 masih berupa teks (`BRAND.name`). Kalau mau diganti logo gambar, bilang saja — tinggal ganti satu blok di `Scene6Ekosistem.tsx` dengan `<AssetOrPlaceholder src={BRAND.logo} />`.
+> Video kegiatan: ganti saja ekstensi di `data.ts` jadi `.mp4`.
+> Kalau tangkapan layar ulasan belum ada, HP menampilkan daftar ulasan dummy.
 
 ## Teks & angka (`src/data.ts`)
 
-| Scene | Yang diganti | Field |
+| Adegan | Yang diganti | Field |
 |---|---|---|
 | Semua | Teks VO (caption atas) | `VO.scene1Map` … `VO.scene7Penutup` |
-| 1 | Lokasi pin merah (38 provinsi). `lon`/`lat` = posisi pin di peta. Tambah/hapus baris untuk mengubah jumlah pin | `SCENE1.pins[n].kota`, `.lon`, `.lat` |
-| 1 | Keterangan "Digunakan 2000+ Apotek & Puluhan PBF" + teks kecil di bawahnya | `SCENE1.headline` (`count` = angka yang naik), `SCENE1.subline` |
-| 2 | Kutipan & label "[Nama], [Apotek], [Kota]" | `SCENE2.clips[n].quote`, `.nama`, `.apotek`, `.kota` |
-| 3 | Nama fitur & kategori (`'mitra'` = ungu, `'regulasi'` = teal) | `SCENE3.features[n].label`, `.kategori` |
-| 3 | Teks penutup | `SCENE3.closing` |
-| 4 | Judul strip, angka (counter), satuan | `SCENE4.strips[n].judul`, `.angka`, `.satuan` |
-| 4 | Teks penutup | `SCENE4.closing` |
-| 5 | Nilai rating Play Store / App Store | `SCENE5.ratings[n].nilai` |
-| 5 | Ulasan dummy & mana yang di-highlight | `SCENE5.reviews`, `SCENE5.highlighted` |
-| 6 | Label produk | `SCENE6.products[n].label` |
-| 6 | Teks penutup | `SCENE6.closing` |
+| 1 | Tahun besar di awal | `SCENE1.year` |
+| 1 | Lokasi pin merah (`lon`/`lat`) | `SCENE1.pins` |
+| 1 | "Digunakan 2.000+ Apotek & Puluhan PBF", baris kecil di bawahnya | `SCENE1.headline`, `SCENE1.subline`, `SCENE1.usingText/usingBrand/partOf` |
+| 2 | Tulisan di siluet biru | `SCENE2.topLine`, `SCENE2.mainLine` |
+| 2 | Kutipan & label "[Nama], [Apotek], [Kota]" | `SCENE2.clips[n]` |
+| 3 | Judul, nama fitur & kategori (`'mitra'` ungu, `'regulasi'` teal) | `SCENE3.title`, `SCENE3.features` |
+| 4 | Judul, ulasan yang di-highlight, nilai rating | `SCENE5.title`, `SCENE5.stores[n].highlighted`, `SCENE5.ratings` |
+| 5 | Judul (2 baris), nama kegiatan | `SCENE4.title`, `SCENE4.strips[n].judul` |
+| 6 | Judul (2 baris), nama & keterangan cabang | `SCENE6.title`, `SCENE6.branches[n].nama/.ket` |
 | 7 | Tahun, CTA (per baris), website, WA | `SCENE7.from/to`, `SCENE7.ctaLines`, `BRAND.website`, `BRAND.whatsapp` |
+
+> Catatan: di kode, adegan 4 (kepuasan) bernama `SCENE5`/`Scene5Rating` dan adegan 5 (pertumbuhan) bernama `SCENE4`/`Scene4Event` — urutannya ditukar sesuai naskah.
 
 ## Timing (`src/timing.ts`)
 

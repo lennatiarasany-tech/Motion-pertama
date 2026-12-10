@@ -25,8 +25,8 @@ export const SCENE_ORDER: SceneKey[] = [
   'scene1Map',
   'scene2Testimoni',
   'scene3Fitur',
-  'scene4Event',
   'scene5Rating',
+  'scene4Event',
   'scene6Ekosistem',
   'scene7Penutup',
 ];
@@ -57,16 +57,20 @@ export const S1 = {
   pinStagger: 4, // jeda antar pin ("tung tung tung"), 4 frame ≈ 0,13 dtk
   glowStart: 90, // peta berubah teal
   glowDur: 120,
-  headerIn: 50, // siluet putih turun dari atas
+  yearIn: 4, // "2026" besar muncul di awal
+  yearShrink: 48, // "2026" mengecil & naik ke atas judul
+  headerIn: 40, // siluet putih turun dari atas
   headerDur: 35,
-  headlineIn: 60, // kata-kata judul muncul (detik ke-2)
+  headlineIn: 62, // kata-kata judul muncul (detik ke-2)
   counterDur: 60, // angka 0 → 2000+
   sublineIn: 100,
+  usingIn: 128, // baris "menggunakan Digikes · part of Apotek Digital"
 };
 
 export const S2 = {
-  scrollReveal: 18, // rekaman scrolling terbuka melingkar dari tengah
-  titleIn: 8, // judul kuning muncul kata per kata
+  scrollReveal: 18, // rekaman video mitra terbuka melingkar dari tengah
+  hazeIn: 6, // siluet biru transparan turun dari atas
+  textIn: 14, // "Kami berkembang bersama, dan ini kata mereka"
   introEnd: 120, // cuplikan pertama mulai membesar dari tengah
   firstClipGrow: 18,
   clipDur: 90, // durasi tiap cuplikan (3 dtk) → 120 + 3 × 90 = 390 frame (13 dtk)
@@ -74,40 +78,39 @@ export const S2 = {
 };
 
 export const S3 = {
-  laptopIn: 0,
-  zoomStart: 30,
+  titleIn: 8, // "Puluhan fitur baru diluncurkan" di siluet putih atas
+  laptopIn: 10,
+  zoomStart: 40,
   zoomDur: 55,
-  firstBubble: 100,
-  bubbleStep: 30,
-  outroStart: 320, // balon hilang, siluet putih + teks penutup
+  firstBubble: 105,
+  bubbleStep: 32,
 };
 
 export const S4 = {
-  firstStrip: 10,
-  stripStagger: 30, // ±1 dtk
-  stripIn: 20,
-  counterDelay: 10,
-  counterDur: 40,
-  outroStart: 260, // siluet putih + teks penutup
+  titleIn: 6, // judul di siluet putih atas
+  firstStrip: 40,
+  stripStagger: 36, // ±1,2 dtk
+  stripIn: 22,
 };
 
 export const S5 = {
-  phoneIn: 0,
-  highlights: [40, 100, 160], // frame mulai highlight ulasan 1–3
-  highlightDur: 46,
-  phoneOut: 220,
-  cardsIn: 236,
-  textIn: 270, // siluet putih + teks penutup
+  titleIn: 6,
+  phone1In: 20, // HP Play Store masuk
+  phoneSwap: 175, // HP Play Store keluar, HP App Store masuk
+  swapDur: 22,
+  phone2Out: 290,
+  highlightDur: 44,
+  highlights1: [55, 110], // highlight ulasan di HP Play Store
+  highlights2: [215], // highlight ulasan di HP App Store
+  cardsIn: 300, // kartu rating
 };
 
 export const S6 = {
-  logoIn: 5,
-  activeIconsIn: 30,
-  activeLinesIn: 45,
-  soonIconsIn: 95,
-  soonLinesIn: 110,
-  lineDur: 35,
-  textIn: 170,
+  titleIn: 6,
+  logoIn: 30,
+  firstBranch: 60,
+  branchStagger: 18,
+  lineDur: 25,
 };
 
 export const S7 = {

@@ -31,11 +31,11 @@ export const Recap2026: React.FC<Recap2026Props> = ({showVO, showSafeZone, showD
       <Series.Sequence durationInFrames={SCENES.scene3Fitur} name="Scene 3 · Fitur">
         <Scene3Fitur />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={SCENES.scene4Event} name="Scene 4 · Pendampingan">
-        <Scene4Event />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={SCENES.scene5Rating} name="Scene 5 · Rating">
+      <Series.Sequence durationInFrames={SCENES.scene5Rating} name="Adegan 4 · Kepuasan mitra">
         <Scene5Rating />
+      </Series.Sequence>
+      <Series.Sequence durationInFrames={SCENES.scene4Event} name="Adegan 5 · Pertumbuhan mitra">
+        <Scene4Event />
       </Series.Sequence>
       <Series.Sequence durationInFrames={SCENES.scene6Ekosistem} name="Scene 6 · Ekosistem">
         <Scene6Ekosistem />

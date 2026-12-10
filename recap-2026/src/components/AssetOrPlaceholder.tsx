@@ -5,7 +5,7 @@ import {COLORS, FONT} from '../theme';
 
 const VIDEO_EXT = /\.(mp4|mov|webm|m4v)$/i;
 
-const fileExists = (src: string): boolean => {
+export const fileExists = (src: string): boolean => {
   try {
     const clean = src.replace(/^\/+/, '');
     return getStaticFiles().some((f) => f.name === clean);

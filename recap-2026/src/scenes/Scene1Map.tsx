@@ -114,6 +114,12 @@ export const Scene1Map: React.FC = () => {
     ...SCENE1.headline.after.split(' '),
   ];
   const subP = smooth(frame, S1.sublineIn, 18);
+  const useP = smooth(frame, S1.usingIn, 18);
+  // "2026" besar di tengah → mengecil & naik ke atas judul
+  const yearIn = pop(frame, S1.yearIn, {damping: 12, stiffness: 120});
+  const yearMove = ease(frame, [S1.yearShrink, S1.yearShrink + 26], [0, 1], Easing.inOut(Easing.cubic));
+  const yearScale = interpolate(yearMove, [0, 1], [1, 0.3]) * (0.7 + 0.3 * yearIn);
+  const yearY = interpolate(yearMove, [0, 1], [860, 250]);
 
   return (
     <SceneFade fadeIn={false} fadeOut={false}>
@@ -182,8 +188,32 @@ export const Scene1Map: React.FC = () => {
         return <Pin key={i} frame={frame} start={S1.firstPin + i * S1.pinStagger} x={pos.x} y={pos.y} />;
       })}
 
+      {/* ===== "2026" ===== */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          width: 950,
+          top: yearY - 170,
+          height: 340,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontFamily: FONT,
+          fontWeight: 700,
+          fontSize: 320,
+          letterSpacing: -8,
+          color: COLORS.blue,
+          textShadow: `0 0 ${60 * (1 - yearMove)}px rgba(255,255,255,0.95), 0 12px 40px rgba(48,100,209,${0.25 * (1 - yearMove)})`,
+          opacity: interpolate(frame, [S1.yearIn, S1.yearIn + 6], [0, 1], clamp),
+          transform: `scale(${yearScale})`,
+        }}
+      >
+        {SCENE1.year}
+      </div>
+
       {/* Keterangan: baris 1 = "Digunakan 2.000+", baris 2 = sisanya */}
-      <div style={{position: 'absolute', top: 320, left: 25, width: 900, fontFamily: FONT, textAlign: 'center'}}>
+      <div style={{position: 'absolute', top: 330, left: 25, width: 900, fontFamily: FONT, textAlign: 'center'}}>
         {[words.slice(0, 2), words.slice(2)].map((line, li) => (
           <div
             key={li}
@@ -224,6 +254,19 @@ export const Scene1Map: React.FC = () => {
           }}
         >
           {SCENE1.subline}
+        </div>
+        <div
+          style={{
+            marginTop: 8,
+            fontSize: 40,
+            fontWeight: 400,
+            color: COLORS.darkBlue,
+            opacity: useP,
+            transform: `translateY(${(1 - useP) * 20}px)`,
+          }}
+        >
+          {SCENE1.usingText} <b style={{color: COLORS.blue}}>{SCENE1.usingBrand}</b>
+          <span style={{opacity: 0.6}}> · {SCENE1.partOf}</span>
         </div>
       </div>
     </SceneFade>

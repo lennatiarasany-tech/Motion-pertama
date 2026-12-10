@@ -13,17 +13,17 @@ import {COLORS, FONT, SKY_BG} from '../theme';
 
 const SCREEN_W = 480; // lebar layar laptop saat kecil
 const BEZEL = SCREEN_W * 0.03;
-const CENTER_Y = 900;
+const CENTER_Y = 960;
 const FULL_SCALE = 1080 / SCREEN_W; // layar memenuhi lebar frame
 
 // 3 balon di atas layar, 3 di bawah (selang-seling)
 const SLOT = [
-  {x: 60, y: 300},
-  {x: 60, y: 1300},
-  {x: 500, y: 330},
-  {x: 500, y: 1330},
-  {x: 270, y: 440},
-  {x: 270, y: 1420},
+  {x: 50, y: 500},
+  {x: 60, y: 1340},
+  {x: 520, y: 470},
+  {x: 520, y: 1330},
+  {x: 290, y: 560},
+  {x: 290, y: 1420},
 ];
 
 export const Scene3Fitur: React.FC = () => {
@@ -31,25 +31,27 @@ export const Scene3Fitur: React.FC = () => {
 
   const appear = smooth(frame, S3.laptopIn, 20);
   const zoom = ease(frame, [S3.zoomStart, S3.zoomStart + S3.zoomDur], [0, 1], Easing.inOut(Easing.cubic));
-  const outro = ease(frame, [S3.outroStart, S3.outroStart + 25], [0, 1]);
-  const scale = interpolate(zoom, [0, 1], [0.9 * appear + 0.1, FULL_SCALE]) * interpolate(outro, [0, 1], [1, 0.8]);
+  const hazeP = smooth(frame, S3.titleIn, 22);
+  const scale = interpolate(zoom, [0, 1], [0.9 * appear + 0.1, FULL_SCALE]);
   const laptopW = SCREEN_W + BEZEL * 2;
   const screenH = SCREEN_W * LAPTOP_SCREEN_RATIO;
-  const laptopY = interpolate(outro, [0, 1], [0, 140]); // turun sedikit memberi ruang judul
 
   return (
     <SceneFade bg={SKY_BG}>
       <SkyGrid drift={frame} />
+
+      {/* (siluet di belakang laptop & balon) */}
+      <Haze progress={hazeP} height={900} />
 
       {/* Laptop: zoom sampai layar memenuhi lebar frame */}
       <div
         style={{
           position: 'absolute',
           left: 540 - laptopW / 2,
-          top: CENTER_Y - screenH / 2 - BEZEL + laptopY,
+          top: CENTER_Y - screenH / 2 - BEZEL,
           transformOrigin: `${laptopW / 2}px ${screenH / 2 + BEZEL}px`,
           transform: `scale(${scale})`,
-          opacity: interpolate(frame, [0, 10], [0, 1], clamp),
+          opacity: interpolate(frame, [S3.laptopIn, S3.laptopIn + 10], [0, 1], clamp),
         }}
       >
         <LaptopMockup screenWidth={SCREEN_W}>
@@ -72,9 +74,9 @@ export const Scene3Fitur: React.FC = () => {
               position: 'absolute',
               left: SLOT[i].x,
               top: SLOT[i].y,
-              opacity: o * (1 - outro),
+              opacity: o,
               transformOrigin: top ? '50% 100%' : '50% 0%',
-              transform: `translateY(${float}px) scale(${p * (1 - outro * 0.3)})`,
+              transform: `translateY(${float}px) scale(${p})`,
               fontFamily: FONT,
             }}
           >
@@ -98,13 +100,10 @@ export const Scene3Fitur: React.FC = () => {
         );
       })}
 
-      {/* Siluet putih + judul penutup */}
-      <Haze progress={outro} />
-      {frame >= S3.outroStart && (
-        <div style={{position: 'absolute', top: 300, left: 50, width: 850}}>
-          <KineticText text={SCENE3.closing} start={S3.outroStart + 8} fontSize={80} color={COLORS.navy} highlight={['mitra', 'regulasi']} />
-        </div>
-      )}
+      {/* Judul di atas (muncul di awal) */}
+      <div style={{position: 'absolute', top: 210, left: 40, width: 870}}>
+        <KineticText text={SCENE3.title} start={S3.titleIn + 6} fontSize={84} color={COLORS.navy} highlight={['Puluhan', 'fitur']} />
+      </div>
     </SceneFade>
   );
 };

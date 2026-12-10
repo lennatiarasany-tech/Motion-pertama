@@ -3,7 +3,8 @@ import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {SceneFade} from '../components/SceneFade';
 import {SkyGrid} from '../components/SkyGrid';
 import {AssetOrPlaceholder} from '../components/AssetOrPlaceholder';
-import {ReelsTitle} from '../components/ReelsTitle';
+import {Haze} from '../components/Haze';
+import {KineticText} from '../components/KineticText';
 import {clamp, ease, smooth} from '../components/anim';
 import {SCENE2} from '../data';
 import {S2} from '../timing';
@@ -26,7 +27,8 @@ export const Scene2Testimoni: React.FC = () => {
   const grow = ease(frame, [S2.introEnd, S2.introEnd + S2.firstClipGrow], [0, 1], Easing.inOut(Easing.cubic));
   const reveal = ease(frame, [0, S2.scrollReveal], [0, 1], Easing.inOut(Easing.cubic));
   const titleOut = ease(frame, [S2.introEnd - 8, S2.introEnd + 6], [0, 1]);
-  const drift = interpolate(frame, [S2.titleIn, S2.introEnd], [1, 1.05], clamp);
+  const hazeIn = smooth(frame, S2.hazeIn, 22);
+  const lineP = smooth(frame, S2.textIn, 14);
 
   return (
     <SceneFade bg={SKY_BG} fadeIn={false}>
@@ -46,23 +48,38 @@ export const Scene2Testimoni: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      {/* ===== Judul kuning gaya Reels ===== */}
+      {/* ===== Siluet biru transparan + "ini kata mereka" ===== */}
       {grow < 1 && (
-        <div
-          style={{
-            position: 'absolute',
-            left: CENTER.x - 430,
-            top: CENTER.y - 210,
-            width: 860,
-            height: 420,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: 1 - titleOut,
-            transform: `scale(${drift * (1 + titleOut * 0.15)})`,
-          }}
-        >
-          <ReelsTitle title={SCENE2.title} script={SCENE2.script} start={S2.titleIn} />
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - titleOut}}>
+          <Haze progress={hazeIn} rgb="48,100,209" strength={0.82} height={1250} />
+          <div
+            style={{
+              position: 'absolute',
+              top: 300,
+              left: 40,
+              width: 870,
+              textAlign: 'center',
+              fontFamily: FONT,
+              fontWeight: 500,
+              fontSize: 50,
+              color: 'rgba(255,255,255,0.92)',
+              opacity: lineP,
+              transform: `translateY(${(1 - lineP) * 20}px)`,
+              textShadow: '0 4px 18px rgba(20,40,90,0.35)',
+            }}
+          >
+            {SCENE2.topLine}
+          </div>
+          <div style={{position: 'absolute', top: 380, left: 20, width: 910}}>
+            <KineticText
+              text={SCENE2.mainLine}
+              start={S2.textIn + 14}
+              fontSize={104}
+              wordStagger={5}
+              color="#fff"
+              style={{textShadow: '0 6px 24px rgba(20,40,90,0.4)', letterSpacing: -1.5}}
+            />
+          </div>
         </div>
       )}
 

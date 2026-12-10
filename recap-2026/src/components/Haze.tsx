@@ -1,7 +1,12 @@
 import React from 'react';
 
-/** Siluet putih lembut yang turun dari atas layar. progress 0 → 1. */
-export const Haze: React.FC<{progress: number; height?: number}> = ({progress, height = 1150}) => (
+/** Siluet (default putih; bisa biru transparan) lembut yang turun dari atas layar. progress 0 → 1. */
+export const Haze: React.FC<{progress: number; height?: number; rgb?: string; strength?: number}> = ({
+  progress,
+  height = 1150,
+  rgb = '255,255,255',
+  strength = 1,
+}) => (
   <div
     style={{
       position: 'absolute',
@@ -10,7 +15,16 @@ export const Haze: React.FC<{progress: number; height?: number}> = ({progress, h
       top: -250,
       height,
       background:
-        'linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 28%, rgba(255,255,255,0.88) 42%, rgba(255,255,255,0.55) 58%, rgba(255,255,255,0.22) 74%, rgba(255,255,255,0) 100%)',
+        `linear-gradient(to bottom, ${[
+          [1, 0],
+          [1, 28],
+          [0.88, 42],
+          [0.55, 58],
+          [0.22, 74],
+          [0, 100],
+        ]
+          .map(([a, pos]) => `rgba(${rgb},${a * strength}) ${pos}%`)
+          .join(', ')})`,
       filter: 'blur(40px)',
       opacity: progress,
       transform: `translateY(${(1 - progress) * -450}px)`,
