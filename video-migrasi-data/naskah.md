@@ -24,10 +24,10 @@ Notasi:
 [reassuring] Tenang, [pause] nggak perlu sampai TUTUP apotek!
 ```
 
-**vo-03.mp3** · Langkah 1 (chat kirim file Excel) · mulai 6,0 · target ±3 dtk
+**vo-03.mp3** · Langkah 1 (chat kirim file Excel) · mulai 6,0 · target ±3,8 dtk
 
 ```
-[warmly] Pertama, kamu cukup KIRIM data ke tim support.
+[warmly] Pertama, setelah langganan... [pause] kamu cukup KIRIM data ke tim support.
 ```
 
 **vo-04.mp3** · Langkah 2 (laptop tim support mengecek) · mulai 9,4 · target ±3 dtk
