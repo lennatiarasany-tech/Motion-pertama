@@ -1,4 +1,4 @@
-<!--@TITLE Digikes · Adegan 3 · Puluhan fitur baru (gradien brand lembut)-->
+<!--@TITLE Digikes · Adegan 3 · 8 fitur baru + keterangan-->
 <!--@RASIO 9:16-->
 <!--@HEAD-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
@@ -54,47 +54,89 @@ canvas#par{position:absolute;inset:0}
 .bal{background:#ffffff;color:#14213a;box-shadow:0 16px 34px rgba(0,25,30,.35)}
 .bal .ik{background:linear-gradient(135deg,#41698c,#3f7757);color:#fff}
 .bal:after{border-top-color:#ffffff}
+
+/* layar per fitur */
+#layar .lyr{position:absolute;inset:0;overflow:hidden;border-radius:6px}
+#layar .lyr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#layar .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(240,246,250,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#layar .ph .bi{width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,#41698c,#3f7757);color:#fff;display:flex;align-items:center;justify-content:center;font:700 52px 'Ubuntu';box-shadow:0 12px 30px rgba(20,50,60,.3)}
+#layar .ph b{font:700 40px 'Ubuntu';color:#1d3b4a}
+#layar .ph s{text-decoration:none;font:400 22px 'Ubuntu';color:#55707e}
+/* sorotan fitur aktif */
+.fit{position:absolute;left:0;top:0;display:flex;align-items:center;gap:22px;padding:22px 34px 24px 22px;border-radius:34px;background:#fff;color:#14213a;opacity:0;
+  box-shadow:0 20px 44px rgba(10,35,45,.35);max-width:820px;box-sizing:border-box}
+.fit .ik{flex:none;width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,#41698c,#3f7757);color:#fff;display:flex;align-items:center;justify-content:center;font:700 44px 'Ubuntu'}
+.fit .nm{font:700 44px/1.1 'Ubuntu';white-space:nowrap}
+.fit .nm .baru{display:inline-block;vertical-align:middle;margin:-6px 0 0 12px;padding:6px 14px;border-radius:14px;background:#ff8a3d;color:#fff;font:700 22px 'Ubuntu';letter-spacing:.06em}
+.fit .kt{margin-top:8px;font:400 32px/1.25 'Ubuntu';color:#4b6170}
+.fit:after{content:'';position:absolute;left:50%;bottom:-20px;margin-left:-20px;border:20px solid transparent;border-top-color:#fff;border-bottom:0}
+/* label kecil di akhir */
+.chip{position:absolute;left:0;top:0;padding:14px 26px;border-radius:30px;background:#fff;color:#14213a;font:500 36px 'Ubuntu';white-space:nowrap;opacity:0;box-shadow:0 12px 26px rgba(10,35,45,.3)}
+.chip.lain{background:#ff8a3d;color:#fff;font-weight:700}
 </style>
 <!--@BODY-->
 <div id="latar"></div><div id="grid"></div><div id="cahaya"></div><div id="vig2"></div><canvas id="par"></canvas>
 <div class="jud" id="j1">Puluhan<br><span class="sorot">fitur baru</span></div>
 <div class="jud" id="j2">dirilis sesuai <b>kebutuhan mitra</b><br>&amp; <b>regulasi terbaru</b></div>
 <div id="bayang"></div>
-<div id="laptop"><div id="tutup"><div id="layar"><img src="assets/gambar/layar.png"><div class="ui-sorot" id="sorot"></div></div></div><div id="alas"></div></div>
+<div id="laptop"><div id="tutup"><div id="layar"><div class="lyr" id="lyr0"><img src="assets/gambar/layar.png"></div><div class="ui-sorot" id="sorot"></div></div></div><div id="alas"></div></div>
 <div id="a2"></div><div id="sapu"><i></i><i></i><i></i></div>
 <!--@SCRIPT-->
-/* Versi terang adegan 3. Nama fitur diambil dari menu aplikasi di screenshot — label BARU masih perlu dikonfirmasi. */
+/* 8 fitur baru. Keterangan = DRAF dari nama fitur, perlu dicek tim Digikes.
+   Layar tiap fitur: taruh screenshot di assets/gambar/fitur-<n>.png (n = 1..8). Selama belum ada, tampil kartu sementara. */
 const FITUR = [
-  ['Pelayanan Klinik', '✚', 1], ['Konsinyasi Masuk', '⇄', 1], ['Program Promo', '%', 0], ['Akuntansi', '▤', 1],
-  ['Tanya AI', '✦', 1], ['Analisis', '↗', 0], ['Persediaan', '▦', 0], ['Laporan', '✓', 0]];
-const POS = [[680, 'ki', 10], [792, 'ka', 10], [904, 'ki', 60], [1016, 'ka', 40], [1128, 'ki', 0], [1240, 'ka', 20], [1352, 'ki', 40], [1464, 'ka', 0]];
-const D = 1.0;   /* adegan 3 dimulai setelah transisi */
-const WAKTU = {sapu: [.15, 1.05], laptop: [D, D + .9], buka: [D + .3, D + 1.3], j1: D + .2, sorotJ: [D + .6, D + 1.0], j2: D + 1.2, balon0: D + 1.5, jeda: .3};
-const BAL = FITUR.map(([n, ik, baru], i) => mk('div', 'bal ' + POS[i][1], $('#stage'), `<span class="ik">${ik}</span>${n}${baru ? '<span class="baru">BARU</span>' : ''}`));
-const PAR = $('#par'), PX = PAR.getContext('2d'); PAR.width = W; PAR.height = H;
-const BINTIK = []; { const r = rng(5); for (let i = 0; i < 0; i++) BINTIK.push({x: r() * W, y: r() * H, v: 15 + r() * 35, s: 3 + r() * 6, a: .15 + r() * .3}); }
+  ['Multi Outlet Grup', 'Kelola banyak cabang dalam satu akun', '⌂'],
+  ['QRIS Digikes', 'Terima pembayaran QRIS langsung di kasir', '▣'],
+  ['Fraud Detection Faktur AI', 'AI menandai faktur yang janggal', '⚠'],
+  ['Insight AI', 'Ringkasan & saran bisnis otomatis', '✦'],
+  ['Form Pelayanan Klinis', 'Catat pelayanan pasien lebih rapi', '✎'],
+  ['KPI Karyawan', 'Pantau kinerja tim dengan mudah', '★'],
+  ['Pemeriksaan Lab', 'Catat & simpan hasil lab pasien', '⚗'],
+  ['Pemeriksaan Gigi', 'Rekam pemeriksaan gigi pasien', '✚']];
+const D = 1.0, F0 = D + 1.7, LAMA = 1.1, AKHIR = F0 + FITUR.length * LAMA;
+const WAKTU = {sapu: [.15, 1.05], laptop: [D, D + .9], buka: [D + .3, D + 1.3], j1: D + .2, sorotJ: [D + .6, D + 1.0], j2: D + 1.1};
+const IMG = {}; const muatGambar = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = src; r(); }; i.onerror = () => r(); i.src = src; });
+const LYR = [], FIT = [], CHIP = [];
+function siapkan() {
+  FITUR.forEach(([n, k, ik], i) => {
+    const l = mk('div', 'lyr', $('#layar')); l.style.opacity = 0;
+    l.innerHTML = IMG['f' + i] ? `<img src="${IMG['f' + i]}">` : `<img src="assets/gambar/layar.png"><div class="ph"><div class="bi">${ik}</div><b>${n}</b><s>(screenshot menyusul)</s></div>`;
+    $('#layar').insertBefore(l, $('#sorot')); LYR.push(l);
+    FIT.push(mk('div', 'fit', $('#stage'), `<div class="ik">${ik}</div><div><div class="nm">${n}<span class="baru">BARU</span></div><div class="kt">${k}</div></div>`));
+  });
+  [...FITUR.map(f => f[0]), '+ puluhan fitur lainnya'].forEach((n, i) => CHIP.push(mk('div', 'chip' + (i === FITUR.length ? ' lain' : ''), $('#stage'), n)));
+}
+/* posisi label akhir: zig-zag, 9 baris */
+const CPOS = Array.from({length: 9}, (_, i) => [680 + i * 96, i % 2 ? 'ka' : 'ki', [0, 10, 70, 40, 20, 60, 50, 0, 120][i]]);
 const SCENE = {
-  dur: 7,
+  dur: AKHIR + 2.2,
   audio: {vo: [], sfx: [], music: null},
   sub: {gaya: 'mati'},
+  muat() { return Promise.all(FITUR.map((_, i) => muatGambar('f' + i, `assets/gambar/fitur-${i + 1}.png`))).then(siapkan); },
   build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .12, b: 14}); wIn(tl, $('#j2'), WAKTU.j2, {st: .05, b: 10}); },
   frame(t) {
-    /* transisi: akhir adegan 2 -> tiga bilah (biru, biru muda, putih) menyapu ke atas -> latar putih */
+    if (!FIT.length) return;
     const ks = seg(t, ...WAKTU.sapu);
-    $('#a2').style.opacity = 1 - E.io(seg(t, .15, 1.0)); $('#a2').style.transform = `scale(${1 + .06 * seg(t, 0, .6)})`;
-    [...$('#sapu').children].forEach((b, i) => { const k = E.io(clamp(ks * 1.5 - i * .18)), y = lerp(110, -40, k) + i * 6;
-      b.style.top = (y + i * 0) + '%'; b.style.height = lerp(30, 160, Math.sin(k * Math.PI) * .5 + .2) + '%'; b.style.transform = `rotate(-8deg)`; b.style.opacity = k > 0 && k < 1 ? 1 : 0; });
+    $('#a2').style.opacity = 1 - E.io(seg(t, .15, 1.0)); $('#a2').style.transform = `scale(${1 + .06 * seg(t, 0, 1)})`;
     $('#grid').style.transform = `translateY(${t * -14}px)`;
-    PX.clearRect(0, 0, W, H); BINTIK.forEach(b => { const y = ((b.y - t * b.v) % H + H) % H; PX.globalAlpha = b.a; PX.fillStyle = '#ffffff'; PX.beginPath(); PX.arc(b.x + Math.sin(t + b.y) * 10, y, b.s, 0, 7); PX.fill(); });
-    const kl = E.out(seg(t, ...WAKTU.laptop)), kb = E.out(seg(t, ...WAKTU.buka)), dor = 1 + .04 * seg(t, D, 7);
+    const kl = E.out(seg(t, ...WAKTU.laptop)), kb = E.out(seg(t, ...WAKTU.buka)), dor = 1 + .03 * seg(t, D, SCENE.dur);
     $('#laptop').style.transform = `translateY(${(1 - kl) * 320}px) scale(${dor})`; $('#laptop').style.opacity = kl;
     $('#tutup').style.transform = `rotateX(${lerp(-88, 0, kb)}deg)`; $('#bayang').style.opacity = kl;
     $('#sorot').style.transform = `translateX(${lerp(-120, 120, seg(t, D + 1.2, D + 2.2))}%)`;
     $('#j1 .sorot').style.setProperty('--k', E.out(seg(t, ...WAKTU.sorotJ)));
-    const sumber = {x: 540, y: 1330};
-    BAL.forEach((el, i) => { const a = WAKTU.balon0 + i * WAKTU.jeda, k = seg(t, a, a + .7), m = E.back ? E.back(k) : E.out(k), [py, sisi, gs] = POS[i];
-      const w = el.offsetWidth, h = el.offsetHeight, px = sisi === 'ki' ? AMAN.kiri + gs : AMAN.kanan - w - gs,
-        x = lerp(sumber.x - w / 2, px, E.out(k)), y = lerp(sumber.y - h / 2, py, E.out(k)) + Math.sin(t * 1.6 + i * 1.3) * 10 * k;
-      el.style.opacity = clamp(k * 4); el.style.transform = `translate(${x}px,${y}px) scale(${lerp(.2, 1, m)}) rotate(${Math.sin(t * 1.1 + i) * 1.6 * k}deg)`; });
+    /* fitur satu per satu: layar geser masuk + zoom pelan, kartu keterangan meletup di atas laptop */
+    FITUR.forEach((_, i) => {
+      const a = F0 + i * LAMA, b = a + LAMA, terakhir = i === FITUR.length - 1;
+      const kin = E.out(seg(t, a, a + .35)), kout = E.io(seg(t, AKHIR, AKHIR + .4));
+      const l = LYR[i]; l.style.opacity = t >= a ? 1 - kout : 0;
+      l.style.transform = `translateX(${(1 - kin) * 100}%) scale(${1 + .08 * seg(t, a, b + .35)})`; l.style.zIndex = 2 + i;
+      const f = FIT[i], fi = seg(t, a, a + .4), fo = seg(t, b - .18, b + .05), w = f.offsetWidth, h = f.offsetHeight;
+      const m = E.back ? E.back(fi) : E.out(fi), x = (AMAN.kiri + AMAN.kanan) / 2 - w / 2, y = 1060 - h - 34;
+      f.style.opacity = clamp(fi * 4) * (1 - fo); f.style.transform = `translate(${x}px,${y + (1 - E.out(fi)) * 60 - fo * 40}px) scale(${lerp(.6, 1, m) * lerp(1, .9, fo)})`;
+    });
+    /* akhir: semua fitur berkumpul sebagai label kecil + "puluhan fitur lainnya" */
+    CHIP.forEach((c, i) => { const a = AKHIR + .2 + i * .09, k = seg(t, a, a + .55), m = E.back ? E.back(k) : E.out(k), [py, sisi, gs] = CPOS[i], w = c.offsetWidth;
+      const px = sisi === 'ki' ? AMAN.kiri + gs : AMAN.kanan - w - gs, y = py + Math.sin(t * 1.6 + i * 1.3) * 8 * k;
+      c.style.opacity = clamp(k * 4); c.style.transform = `translate(${px}px,${y + (1 - E.out(k)) * 50}px) scale(${lerp(.5, 1, m)})`; });
   }
 };
