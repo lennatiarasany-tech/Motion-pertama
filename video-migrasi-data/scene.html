@@ -132,7 +132,7 @@
   <div class="adegan" id="sHook">
     <div class="ctr" style="top:240px"><span class="pil" id="hTag" style="font-size:40px;background:var(--tua);color:#fff">Pertanyaan calon pengguna</span></div>
     <div id="hBub" class="kartu" style="left:90px;top:400px;width:900px;height:640px;border-radius:64px;padding:70px 70px;overflow:visible">
-      <div id="hTeks" class="disp" style="font-size:88px;color:var(--tua)">Berapa <span class="hl" id="hKunci">lama</span> pindahin data dari aplikasi lama ke Apotek Digital?</div>
+      <div id="hTeks" class="disp" style="font-size:80px;color:var(--tua)">Mau pindah ke Apotek Digital, tapi ragu pindahin datanya <span class="hl" id="hKunci">berapa lama?</span></div>
       <svg style="position:absolute;left:170px;bottom:-78px" width="120" height="90"><path d="M0 0 L120 0 L18 88 Z" fill="#fff"/></svg>
     </div>
     <div id="hAva" style="position:absolute;left:150px;top:1150px;width:250px;height:250px;border-radius:50%;background:#DCEBFF;
@@ -489,7 +489,7 @@ const SCENE = {
   muat: () => Promise.all([Promise.all(Array.from({length: 78}, (_, i) => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = `assets/gambar/kasir/${String(i + 1).padStart(3, '0')}.jpg`; }))).then(a => { IMG.kasir = a.filter(Boolean); }), muatGambar('lengkap', 'assets/gambar/logo-lengkap.png'), muatGambar('foto', 'assets/gambar/foto-support.png'), muatGambar('logo', 'assets/gambar/logo.png'), muatGambar('layar', 'assets/gambar/layar-app.png').then(() => IMG.layar || muatGambar('layar', 'assets/gambar/layar-app-sementara.png'))]).then(pasangGambar),
   sub: {gaya: 'mati'},
   audio: {vo: [
-    {src: 'assets/audio/vo-01.mp3', at: 0.10, teks: 'Berapa lama sih... pindahin data ke Apotek Digital?'},
+    {src: 'assets/audio/vo-01.mp3', at: 0.10, teks: 'Mau pindah ke Apotek Digital, tapi ragu pindahin datanya berapa lama?'},
     {src: 'assets/audio/vo-02.mp3', at: 2.80, teks: 'Tenang, nggak perlu sampai tutup apotek!'},
     {src: 'assets/audio/vo-03.mp3', at: 5.70, teks: 'Pertama, kamu cukup kirim data ke tim support.'},
     {src: 'assets/audio/vo-04.mp3', at: 8.60, teks: 'Lalu, datanya kami cek dulu... sampai rapi.'},
@@ -523,7 +523,7 @@ const SCENE = {
   frame(t) {
     latar(t); depan(t);
     /* kamera: dorong pelan + goyang halus, sentak kecil di tiap kata kunci */
-    const hent = [T.hook + .9, T.jawab + 1.0, T.train + 5.5].reduce((s, a) => s + Math.exp(-((t - a) ** 2) / .004) * 1, 0);
+    const hent = [T.hook + 1.4, T.jawab + 1.0, T.train + 5.5].reduce((s, a) => s + Math.exp(-((t - a) ** 2) / .004) * 1, 0);
     $('#dunia').style.transform = `translate(${nz(t * .35, 1) * 7 + hent * 6}px,${nz(t * .35, 2) * 7}px) scale(${1.0 + .025 * ((t * .12) % 1) + hent * .01})`;
     $('#bg').style.transform = `translate(${nz(t * .2, 7) * 30 - t * 1.2}px,${nz(t * .2, 8) * 20}px)`;
 
@@ -531,8 +531,8 @@ const SCENE = {
     if (adegan(SA.hook, t, -1, T.jawab + .2)) {
       muncul($('#hBub'), t, -.12, {s: .75, y: 60, d: .55});
       muncul($('#hTag'), t, .05, {s: .6});
-      $('#hKunci').style.setProperty('--k', E.out(seg(t, .85, 1.2)));
-      $('#hKunci').style.transform = `scale(${lerp(1.6, 1, E.back(seg(t, .8, 1.15)))})`;
+      $('#hKunci').style.setProperty('--k', E.out(seg(t, 1.35, 1.7)));
+      $('#hKunci').style.transform = `scale(${lerp(1.6, 1, E.back(seg(t, 1.3, 1.65)))})`;
       muncul($('#hAva'), t, .35, {s: .3, y: 80, post: ` rotate(${Math.sin(t * 3) * 6}deg)`});
       muncul($('#hNama'), t, .6, {s: .9, y: 20});
     }

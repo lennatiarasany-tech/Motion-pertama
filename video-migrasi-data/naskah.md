@@ -12,10 +12,10 @@ Notasi:
 
 ---
 
-**vo-01.mp3** · Adegan 1 (balon pertanyaan) · mulai 0,2 · target ±2,9 dtk
+**vo-01.mp3** · Adegan 1 (balon pertanyaan) · mulai 0,1 · target ±3,5 dtk
 
 ```
-[curious] Berapa LAMA sih... pindahin data ke Apotek Digital?
+[curious] Mau pindah ke Apotek Digital... [pause] tapi ragu, pindahin datanya berapa LAMA?
 ```
 
 **vo-02.mp3** · Adegan 2 (papan TUTUP jadi BUKA) · mulai 3,3 · target ±2,3 dtk
