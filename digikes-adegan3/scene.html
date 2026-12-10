@@ -1,0 +1,96 @@
+<!--@TITLE Digikes · Adegan 3 · Puluhan fitur baru (konsep)-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{background:#0b1c2e;font-family:'Ubuntu'}
+#latar{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 62%,#1d6f8f 0%,#123d5e 45%,#0a1d33 100%)}
+#sinar{position:absolute;left:50%;top:62%;width:1700px;height:1700px;margin:-850px 0 0 -850px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(120,220,235,.0),rgba(120,220,235,.10),rgba(120,220,235,0) 12%,rgba(120,220,235,.08) 25%,rgba(120,220,235,0) 37%,rgba(120,220,235,.10) 50%,rgba(120,220,235,0) 62%,rgba(120,220,235,.08) 75%,rgba(120,220,235,0) 87%,rgba(120,220,235,.10));
+  -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent)}
+canvas#par{position:absolute;inset:0}
+.jud{position:absolute;left:70px;right:150px;text-align:center;color:#fff;text-shadow:0 5px 0 rgba(6,22,36,.5),0 10px 40px rgba(4,18,32,.6)}
+#j1{top:230px;font-weight:700;font-size:112px;line-height:1.05;opacity:0}
+#j2{top:480px;font-weight:400;font-size:46px;line-height:1.3;opacity:0}
+#j2 b{font-weight:700}
+/* laptop */
+#laptop{position:absolute;left:50%;top:1090px;width:900px;margin-left:-450px;perspective:2400px}
+#tutup{position:relative;width:820px;height:520px;margin:0 auto;transform-origin:50% 100%;border-radius:28px 28px 6px 6px;background:#1b1f27;padding:22px 22px 26px;box-sizing:border-box;
+  box-shadow:0 0 0 3px #3a414d inset,0 30px 80px rgba(0,0,0,.45)}
+#layar{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:#eef4f7}
+#alas{position:relative;width:900px;height:34px;margin:0 auto;border-radius:0 0 26px 26px;background:linear-gradient(#c9d0d8,#8b939e);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+#alas:before{content:'';position:absolute;left:50%;top:0;width:150px;height:12px;margin-left:-75px;border-radius:0 0 12px 12px;background:#9aa2ad}
+#bayang{position:absolute;left:50%;top:1640px;width:980px;height:70px;margin-left:-490px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0))}
+/* UI aplikasi di layar */
+.ui-side{position:absolute;left:0;top:0;bottom:0;width:150px;background:#0f4c6e}
+.ui-side i{display:block;height:16px;margin:22px 20px 0;border-radius:8px;background:rgba(255,255,255,.25)}
+.ui-side i.on{background:#4fd1c5}
+.ui-logo{margin:22px 20px 6px;font:700 26px 'Ubuntu';color:#fff}
+.ui-top{position:absolute;left:150px;right:0;top:0;height:54px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ui-top b{position:absolute;left:24px;top:16px;font:700 22px 'Ubuntu';color:#16324a}
+.ui-kartu{position:absolute;top:76px;width:180px;height:96px;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(16,50,74,.08)}
+.ui-kartu b{position:absolute;left:16px;top:14px;font:500 15px 'Ubuntu';color:#6b8094}
+.ui-kartu s{position:absolute;left:16px;top:44px;text-decoration:none;font:700 32px 'Ubuntu';color:#16324a}
+.ui-grafik{position:absolute;left:172px;right:22px;top:194px;height:186px;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(16,50,74,.08);overflow:hidden}
+.ui-grafik i{position:absolute;bottom:18px;width:34px;border-radius:6px 6px 0 0;background:linear-gradient(#4fd1c5,#1f8fb3)}
+.ui-sorot{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 70%)}
+/* balon chat fitur */
+.bal{position:absolute;left:0;top:0;display:flex;align-items:center;gap:18px;padding:16px 28px 16px 16px;border-radius:36px;background:#ffffff;color:#16324a;white-space:nowrap;
+  font:500 34px 'Ubuntu';box-shadow:0 18px 40px rgba(4,18,32,.35);opacity:0;will-change:transform}
+.bal .ik{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#4fd1c5,#1f8fb3);display:flex;align-items:center;justify-content:center;color:#fff;font:700 32px 'Ubuntu'}
+.bal .baru{margin-left:6px;padding:6px 14px;border-radius:14px;background:#ff8a3d;color:#fff;font:700 22px 'Ubuntu';letter-spacing:.06em}
+.bal:after{content:'';position:absolute;bottom:-16px;width:0;height:0;border:16px solid transparent;border-top-color:#fff;border-bottom:0}
+.bal.ki:after{left:48px}.bal.ka:after{right:48px}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="sinar"></div><canvas id="par"></canvas>
+<div class="jud" id="j1">Puluhan<br>fitur baru</div>
+<div class="jud" id="j2">dirilis sesuai <b>kebutuhan mitra</b><br>&amp; <b>regulasi terbaru</b></div>
+<div id="bayang"></div>
+<div id="laptop"><div id="tutup"><div id="layar">
+  <div class="ui-side"><div class="ui-logo">Digikes</div><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ui-top"><b>Dasbor Apotek</b></div>
+  <div class="ui-kartu" style="left:172px"><b>Penjualan</b><s id="u1">0</s></div>
+  <div class="ui-kartu" style="left:372px"><b>Resep</b><s id="u2">0</s></div>
+  <div class="ui-kartu" style="left:572px;width:190px"><b>Stok aman</b><s id="u3">0%</s></div>
+  <div class="ui-grafik" id="graf"></div>
+  <div class="ui-sorot" id="sorot"></div>
+</div></div><div id="alas"></div></div>
+<!--@SCRIPT-->
+/* Konsep adegan 3. Nama fitur di bawah = CONTOH sementara, ganti dengan daftar fitur asli Digikes. */
+const FITUR = [
+  ['Manajemen Stok', '▦', 1], ['Laporan Keuangan', 'Rp', 0], ['Resep Digital', '℞', 1], ['Kasir Cepat', '⚡', 0],
+  ['Pengingat Kedaluwarsa', '⏰', 1], ['Pesan ke PBF', '⇄', 1], ['Laporan Regulasi', '✓', 1], ['Karyawan', '☺', 0]];
+/* posisi akhir balon (x,y kiri-atas di 1080×1920) + sisi ekor */
+/* 4 baris, kiri & kanan bergantian: [y, sisi, geser dari tepi zona aman] */
+const POS = [[640, 'ki', 10], [752, 'ka', 10], [864, 'ki', 60], [976, 'ka', 50], [1088, 'ki', 0], [1200, 'ka', 20], [1312, 'ki', 40], [1424, 'ka', 0]];
+const WAKTU = {laptop: [0, .9], buka: [.3, 1.3], j1: .5, j2: 1.4, balon0: 1.5, jeda: .32};
+const BAL = FITUR.map(([n, ik, baru], i) => { const el = mk('div', 'bal ' + POS[i][1], $('#stage'), `<span class="ik">${ik}</span>${n}${baru ? '<span class="baru">BARU</span>' : ''}`); return el; });
+const GR = $('#graf'); const TB = [.55, .7, .45, .8, .62, .9, .75, .95, .85, 1]; TB.forEach((v, i) => { const b = mk('i', '', GR); b.style.left = (22 + i * 52) + 'px'; b._v = v; });
+const PAR = $('#par'), PX = PAR.getContext('2d'); PAR.width = W; PAR.height = H;
+const BINTIK = []; { const r = rng(5); for (let i = 0; i < 70; i++) BINTIK.push({x: r() * W, y: r() * H, v: 20 + r() * 50, s: 1.5 + r() * 3.5, a: .15 + r() * .35}); }
+const SCENE = {
+  dur: 6,
+  audio: {vo: [], sfx: [], music: null},
+  sub: {gaya: 'mati'},
+  build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .12, b: 14}); wIn(tl, $('#j2'), WAKTU.j2, {st: .05, b: 10}); },
+  frame(t) {
+    /* latar: sinar berputar pelan + bintik cahaya naik */
+    $('#sinar').style.transform = `rotate(${t * 8}deg)`;
+    PX.clearRect(0, 0, W, H); BINTIK.forEach(b => { const y = ((b.y - t * b.v) % H + H) % H; PX.globalAlpha = b.a; PX.fillStyle = '#bff3f0'; PX.beginPath(); PX.arc(b.x + Math.sin(t + b.y) * 10, y, b.s, 0, 7); PX.fill(); });
+    /* laptop naik + layar terbuka + dorongan kamera pelan */
+    const kl = E.out(seg(t, ...WAKTU.laptop)), kb = E.out(seg(t, ...WAKTU.buka)), dor = 1 + .04 * seg(t, 0, 6);
+    $('#laptop').style.transform = `translateY(${(1 - kl) * 320}px) scale(${dor})`; $('#laptop').style.opacity = kl;
+    $('#tutup').style.transform = `rotateX(${lerp(-88, 0, kb)}deg)`; $('#bayang').style.opacity = kl;
+    const ku = E.out(seg(t, 1.0, 2.6));
+    $('#u1').textContent = 'Rp' + Math.round(48 * ku) + ' jt'; $('#u2').textContent = Math.round(312 * ku); $('#u3').textContent = Math.round(98 * ku) + '%';
+    [...GR.children].forEach((b, i) => b.style.height = (150 * b._v * E.out(seg(t, 1.0 + i * .06, 1.8 + i * .06))) + 'px');
+    $('#sorot').style.transform = `translateX(${lerp(-120, 120, seg(t, 1.2, 2.2))}%)`;
+    /* balon fitur: meletup dari layar, melayang ke posisinya, lalu mengapung */
+    const sumber = {x: 540, y: 1330};
+    BAL.forEach((el, i) => { const a = WAKTU.balon0 + i * WAKTU.jeda, k = seg(t, a, a + .7), m = E.back ? E.back(k) : E.out(k), [py, sisi, gs] = POS[i];
+      const w = el.offsetWidth, h = el.offsetHeight, px = sisi === 'ki' ? AMAN.kiri + gs : AMAN.kanan - w - gs, x = lerp(sumber.x - w / 2, px, E.out(k)), y = lerp(sumber.y - h / 2, py, E.out(k)) + Math.sin(t * 1.6 + i * 1.3) * 10 * k;
+      el.style.opacity = clamp(k * 4); el.style.transform = `translate(${x}px,${y}px) scale(${lerp(.2, 1, m)}) rotate(${Math.sin(t * 1.1 + i) * 1.6 * k}deg)`; });
+  }
+};
