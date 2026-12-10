@@ -59,6 +59,13 @@
   text-shadow:0 2px 0 rgba(6,22,36,.6),0 4px 18px rgba(4,18,32,.85)}
 #induk{position:absolute;left:0;right:0;text-align:center;font-family:'Ubuntu';font-weight:400;font-size:42px;color:#ffffff;opacity:0;
   text-shadow:0 2px 0 rgba(6,22,36,.6),0 4px 18px rgba(4,18,32,.85)}
+#adegan2{position:absolute;inset:0;opacity:0;z-index:60;overflow:hidden;background:#0b1c2e}
+#klip{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#redup{position:absolute;inset:0;background:radial-gradient(ellipse 95% 38% at 50% 50%,rgba(4,16,28,.72) 0%,rgba(4,16,28,.38) 60%,rgba(4,16,28,.22) 100%)}
+#kalimat{position:absolute;left:0;right:0;top:0;text-align:center;font-family:'Ubuntu';color:#ffffff;line-height:1.12;
+  text-shadow:0 5px 0 rgba(6,22,36,.55),0 10px 40px rgba(4,18,32,.75)}
+#kalimat .b1{font-weight:700;font-size:118px}
+#kalimat .b2{font-weight:500;font-size:74px}
 </style>
 <!--@BODY-->
 <div id="angkasa"></div><div id="langit"></div>
@@ -74,6 +81,8 @@
 <div id="guna">menggunakan</div>
 <div id="induk">(part of Apotek Digital)</div>
 <div class="beb" id="merek">DIGIKES</div>
+<div id="adegan2"><video id="klip" src="assets/video/mitra.mp4" muted playsinline preload="auto"></video><div id="redup"></div>
+  <div id="kalimat"><span class="b1">Semua mitra</span><br><span class="b2">merasakan manfaatnya</span></div></div>
 <div id="galat">File <b>daratan-50m.js</b> belum ada di folder proyek.</div>
 <!--@SCRIPT-->
 /* =====================================================================================
@@ -426,10 +435,12 @@ const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), SB = $('#sebar'), GN = 
 const TH_Y = 640;
 TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 352) + 'px'; SB.style.top = (AMAN.atas + 424) + 'px';
 GN.style.top = (AMAN.bawah - 330) + 'px'; MR.style.top = (AMAN.bawah - 282) + 'px'; IN.style.top = (AMAN.bawah - 100) + 'px'; HIT.style.transformOrigin = '50% 0';
+const A2 = 10.6, KLIP = $('#klip'), AD2 = $('#adegan2'), KAL = $('#kalimat');
+KAL.style.left = AMAN.kiri + 'px'; KAL.style.right = (W - AMAN.kanan) + 'px'; KAL.style.top = (H / 2 - 150) + 'px';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
 const SCENE = {
-  dur: 11,
+  dur: A2 + 10.4,
   kata: [],
   sub: {gaya: 'mati'},
   audio: {vo: [{src: 'assets/audio/vo-01.mp3', at: .3, teks: '2026. Lebih dari 2.000 apotek, dan puluhan PBF, yang tersebar di seluruh provinsi Indonesia, menggunakan Digikes.'}], sfx: [], music: null},
@@ -437,11 +448,22 @@ const SCENE = {
     const DAR = bacaDaratan();
     if (!DAR) { $('#galat').style.display = 'block'; __errs.push('daratan-50m.js tidak ditemukan di folder proyek'); return; }
     panggang(DAR); sebarTitik(); siapkanGL(DAR); G.siap = true; grainOn(.12);
+    return new Promise(r => { if (KLIP.readyState >= 2) return r(); KLIP.addEventListener('loadeddata', r, {once: true}); KLIP.addEventListener('error', () => { __errs.push('assets/video/mitra.mp4 gagal dimuat'); r(); }, {once: true}); KLIP.load(); });
   },
   build(tl) {
+    wIn(tl, $('#kalimat .b1'), A2 + .7, {st: .09, b: 14}); wIn(tl, $('#kalimat .b2'), A2 + 1.1, {st: .08, b: 12});
+  },
+  siap(t) {   /* tunggu video selesai melompat ke frame yang diminta */
+    if (t < A2 - .05) return Promise.resolve();
+    const want = clamp(t - A2, 0, KLIP.duration - .04);
+    if (Math.abs(KLIP.currentTime - want) < .001 && !KLIP.seeking) return Promise.resolve();
+    return new Promise(r => { KLIP.addEventListener('seeked', () => r(), {once: true}); KLIP.currentTime = want; });
   },
   frame(t) {
     if (!G.siap) return;
+    const k2 = E.io(seg(t, A2, A2 + .6)); AD2.style.opacity = k2; KLIP.style.transform = `scale(${lerp(1.12, 1.0, E.out(seg(t, A2, A2 + 1.6))) * (1 + .03 * seg(t, A2, A2 + 10.4))})`;
+    if (t >= A2 && !KLIP.seeking) KLIP.currentTime = clamp(t - A2, 0, (KLIP.duration || 10) - .04);
+    if (k2 >= 1) return;
     OV.clearRect(0, 0, W, H);
     $('#angkasa').style.opacity = 0; $('#langit').style.opacity = 1; $('#tilt').style.opacity = 0;
     $('#scrimC').style.opacity = sstep(7.6, 8.8, t);
