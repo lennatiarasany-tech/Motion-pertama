@@ -9,7 +9,7 @@
      Buka di browser: autoplay + loop. ?debug=1 = penggeser waktu · ?t=4.2 = berhenti di detik 4,2 ·
      ?clean=1 = diam untuk render. Tombol: R = ulang, Spasi = jeda. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
 <script src="lib/gsap.min.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="daratan-50m.js"></script>
@@ -25,17 +25,17 @@
 #scrimA{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(3,8,18,.82),rgba(3,8,18,0));pointer-events:none}
 #scrimC{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(0deg,rgba(3,8,18,.9) 20%,rgba(3,8,18,0));pointer-events:none;opacity:0}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(2,6,14,.6) 100%)}
-.osw{font-family:'Oswald';font-weight:600;letter-spacing:.16em;color:#fff3e0;text-shadow:0 3px 0 rgba(4,10,22,.6),0 6px 24px rgba(2,8,18,.85)}
-.beb{font-family:'Bebas Neue';color:#fff3e0;text-shadow:0 4px 0 rgba(4,10,22,.55),0 10px 36px rgba(2,8,18,.8)}
+.osw{font-family:'Ubuntu';font-weight:600;letter-spacing:.16em;color:#fff3e0;text-shadow:0 3px 0 rgba(4,10,22,.6),0 6px 24px rgba(2,8,18,.85)}
+.beb{font-family:'Ubuntu';color:#fff3e0;text-shadow:0 4px 0 rgba(4,10,22,.55),0 10px 36px rgba(2,8,18,.8)}
 #tahun{position:absolute;left:0;right:0;text-align:center;font-size:330px;line-height:.9;letter-spacing:.02em;transform-origin:50% 0;color:#ffd27a;
   text-shadow:0 6px 0 rgba(4,10,22,.6),0 0 60px rgba(255,138,61,.65),0 0 140px rgba(255,138,61,.35)}
 #kick1{position:absolute;left:0;right:0;text-align:center;font-size:40px;opacity:0}
 #kick1 .ln{display:block;margin:20px auto 0;height:3px;width:0;background:#ff8a3d;border-radius:2px;box-shadow:0 0 14px #ff8a3d}
 #hit{position:absolute;left:0;right:0;text-align:center;opacity:0}
-#hit .num{font-family:'Bebas Neue';font-size:250px;line-height:.86;color:#ffd27a;white-space:nowrap;
+#hit .num{font-family:'Ubuntu';font-size:250px;line-height:.86;color:#ffd27a;white-space:nowrap;
   text-shadow:0 5px 0 rgba(4,10,22,.6),0 0 50px rgba(255,138,61,.55)}
-#hit .cap{font-family:'Oswald';font-weight:700;font-size:64px;letter-spacing:.3em;margin-top:2px;margin-left:.3em;color:#fff3e0;text-shadow:0 3px 0 rgba(4,10,22,.6),0 6px 24px rgba(2,8,18,.85)}
-#pbf{position:absolute;left:0;right:0;text-align:center;font-family:'Oswald';font-weight:700;font-size:58px;letter-spacing:.14em;color:#8fe6ff;opacity:0;
+#hit .cap{font-family:'Ubuntu';font-weight:700;font-size:64px;letter-spacing:.3em;margin-top:2px;margin-left:.3em;color:#fff3e0;text-shadow:0 3px 0 rgba(4,10,22,.6),0 6px 24px rgba(2,8,18,.85)}
+#pbf{position:absolute;left:0;right:0;text-align:center;font-family:'Ubuntu';font-weight:700;font-size:58px;letter-spacing:.14em;color:#8fe6ff;opacity:0;
   text-shadow:0 3px 0 rgba(4,10,22,.6),0 0 28px rgba(80,200,255,.6)}
 #pbf b{font-weight:700;color:#fff3e0}
 #prov{position:absolute;opacity:0;left:0;right:0;text-align:center;font-size:40px;line-height:1.35}
@@ -43,7 +43,7 @@
 #merek{position:absolute;left:0;right:0;text-align:center;font-size:200px;line-height:1;letter-spacing:.04em;color:#fff6e4;
   text-shadow:0 6px 0 rgba(4,10,22,.6),0 0 50px rgba(255,138,61,.8),0 0 120px rgba(255,138,61,.45)}
 #kilat{position:absolute;left:0;right:0;height:0;pointer-events:none}
-#galat{position:absolute;left:60px;right:60px;top:760px;font:700 46px/1.3 'Oswald';color:#ffd6c2;text-align:center;display:none}
+#galat{position:absolute;left:60px;right:60px;top:760px;font:700 46px/1.3 'Ubuntu';color:#ffd6c2;text-align:center;display:none}
 #angkasa{background:radial-gradient(90% 55% at 50% 50%,#1d4a7a 0%,#0e2a50 55%,#071530 100%)}
 #langit{background:linear-gradient(180deg,#3d6680 0%,#86a6b0 34%,#c5c8b8 70%,#d6c6a2 100%)}
 #scrimA{background:linear-gradient(180deg,rgba(6,24,40,.6),rgba(6,24,40,0))}
@@ -53,6 +53,13 @@
 #tahun,#hit .num,#hit .cap,#pbf,#pbf b,#pakai,#merek,.osw,.beb{color:#ffffff}
 #tahun,#hit .num,#merek{text-shadow:0 5px 0 rgba(6,22,36,.55),0 10px 40px rgba(4,18,32,.65)}
 #pbf{text-shadow:0 3px 0 rgba(6,22,36,.6),0 6px 24px rgba(4,18,32,.8)}
+#tahun{font-size:210px;font-weight:700;letter-spacing:0}
+#hit .num{font-size:168px;font-weight:700;line-height:1;letter-spacing:-.01em}
+#hit .cap{font-size:54px;letter-spacing:.24em}
+#pbf{font-size:50px;letter-spacing:.08em}
+#prov{font-size:38px;font-weight:500;letter-spacing:.08em}
+#pakai{font-size:38px;font-weight:500;letter-spacing:.3em;margin-left:.3em}
+#merek{font-size:150px;font-weight:700;letter-spacing:0}
 </style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -525,7 +532,7 @@ const WAKTU = {hit: 1.3, hitung: [1.5, 4.3], pbf: 4.5, ringkas: [6.2, 7.0], prov
 const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), PRV = $('#prov'), PK = $('#pakai'), MR = $('#merek');
 [TH, HIT, PB, PRV, PK, MR].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
 const TH_Y = 640;
-TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 470) + 'px';
+TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 400) + 'px';
 PRV.style.top = (AMAN.bawah - 372) + 'px'; PK.style.top = (AMAN.bawah - 252) + 'px'; MR.style.top = (AMAN.bawah - 212) + 'px'; HIT.style.transformOrigin = '50% 0';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
@@ -558,10 +565,10 @@ const SCENE = {
     HIT.style.opacity = kh; HIT.style.transform = `translateY(${(1 - kh) * 50}px) scale(${lerp(.85, 1, kh) * (1 + .09 * pun) * lerp(1, .74, kc)})`;
     const n = 2000 * E.out(seg(t, WAKTU.hitung[0], WAKTU.hitung[1]));
     $('#nv').textContent = (Math.round(n / 10) * 10).toLocaleString('id-ID') + (t >= WAKTU.hitung[1] ? '+' : '');
-    const kp = E.out(seg(t, WAKTU.pbf, WAKTU.pbf + .5)); PB.style.opacity = kp; PB.style.transform = `translateY(${(1 - kp) * 30 - 92 * kc}px) scale(${lerp(1, .85, kc)})`; PB.style.filter = `blur(${(1 - kp) * 10}px)`;
+    const kp = E.out(seg(t, WAKTU.pbf, WAKTU.pbf + .5)); PB.style.opacity = kp; PB.style.transform = `translateY(${(1 - kp) * 30 - 72 * kc}px) scale(${lerp(1, .85, kc)})`; PB.style.filter = `blur(${(1 - kp) * 10}px)`;
     /* DIGIKES */
     const km = E.out(seg(t, WAKTU.merek, WAKTU.merek + .6)); MR.style.opacity = km;
-    MR.style.transform = `scale(${lerp(1.35, 1, km) * (1 + .015 * Math.sin(t * 3) * km)})`; MR.style.letterSpacing = lerp(.3, .04, km) + 'em';
+    MR.style.transform = `scale(${lerp(1.35, 1, km) * (1 + .015 * Math.sin(t * 3) * km)})`; MR.style.letterSpacing = lerp(.2, 0, km) + 'em';
   }
 };
 </script>
