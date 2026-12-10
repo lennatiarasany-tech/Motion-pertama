@@ -16,37 +16,59 @@
 #latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 62%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
 #grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;
   -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%)}
-#cahaya{position:absolute;left:50%;top:1150px;width:1400px;height:1000px;margin:-500px 0 0 -700px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0))}
+#cahaya{position:absolute;left:50%;top:1100px;width:1400px;height:1100px;margin:-550px 0 0 -700px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.24),rgba(255,255,255,0))}
+#sinar{position:absolute;left:50%;top:1100px;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;opacity:.10;
+  background:repeating-conic-gradient(from 0deg,#fff 0deg 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 70%);mask-image:radial-gradient(closest-side,#000 10%,transparent 70%)}
 #vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
 .jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
-#j1{top:170px;font:500 70px/1.15 'Ubuntu';opacity:0}
-#j2{top:258px;font:700 104px/1.1 'Ubuntu';opacity:0}
-#j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 26px 10px}
-#j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:22px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+#j1{top:175px;font:500 60px/1.15 'Ubuntu';opacity:0}
+#j2{top:250px;font:700 90px/1.1 'Ubuntu';opacity:0}
+#j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 24px 10px}
+#j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:20px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+/* balon ulasan kecil yang melayang */
+.bln{position:absolute;left:0;top:0;padding:12px 20px 13px;border-radius:26px 26px 26px 6px;background:rgba(255,255,255,.93);color:#1d3444;font:500 26px 'Ubuntu';white-space:nowrap;opacity:0;box-shadow:0 10px 24px rgba(0,25,30,.25)}
+.bln b{display:block;color:#ffb400;font-size:20px;letter-spacing:2px;margin-bottom:3px}
+.bln.ka{border-radius:26px 26px 6px 26px}
 /* ponsel */
-#hp{position:absolute;left:160px;top:500px;width:760px;height:1600px;border-radius:96px;background:#1b2430;box-shadow:0 0 0 4px #3a4656 inset,0 0 0 10px #0f151d inset,0 40px 90px rgba(0,25,30,.5);will-change:transform}
+#hp{position:absolute;left:160px;top:520px;width:760px;height:1600px;border-radius:96px;background:#1b2430;transform-origin:50% 0;
+  box-shadow:0 0 0 4px #3a4656 inset,0 0 0 10px #0f151d inset,0 50px 110px rgba(0,25,30,.55);will-change:transform}
 #hp:before{content:'';position:absolute;right:-8px;top:300px;width:8px;height:150px;border-radius:0 6px 6px 0;background:#2a3442}
 #layar{position:absolute;left:30px;top:30px;width:700px;height:1540px;border-radius:70px;overflow:hidden;background:#fff}
 #isi{position:absolute;left:0;top:162px;width:700px;will-change:transform}
 #isi img{display:block;width:700px}
 #kepala{position:absolute;left:0;top:0;width:700px;height:162px;background:#fff url(assets/gambar/atas.png) 0 0/700px auto no-repeat;z-index:3;box-shadow:0 2px 0 rgba(0,0,0,.04)}
 #lubang{position:absolute;left:50%;top:22px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#0b0f14;z-index:4}
-/* stabilo + sorot kartu ulasan (koordinat isi) */
 .stab{position:absolute;left:0;top:0;border-radius:8px;background:rgba(255,214,0,.55);mix-blend-mode:multiply;transform-origin:0 50%}
 #fokus{position:absolute;left:0;top:0;border-radius:24px;box-shadow:0 0 0 3000px rgba(15,35,45,.42);opacity:0;z-index:2;pointer-events:none}
 #fokus:after{content:'';position:absolute;inset:-4px;border-radius:28px;border:5px solid #ffd600}
+/* kartu rating besar */
+#kartu{position:absolute;left:0;top:0;width:820px;box-sizing:border-box;padding:34px 44px 38px;border-radius:44px;background:#fff;color:#14213a;opacity:0;box-shadow:0 30px 70px rgba(0,25,30,.45);transform-origin:50% 50%}
+#kartu .hd{display:flex;align-items:center;gap:14px;font:700 34px 'Ubuntu';color:#14213a}
+#kartu .hd i{font-style:normal;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#00c3ff 0%,#2b56c8 45%,#34a853 100%);clip-path:polygon(12% 4%,92% 50%,12% 96%)}
+#kartu .bd{display:flex;align-items:center;gap:40px;margin-top:22px}
+#kartu .ki{text-align:center;flex:none;width:280px}
+#kartu .ang{font:700 150px/1 'Ubuntu';color:#2b56c8;letter-spacing:-4px}
+#kartu .bin{position:relative;display:inline-block;font-size:44px;letter-spacing:3px;color:#dfe5f0;margin-top:6px}
+#kartu .bin span{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#2b56c8;width:var(--b,0%)}
+#kartu .jml{font:400 28px 'Ubuntu';color:#4b6170;margin-top:4px}
+#kartu .ba{flex:1;display:flex;flex-direction:column;gap:16px}
+#kartu .br{display:flex;align-items:center;gap:16px;font:500 26px 'Ubuntu';color:#4b6170}
+#kartu .br u{flex:1;height:18px;border-radius:10px;background:#e3eaf7;position:relative;overflow:hidden}
+#kartu .br u:before{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);border-radius:10px;background:#2b56c8}
 /* lencana rating */
-#rating{position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;padding:16px 28px 16px 20px;border-radius:40px;background:#fff;color:#14213a;font:700 44px 'Ubuntu';opacity:0;box-shadow:0 16px 34px rgba(0,25,30,.35);white-space:nowrap}
-#rating .bt{color:#ffb400;font-size:46px}
-#rating s{text-decoration:none;font:400 28px 'Ubuntu';color:#4b6170}
+#rating{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:14px 26px 14px 18px;border-radius:40px;background:#fff;color:#14213a;font:700 40px 'Ubuntu';opacity:0;box-shadow:0 16px 34px rgba(0,25,30,.35);white-space:nowrap}
+#rating .bt{color:#ffb400;font-size:42px}
+#rating s{text-decoration:none;font:400 26px 'Ubuntu';color:#4b6170}
 /* kutipan besar */
-.kut{position:absolute;left:0;top:0;width:880px;box-sizing:border-box;padding:30px 38px 34px;border-radius:36px;background:#fff;color:#14213a;opacity:0;box-shadow:0 24px 50px rgba(0,25,30,.42)}
-.kut .kp{display:flex;align-items:center;gap:16px;font:700 34px 'Ubuntu'}
-.kut .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#41698c,#3f7757);color:#fff;display:flex;align-items:center;justify-content:center;font:700 30px 'Ubuntu'}
-.kut .bt{margin-left:auto;color:#ffb400;font-size:34px;letter-spacing:2px}
-.kut .tx{margin-top:16px;font:400 40px/1.32 'Ubuntu';color:#24384a}
+.kut{position:absolute;left:0;top:0;width:800px;box-sizing:border-box;padding:26px 34px 30px;border-radius:34px;background:#fff;color:#14213a;opacity:0;box-shadow:0 24px 50px rgba(0,25,30,.42)}
+.kut .kp{display:flex;align-items:center;gap:14px;font:700 30px 'Ubuntu'}
+.kut .av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#41698c,#3f7757);color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px 'Ubuntu'}
+.kut .bt{margin-left:auto;color:#ffb400;font-size:30px;letter-spacing:2px}
+.kut .tx{margin-top:14px;font:400 36px/1.32 'Ubuntu';color:#24384a}
 .kut mark{background:linear-gradient(transparent 12%,#ffd600 12%,#ffd600 92%,transparent 92%) 0 0/var(--m,0%) 100% no-repeat;color:#14213a;font-weight:700;padding:0 4px;border-radius:6px}
-.kut:after{content:'';position:absolute;top:-22px;left:var(--ek,80px);margin-left:-22px;border:22px solid transparent;border-bottom-color:#fff;border-top:0}
+.kut:after{content:'';position:absolute;top:-20px;left:var(--ek,80px);margin-left:-20px;border:20px solid transparent;border-bottom-color:#fff;border-top:0}
+/* bintang meletup */
+.bnt{position:absolute;left:0;top:0;color:#ffd600;font-size:40px;line-height:1;opacity:0;text-shadow:0 0 14px rgba(255,214,0,.7);z-index:40}
 </style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -64,11 +86,15 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 </head>
 <body>
 <div id="stage">
-<div id="latar"></div><div id="grid"></div><div id="cahaya"></div><div id="vig2"></div>
+<div id="latar"></div><div id="sinar"></div><div id="grid"></div><div id="cahaya"></div><div id="vig2"></div>
+<div id="blnB"></div>
 <div class="jud" id="j1">Karena kepuasan mitra</div>
 <div class="jud" id="j2">adalah <span class="sorot">prioritas</span></div>
 <div id="hp"><div id="layar"><div id="isi"><img src="assets/gambar/ulasan.jpg"><div id="fokus"></div></div><div id="kepala"></div><div id="lubang"></div></div></div>
-<div id="rating"><span class="bt">★</span>4,9 <s>di Play Store</s></div>
+<div id="blnD"></div>
+<div id="kartu"><div class="hd"><i></i>Rating di Google Play</div><div class="bd"><div class="ki"><div class="ang">4,9</div><div class="bin">★★★★★<span>★★★★★</span></div><div class="jml"><b>242</b> ulasan</div></div>
+  <div class="ba"><div class="br">5<u></u></div><div class="br">4<u></u></div><div class="br">3<u></u></div><div class="br">2<u></u></div><div class="br">1<u></u></div></div></div></div>
+<div id="rating"><span class="bt">★</span>4,9 <s>· 242 ulasan Play Store</s></div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
 <div id="grain"></div>
@@ -164,20 +190,28 @@ function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEa
   f.spans.forEach((s,i)=>{const k=f.ws[i],m=E.back(seg(t,k.t0-.04,k.t0+.14));s.style.opacity=t<k.t0-.04?(c.gaya==='pil'?.35:0):1;s.style.transform=`translateY(${(1-m)*18}px) scale(${.86+.14*m})`;});});}
 </script>
 <script>
-/* Ulasan asli dari rekaman Play Store (gambar dijahit jadi satu halaman: assets/gambar/ulasan.jpg, lebar 1080).
+/* Isi layar = potongan rating (screenshot) + ulasan dari rekaman Play Store, dijahit jadi satu: assets/gambar/ulasan.jpg (lebar 1080).
    p = posisi baris "puas" (px gambar), [x0,x1] = rentang "sangat puas", [atas,bawah] = batas kartu ulasan. */
+const O = 510; /* tinggi potongan rating di atas ulasan */
 const UL = [
   {p: 1795, x0: 37, x1: 209, atas: 1605, bawah: 2084, n: 'apotek sadarraya', q: '<mark>Sangat puas</mark> menggunakan aplikasi ini. Dari segi tampilan sudah bagus, penggunaannya juga mudah dan tidak membingungkan.'},
   {p: 3198, x0: 37, x1: 206, atas: 3010, bawah: 3487, n: 'baba bobi', q: '<mark>sangat puas</mark> menggunakan apotik digital ini, karna dapat di akses dengan mudah dan jelas.'},
   {p: 5040, x0: 37, x1: 209, atas: 4850, bawah: 5497, n: 'Maman Uz', q: '<mark>Sangat puas</mark> menggunakan Apotek Digital. Fiturnya lengkap … Tim support juga responsif dan cepat membantu.'},
   {p: 6593, x0: 454, x1: 622, atas: 6357, bawah: 7074, n: 'Apotek Cipanas', q: 'Kami <mark>sangat puas</mark> dengan kelengkapan fitur-fitur yang ada dan sangat membantu untuk mengelola keuangan apotek.'},
-  {p: 7350, x0: 37, x1: 206, atas: 7160, bawah: 8078, n: 'Gempar Larusta', q: '<mark>sangat puas</mark> menggunakan apotek digital selama 5th ini, fiturnya lengkap, mudah digunakan dan jika ada kendala respon cepat.'}];
-const SK = 700 / 1080, HP = {x: 160, y: 500}, LAYAR = {x: HP.x + 30, y: HP.y + 30 + 162}, MAKS = 8791 - (1920 - LAYAR.y) / SK;
-const M0 = 1.7, LAMA = 1.8, AKHIR = M0 + UL.length * LAMA;
-const WAKTU = {hp: [0, .9], j1: .15, j2: .45, sorotJ: [.85, 1.25], rating: 1.05};
-const STAB = [], KUT = [];
-const tgt = u => Math.min(MAKS, u.p - 475 / SK);
+  {p: 7350, x0: 37, x1: 206, atas: 7160, bawah: 8078, n: 'Gempar Larusta', q: '<mark>sangat puas</mark> menggunakan apotek digital selama 5th ini, fiturnya lengkap, mudah digunakan dan jika ada kendala respon cepat.'}
+].map(u => ({...u, p: u.p + O, atas: u.atas + O, bawah: u.bawah + O}));
+/* potongan kalimat asli dari ulasan lain, untuk balon kecil di latar */
+const SNIP = ['Fiturnya lengkap', 'Mudah digunakan', 'Respon cepat', 'Sangat membantu', 'Recommended!', 'Tampilan bagus', 'Support responsif', 'Lebih praktis', 'Transaksi cepat', 'Mudah dipahami', 'Berjalan lancar', 'Terlengkap fiturnya'];
+const SK = 700 / 1080, Z = .78, HPY = 520, MAKS = 9301 - (1540 - 162) / SK;
+const RT = 1.0, M0 = 3.4, LAMA = 1.65, AKHIR = M0 + UL.length * LAMA;
+const WAKTU = {hp: [0, .9], j1: .15, j2: .45, sorotJ: [.85, 1.25], kartu: [RT, RT + .55], hitung: [RT + .2, RT + 1.2], ke: [M0 - .55, M0 - .1]};
+const STAB = [], KUT = [], BLN = [], LET = [];
+const BATANG = [97, 2.5, 1.5, 1, 2];
+const tgt = u => Math.min(MAKS, u.p - 455 / SK);
 function gulir(t) { let s = 0; UL.forEach((u, i) => { const a = M0 + i * LAMA; s = lerp(s, tgt(u), E.io(seg(t, a - .05, a + .6))); }); return s; }
+/* titik di gambar isi -> titik di panggung */
+const ke = (cx, cy, S, z) => [540 - 380 * z + z * (30 + cx * SK), HPY + z * (30 + 162 + (cy - S) * SK)];
+function letupan(t0, x, y, n, seed) { const r = rng(seed); for (let j = 0; j < n; j++) LET.push({t0, x, y, a: r() * Math.PI * 2, v: 260 + r() * 320, s: .5 + r() * .8, el: null}); }
 const SCENE = {
   dur: AKHIR + 1.3,
   audio: {vo: [], sfx: [], music: null},
@@ -187,38 +221,79 @@ const SCENE = {
       const s = mk('div', 'stab', $('#isi')); Object.assign(s.style, {left: (u.x0 - 8) * SK + 'px', top: (u.p - 12) * SK + 'px', width: (u.x1 - u.x0 + 34) * SK + 'px', height: 46 * SK + 'px'}); STAB.push(s);
       KUT.push(mk('div', 'kut', $('#stage'), `<div class="kp"><div class="av">${u.n[0].toUpperCase()}</div>${u.n}<span class="bt">★★★★★</span></div><div class="tx">${u.q}</div>`));
     });
-    return new Promise(r => { const i = $('#isi img'); i.complete ? r() : (i.onload = r); });
+    const r = rng(7);
+    SNIP.forEach((s, i) => { const ka = i % 2 === 1, depan = i % 3 === 0;
+      BLN.push({el: mk('div', 'bln' + (ka ? ' ka' : ''), depan ? $('#blnD') : $('#blnB'), `<b>★★★★★</b>${s}`), ka, depan, y0: r() * 1500, v: 55 + r() * 40, dx: r() * 60, sc: depan ? .9 : .78 + r() * .12, ph: r() * 6}); });
+    return new Promise(res => { const i = $('#isi img'); i.complete ? res() : (i.onload = res); });
   },
   build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .05, b: 10}); wIn(tl, $('#j2'), WAKTU.j2, {st: .12, b: 14}); },
   frame(t) {
     if (!KUT.length) return;
     $('#grid').style.transform = `translateY(${t * -14}px)`;
+    $('#sinar').style.transform = `rotate(${t * 4}deg)`;
     $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...WAKTU.sorotJ)));
-    const kh = E.out(seg(t, ...WAKTU.hp)), dor = 1 + .025 * seg(t, 0, SCENE.dur);
-    $('#hp').style.transform = `translateY(${(1 - kh) * 700}px) scale(${dor})`;
+    const kh = E.out(seg(t, ...WAKTU.hp)), z = Z * (1 + .02 * seg(t, 0, SCENE.dur));
+    $('#hp').style.transform = `translateY(${(1 - kh) * 900}px) scale(${z})`;
     const S = gulir(t); $('#isi').style.transform = `translateY(${-S * SK}px)`;
+    const akhir = E.io(seg(t, AKHIR - .1, AKHIR + .6));
+    $('#layar').style.filter = `brightness(${1 - .35 * akhir}) blur(${3 * akhir}px)`;
+
+    /* balon ulasan kecil melayang naik di kiri-kanan ponsel */
+    BLN.forEach((b, i) => {
+      const w = b.el.offsetWidth * b.sc, ruang = 1700, y = 1880 - ((b.y0 + b.v * t) % ruang);
+      const x = b.ka ? 1080 - w - 18 - b.dx * .5 : 18 + b.dx * .5, goy = Math.sin(t * 1.3 + b.ph) * 10;
+      const tepi = sstep(0, .12, (1880 - y) / ruang) * (1 - sstep(.8, 1, (1880 - y) / ruang));
+      b.el.style.opacity = tepi * E.io(seg(t, .6 + i * .06, 1.3 + i * .06)) * (b.depan ? .96 : .7) * (1 - .6 * akhir);
+      b.el.style.filter = b.depan ? 'none' : 'blur(1.5px)';
+      b.el.style.transform = `translate(${x + goy}px,${y}px) scale(${b.sc}) rotate(${b.ka ? 3 : -3}deg)`; b.el.style.transformOrigin = b.ka ? '100% 0' : '0 0';
+    });
+
+    /* kartu rating besar: muncul dari angka 4,9 di layar, berhitung, lalu mengecil jadi lencana */
+    const kk = seg(t, ...WAKTU.kartu), mk2 = E.back ? E.back(kk) : E.out(kk), kp = E.io(seg(t, ...WAKTU.ke));
+    const [ax, ay] = ke(200, 330, S, z), kw = 820, kht = $('#kartu').offsetHeight;
+    const cx = lerp(ax, 540, E.out(kk)), cy = lerp(ay, 1080, E.out(kk));
+    const rw = $('#rating').offsetWidth, bx = AMAN.kanan - rw / 2 + 10, by = 455;
+    const fx = lerp(cx, bx, kp), fy = lerp(cy, by, kp), fs = lerp(lerp(.25, 1, mk2), .3, kp);
+    $('#kartu').style.opacity = clamp(kk * 5) * (1 - seg(t, M0 - .25, M0 - .1));
+    $('#kartu').style.transform = `translate(${fx - kw / 2}px,${fy - kht / 2}px) scale(${fs}) rotate(${lerp(-2, 0, E.out(kk))}deg)`;
+    const kh2 = E.out(seg(t, ...WAKTU.hitung));
+    $('#kartu .ang').textContent = (4.9 * kh2).toFixed(1).replace('.', ',');
+    $('#kartu .jml b').textContent = Math.round(242 * kh2);
+    $('#kartu .bin').style.setProperty('--b', 98 * kh2 + '%');
+    document.querySelectorAll('#kartu .br u').forEach((u, i) => u.style.setProperty('--w', BATANG[i] * E.out(seg(t, RT + .35 + i * .08, RT + 1.15 + i * .08)) + '%'));
+    /* lencana: kanan atas ponsel, di akhir pindah ke tengah */
+    const kr = seg(t, M0 - .2, M0 + .25), mr = E.back ? E.back(kr) : E.out(kr);
+    const rx = lerp(bx - rw / 2, 540 - rw / 2, akhir), ry = lerp(by - 34, 1150, akhir);
+    $('#rating').style.opacity = clamp(kr * 4);
+    $('#rating').style.transform = `translate(${rx}px,${ry + Math.sin(t * 2) * 5}px) scale(${lerp(.6, 1, mr) * lerp(1, 1.45, akhir)}) rotate(${lerp(3, 0, akhir)}deg)`;
+
     /* sorot kartu ulasan aktif */
     let fo = 0, fu = UL[0];
     UL.forEach((u, i) => { const a = M0 + i * LAMA, k = seg(t, a + .45, a + .7) * (1 - seg(t, a + LAMA - .2, a + LAMA + .05)); if (k > fo) { fo = k; fu = u; } });
     Object.assign($('#fokus').style, {opacity: E.io(fo), left: 10 * SK + 'px', top: (fu.atas - 28) * SK + 'px', width: 1060 * SK + 'px', height: (fu.bawah - fu.atas + 28) * SK + 'px'});
-    /* lencana 4,9 */
-    const kr = seg(t, WAKTU.rating, WAKTU.rating + .5), mr = E.back ? E.back(kr) : E.out(kr), w = $('#rating').offsetWidth;
-    const akhir = E.io(seg(t, AKHIR - .1, AKHIR + .6));
-    const rx = lerp(AMAN.kanan - w + 10, 540 - w / 2, akhir), ry = lerp(450, 1300, akhir);
-    $('#rating').style.opacity = clamp(kr * 4);
-    $('#layar').style.filter = `brightness(${1 - .35 * akhir}) blur(${3 * akhir}px)`;
-    $('#rating').style.transform = `translate(${rx}px,${ry + (1 - E.out(kr)) * 40 + Math.sin(t * 2) * 5}px) scale(${lerp(.5, 1, mr) * lerp(1, 1.35, akhir)}) rotate(${lerp(3, 0, akhir)}deg)`;
-    /* per ulasan: stabilo menyapu "sangat puas", lalu kutipan besar meletup di bawahnya */
+
+    /* per ulasan: stabilo menyapu "sangat puas", bintang meletup, kutipan besar muncul */
     UL.forEach((u, i) => {
       const a = M0 + i * LAMA, b = a + LAMA;
       STAB[i].style.transform = `scaleX(${E.out(seg(t, a + .55, a + .85))})`;
-      const k = KUT[i], ki = seg(t, a + .7, a + 1.1), ko = seg(t, b - .2, b + .05), m = E.back ? E.back(ki) : E.out(ki), h = k.offsetHeight;
-      const hy = LAYAR.y + (u.p - S) * SK * dor, y = Math.min(AMAN.bawah - h, Math.max(hy + 110, 1230)), x = 540 - 440 + (i % 2 ? 14 : -14);
-      const ek = HP.x + 30 + (u.x0 + u.x1) / 2 * SK - x;
-      k.style.setProperty('--ek', clamp(ek, 60, 820) + 'px');
-      k.style.setProperty('--m', 100 * E.out(seg(t, a + 1.0, a + 1.3)) + '%');
+      const k = KUT[i], ki = seg(t, a + .7, a + 1.05), ko = seg(t, b - .2, b + .05), m = E.back ? E.back(ki) : E.out(ki), h = k.offsetHeight;
+      const [hx, hy] = ke((u.x0 + u.x1) / 2, u.p, S, z), y = Math.min(AMAN.bawah - h, Math.max(hy + 80, 1060)), x = 140 + (i % 2 ? 12 : -12);
+      k.style.setProperty('--ek', clamp(hx - x, 60, 740) + 'px');
+      k.style.setProperty('--m', 100 * E.out(seg(t, a + .95, a + 1.25)) + '%');
       k.style.opacity = clamp(ki * 4) * (1 - ko);
       k.style.transform = `translate(${x}px,${y + (1 - E.out(ki)) * 70 - ko * 50}px) scale(${lerp(.6, 1, m) * lerp(1, .92, ko)}) rotate(${(i % 2 ? 1.2 : -1.2) * (1 - ko)}deg)`;
+    });
+    if (!LET.length) {
+      const [rx0, ry0] = [540, 1000]; letupan(RT + 1.15, rx0, ry0, 14, 11);
+      UL.forEach((u, i) => { const a = M0 + i * LAMA + .8, [hx, hy] = ke((u.x0 + u.x1) / 2, u.p, gulir(a), Z * (1 + .02 * seg(a, 0, AKHIR + 1.3))); letupan(a, hx, hy, 9, 20 + i); });
+    }
+    LET.forEach(p => {
+      const d = t - p.t0;
+      if (d < 0 || d > .9) { if (p.el) p.el.style.opacity = 0; return; }
+      if (!p.el) p.el = mk('div', 'bnt', $('#stage'), '★');
+      const x = p.x + Math.cos(p.a) * p.v * d, y = p.y + Math.sin(p.a) * p.v * d + 380 * d * d;
+      p.el.style.opacity = 1 - sstep(.5, .9, d);
+      p.el.style.transform = `translate(${x - 20}px,${y - 20}px) scale(${p.s * (1 - .4 * d)}) rotate(${d * 300 * (p.a > 3 ? 1 : -1)}deg)`;
     });
   }
 };
