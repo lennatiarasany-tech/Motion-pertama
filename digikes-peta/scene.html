@@ -52,6 +52,9 @@
 #prov{font-size:38px;font-weight:500;letter-spacing:.08em}
 #pakai{font-size:38px;font-weight:500;letter-spacing:.3em;margin-left:.3em}
 #merek{font-size:150px;font-weight:700;letter-spacing:0}
+#sebar{position:absolute;left:0;right:0;text-align:center;font-family:'Ubuntu';font-weight:400;font-size:42px;color:#ffffff;opacity:0;
+  text-shadow:0 2px 0 rgba(6,22,36,.6),0 4px 18px rgba(4,18,32,.85)}
+#merek{font-size:170px}
 </style>
 <!--@BODY-->
 <div id="angkasa"></div><div id="langit"></div>
@@ -63,8 +66,7 @@
 <div class="beb" id="tahun">2026</div>
 <div id="hit"><div class="num"><span id="nv">0</span></div><div class="cap">APOTEK</div></div>
 <div id="pbf"><b>&amp;</b> PULUHAN PBF</div>
-<div class="osw" id="prov">TERSEBAR DI SELURUH<br>PROVINSI INDONESIA</div>
-<div class="osw" id="pakai">MENGGUNAKAN</div>
+<div id="sebar">(tersebar di seluruh Indonesia)</div>
 <div class="beb" id="merek">DIGIKES</div>
 <div id="galat">File <b>daratan-50m.js</b> belum ada di folder proyek.</div>
 <!--@SCRIPT-->
@@ -293,7 +295,7 @@ function siapkanGL(DAR) {
 // bola: [t, lon tengah, lat tengah, jarak dari pusat bola]
 const KB = [[0, 55, 12, 6.4], [.9, 92, 4, 3.6], [1.7, 116, -2, 1.45]];
 // medan: [t, lon sasaran, lat sasaran, jarak, arah (° dari utara, + = ke timur), miring ke bawah (°)]
-const KM = [[0, 98.0, 2.2, 26, -12, 80], [2.6, 106.5, -4.2, 42, -12, 82], [5.0, 115.5, -4.2, 78, -12, 84], [7.4, 119.9, -1.9, 158, -12, 85], [10.5, 120.0, -1.9, 170, -12, 85]];
+const KM = [[0, 98.0, 2.2, 26, -12, 80], [2.6, 106.5, -4.2, 42, -12, 82], [5.0, 115.5, -4.2, 78, -12, 84], [7.4, 119.9, -1.9, 158, -12, 85], [11.5, 120.0, -1.9, 172, -12, 85]];
 function kurva(K, t) {   // Catmull-Rom pada nilai kunci, waktu tidak seragam -> selalu mulus, tidak berhenti di kunci
   if (t <= K[0][0]) return K[0].slice(1); if (t >= K[K.length - 1][0]) return K[K.length - 1].slice(1);
   let i = 0; while (K[i + 1][0] < t) i++; const a = K[Math.max(0, i - 1)], b = K[i], c = K[i + 1], d = K[Math.min(K.length - 1, i + 2)], u = (t - b[0]) / (c[0] - b[0]);
@@ -411,32 +413,32 @@ function gambarAwan(t) { AW.clearRect(0, 0, W, H); const tutup = sstep(.85, 1.25
   AW.globalAlpha = 1; }
 
 /* ---------------- [H] TEKS, SCENE ---------------- */
-const WAKTU = {hit: 1.3, hitung: [1.5, 4.3], pbf: 4.5, ringkas: [6.2, 7.0], prov: 6.6, pakai: 7.3, merek: 7.5};
-const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), PRV = $('#prov'), PK = $('#pakai'), MR = $('#merek');
-[TH, HIT, PB, PRV, PK, MR].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
+/* waktu mengikuti VO (mulai di 0,3 dtk): '2026' 0,3–1,6 · 'lebih dari 2.000 apotek' 2,05–3,87 · 'dan puluhan PBF' 4,0–5,4 · 'yang tersebar…' 5,56–8,06 · 'menggunakan Digikes' 8,41–9,9 */
+const WAKTU = {hit: 1.85, hitung: [2.05, 3.9], pbf: 4.0, sebar: 5.6, merek: 8.9};
+const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), SB = $('#sebar'), MR = $('#merek');
+[TH, HIT, PB, SB, MR].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
 const TH_Y = 640;
-TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 400) + 'px';
-PRV.style.top = (AMAN.bawah - 372) + 'px'; PK.style.top = (AMAN.bawah - 252) + 'px'; MR.style.top = (AMAN.bawah - 212) + 'px'; HIT.style.transformOrigin = '50% 0';
+TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 352) + 'px'; SB.style.top = (AMAN.atas + 424) + 'px';
+MR.style.top = (AMAN.bawah - 330) + 'px'; HIT.style.transformOrigin = '50% 0';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
 const SCENE = {
-  dur: 10,
+  dur: 11,
   kata: [],
   sub: {gaya: 'mati'},
-  audio: {vo: [], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo-01.mp3', at: .3, teks: '2026. Lebih dari 2.000 apotek, dan puluhan PBF, yang tersebar di seluruh provinsi Indonesia, menggunakan Digikes.'}], sfx: [], music: null},
   muat() {
     const DAR = bacaDaratan();
     if (!DAR) { $('#galat').style.display = 'block'; __errs.push('daratan-50m.js tidak ditemukan di folder proyek'); return; }
     panggang(DAR); sebarTitik(); siapkanGL(DAR); G.siap = true; grainOn(.12);
   },
   build(tl) {
-    wIn(tl, PRV, WAKTU.prov, {st: .06}); wIn(tl, PK, WAKTU.pakai, {st: .05, b: 8});
   },
   frame(t) {
     if (!G.siap) return;
     OV.clearRect(0, 0, W, H);
     $('#angkasa').style.opacity = 0; $('#langit').style.opacity = 1; $('#tilt').style.opacity = 0;
-    $('#scrimC').style.opacity = sstep(6.0, 6.9, t);
+    $('#scrimC').style.opacity = sstep(7.6, 8.8, t);
     kameraMedan(t); R3.U.uT.value = t; R3.U.uPantai.value = .55; R3.ren.render(R3.sm, R3.cam);
     gambarJaring(t); gambarApotek(t, 1); gambarPBF(t, 1);
     /* 2026: masuk besar, lalu mengecil jadi lencana di atas */
@@ -444,11 +446,12 @@ const SCENE = {
     TH.style.opacity = a0;
     TH.style.transform = `translateY(${lerp(0, AMAN.atas - TH_Y - 6, a1)}px) scale(${lerp(1.4, 1, a0) * lerp(1, .32, a1)})`;
     /* penghitung apotek */
-    const kh = E.out(seg(t, WAKTU.hit, WAKTU.hit + .5)), pun = bump(seg(t, WAKTU.hitung[1], WAKTU.hitung[1] + .35)), kc = E.io(seg(t, ...WAKTU.ringkas));
+    const kh = E.out(seg(t, WAKTU.hit, WAKTU.hit + .5)), pun = bump(seg(t, WAKTU.hitung[1], WAKTU.hitung[1] + .35)), kc = 0;
     HIT.style.opacity = kh; HIT.style.transform = `translateY(${(1 - kh) * 50}px) scale(${lerp(.85, 1, kh) * (1 + .09 * pun) * lerp(1, .74, kc)})`;
     const n = 2000 * E.out(seg(t, WAKTU.hitung[0], WAKTU.hitung[1]));
     $('#nv').textContent = (Math.round(n / 10) * 10).toLocaleString('id-ID') + (t >= WAKTU.hitung[1] ? '+' : '');
     const kp = E.out(seg(t, WAKTU.pbf, WAKTU.pbf + .5)); PB.style.opacity = kp; PB.style.transform = `translateY(${(1 - kp) * 30 - 72 * kc}px) scale(${lerp(1, .85, kc)})`; PB.style.filter = `blur(${(1 - kp) * 10}px)`;
+    const ks = E.out(seg(t, WAKTU.sebar, WAKTU.sebar + .6)); SB.style.opacity = ks; SB.style.transform = `translateY(${(1 - ks) * 20}px)`; SB.style.filter = `blur(${(1 - ks) * 8}px)`;
     /* DIGIKES */
     const km = E.out(seg(t, WAKTU.merek, WAKTU.merek + .6)); MR.style.opacity = km;
     MR.style.transform = `scale(${lerp(1.35, 1, km) * (1 + .015 * Math.sin(t * 3) * km)})`; MR.style.letterSpacing = lerp(.2, 0, km) + 'em';
