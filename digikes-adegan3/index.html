@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digikes · Adegan 3 · Puluhan fitur baru (versi terang)</title>
+<title>Digikes · Adegan 3 · Puluhan fitur baru (gradien brand lembut)</title>
 <!-- Motion Format · mesin adegan. File ini DIRAKIT oleh `python3 scripts/mf.py rakit <proyek>`
      dari scene.html + assets/mesin/core.html. Jangan edit index.html langsung: edit scene.html lalu rakit ulang.
      Buka di browser: autoplay + loop. ?debug=1 = penggeser waktu · ?t=4.2 = berhenti di detik 4,2 ·
@@ -48,6 +48,20 @@ canvas#par{position:absolute;inset:0}
 #sapu i{position:absolute;left:-20%;width:140%;height:34%;background:#2c63dd;transform-origin:50% 50%}
 #sapu i:nth-child(2){background:#5a8cf0}
 #sapu i:nth-child(3){background:#ffffff}
+#latar{background:radial-gradient(ellipse 75% 45% at 50% 62%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+#grid{background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px)}
+#cahaya{background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0))}
+#sapu{display:none}
+.jud,#j2{color:#ffffff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
+#j2 b{color:#ffffff}
+#j1 .sorot{color:#3d6f66;text-shadow:none}
+#j1 .sorot:before{background:#ffffff}
+#bayang{background:radial-gradient(closest-side,rgba(0,25,30,.4),rgba(0,25,30,0))}
+#tutup{box-shadow:0 0 0 3px #3c4759 inset,0 30px 70px rgba(0,25,30,.45)}
+.bal{background:#ffffff;color:#14213a;box-shadow:0 16px 34px rgba(0,25,30,.35)}
+.bal .ik{background:linear-gradient(135deg,#41698c,#3f7757);color:#fff}
+.bal:after{border-top-color:#ffffff}
 </style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -65,7 +79,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 </head>
 <body>
 <div id="stage">
-<div id="latar"></div><div id="grid"></div><div id="cahaya"></div><canvas id="par"></canvas>
+<div id="latar"></div><div id="grid"></div><div id="cahaya"></div><div id="vig2"></div><canvas id="par"></canvas>
 <div class="jud" id="j1">Puluhan<br><span class="sorot">fitur baru</span></div>
 <div class="jud" id="j2">dirilis sesuai <b>kebutuhan mitra</b><br>&amp; <b>regulasi terbaru</b></div>
 <div id="bayang"></div>
@@ -184,11 +198,11 @@ const SCENE = {
   frame(t) {
     /* transisi: akhir adegan 2 -> tiga bilah (biru, biru muda, putih) menyapu ke atas -> latar putih */
     const ks = seg(t, ...WAKTU.sapu);
-    $('#a2').style.opacity = t < .6 ? 1 : 0; $('#a2').style.transform = `scale(${1 + .06 * seg(t, 0, .6)})`;
+    $('#a2').style.opacity = 1 - E.io(seg(t, .15, 1.0)); $('#a2').style.transform = `scale(${1 + .06 * seg(t, 0, .6)})`;
     [...$('#sapu').children].forEach((b, i) => { const k = E.io(clamp(ks * 1.5 - i * .18)), y = lerp(110, -40, k) + i * 6;
       b.style.top = (y + i * 0) + '%'; b.style.height = lerp(30, 160, Math.sin(k * Math.PI) * .5 + .2) + '%'; b.style.transform = `rotate(-8deg)`; b.style.opacity = k > 0 && k < 1 ? 1 : 0; });
     $('#grid').style.transform = `translateY(${t * -14}px)`;
-    PX.clearRect(0, 0, W, H); BINTIK.forEach(b => { const y = ((b.y - t * b.v) % H + H) % H; PX.globalAlpha = b.a; PX.fillStyle = '#2c63dd'; PX.beginPath(); PX.arc(b.x + Math.sin(t + b.y) * 10, y, b.s, 0, 7); PX.fill(); });
+    PX.clearRect(0, 0, W, H); BINTIK.forEach(b => { const y = ((b.y - t * b.v) % H + H) % H; PX.globalAlpha = b.a; PX.fillStyle = '#ffffff'; PX.beginPath(); PX.arc(b.x + Math.sin(t + b.y) * 10, y, b.s, 0, 7); PX.fill(); });
     const kl = E.out(seg(t, ...WAKTU.laptop)), kb = E.out(seg(t, ...WAKTU.buka)), dor = 1 + .04 * seg(t, D, 7);
     $('#laptop').style.transform = `translateY(${(1 - kl) * 320}px) scale(${dor})`; $('#laptop').style.opacity = kl;
     $('#tutup').style.transform = `rotateX(${lerp(-88, 0, kb)}deg)`; $('#bayang').style.opacity = kl;
