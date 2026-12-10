@@ -271,9 +271,10 @@
   <div class="adegan" id="sCta">
     <div class="logoSlot logoLengkap" id="cLogo" style="position:absolute;left:75px;top:330px;width:700px;height:110px;font-size:34px;justify-content:flex-start">LOGO Apotek Digital<br>(file asli)</div>
     <div class="kiri disp" id="cTeks" style="top:650px;font-size:110px">Mau konsultasi<br>lebih lanjut?</div>
-    <div id="cBtn" style="position:absolute;left:75px;top:1010px;width:740px;height:170px;border-radius:99px;background:var(--aksen);color:#fff;
-      font:800 66px/170px 'Plus Jakarta Sans';text-align:center;padding-right:110px;box-shadow:0 24px 50px rgba(44,99,215,.45)">Klik link di Bio!</div>
-    <div id="cRing" style="position:absolute;left:705px;top:1095px;width:10px;height:10px;border-radius:50%;border:6px solid #fff;opacity:0"></div>
+    <div id="cKunj" style="position:absolute;left:80px;top:950px;font:700 56px 'Plus Jakarta Sans';color:#47707F">Kunjungi :</div>
+    <div id="cBtn" style="position:absolute;left:75px;top:1040px;width:880px;height:170px;border-radius:99px;background:var(--aksen);color:#fff;
+      font:800 66px/170px 'Plus Jakarta Sans';text-align:center;padding-right:110px;box-shadow:0 24px 50px rgba(44,99,215,.45)">apotekdigital.com</div>
+    <div id="cRing" style="position:absolute;left:835px;top:1125px;width:10px;height:10px;border-radius:50%;border:6px solid #fff;opacity:0"></div>
   </div>
 
   <!-- tangan menunjuk (dipakai di adegan training & CTA) -->
@@ -498,7 +499,7 @@ const SCENE = {
     {src: 'assets/audio/vo-07.mp3', at: 19.80, teks: 'Tim kamu belum ngerti cara pakainya?'},
     {src: 'assets/audio/vo-08.mp3', at: 21.50, teks: 'Jadwalkan training online, atau tanya tim support kapan aja.'},
     {src: 'assets/audio/vo-09.mp3', at: 25.15, teks: 'Semuanya gratis!'},
-    {src: 'assets/audio/vo-10.mp3', at: 26.80, teks: 'Mau konsultasi lebih lanjut? Klik link di bio!'}
+    {src: 'assets/audio/vo-10.mp3', at: 26.80, teks: 'Mau konsultasi lebih lanjut? Kunjungi apotekdigital.com'}
   ], sfx: [
     {src: 'assets/audio/sfx-pop.mp3', at: 0.05, vol: .4},
     {src: 'assets/audio/sfx-whoosh.mp3', at: 2.55, vol: .35},
@@ -579,10 +580,11 @@ const SCENE = {
       const l = t - T.cta;
       muncul($('#cLogo'), l, .2, {s: .5});
       const tb = Math.max(0, Math.sin(clamp((l - 1.8) / .3) * Math.PI));
+      muncul($('#cKunj'), l, 1.15, {s: .9, y: 30});
       muncul($('#cBtn'), l, 1.35, {s: .5, post: ` scale(${(1 - .07 * tb) * (1 + .03 * Math.sin(l * 5) * seg(l, 2.6, 3))})`});
       const rk = seg(l, 1.95, 2.65); const ring = $('#cRing'); ring.style.opacity = rk > 0 && rk < 1 ? 1 - rk : 0; ring.style.transform = `translate(-50%,-50%) scale(${1 + rk * 26})`;
     }
     /* tangan: ketuk chip training, lalu ketuk tombol CTA */
-    tangan(t, 705, 1110, T.cta + 1.8, T.cta + 1.2, T.dur + 1);
+    tangan(t, 835, 1140, T.cta + 1.8, T.cta + 1.2, T.dur + 1);
   }
 };

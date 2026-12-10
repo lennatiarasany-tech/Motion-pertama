@@ -69,7 +69,7 @@ Notasi:
 **vo-10.mp3** · Penutup / CTA · mulai 26,6 · target ±3,1 dtk
 
 ```
-[warmly] Mau konsultasi lebih lanjut? [pause] [confident] Klik link di bio!
+[warmly] Mau konsultasi lebih lanjut? [pause] [confident] Kunjungi apotek digital titik com!
 ```
 
 ---
