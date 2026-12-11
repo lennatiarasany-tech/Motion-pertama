@@ -24,6 +24,19 @@
 .pet{position:absolute;left:375px;top:835px;width:330px;height:330px;overflow:visible;transform-origin:50% 86%}
 .dn{position:absolute;width:110px;height:110px;overflow:visible}
 .mt{position:absolute;left:0;top:0;border-radius:50%;background:#fff}
+#cta{position:absolute;inset:0;z-index:50;pointer-events:none}
+#ctaLatar{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 80% 50% at 50% 50%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%),linear-gradient(90deg,rgba(65,105,140,.82),rgba(61,114,104,.82) 55%,rgba(67,123,76,.82));
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#ctaPiring{position:absolute;left:420px;top:560px;width:240px;height:240px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 0 16px rgba(255,255,255,.16),0 0 80px rgba(255,255,255,.4),0 24px 50px rgba(0,20,40,.4)}
+#ctaLogo{position:absolute;left:465px;top:605px;width:150px;height:150px;opacity:0}
+#ctaJ1{position:absolute;left:60px;right:60px;top:880px;text-align:center;color:#fff;font:700 96px/1.15 'Ubuntu';opacity:0;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
+#ctaJ1 .sorot{display:inline-block;position:relative;z-index:0;color:#2c6a6a;text-shadow:none;padding:0 24px 10px}
+#ctaJ1 .sorot:before{content:'';position:absolute;inset:0;border-radius:22px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+#ctaBtn{position:absolute;left:50%;top:1190px;display:flex;align-items:center;gap:20px;white-space:nowrap;background:#fff;color:#2f4555;font:400 50px 'Ubuntu';padding:26px 46px 28px 36px;border-radius:80px;opacity:0;
+  box-shadow:0 20px 50px rgba(0,25,30,.4)}
+#ctaBtn b{font-weight:700;color:#1a5fd6}
+#ctaBtn svg{width:58px;height:58px}
+#ctaCincin{position:absolute;left:50%;top:1190px;border-radius:80px;border:4px solid rgba(255,255,255,.8);opacity:0}
 </style>
 <!--@BODY-->
 <div id="latar"></div><div id="grid"></div><div id="sinar"></div>
@@ -37,6 +50,12 @@
   <circle id="biji" cx="540" cy="1540" r="16" fill="#1166d8"/>
 </svg>
 <div id="vig2"></div>
+<div id="cta"><div id="ctaLatar"></div><div id="ctaPiring"></div>
+  <svg id="ctaLogo" viewBox="0 0 100 100"><path d="M3,5 C27,5 49,22 49,46 C25,46 3,29 3,5 Z" fill="#33ae6e"/><path d="M97,5 C73,5 51,22 51,46 C75,46 97,29 97,5 Z" fill="#09a599"/><path d="M49,51 C30,51 9,55 4,65 Q3,67 3,70 L3,95 Q3,98 6,98 C22,98 40,94 49,86 Z" fill="#1166d8"/><path d="M51,51 C70,51 91,55 96,65 Q97,67 97,70 L97,95 Q97,98 94,98 C78,98 60,94 51,86 Z" fill="#185ab1"/></svg>
+  <div id="ctaJ1">Konsultasi <span class="sorot">gratis</span><br>sekarang</div>
+  <div id="ctaCincin"></div>
+  <div id="ctaBtn"><svg viewBox="0 0 48 48" fill="none" stroke="#1a5fd6" stroke-width="3.2"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8.5" ry="19"/><path d="M5 24h38M8 14h32M8 34h32"/></svg><span>Kunjungi: <b>digikes.id</b></span></div>
+</div>
 <div class="jud" id="thn"></div>
 <div class="jud" id="j2"><span class="sorot">Tumbuh</span> Bersama Digikes</div>
 <!--@SCRIPT-->
@@ -50,11 +69,9 @@ const KEL = [
 const GED = [
   /* lapis belakang: [jenis, x, lebar, tinggi] */
   ['gudang', 40, 270, 230, 0], ['menara', 300, 130, 430, 0], ['menara', 650, 150, 470, 0], ['gudang', 790, 280, 250, 0],
-  /* lapis depan */
-  ['menara', 1100, 140, 400, 0], ['gudang', 1250, 180, 260, 0],
-  /* lapis depan */
-  ['toko', 0, 175, 240, 1], ['rs', 175, 180, 480, 1], ['apotek', 335, 170, 270, 1], ['gigi', 578, 150, 250, 1], ['klinik', 740, 175, 340, 1], ['lab', 915, 165, 290, 1],
-  ['pbf', 1100, 210, 240, 1], ['menara', 1320, 115, 380, 1]];
+  /* lapis depan: semua jenis bisnis kesehatan, papan nama berselang tinggi supaya tidak bertumpuk */
+  ['toko', 0, 150, 230, 1], ['rs', 150, 165, 470, 1], ['pbf', 300, 150, 340, 1], ['apotek', 400, 115, 240, 1],
+  ['gigi', 572, 130, 255, 1], ['klinik', 700, 145, 360, 1], ['pbak', 843, 130, 290, 1], ['lab', 970, 110, 215, 1]];
 /* siluet bergeser ke kiri terus (paralaks): lapis depan lebih cepat; pita 1440 px berulang */
 const PITA = 1440, LAJU = [0, 0];
 const tanahY = x => { const u = x / 1080; return (1 - u) ** 2 * 1570 + 2 * u * (1 - u) * 1490 + u * u * 1570; };
@@ -62,6 +79,7 @@ function jendela(x, y, w, h, kol, bar, al) { let o = ''; const gx = w / kol, gy 
   for (let i = 0; i < kol; i++) for (let j = 0; j < bar; j++) o += `<rect class="jd" x="${x + i * gx + gx * .22}" y="${y + j * gy + gy * .2}" width="${gx * .56}" height="${gy * .55}" rx="3" fill="#fff" opacity="${al}"/>`; return o; }
 function papan(cx, y, teks, ikon) { const w = teks.length * 13.5 + 66, x0 = Math.max(30, cx - w / 2); return `<g class="pp" style="transform-box:fill-box;transform-origin:50% 0"><rect x="${x0}" y="${y}" width="${w}" height="44" rx="10" fill="#fff" opacity=".82"/>` +
   `<g transform="translate(${x0 + 26},${y + 22}) scale(.85)">${ikon}</g><text x="${x0 + 48}" y="${y + 30}" font-family="Ubuntu" font-weight="700" font-size="21" fill="#2f6a5a">${teks}</text></g>`; }
+const STETOS = `<g stroke="#14a38b" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-11,-13 v9 a8,8 0 0 0 16,0 v-9"/><path d="M-3,4 v3 a7,7 0 0 0 14,0 v-5"/><circle cx="11" cy="-5" r="3.6" fill="#14a38b"/></g>`;
 const KOTAK = `<g><rect x="-13" y="-11" width="26" height="22" rx="3" fill="#ff9a6b"/><path d="M-13,-4 H13 M0,-11 V-4" stroke="#fff" stroke-width="2.5"/></g>`;
 const SILANG = (c, s = 1) => `<path transform="scale(${s})" d="M-5,-14 h10 v9 h9 v10 h-9 v9 h-10 v-9 h-9 v-10 h9 z" fill="${c}"/>`;
 const GIGI = `<path d="M-12,-12 C-6,-16 -2,-12 0,-11 C2,-12 6,-16 12,-12 C16,-6 12,2 9,6 L7,14 C5,17 3,14 2,8 C1,5 -1,5 -2,8 C-3,14 -5,17 -7,14 L-9,6 C-12,2 -16,-6 -12,-12 Z" fill="#3a8fc9"/>`;
@@ -75,16 +93,16 @@ function gedung([j, x, w, h, lap]) {
       `<g transform="translate(${x + w / 2},${y - 35})"><circle r="26" fill="#fff" opacity=".9"/><text y="11" text-anchor="middle" font-family="Ubuntu" font-weight="700" font-size="32" fill="#dc3f3f">H</text></g>` + jendela(x + 18, y + 30, w - 36, h - 130, 3, 6, wa);
   else { const atap = j === 'klinik' ? `<path d="M${x - 12},${y + 10} L${x + w / 2},${y - 40} L${x + w + 12},${y + 10} Z" fill="${f}"/>` : j === 'toko' || j === 'apotek' ?
       `<path d="M${x - 6},${y + 74} h${w + 12} l-14,34 h${-(w - 16)} z" fill="#fff" opacity=".16"/>` : '';
-    const isi = {pbf: ['PBF', KOTAK], apotek: ['APOTEK', SILANG('#33ae6e')], toko: ['TOKO OBAT', PIL], gigi: ['GIGI', GIGI], klinik: ['KLINIK', SILANG('#14a38b')], lab: ['LAB', LABU]}[j];
+    const isi = {pbak: ['PBAK', STETOS], pbf: ['PBF', KOTAK], apotek: ['APOTEK', SILANG('#33ae6e')], toko: ['TOKO OBAT', PIL], gigi: ['GIGI', GIGI], klinik: ['KLINIK', SILANG('#14a38b')], lab: ['LAB', LABU]}[j];
     o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}"/>` + atap + papan(x + w / 2, y + 16, isi[0], isi[1]) +
       jendela(x + 24, y + 118, w - 48, h - 220, 2, Math.max(1, Math.round((h - 220) / 110)), wa) + `<rect x="${x + w / 2 - 26}" y="${b - 110}" width="52" height="80" rx="6" fill="#fff" opacity="${wa}"/>`; }
   return o; }
 const ROL = [];
-const T = {kota: [.9, 2.3], thn: [.1, .6], biji: [.35, .75], batang: [.8, 1.7], daun: [1.25, 1.75], biru: [1.55, 2.05], hijau: [1.85, 2.4], j2: 2.5, sorot: [2.9, 3.3]};
+const T = {cta: 8.4, kota: [.9, 2.3], thn: [.1, .6], biji: [.35, .75], batang: [.8, 1.7], daun: [1.25, 1.75], biru: [1.55, 2.05], hijau: [1.85, 2.4], j2: 2.5, sorot: [2.9, 3.3]};
 const PET = [], DAUN = [], MOTE = [], KOTA = [];
 let PJ = 0;
 const SCENE = {
-  dur: 10.0,
+  dur: 12.6,
   audio: {vo: [], sfx: [], music: null},
   sub: {gaya: 'mati'},
   muat() {
@@ -103,9 +121,20 @@ const SCENE = {
       for (let j = 0; j < n - 1; j++) isi.push(Math.floor(rr() * 10)); if (i === 3) { isi[n - 3] = 5; isi[n - 2] = 6; } isi.push(d);
       const kol = mk('div', 'kol', $('#thn'), `<div class="isi">${isi.map(x => `<span>${x}</span>`).join('')}</div>`); ROL.push({isi: kol.querySelector('.isi'), n}); });
   },
-  build(tl) { wIn(tl, $('#j2'), T.j2, {st: .06, b: 12}); },
+  build(tl) { wIn(tl, $('#j2'), T.j2, {st: .06, b: 12}); wIn(tl, $('#ctaJ1'), T.cta + .55, {st: .1, b: 14}); },
   frame(t) {
     if (!PET.length) return;
+    /* CTA penutup: latar buram menutup adegan, logo, ajakan, tombol situs berdenyut */
+    { const c = T.cta, kl = E.io(seg(t, c, c + .6)); $('#ctaLatar').style.opacity = kl;
+      const kp = seg(t, c + .25, c + .75), mp = E.back ? E.back(kp) : E.out(kp);
+      $('#ctaPiring').style.opacity = clamp(kp * 3); $('#ctaPiring').style.transform = `scale(${lerp(.3, 1, mp) * (1 + .02 * Math.sin(t * 2.4))})`;
+      const kg = seg(t, c + .4, c + .9), mg = E.back ? E.back(kg) : E.out(kg);
+      $('#ctaLogo').style.opacity = clamp(kg * 3); $('#ctaLogo').style.transform = `scale(${lerp(.2, 1, mg)}) rotate(${(1 - mg) * -25}deg)`;
+      $('#ctaJ1 .sorot').style.setProperty('--k', E.out(seg(t, c + 1.0, c + 1.4)));
+      const kb = seg(t, c + 1.3, c + 1.8), mb = E.back ? E.back(kb) : E.out(kb), dn = Math.max(0, Math.sin((t - c - 2) * 3.2)) * clamp((t - c - 2) * 2);
+      const btn = $('#ctaBtn'); btn.style.opacity = clamp(kb * 3); btn.style.transform = `translateX(-50%) translateY(${(1 - E.out(kb)) * 60}px) scale(${lerp(.6, 1, mb) * (1 + .035 * dn)})`;
+      const ci = $('#ctaCincin'), w = btn.offsetWidth, h = btn.offsetHeight, q = ((t - c - 2) * .7) % 1;
+      ci.style.width = w + 'px'; ci.style.height = h + 'px'; ci.style.opacity = t > c + 2 ? (1 - q) * .8 : 0; ci.style.transform = `translateX(-50%) scale(${1 + q * .25})`; }
     $('#grid').style.transform = `translateY(${t * -14}px)`;
     $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...T.sorot)));
     /* 2027 bergulir seperti rol angka, kolom berhenti satu per satu; digit terakhir lewat ...5, 6 lalu 7 */

@@ -18,8 +18,8 @@ ZM = 3.2                                                  # perbesaran puncak
 MULAI = [0]
 for d in D[:-1]: MULAI.append(MULAI[-1] + d - X)
 TOTAL = MULAI[-1] + D[-1]
-A2 = 10.6
-VO = [(0.00, 9.55, 0.30), (9.55, 12.38, A2 + .6 - .17), (12.38, 18.65, MULAI[1] + .6 - .30), (18.65, 22.00, MULAI[2] + .2 - .15),
+A2 = 13.9
+VO = [(0.00, 13.48, 0.30, 'digikes-final/vo-adegan1.mp3'), (9.55, 12.38, A2 + .6 - .17), (12.38, 18.65, MULAI[1] + .6 - .30), (18.65, 22.00, MULAI[2] + .2 - .15),
       (22.00, 27.88, MULAI[3] + .2 - .23), (27.88, 33.30, MULAI[4] + .3 - .17), (33.30, 41.41, MULAI[5] + .2 - .18)]
 
 ss = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (x - a) / (b - a))))
@@ -56,13 +56,14 @@ def baca(path):
     p.wait()
 
 # 1) audio: VO dipoles dulu jadi satu file, lalu ditempel per kalimat (tanpa asplit: bisa macet)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/vo-full.mp3', '-af',
-                'highpass=f=80,equalizer=f=250:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,equalizer=f=9000:t=q:w=1:g=1,'
-                'acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100',
-                'digikes-final/.vo-poles.wav'], check=True)
+POLES = ('highpass=f=80,equalizer=f=250:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,equalizer=f=9000:t=q:w=1:g=1,'
+         'acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100')
+for src, dst in [('digikes-final/vo-full.mp3', 'digikes-final/.vo-poles.wav'), ('digikes-final/vo-adegan1.mp3', 'digikes-final/.vo1-poles.wav')]:
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', POLES, dst], check=True)
+VO = [(v[0], v[1], v[2], '.vo1-poles.wav' if len(v) > 3 else '.vo-poles.wav') for v in VO]
 a = ['ffmpeg', '-y', '-loglevel', 'error']; fl = []
-for j, (s, e, at) in enumerate(VO):
-    a += ['-ss', f'{s}', '-t', f'{e - s}', '-i', 'digikes-final/.vo-poles.wav']
+for j, (s, e, at, sumber) in enumerate(VO):
+    a += ['-ss', f'{s}', '-t', f'{e - s}', '-i', 'digikes-final/' + sumber]
     fl.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={e - s - .05:.3f}:d=0.05,adelay={int(at * 1000)}:all=1[a{j}]')
 fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0:duration=longest,apad=whole_dur={TOTAL:.3f}[a]')
 subprocess.run(a + ['-filter_complex', ';'.join(fl), '-map', '[a]', 'digikes-final/.vo-tempel.wav'], check=True)
