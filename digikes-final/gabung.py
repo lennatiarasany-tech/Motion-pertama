@@ -28,8 +28,9 @@ def zoom(img, p, s, ke):   # perbesar s kali di titik p, sambil menggeser p ke t
 def zoomBlur(img, p, s, ke, kuat):   # blur gerak zoom: rata-rata beberapa skala berdekatan
     if kuat < .02: return zoom(img, p, s, ke)
     acc = np.zeros((H, W, 3), np.float32)
-    for j in range(5): acc += zoom(img, p, s * (1 + kuat * .06 * j), ke).astype(np.float32)
-    return (acc / 5).astype(np.uint8)
+    n = 9
+    for j in range(n): acc += zoom(img, p, s * (1 + kuat * .028 * j), ke).astype(np.float32)
+    return (acc / n).astype(np.uint8)
 def transisi(A, B, tr):
     jenis, pa, pb = tr; out = []
     for f in range(N):
@@ -66,7 +67,7 @@ fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:n
 subprocess.run(a + ['-filter_complex', ';'.join(fl), '-map', '[a]', 'digikes-final/.vo-tempel.wav'], check=True)
 # 2) video: alirkan frame tiap adegan, transisi dirakit di sambungan
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-i', 'digikes-final/.vo-tempel.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+                        '-i', 'digikes-final/.vo-tempel.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', 'digikes-final/digikes-full.mp4'], stdin=subprocess.PIPE)
 ekor = None; ditulis = 0
 for i, path in enumerate(F):
