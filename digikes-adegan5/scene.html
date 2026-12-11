@@ -1,0 +1,115 @@
+<!--@TITLE Digikes · Adegan 5 · Mendukung pertumbuhan bisnis mitra (kelas online)-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 62%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+.jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
+#j1{top:180px;font:500 62px/1.15 'Ubuntu';opacity:0}
+#j2{top:258px;font:700 86px/1.15 'Ubuntu';opacity:0}
+#j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 22px 8px}
+#j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:20px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+/* jendela kelas online */
+#win{position:absolute;left:60px;top:470px;width:960px;height:1000px;border-radius:34px;background:#1d2733;box-shadow:0 40px 90px rgba(0,25,30,.5);overflow:hidden;opacity:0;transform-origin:50% 60%}
+#bar{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;gap:14px;padding:0 26px;color:#fff;font:700 28px 'Ubuntu'}
+#bar .live{padding:6px 14px;border-radius:10px;background:#e5484d;font-size:20px;letter-spacing:.08em}
+#bar .live b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:1px}
+#bar s{text-decoration:none;margin-left:auto;font:400 24px 'Ubuntu';color:#9fb0c0;font-variant-numeric:tabular-nums}
+.tile{position:absolute;width:444px;height:380px;border-radius:20px;overflow:hidden;transform-origin:0 0;background:#2a3645}
+.tile .foto{position:absolute;inset:0;background:linear-gradient(135deg,#dbe7ec,#aac3cd);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5d7b88;font:500 22px 'Ubuntu'}
+.tile .foto:before{content:'▶';width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:30px;color:#41698c;margin-bottom:10px}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .nm{position:absolute;left:14px;bottom:14px;padding:8px 16px;border-radius:12px;background:rgba(10,20,30,.72);color:#fff;font:700 24px 'Ubuntu';white-space:nowrap}
+.tile .nm .tag{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:10px;background:#ff8a3d;font-size:18px;letter-spacing:.04em;vertical-align:2px}
+.tile .cin{position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 5px #ffd600;opacity:0}
+.tile .mic{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(10,20,30,.6);display:flex;align-items:center;justify-content:center;font-size:20px}
+#tb{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;justify-content:center;gap:24px}
+#tb i{width:70px;height:70px;border-radius:50%;background:#2f3b49;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px}
+#tb i.end{background:#e5484d;width:110px;border-radius:35px;color:#fff}
+/* keterangan program aktif */
+.ket{position:absolute;left:0;top:0;display:flex;align-items:center;gap:16px;padding:16px 30px 16px 16px;border-radius:40px;background:#fff;color:#14213a;font:500 34px 'Ubuntu';white-space:nowrap;opacity:0;box-shadow:0 16px 34px rgba(0,25,30,.35)}
+.ket .ik{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#41698c,#3f7757);color:#fff;display:flex;align-items:center;justify-content:center;font:700 28px 'Ubuntu'}
+.ket b{font-weight:700}
+.rx{position:absolute;left:0;top:0;font-size:52px;line-height:1;opacity:0;z-index:30}
+#penutup{position:absolute;left:0;top:0;padding:16px 34px;border-radius:40px;background:#ff8a3d;color:#fff;font:700 36px 'Ubuntu';white-space:nowrap;opacity:0;box-shadow:0 16px 34px rgba(0,25,30,.35)}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="vig2"></div>
+<div class="jud" id="j1">Kami juga mendukung</div>
+<div class="jud" id="j2"><span class="sorot">pertumbuhan bisnis</span> mitra</div>
+<div id="win"><div id="bar"><span class="live"><b></b>LIVE</span>Digikes Academy<s id="jam">00:00</s></div><div id="tb"><i>🎙</i><i>📷</i><i>✋</i><i>💬</i><i class="end">✆</i></div></div>
+<div id="penutup">100% online · ikut dari mana saja</div>
+<!--@SCRIPT-->
+/* 4 program pendampingan. Isi kotak: taruh assets/gambar/kegiatan-<n>.jpg atau assets/video/kegiatan-<n>.mp4 (n = 1..4).
+   Selama belum ada, tampil kotak sementara. */
+const PROG = [
+  ['Biweekly Training', 'Rutin <b>tiap 2 minggu</b>', '⟳', ''],
+  ['Kelas Sharing', 'Belajar <b>bareng sesama mitra</b>', '✦', ''],
+  ['Konsultasi Privat', '<b>1-on-1</b> langsung dengan tim', '☎', ''],
+  ['Training Gratis', '<b>Gratis</b> untuk semua mitra', '★', 'GRATIS']];
+const POS = [[16, 92], [500, 92], [16, 488], [500, 488]], BESAR = 928 / 444;
+const WIN = {x: 60, y: 470};
+const T0 = 2.3, LAMA = 1.7, AKHIR = T0 + PROG.length * LAMA;
+const WAKTU = {j1: .15, j2: .45, sorotJ: [.85, 1.25], win: [.7, 1.4], tile: 1.3};
+const MEDIA = {}, TILE = [], KET = [], RX = [], VID = [];
+const cek = (k, src, jenis) => new Promise(r => { const e = jenis === 'v' ? document.createElement('video') : new Image();
+  if (jenis === 'v') { e.muted = true; e.preload = 'auto'; e.onloadeddata = () => { MEDIA[k] = {v: src}; r(); }; } else e.onload = () => { if (!MEDIA[k]) MEDIA[k] = {g: src}; r(); };
+  e.onerror = () => r(); e.src = src; });
+function siapkan() {
+  PROG.forEach(([n, k, ik, tag], i) => {
+    const m = MEDIA['k' + i];
+    const isi = m && m.v ? `<video src="${m.v}" muted playsinline preload="auto"></video>` : m && m.g ? `<img src="${m.g}">` : `<div class="foto">video kegiatan</div>`;
+    const t = mk('div', 'tile', $('#win'), `${isi}<div class="cin"></div><div class="mic">🎙</div><div class="nm">${n}${tag ? `<span class="tag">${tag}</span>` : ''}</div>`);
+    t.style.left = POS[i][0] + 'px'; t.style.top = POS[i][1] + 'px'; TILE.push(t); VID.push(t.querySelector('video'));
+    KET.push(mk('div', 'ket', $('#stage'), `<div class="ik">${ik}</div><div>${k}</div>`));
+  });
+  const r = rng(5), E5 = ['👏', '❤️', '👍', '🔥', '🙌', '💡'];
+  for (let j = 0; j < 22; j++) RX.push({el: mk('div', 'rx', $('#stage'), E5[j % E5.length]), t0: T0 + .3 + r() * (AKHIR - T0 + .6), x: 700 + r() * 220, d: 1.4 + r() * .6, w: r() * 6, s: .7 + r() * .5});
+}
+const SCENE = {
+  dur: AKHIR + 2.0,
+  audio: {vo: [], sfx: [], music: null},
+  sub: {gaya: 'mati'},
+  muat() { return Promise.all(PROG.flatMap((_, i) => [cek('k' + i, `assets/video/kegiatan-${i + 1}.mp4`, 'v'), cek('k' + i, `assets/gambar/kegiatan-${i + 1}.jpg`, 'g')])).then(siapkan); },
+  siap(t) { return Promise.all(VID.map((v, i) => { if (!v) return; const w = Math.max(0, t - T0 + .5) % Math.max(.1, (v.duration || 10) - .1);
+    if (Math.abs(v.currentTime - w) < .01) return; return new Promise(r => { v.onseeked = () => r(); v.currentTime = w; }); })); },
+  build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .05, b: 10}); wIn(tl, $('#j2'), WAKTU.j2, {st: .12, b: 14}); },
+  frame(t) {
+    if (!TILE.length) return;
+    $('#grid').style.transform = `translateY(${t * -14}px)`;
+    $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...WAKTU.sorotJ)));
+    const kw = seg(t, ...WAKTU.win), mw = E.back ? E.back(kw) : E.out(kw);
+    $('#win').style.opacity = clamp(kw * 3); $('#win').style.transform = `translateY(${(1 - E.out(kw)) * 200}px) scale(${lerp(.8, 1, mw)})`;
+    const dtk = Math.floor(754 + t); $('#jam').textContent = `${String(Math.floor(dtk / 60)).padStart(2, '0')}:${String(dtk % 60).padStart(2, '0')}`;
+    $('#bar .live b').style.opacity = .4 + .6 * (Math.sin(t * 6) > 0 ? 1 : 0);
+    /* kotak muncul, lalu satu per satu membesar (spotlight) */
+    TILE.forEach((tl, i) => {
+      const ki = seg(t, WAKTU.tile + i * .1, WAKTU.tile + .45 + i * .1), mi = E.back ? E.back(ki) : E.out(ki);
+      const a = T0 + i * LAMA, b = a + LAMA, kb = E.io(seg(t, a, a + .45)) * (1 - E.io(seg(t, b - .35, b + .05)));
+      const [x, y] = POS[i], sc = lerp(1, BESAR, kb) * lerp(.6, 1, mi);
+      tl.style.opacity = clamp(ki * 3);
+      tl.style.zIndex = kb > .01 ? 10 : 1;
+      tl.style.transform = `translate(${(16 - x) * kb}px,${(92 - y) * kb}px) scale(${sc})`;
+      tl.querySelector('.cin').style.opacity = clamp(kb * 3);
+      tl.querySelector('.nm').style.transform = `scale(${lerp(1, .75, kb)})`; tl.querySelector('.nm').style.transformOrigin = '0 100%';
+      tl.style.filter = `brightness(${1 - .45 * Math.max(...PROG.map((_, j) => j === i ? 0 : E.io(seg(t, T0 + j * LAMA, T0 + j * LAMA + .45)) * (1 - E.io(seg(t, T0 + (j + 1) * LAMA - .35, T0 + (j + 1) * LAMA + .05)))))})`;
+      /* keterangan di bawah jendela */
+      const k = KET[i], ko = seg(t, a + .25, a + .6), kx = seg(t, b - .3, b), w = k.offsetWidth, m2 = E.back ? E.back(ko) : E.out(ko);
+      k.style.opacity = clamp(ko * 4) * (1 - kx);
+      k.style.transform = `translate(${540 - w / 2}px,${1505 + (1 - E.out(ko)) * 40 - kx * 30}px) scale(${lerp(.7, 1, m2)})`;
+    });
+    /* reaksi peserta melayang naik */
+    RX.forEach(r => { const d = (t - r.t0) / r.d; if (d < 0 || d > 1) { r.el.style.opacity = 0; return; }
+      r.el.style.opacity = sstep(0, .15, d) * (1 - sstep(.7, 1, d));
+      r.el.style.transform = `translate(${r.x + Math.sin(d * 7 + r.w) * 22}px,${1380 - d * 420}px) scale(${r.s * lerp(.6, 1.1, E.out(clamp(d * 3)))})`; });
+    /* penutup */
+    const kp = seg(t, AKHIR + .1, AKHIR + .55), mp = E.back ? E.back(kp) : E.out(kp), pw = $('#penutup').offsetWidth;
+    $('#penutup').style.opacity = clamp(kp * 4);
+    $('#penutup').style.transform = `translate(${540 - pw / 2}px,${1505 + Math.sin(t * 2) * 5}px) scale(${lerp(.5, 1, mp)})`;
+  }
+};
