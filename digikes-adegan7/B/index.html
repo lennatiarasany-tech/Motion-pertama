@@ -171,12 +171,12 @@ const GED = [
   ['toko', 0, 175, 240, 1], ['rs', 175, 180, 480, 1], ['apotek', 335, 170, 270, 1], ['gigi', 578, 150, 250, 1], ['klinik', 740, 175, 340, 1], ['lab', 915, 165, 290, 1],
   ['pbf', 1100, 210, 240, 1], ['menara', 1320, 115, 380, 1]];
 /* siluet bergeser ke kiri terus (paralaks): lapis depan lebih cepat; pita 1440 px berulang */
-const PITA = 1440, LAJU = [20, 40];
+const PITA = 1440, LAJU = [0, 0];
 const tanahY = x => { const u = x / 1080; return (1 - u) ** 2 * 1570 + 2 * u * (1 - u) * 1490 + u * u * 1570; };
 function jendela(x, y, w, h, kol, bar, al) { let o = ''; const gx = w / kol, gy = h / bar;
   for (let i = 0; i < kol; i++) for (let j = 0; j < bar; j++) o += `<rect class="jd" x="${x + i * gx + gx * .22}" y="${y + j * gy + gy * .2}" width="${gx * .56}" height="${gy * .55}" rx="3" fill="#fff" opacity="${al}"/>`; return o; }
-function papan(cx, y, teks, ikon) { const w = teks.length * 13.5 + 66, x0 = Math.max(30, cx - w / 2); return `<rect x="${x0}" y="${y}" width="${w}" height="44" rx="10" fill="#fff" opacity=".82"/>` +
-  `<g transform="translate(${x0 + 26},${y + 22}) scale(.85)">${ikon}</g><text x="${x0 + 48}" y="${y + 30}" font-family="Ubuntu" font-weight="700" font-size="21" fill="#2f6a5a">${teks}</text>`; }
+function papan(cx, y, teks, ikon) { const w = teks.length * 13.5 + 66, x0 = Math.max(30, cx - w / 2); return `<g class="pp" style="transform-box:fill-box;transform-origin:50% 0"><rect x="${x0}" y="${y}" width="${w}" height="44" rx="10" fill="#fff" opacity=".82"/>` +
+  `<g transform="translate(${x0 + 26},${y + 22}) scale(.85)">${ikon}</g><text x="${x0 + 48}" y="${y + 30}" font-family="Ubuntu" font-weight="700" font-size="21" fill="#2f6a5a">${teks}</text></g>`; }
 const KOTAK = `<g><rect x="-13" y="-11" width="26" height="22" rx="3" fill="#ff9a6b"/><path d="M-13,-4 H13 M0,-11 V-4" stroke="#fff" stroke-width="2.5"/></g>`;
 const SILANG = (c, s = 1) => `<path transform="scale(${s})" d="M-5,-14 h10 v9 h9 v10 h-9 v9 h-10 v-9 h-9 v-10 h9 z" fill="${c}"/>`;
 const GIGI = `<path d="M-12,-12 C-6,-16 -2,-12 0,-11 C2,-12 6,-16 12,-12 C16,-6 12,2 9,6 L7,14 C5,17 3,14 2,8 C1,5 -1,5 -2,8 C-3,14 -5,17 -7,14 L-9,6 C-12,2 -16,-6 -12,-12 Z" fill="#3a8fc9"/>`;
@@ -240,8 +240,14 @@ const SCENE = {
     KOTA.forEach(({e, g}, i) => { const geser = t * LAJU[g[4]], xs = (((g[1] - geser + 300) % PITA) + PITA) % PITA - 300;
       const x0 = (((g[1] + 300) % PITA) + PITA) % PITA - 300, jarak = Math.min(1.2, Math.abs(x0 + g[2] / 2 - 540) / 540), mulai = T.kota[0] + (g[4] ? .35 : 0) + jarak * .7;
       const k = seg(t, mulai, mulai + .7), m = E.back ? E.back(k) : E.out(k);
-      e.setAttribute('transform', `translate(${xs - g[1]},${(1 - m) * (g[3] + 60)})`); e.style.opacity = clamp(k * 3);
-      e.querySelectorAll('.jd').forEach((w, j) => { if (!w.dataset.a) w.dataset.a = w.getAttribute('opacity'); const on = (j * 7 + i * 3) % 5 < 3; w.setAttribute('opacity', +w.dataset.a + (on ? lampu * .28 : 0)); }); });
+      /* setelah naik: bernapas naik-turun pelan, papan bergoyang, jendela kelap-kelip */
+      const hidup = clamp(k), napas = (Math.sin(t * 1.7 + i * 1.3) * .5 + .5) * (g[4] ? 22 : 14) * hidup;
+      e.setAttribute('transform', `translate(${xs - g[1]},${(1 - m) * (g[3] + 60) - napas})`); e.style.opacity = clamp(k * 3);
+      const pp = e.querySelector('.pp'); if (pp) { const kp = seg(t, mulai + .45, mulai + .9), mp = E.back ? E.back(kp) : E.out(kp);
+        pp.style.opacity = clamp(kp * 3); pp.style.transform = `scale(${lerp(.3, 1, mp)}) rotate(${Math.sin(t * 2.3 + i * 1.9) * 3.5 * kp}deg)`; }
+      e.querySelectorAll('.jd').forEach((w, j) => { if (!w.dataset.a) w.dataset.a = w.getAttribute('opacity'); const on = (j * 7 + i * 3) % 5 < 3;
+        const kedip = .55 + .45 * Math.sin(t * (2 + (j % 3) * .7) + j * 1.7 + i);
+        w.setAttribute('opacity', +w.dataset.a + (on ? lampu * .3 * kedip : 0)); }); });
     /* batang tumbuh */
     const kbt = E.io(seg(t, ...T.batang)), goyang = Math.sin(t * 1.3) * 1.6;
     $('#batang').setAttribute('stroke-dasharray', `${PJ * kbt} ${PJ}`);
