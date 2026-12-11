@@ -1,0 +1,33 @@
+<!--@TITLE Digikes · Adegan 5 · contoh B-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 62%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+.jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
+#j1{top:190px;font:500 62px/1.15 'Ubuntu'}
+#j2{top:270px;font:700 86px/1.15 'Ubuntu'}
+.sorot{display:inline-block;background:#fff;color:#3d6f66;text-shadow:none;padding:0 22px 8px;border-radius:20px}
+.foto{position:absolute;overflow:hidden;background:linear-gradient(135deg,#dbe7ec,#aac3cd);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5d7b88;font:500 22px 'Ubuntu'}
+.foto:before{content:'▶';width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:30px;color:#41698c;margin-bottom:10px}
+.lbl{position:absolute;color:#14213a;font:700 34px 'Ubuntu';white-space:nowrap}
+.tag{display:inline-block;padding:5px 14px;border-radius:14px;background:#ff8a3d;color:#fff;font:700 22px 'Ubuntu';letter-spacing:.04em;vertical-align:middle}
+.bar{position:absolute;bottom:300px;width:190px;border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.4);border-bottom:0}
+.kb{position:absolute;width:230px;background:#fff;border-radius:26px;padding:12px 12px 16px;box-shadow:0 18px 40px rgba(0,25,30,.4);text-align:center}
+.kb .foto{position:relative;width:206px;height:170px;border-radius:16px;font-size:18px}
+.kb .foto:before{width:50px;height:50px;font-size:22px}
+.kb .lbl{position:relative;margin-top:10px;font-size:26px;white-space:normal;line-height:1.15}
+#panah{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#akhir{position:absolute;left:70px;right:150px;top:1660px;text-align:center;color:#fff;font:500 40px 'Ubuntu';text-shadow:0 4px 20px rgba(0,30,40,.4)}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="vig2"></div>
+<div class="jud" id="j1">Kami juga mendukung</div>
+<div class="jud" id="j2"><span class="sorot">pertumbuhan bisnis</span> mitra</div>
+<svg id="panah" viewBox="0 0 1080 1920"><defs><marker id="m" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd600"/></marker></defs><path d="M120,1500 C380,1460 560,1180 940,760" stroke="#ffd600" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 22" marker-end="url(#m)"/></svg><div class="bar" style="left:90px;height:300px"></div><div class="kb" style="left:70px;top:1070px"><div class="foto">foto</div><div class="lbl">Biweekly Training</div></div><div class="bar" style="left:300px;height:470px"></div><div class="kb" style="left:280px;top:900px"><div class="foto">foto</div><div class="lbl">Kelas Sharing</div></div><div class="bar" style="left:510px;height:640px"></div><div class="kb" style="left:490px;top:730px"><div class="foto">foto</div><div class="lbl">Konsultasi Privat</div></div><div class="bar" style="left:720px;height:810px"></div><div class="kb" style="left:700px;top:560px"><div class="foto">foto</div><div class="lbl">Training Gratis<br><span class=tag>GRATIS</span></div></div><div id="akhir">bisnis mitra <b>makin tumbuh</b> 📈</div>
+<!--@SCRIPT-->
+const SCENE = {dur: 1, audio: {vo: [], sfx: [], music: null}, sub: {gaya: 'mati'}, frame(t) {}};
