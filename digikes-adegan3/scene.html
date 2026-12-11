@@ -58,6 +58,10 @@ canvas#par{position:absolute;inset:0}
 /* layar per fitur */
 #layar .lyr{position:absolute;inset:0;overflow:hidden;border-radius:6px}
 #layar .lyr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#layar .lyr img.zm{inset:auto;left:0;top:0;width:auto;height:auto;max-width:none;object-fit:fill;transform-origin:0 0}
+#j3{top:548px;font:700 64px/1.2 'Ubuntu';opacity:0}
+#j3 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 20px 6px}
+#j3 .sorot:before{content:'';position:absolute;inset:0;border-radius:16px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
 #layar .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(240,246,250,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 #layar .ph .bi{width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,#41698c,#3f7757);color:#fff;display:flex;align-items:center;justify-content:center;font:700 52px 'Ubuntu';box-shadow:0 12px 30px rgba(20,50,60,.3)}
 #layar .ph b{font:700 40px 'Ubuntu';color:#1d3b4a}
@@ -77,9 +81,10 @@ canvas#par{position:absolute;inset:0}
 <!--@BODY-->
 <div id="latar"></div><div id="grid"></div><div id="cahaya"></div><div id="vig2"></div><canvas id="par"></canvas>
 <div class="jud" id="j1">Puluhan<br><span class="sorot">fitur baru</span></div>
+<div class="jud" id="j3">makin <span class="sorot">lengkap &amp; canggih</span></div>
 <div class="jud" id="j2">dirilis sesuai <b>kebutuhan mitra</b><br>&amp; <b>regulasi terbaru</b></div>
 <div id="bayang"></div>
-<div id="laptop"><div id="tutup"><div id="layar"><div class="lyr" id="lyr0"><img src="assets/gambar/layar.png"></div><div class="ui-sorot" id="sorot"></div></div></div><div id="alas"></div></div>
+<div id="laptop"><div id="tutup"><div id="layar"><div class="lyr" id="lyr0"><img src="assets/gambar/fitur-1.jpg"></div><div class="ui-sorot" id="sorot"></div></div></div><div id="alas"></div></div>
 <div id="a2"></div><div id="sapu"><i></i><i></i><i></i></div>
 <!--@SCRIPT-->
 /* 8 fitur baru. Keterangan = DRAF dari nama fitur, perlu dicek tim Digikes.
@@ -87,20 +92,22 @@ canvas#par{position:absolute;inset:0}
 const FITUR = [
   ['Multi Outlet Grup', 'Kelola banyak cabang dalam satu akun', '⌂'],
   ['QRIS Digikes', 'Terima pembayaran QRIS langsung di kasir', '▣'],
-  ['Fraud Detection Faktur AI', 'AI menandai faktur yang janggal', '⚠'],
-  ['Insight AI', 'Ringkasan & saran bisnis otomatis', '✦'],
-  ['Form Pelayanan Klinis', 'Catat pelayanan pasien lebih rapi', '✎'],
-  ['KPI Karyawan', 'Pantau kinerja tim dengan mudah', '★'],
-  ['Pemeriksaan Lab', 'Catat & simpan hasil lab pasien', '⚗'],
-  ['Pemeriksaan Gigi', 'Rekam pemeriksaan gigi pasien', '✚']];
-const D = 1.0, F0 = D + 1.7, LAMA = 1.1, AKHIR = F0 + FITUR.length * LAMA;
+  ['Fraud Detection Faktur AI', 'AI cek harga tak wajar & ED di faktur', '⚠'],
+  ['Insight AI', 'Analisis & rekomendasi bisnis otomatis', '✦'],
+  ['Pelayanan Farmasi Klinis', 'Swamedikasi, PIO, MESO & konseling tercatat', '✎'],
+  ['KPI Karyawan', 'Target & bonus karyawan terpantau', '★'],
+  ['Pemeriksaan Lab', 'Catat pemeriksaan lab pasien', '⚗'],
+  ['Pemeriksaan Gigi', 'Odontogram & rekam pemeriksaan gigi', '✚']];
+/* titik zoom per layar: [pusat x, pusat y, lebar area] dalam px screenshot */
+const FOKUS = [[640, 170, 820], [683, 325, 760], [950, 320, 760], [830, 420, 600], [460, 230, 920], [640, 300, 800], [850, 230, 900], [470, 300, 900]];
+const D = 1.0, F0 = D + 1.7, LAMA = 1.5, AKHIR = F0 + FITUR.length * LAMA;
 const WAKTU = {sapu: [.15, 1.05], laptop: [D, D + .9], buka: [D + .3, D + 1.3], j1: D + .2, sorotJ: [D + .6, D + 1.0], j2: D + 1.1};
 const IMG = {}; const muatGambar = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = src; r(); }; i.onerror = () => r(); i.src = src; });
 const LYR = [], FIT = [], CHIP = [];
 function siapkan() {
   FITUR.forEach(([n, k, ik], i) => {
     const l = mk('div', 'lyr', $('#layar')); l.style.opacity = 0;
-    l.innerHTML = IMG['f' + i] ? `<img src="${IMG['f' + i]}">` : `<img src="assets/gambar/layar.png"><div class="ph"><div class="bi">${ik}</div><b>${n}</b><s>(screenshot menyusul)</s></div>`;
+    l.innerHTML = IMG['f' + i] ? `<img class="zm" src="${IMG['f' + i]}">` : `<img src="assets/gambar/layar.png"><div class="ph"><div class="bi">${ik}</div><b>${n}</b><s>(screenshot menyusul)</s></div>`;
     $('#layar').insertBefore(l, $('#sorot')); LYR.push(l);
     FIT.push(mk('div', 'fit', $('#stage'), `<div class="ik">${ik}</div><div><div class="nm">${n}<span class="baru">BARU</span></div><div class="kt">${k}</div></div>`));
   });
@@ -109,10 +116,10 @@ function siapkan() {
 /* posisi label akhir: zig-zag, 9 baris */
 const CPOS = Array.from({length: 9}, (_, i) => [680 + i * 96, i % 2 ? 'ka' : 'ki', [0, 10, 70, 40, 20, 60, 50, 0, 120][i]]);
 const SCENE = {
-  dur: AKHIR + 2.2,
+  dur: AKHIR + 2.6,
   audio: {vo: [], sfx: [], music: null},
   sub: {gaya: 'mati'},
-  muat() { return Promise.all(FITUR.map((_, i) => muatGambar('f' + i, `assets/gambar/fitur-${i + 1}.png`))).then(siapkan); },
+  muat() { return Promise.all(FITUR.map((_, i) => muatGambar('f' + i, `assets/gambar/fitur-${i + 1}.jpg`))).then(siapkan); },
   build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .12, b: 14}); wIn(tl, $('#j2'), WAKTU.j2, {st: .05, b: 10}); },
   frame(t) {
     if (!FIT.length) return;
@@ -124,12 +131,24 @@ const SCENE = {
     $('#tutup').style.transform = `rotateX(${lerp(-88, 0, kb)}deg)`; $('#bayang').style.opacity = kl;
     $('#sorot').style.transform = `translateX(${lerp(-120, 120, seg(t, D + 1.2, D + 2.2))}%)`;
     $('#j1 .sorot').style.setProperty('--k', E.out(seg(t, ...WAKTU.sorotJ)));
+    /* akhir: kalimat bawah berganti jadi "makin lengkap & canggih" */
+    const kg = seg(t, AKHIR, AKHIR + .35), k3 = E.out(seg(t, AKHIR + .2, AKHIR + .7));
+    if (t >= AKHIR) { $('#j2').style.opacity = 1 - kg; $('#j2').style.filter = `blur(${kg * 10}px)`; }
+    $('#j3').style.opacity = k3; $('#j3').style.transform = `translateY(${(1 - k3) * 30}px) scale(${lerp(.9, 1, k3)})`;
+    $('#j3 .sorot').style.setProperty('--k', E.out(seg(t, AKHIR + .45, AKHIR + .85)));
     /* fitur satu per satu: layar geser masuk + zoom pelan, kartu keterangan meletup di atas laptop */
     FITUR.forEach((_, i) => {
       const a = F0 + i * LAMA, b = a + LAMA, terakhir = i === FITUR.length - 1;
       const kin = E.out(seg(t, a, a + .35)), kout = E.io(seg(t, AKHIR, AKHIR + .4));
       const l = LYR[i]; l.style.opacity = t >= a ? 1 - kout : 0;
-      l.style.transform = `translateX(${(1 - kin) * 100}%) scale(${1 + .08 * seg(t, a, b + .35)})`; l.style.zIndex = 2 + i;
+      l.style.transform = `translateX(${(1 - kin) * 100}%)`;
+      const im = l.querySelector('img.zm');
+      if (im && im.naturalWidth) { /* zoom pelan dari layar penuh ke bagian penting fitur */
+        const SW = l.offsetWidth, SH = l.offsetHeight, iw = im.naturalWidth, ih = im.naturalHeight, [fx, fy, fw] = FOKUS[i];
+        const s0 = Math.max(SW / iw, SH / ih), s1 = Math.max(s0, SW / fw), kz = E.io(seg(t, a + .3, b + .1)), sc = s0 * Math.pow(s1 / s0, kz);
+        const cx = clamp(lerp(iw / 2, fx, kz), SW / 2 / sc, iw - SW / 2 / sc), cy = clamp(lerp(ih / 2, fy, kz), SH / 2 / sc, ih - SH / 2 / sc);
+        im.style.transform = `translate(${SW / 2 - cx * sc}px,${SH / 2 - cy * sc}px) scale(${sc})`;
+      } l.style.zIndex = 2 + i;
       const f = FIT[i], fi = seg(t, a, a + .4), fo = seg(t, b - .18, b + .05), w = f.offsetWidth, h = f.offsetHeight;
       const m = E.back ? E.back(fi) : E.out(fi), x = (AMAN.kiri + AMAN.kanan) / 2 - w / 2, y = 1060 - h - 34;
       f.style.opacity = clamp(fi * 4) * (1 - fo); f.style.transform = `translate(${x}px,${y + (1 - E.out(fi)) * 60 - fo * 40}px) scale(${lerp(.6, 1, m) * lerp(1, .9, fo)})`;
