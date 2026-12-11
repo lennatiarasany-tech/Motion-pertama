@@ -53,15 +53,17 @@ def baca(path):
         yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
     p.wait()
 
-# 1) audio: VO dipoles lalu ditempel per kalimat
-fl = ['[0:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,equalizer=f=9000:t=q:w=1:g=1,'
-      'acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100,asplit=%d%s'
-      % (len(VO), ''.join(f'[s{j}]' for j in range(len(VO))))]
+# 1) audio: VO dipoles dulu jadi satu file, lalu ditempel per kalimat (tanpa asplit: bisa macet)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/vo-full.mp3', '-af',
+                'highpass=f=80,equalizer=f=250:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,equalizer=f=9000:t=q:w=1:g=1,'
+                'acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100',
+                'digikes-final/.vo-poles.wav'], check=True)
+a = ['ffmpeg', '-y', '-loglevel', 'error']; fl = []
 for j, (s, e, at) in enumerate(VO):
-    fl.append(f'[s{j}]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={e - s - .05:.3f}:d=0.05,adelay={int(at * 1000)}:all=1[a{j}]')
-fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0,apad,atrim=0:{TOTAL:.3f}[a]')
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/vo-full.mp3', '-filter_complex', ';'.join(fl), '-map', '[a]',
-                'digikes-final/.vo-tempel.wav'], check=True)
+    a += ['-ss', f'{s}', '-t', f'{e - s}', '-i', 'digikes-final/.vo-poles.wav']
+    fl.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={e - s - .05:.3f}:d=0.05,adelay={int(at * 1000)}:all=1[a{j}]')
+fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0:duration=longest,apad=whole_dur={TOTAL:.3f}[a]')
+subprocess.run(a + ['-filter_complex', ';'.join(fl), '-map', '[a]', 'digikes-final/.vo-tempel.wav'], check=True)
 # 2) video: alirkan frame tiap adegan, transisi dirakit di sambungan
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-i', 'digikes-final/.vo-tempel.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
