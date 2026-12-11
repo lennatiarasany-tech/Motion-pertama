@@ -18,9 +18,10 @@ ZM = 3.2                                                  # perbesaran puncak
 MULAI = [0]
 for d in D[:-1]: MULAI.append(MULAI[-1] + d - X)
 TOTAL = MULAI[-1] + D[-1]
-A2 = 13.9
-VO = [(0.00, 13.48, 0.30, 'digikes-final/vo-adegan1.mp3'), (9.55, 12.38, A2 + .6 - .17), (12.38, 18.65, MULAI[1] + .6 - .30), (18.65, 22.00, MULAI[2] + .2 - .15),
-      (22.00, 27.88, MULAI[3] + .2 - .23), (27.88, 33.30, MULAI[4] + .3 - .17), (33.30, 41.41, MULAI[5] + .2 - .18)]
+A2 = 10.6
+VO = [(0.00, 9.60, 0.30, 'vo1'), (9.55, 12.38, A2 + .6 - .17), (12.38, 18.65, MULAI[1] + .6 - .30), (18.65, 22.00, MULAI[2] + .2 - .15),
+      (22.00, 27.88, MULAI[3] + .2 - .23), (27.88, 33.30, MULAI[4] + .3 - .17), (33.30, 41.41, MULAI[5] + .2 - .18),
+      (9.60, 13.48, MULAI[5] + 8.4 + .6 - .16, 'vo1')]   # CTA: Konsultasi gratis sekarang, kunjungi digikes.id
 
 ss = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (x - a) / (b - a))))
 def zoom(img, p, s, ke):   # perbesar s kali di titik p, sambil menggeser p ke titik 'ke'

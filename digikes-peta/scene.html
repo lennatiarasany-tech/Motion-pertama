@@ -434,14 +434,14 @@ function gambarAwan(t) { AW.clearRect(0, 0, W, H); const tutup = sstep(.85, 1.25
   AW.globalAlpha = 1; }
 
 /* ---------------- [H] TEKS, SCENE ---------------- */
-/* waktu mengikuti VO adegan 1 terbaru (mulai di 0,3 dtk): '2026' 0,3–1,7 · 'lebih dari 2.000 apotek' 2,1–3,8 · 'dan puluhan PBF dan PBAK' 4,1–7,2 · 'di seluruh Indonesia' 7,6–9,7 · 'memilih tumbuh' 10,1–11,5 · 'bersama Digikes' 11,7–13,6 */
-const WAKTU = {hit: 1.9, hitung: [2.1, 3.85], pbf: 4.1, sebar: 7.5, guna: 10.0, merek: 12.1, induk: 12.9};
+/* waktu mengikuti VO adegan 1 terbaru (mulai di 0,3 dtk): '2026' 0,3–1,7 · 'lebih dari 2.000 apotek' 2,1–3,8 · 'dan puluhan PBF dan PBAK di seluruh Indonesia' 4,1–7,2 · 'memilih tumbuh bersama Digikes' 7,6–9,7 (sisa VO = CTA adegan 7) */
+const WAKTU = {hit: 1.9, hitung: [2.1, 3.85], pbf: 4.1, sebar: 5.6, guna: 7.5, merek: 8.9, induk: 9.6};
 const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), SB = $('#sebar'), GN = $('#guna'), MR = $('#merek'), IN = $('#induk');
 [TH, HIT, PB, SB, GN, MR, IN].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
 const TH_Y = 640;
 TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 352) + 'px'; SB.style.top = (AMAN.atas + 424) + 'px';
 GN.style.top = (AMAN.bawah - 330) + 'px'; MR.style.top = (AMAN.bawah - 282) + 'px'; IN.style.top = (AMAN.bawah - 100) + 'px'; HIT.style.transformOrigin = '50% 0';
-const A2 = 13.9, KLIP = $('#klip'), AD2 = $('#adegan2'), KAL = $('#kalimat');
+const A2 = 10.6, KLIP = $('#klip'), AD2 = $('#adegan2'), KAL = $('#kalimat');
 KAL.style.left = AMAN.kiri + 'px'; KAL.style.right = (W - AMAN.kanan) + 'px'; KAL.style.top = (H / 2 - 230) + 'px';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
@@ -477,7 +477,7 @@ const SCENE = {
     if (k2 >= 1) return;
     OV.clearRect(0, 0, W, H);
     $('#angkasa').style.opacity = 0; $('#langit').style.opacity = 1; $('#tilt').style.opacity = 0;
-    $('#scrimC').style.opacity = sstep(9.4, 10.4, t);
+    $('#scrimC').style.opacity = sstep(7.4, 8.4, t);
     kameraMedan(t); R3.U.uT.value = t; R3.U.uPantai.value = .55; R3.ren.render(R3.sm, R3.cam);
     gambarJaring(t); gambarApotek(t, 1); gambarPBF(t, 1);
     /* 2026: masuk besar, lalu mengecil jadi lencana di atas */

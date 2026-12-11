@@ -102,7 +102,7 @@ const T = {cta: 8.4, kota: [.9, 2.3], thn: [.1, .6], biji: [.35, .75], batang: [
 const PET = [], DAUN = [], MOTE = [], KOTA = [];
 let PJ = 0;
 const SCENE = {
-  dur: 12.6,
+  dur: 13.6,
   audio: {vo: [], sfx: [], music: null},
   sub: {gaya: 'mati'},
   muat() {
@@ -131,10 +131,10 @@ const SCENE = {
       const kg = seg(t, c + .4, c + .9), mg = E.back ? E.back(kg) : E.out(kg);
       $('#ctaLogo').style.opacity = clamp(kg * 3); $('#ctaLogo').style.transform = `scale(${lerp(.2, 1, mg)}) rotate(${(1 - mg) * -25}deg)`;
       $('#ctaJ1 .sorot').style.setProperty('--k', E.out(seg(t, c + 1.0, c + 1.4)));
-      const kb = seg(t, c + 1.3, c + 1.8), mb = E.back ? E.back(kb) : E.out(kb), dn = Math.max(0, Math.sin((t - c - 2) * 3.2)) * clamp((t - c - 2) * 2);
+      const kb = seg(t, c + 2.0, c + 2.5), mb = E.back ? E.back(kb) : E.out(kb), dn = Math.max(0, Math.sin((t - c - 2.7) * 3.2)) * clamp((t - c - 2.7) * 2);
       const btn = $('#ctaBtn'); btn.style.opacity = clamp(kb * 3); btn.style.transform = `translateX(-50%) translateY(${(1 - E.out(kb)) * 60}px) scale(${lerp(.6, 1, mb) * (1 + .035 * dn)})`;
-      const ci = $('#ctaCincin'), w = btn.offsetWidth, h = btn.offsetHeight, q = ((t - c - 2) * .7) % 1;
-      ci.style.width = w + 'px'; ci.style.height = h + 'px'; ci.style.opacity = t > c + 2 ? (1 - q) * .8 : 0; ci.style.transform = `translateX(-50%) scale(${1 + q * .25})`; }
+      const ci = $('#ctaCincin'), w = btn.offsetWidth, h = btn.offsetHeight, q = ((t - c - 2.7) * .7) % 1;
+      ci.style.width = w + 'px'; ci.style.height = h + 'px'; ci.style.opacity = t > c + 2.7 ? (1 - q) * .8 : 0; ci.style.transform = `translateX(-50%) scale(${1 + q * .25})`; }
     $('#grid').style.transform = `translateY(${t * -14}px)`;
     $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...T.sorot)));
     /* 2027 bergulir seperti rol angka, kolom berhenti satu per satu; digit terakhir lewat ...5, 6 lalu 7 */
