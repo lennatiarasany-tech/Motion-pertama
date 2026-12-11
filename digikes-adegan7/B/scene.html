@@ -1,0 +1,93 @@
+<!--@TITLE Digikes · Adegan 7 · B Tunas tumbuh-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 55%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+#sinar{position:absolute;left:190px;top:650px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,200,.6),rgba(255,244,200,.18) 40%,rgba(255,244,200,0) 70%);opacity:0}
+#tanah{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.jud{position:absolute;left:60px;right:60px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35);z-index:20}
+#thn{top:200px;font:700 210px/1 'Ubuntu';opacity:0}
+#j2{top:440px;font:500 68px/1.2 'Ubuntu';opacity:0}
+#j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 20px 8px;font-weight:700}
+#j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:18px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+.pet{position:absolute;left:375px;top:835px;width:330px;height:330px;overflow:visible;transform-origin:50% 86%}
+.dn{position:absolute;width:110px;height:110px;overflow:visible}
+.mt{position:absolute;left:0;top:0;border-radius:50%;background:#fff}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="sinar"></div>
+<svg id="tanah" viewBox="0 0 1080 1920">
+  <defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a52" stop-opacity=".75"/><stop offset="1" stop-color="#1c3f3a" stop-opacity=".95"/></linearGradient></defs>
+  <circle id="riak" cx="540" cy="1560" r="10" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="4" opacity="0"/>
+  <path id="batang" d="M540,1562 C528,1460 556,1330 542,1220 C536,1170 540,1140 540,1112" stroke="#2f9e62" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <path d="M-20,1570 Q540,1490 1100,1570 L1100,1940 L-20,1940 Z" fill="url(#gt)"/>
+  <path id="garisTanah" d="M-20,1570 Q540,1490 1100,1570" stroke="rgba(255,255,255,.45)" stroke-width="4" fill="none"/>
+  <circle id="biji" cx="540" cy="1540" r="16" fill="#1166d8"/>
+</svg>
+<div id="vig2"></div>
+<div class="jud" id="thn">2027</div>
+<div class="jud" id="j2"><span class="sorot">Tumbuh</span> Bersama Digikes</div>
+<!--@SCRIPT-->
+/* Logo Digikes (4 kelopak) digambar ulang sebagai vektor dari file logo. Kotak 100x100. */
+const KEL = [
+  {d: 'M3,5 C27,5 49,22 49,46 C25,46 3,29 3,5 Z', c: '#33ae6e'},
+  {d: 'M97,5 C73,5 51,22 51,46 C75,46 97,29 97,5 Z', c: '#09a599'},
+  {d: 'M49,51 C30,51 9,55 4,65 Q3,67 3,70 L3,95 Q3,98 6,98 C22,98 40,94 49,86 Z', c: '#1166d8'},
+  {d: 'M51,51 C70,51 91,55 96,65 Q97,67 97,70 L97,95 Q97,98 94,98 C78,98 60,94 51,86 Z', c: '#185ab1'}];
+const T = {thn: [.1, .6], biji: [.35, .75], batang: [.8, 1.7], daun: [1.25, 1.75], biru: [1.55, 2.05], hijau: [1.85, 2.4], j2: 2.5, sorot: [2.9, 3.3]};
+const PET = [], DAUN = [], MOTE = [];
+let PJ = 0;
+const SCENE = {
+  dur: 7.0,
+  audio: {vo: [], sfx: [], music: null},
+  sub: {gaya: 'mati'},
+  muat() {
+    KEL.forEach(k => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', 'pet');
+      s.innerHTML = `<path d="${k.d}" fill="${k.c}"/>`; $('#stage').insertBefore(s, $('#vig2')); PET.push(s); });
+    /* dua daun kecil di batang */
+    [[1, 1395], [-1, 1290]].forEach(([arah, y]) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', 'dn');
+      s.innerHTML = `<path d="M50,95 C${50 + arah * 10},55 ${50 + arah * 40},30 ${50 + arah * 48},6 C${50 + arah * 18},14 ${50 + arah * 2},50 50,95 Z" fill="#33ae6e"/>`;
+      s.style.left = (540 - 55) + 'px'; s.style.top = (y - 104) + 'px'; s.style.transformOrigin = '50% 95%'; $('#stage').insertBefore(s, $('#vig2')); DAUN.push({s, arah}); });
+    const r = rng(7);
+    for (let i = 0; i < 26; i++) MOTE.push({el: mk('div', 'mt', $('#stage')), x: 120 + r() * 840, y0: 1500 - r() * 500, v: 40 + r() * 70, s: 6 + r() * 10, ph: r() * 6.28, o: r()});
+    PJ = $('#batang').getTotalLength();
+  },
+  build(tl) { wIn(tl, $('#j2'), T.j2, {st: .06, b: 12}); },
+  frame(t) {
+    if (!PET.length) return;
+    $('#grid').style.transform = `translateY(${t * -14}px)`;
+    $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...T.sorot)));
+    const kt = seg(t, ...T.thn), mt = E.out(kt);
+    $('#thn').style.opacity = mt; $('#thn').style.transform = `translateY(${(1 - mt) * -50}px) scale(${lerp(1.3, 1, mt)})`; $('#thn').style.filter = `blur(${(1 - mt) * 12}px)`;
+    /* biji jatuh, memantul kecil, riak */
+    const kb = seg(t, ...T.biji), jatuh = kb < .7 ? E.in ? E.in(kb / .7) : (kb / .7) ** 2 : 1, pantul = kb >= .7 ? Math.sin((kb - .7) / .3 * Math.PI) * 18 : 0;
+    $('#biji').setAttribute('cy', lerp(900, 1546, jatuh) - pantul);
+    $('#biji').style.opacity = clamp(kb * 6) * (1 - seg(t, T.batang[0] + .1, T.batang[0] + .4));
+    const kr = seg(t, T.biji[0] + .28, T.biji[0] + 1.1); $('#riak').setAttribute('r', 10 + kr * 220); $('#riak').setAttribute('opacity', kr > 0 && kr < 1 ? (1 - kr) * .8 : 0);
+    $('#riak').setAttribute('ry', 0);
+    /* batang tumbuh */
+    const kbt = E.io(seg(t, ...T.batang)), goyang = Math.sin(t * 1.3) * 1.6;
+    $('#batang').setAttribute('stroke-dasharray', `${PJ * kbt} ${PJ}`);
+    $('#batang').style.transformOrigin = '540px 1562px'; $('#batang').style.transform = `rotate(${goyang * .5}deg)`;
+    /* daun kecil */
+    DAUN.forEach((d, i) => { const k = seg(t, T.daun[0] + i * .15, T.daun[1] + i * .15), m = E.back ? E.back(k) : E.out(k);
+      d.s.style.opacity = clamp(k * 4); d.s.style.transform = `rotate(${d.arah * lerp(-40, 8, m) + goyang}deg) scale(${lerp(.1, 1, m)})`; });
+    /* kelopak membuka jadi logo */
+    PET.forEach((p, i) => { const [a, b] = i < 2 ? T.hijau : T.biru, k = seg(t, a + (i % 2) * .08, b + (i % 2) * .08), m = E.back ? E.back(k) : E.out(k);
+      const arah = i % 2 ? -1 : 1;
+      p.style.opacity = clamp(k * 4);
+      p.style.transform = `rotate(${arah * (1 - m) * 45 + goyang * .6}deg) scale(${lerp(.05, 1, m) * (1 + .015 * Math.sin(t * 2))})`; });
+    /* cahaya & partikel naik */
+    const ks = E.out(seg(t, T.biru[0], T.hijau[1] + .4));
+    $('#sinar').style.opacity = ks * (.85 + .15 * Math.sin(t * 2.2)); $('#sinar').style.transform = `scale(${lerp(.4, 1, ks)})`;
+    MOTE.forEach(m => { const u = ((t - 1.2) * m.v / 900 + m.o) % 1; const y = m.y0 - u * 700, a = t < 1.2 ? 0 : clamp((t - 1.2) * 2) * Math.sin(u * Math.PI) * .9;
+      m.el.style.width = m.el.style.height = m.s + 'px'; m.el.style.opacity = a; m.el.style.boxShadow = `0 0 ${m.s * 2}px ${m.s * .6}px rgba(255,250,215,.8)`;
+      m.el.style.transform = `translate(${m.x + Math.sin(t * 1.2 + m.ph) * 20}px,${y}px)`; });
+  }
+};
