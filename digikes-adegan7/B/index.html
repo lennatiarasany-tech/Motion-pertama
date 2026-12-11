@@ -62,7 +62,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div id="vig2"></div>
 <div class="jud" id="thn"></div>
 <div class="jud" id="j2"><span class="sorot">Tumbuh</span> Bersama Digikes</div>
-<div class="jud" id="j3">Digikes, <b>partner cerdas</b> untuk bisnismu</div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
 <div id="grain"></div>
@@ -221,7 +220,7 @@ const SCENE = {
       for (let j = 0; j < n - 1; j++) isi.push(Math.floor(rr() * 10)); if (i === 3) { isi[n - 3] = 5; isi[n - 2] = 6; } isi.push(d);
       const kol = mk('div', 'kol', $('#thn'), `<div class="isi">${isi.map(x => `<span>${x}</span>`).join('')}</div>`); ROL.push({isi: kol.querySelector('.isi'), n}); });
   },
-  build(tl) { wIn(tl, $('#j2'), T.j2, {st: .06, b: 12}); wIn(tl, $('#j3'), 4.9, {st: .05, b: 10}); },
+  build(tl) { wIn(tl, $('#j2'), T.j2, {st: .06, b: 12}); },
   frame(t) {
     if (!PET.length) return;
     $('#grid').style.transform = `translateY(${t * -14}px)`;

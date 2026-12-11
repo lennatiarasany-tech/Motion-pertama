@@ -111,7 +111,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div id="induk">(part of Apotek Digital)</div>
 <div class="beb" id="merek">DIGIKES</div>
 <div id="adegan2"><video id="klip" src="assets/video/mitra.mp4" muted playsinline preload="auto"></video><div id="redup"></div>
-  <div id="kalimat"><span class="b1">Semua mitra</span><br><span class="b2">sudah merasakan</span><br><span class="b3"><span class="sor">kemudahannya</span></span><div id="cip"><span>✓ Praktis</span><span>✓ Akurat</span><span>✓ Hemat waktu</span></div></div></div>
+  <div id="kalimat"><span class="b1">Semua mitra</span><br><span class="b2">merasakan</span><br><span class="b3"><span class="sor">kemudahannya</span></span></div></div>
 <div id="galat">File <b>daratan-50m.js</b> belum ada di folder proyek.</div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
@@ -559,7 +559,7 @@ const TH_Y = 640;
 TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 352) + 'px'; SB.style.top = (AMAN.atas + 424) + 'px';
 GN.style.top = (AMAN.bawah - 330) + 'px'; MR.style.top = (AMAN.bawah - 282) + 'px'; IN.style.top = (AMAN.bawah - 100) + 'px'; HIT.style.transformOrigin = '50% 0';
 const A2 = 10.6, KLIP = $('#klip'), AD2 = $('#adegan2'), KAL = $('#kalimat');
-KAL.style.left = AMAN.kiri + 'px'; KAL.style.right = (W - AMAN.kanan) + 'px'; KAL.style.top = (H / 2 - 290) + 'px';
+KAL.style.left = AMAN.kiri + 'px'; KAL.style.right = (W - AMAN.kanan) + 'px'; KAL.style.top = (H / 2 - 230) + 'px';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
 const SCENE = {
@@ -590,8 +590,7 @@ const SCENE = {
     { const ks = seg(t, A2 + 1.95, A2 + 2.35), kb = seg(t, A2 + 2.1, A2 + 2.7), b3 = $('#kalimat .b3');
       $('#kalimat .sor').style.setProperty('--k', E.out(ks)); b3.style.opacity = clamp(ks * 4);
       b3.style.transform = `scale(${(E.back ? lerp(.6, 1, E.back(kb)) : lerp(.6, 1, E.out(kb))) * (1 + .015 * Math.sin(t * 2.6))})`;
-      $('#cip').querySelectorAll('span').forEach((c, i) => { const k = seg(t, A2 + 2.8 + i * .18, A2 + 3.25 + i * .18), m = E.back ? E.back(k) : E.out(k);
-        c.style.opacity = clamp(k * 3); c.style.transform = `translateY(${(1 - m) * 30 + Math.sin(t * 1.8 + i) * 4}px) scale(${lerp(.6, 1, m)})`; }); }
+ }
     if (k2 >= 1) return;
     OV.clearRect(0, 0, W, H);
     $('#angkasa').style.opacity = 0; $('#langit').style.opacity = 1; $('#tilt').style.opacity = 0;

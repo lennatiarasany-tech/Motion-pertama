@@ -105,7 +105,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div id="latar"></div><div id="grid"></div><div id="cahaya"></div><div id="vig2"></div><canvas id="par"></canvas>
 <div class="jud" id="j1">Puluhan<br><span class="sorot">fitur baru</span></div>
 <div class="jud" id="j3">makin <span class="sorot">lengkap &amp; canggih</span></div>
-<div class="jud" id="j2">dirilis sesuai <b>kebutuhan mitra</b><br>&amp; <b>regulasi terbaru</b></div>
+<div class="jud" id="j2">sesuai <b>kebutuhan mitra</b><br>dan <b>perubahan regulasi</b></div>
 <div id="bayang"></div>
 <div id="laptop"><div id="tutup"><div id="layar"><div class="lyr" id="lyr0"><img src="assets/gambar/fitur-1.jpg"></div><div class="ui-sorot" id="sorot"></div></div></div><div id="alas"></div></div>
 <div id="a2"></div><div id="sapu"><i></i><i></i><i></i></div>
@@ -250,7 +250,7 @@ const SCENE = {
     $('#j1 .sorot').style.setProperty('--k', E.out(seg(t, ...WAKTU.sorotJ)));
     /* akhir: kalimat bawah berganti jadi "makin lengkap & canggih" */
     const kg = seg(t, AKHIR, AKHIR + .35), k3 = E.out(seg(t, AKHIR + .2, AKHIR + .7));
-    if (t >= AKHIR) { $('#j2').style.opacity = 1 - kg; $('#j2').style.filter = `blur(${kg * 10}px)`; }
+    $('#j3').style.display = 'none'; /* teks penutup 'makin lengkap & canggih' tidak dipakai lagi */
     $('#j3').style.opacity = k3; $('#j3').style.transform = `translateY(${(1 - k3) * 30}px) scale(${lerp(.9, 1, k3)})`;
     $('#j3 .sorot').style.setProperty('--k', E.out(seg(t, AKHIR + .45, AKHIR + .85)));
     /* fitur satu per satu: layar geser masuk + zoom pelan, kartu keterangan meletup di atas laptop */
