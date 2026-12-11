@@ -1,0 +1,112 @@
+<!--@TITLE Digikes · Adegan 6 · C Orbit ekosistem-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 55%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+.jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35);z-index:20}
+#j1{top:180px;font:700 110px/1.05 'Ubuntu';opacity:0}
+#j2{top:315px;font:500 54px/1.25 'Ubuntu';opacity:0}
+#j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 18px 6px;font-weight:700}
+#j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:16px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+#orb{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#piring{position:absolute;left:400px;top:920px;width:280px;height:280px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 60px 10px rgba(255,255,255,.35),0 30px 60px rgba(0,25,30,.4)}
+.gel{position:absolute;left:390px;top:910px;width:300px;height:300px;border-radius:50%;border:3px solid rgba(255,255,255,.6);opacity:0}
+.pet{position:absolute;left:0;top:0;width:200px;height:200px;overflow:visible}
+.bub{position:absolute;left:0;top:0;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;opacity:0;
+  box-shadow:0 0 0 8px var(--c),0 0 0 20px rgba(255,255,255,.18),0 24px 50px rgba(0,25,30,.4)}
+.bub img{width:190px}
+.tag{position:absolute;left:0;top:0;transform-origin:50% 50%;white-space:nowrap;background:rgba(255,255,255,.95);color:#2f4555;font:500 26px/1 'Ubuntu';padding:13px 22px 13px 18px;border-radius:40px;opacity:0;box-shadow:0 10px 24px rgba(0,25,30,.3)}
+.tag i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:11px;vertical-align:1px}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="vig2"></div>
+<svg id="orb" viewBox="0 0 1080 1920"></svg>
+<div class="gel"></div><div class="gel"></div><div class="gel"></div>
+<div id="piring"></div>
+<div class="jud" id="j1">Digikes,</div>
+<div class="jud" id="j2"><span class="sorot">Solusi Semua</span> Bisnis Kesehatan</div>
+<!--@SCRIPT-->
+/* Logo Digikes (4 kelopak) digambar ulang sebagai vektor dari file logo. Kotak 100x100. */
+const KEL = [
+  {d: 'M3,5 C27,5 49,22 49,46 C25,46 3,29 3,5 Z', c: '#33ae6e'},                                   /* kiri atas */
+  {d: 'M97,5 C73,5 51,22 51,46 C75,46 97,29 97,5 Z', c: '#09a599'},                                /* kanan atas */
+  {d: 'M49,51 C30,51 9,55 4,65 Q3,67 3,70 L3,95 Q3,98 6,98 C22,98 40,94 49,86 Z', c: '#1166d8'},  /* kiri bawah */
+  {d: 'M51,51 C70,51 91,55 96,65 Q97,67 97,70 L97,95 Q97,98 94,98 C78,98 60,94 51,86 Z', c: '#185ab1'}];
+/* 4 unit mengorbit logo: atas, kanan, bawah, kiri (sudut dalam derajat) */
+const UNIT = [{n: 'store', c: '#1a5fd6', a: -90}, {n: 'clinic', c: '#14a38b', a: 0}, {n: 'hospital', c: '#dc3f3f', a: 90}, {n: 'supplier', c: '#ff7d45', a: 180}];
+/* jenis bisnis melayang di sela-sela orbit: [teks, warna unit, x, y] */
+const TAG = [['Apotek', 0, 830, 700], ['Klinik Kecantikan', 1, 850, 790],
+  ['Laboratorium', 1, 860, 1350], ['RS Khusus', 2, 830, 1440],
+  ['Puskesmas', 2, 240, 1440], ['PBF', 3, 230, 1350],
+  ['Distributor', 3, 220, 790], ['Toko Obat', 0, 245, 700]];
+const PUSAT = [540, 1060], R = 335, UK = 210;
+const T = {pet: [.1, .8], piring: .75, keluar: [1.1, 1.9], cincin: [1.3, 2.1], tag: 1.9, j1: 2.6, j2: 2.9, sorotJ: [3.2, 3.6]};
+const PET = [], BUB = [], TG = [], GRS = [], GEL = [...document.querySelectorAll('.gel')];
+let CIN;
+function petal(i, induk) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', 'pet');
+  s.innerHTML = `<path d="${KEL[i].d}" fill="${KEL[i].c}"/>`; induk.appendChild(s); return s; }
+const svg = (n, at) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in at) e.setAttribute(k, at[k]); $('#orb').appendChild(e); return e; };
+const SCENE = {
+  dur: 7.0,
+  audio: {vo: [], sfx: [], music: null},
+  sub: {gaya: 'mati'},
+  muat() {
+    CIN = svg('circle', {cx: PUSAT[0], cy: PUSAT[1], r: R, fill: 'none', stroke: 'rgba(255,255,255,.45)', 'stroke-width': 4, 'stroke-dasharray': '6 16', 'stroke-linecap': 'round'});
+    svg('circle', {cx: PUSAT[0], cy: PUSAT[1], r: R + 150, fill: 'none', stroke: 'rgba(255,255,255,.12)', 'stroke-width': 2, id: 'cin2'});
+    UNIT.forEach(() => GRS.push(svg('path', {stroke: 'rgba(255,255,255,.5)', 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '3 12', 'stroke-linecap': 'round'})));
+    KEL.forEach((_, i) => PET.push(petal(i, $('#stage'))));
+    UNIT.forEach(u => { const b = mk('div', 'bub', $('#stage'), `<img src="assets/gambar/${u.n}.png">`); b.style.setProperty('--c', u.c); BUB.push(b); });
+    TAG.forEach(g => { const e = mk('div', 'tag', $('#stage'), `<i></i>${g[0]}`); e.style.setProperty('--c', UNIT[g[1]].c); TG.push(e); });
+    return Promise.all(UNIT.map(u => new Promise(r => { const g = new Image(); g.onload = g.onerror = r; g.src = `assets/gambar/${u.n}.png`; })));
+  },
+  build(tl) { wIn(tl, $('#j1'), T.j1, {st: .12, b: 14}); wIn(tl, $('#j2'), T.j2, {st: .05, b: 10}); },
+  frame(t) {
+    if (!PET.length) return;
+    $('#grid').style.transform = `translateY(${t * -14}px)`;
+    $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...T.sorotJ)));
+    /* kelopak datang dari 4 arah lalu mengunci jadi logo */
+    PET.forEach((p, i) => {
+      const k = seg(t, T.pet[0] + i * .07, T.pet[1] + i * .07), m = E.out(k);
+      const dx = (i % 2 ? 1 : -1) * 420, dy = (i < 2 ? -1 : 1) * 520;
+      const s = lerp(.6, 1, E.back ? E.back(k) : m) * (1 + .03 * Math.sin(t * 2.2)) * UK / 200;
+      p.style.opacity = clamp(k * 3);
+      p.style.transform = `translate(${PUSAT[0] - 100 + dx * (1 - m)}px,${PUSAT[1] - 100 + dy * (1 - m)}px) rotate(${(1 - m) * (i % 2 ? 160 : -160) + Math.sin(t * 1.1) * 2}deg) scale(${s})`;
+    });
+    /* piring putih bercahaya */
+    const kp = seg(t, T.piring, T.piring + .5), mp = E.back ? E.back(kp) : E.out(kp);
+    $('#piring').style.opacity = clamp(kp * 3); $('#piring').style.transform = `scale(${lerp(.3, 1, mp)})`;
+    /* gelombang denyut dari tengah */
+    GEL.forEach((g, j) => { if (t < T.piring + .2) { g.style.opacity = 0; return; }
+      const f = ((t - T.piring - .2) / 1.8 + j / 3) % 1; g.style.opacity = (1 - f) * .7 * clamp((t - T.piring - .2) * 2); g.style.transform = `scale(${1 + f * 1.6})`; });
+    /* cincin orbit tergambar */
+    const kc = E.io(seg(t, ...T.cincin)), kel = 2 * Math.PI * R;
+    CIN.setAttribute('stroke-dasharray', kc < 1 ? `${kel * kc} ${kel}` : '6 16');
+    CIN.setAttribute('stroke-dashoffset', kc < 1 ? 0 : -t * 25);
+    $('#cin2').style.opacity = kc;
+    /* 4 unit meluncur keluar berputar, lalu mengorbit pelan */
+    const putar = Math.sin(t * .7) * 7;
+    UNIT.forEach((u, i) => {
+      const k = seg(t, T.keluar[0] + i * .1, T.keluar[1] + i * .1), m = E.out(k), mb = E.back ? E.back(k) : m;
+      const a = (u.a + putar - (1 - m) * 120) * Math.PI / 180, r = R * lerp(.45, 1, m);
+      const x = PUSAT[0] + Math.cos(a) * r, y = PUSAT[1] + Math.sin(a) * r + Math.sin(t * 1.6 + i) * 6;
+      BUB[i].style.opacity = clamp(k * 4);
+      BUB[i].style.transform = `translate(${x}px,${y}px) scale(${lerp(.2, 1, mb)})`;
+      const kg = clamp(k * 1.5);
+      GRS[i].setAttribute('d', `M${PUSAT[0]},${PUSAT[1]} L${lerp(PUSAT[0], x, kg)},${lerp(PUSAT[1], y, kg)}`);
+      GRS[i].setAttribute('stroke-dashoffset', t * 30);
+    });
+    /* tag jenis bisnis bermunculan */
+    TG.forEach((e, j) => {
+      const k = seg(t, T.tag + j * .1, T.tag + .4 + j * .1), m = E.back ? E.back(k) : E.out(k);
+      const [, , x, y] = TAG[j];
+      e.style.opacity = clamp(k * 3);
+      e.style.transform = `translate(-50%,-50%) translate(${x}px,${y + Math.sin(t * 1.3 + j * 1.7) * 8}px) scale(${lerp(.3, 1, m)})`;
+    });
+  }
+};

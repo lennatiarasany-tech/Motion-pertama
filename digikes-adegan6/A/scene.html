@@ -1,0 +1,97 @@
+<!--@TITLE Digikes · Adegan 6 · A Kelopak mekar-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 55%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+.jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35);z-index:20}
+#j1{top:180px;font:700 110px/1.05 'Ubuntu';opacity:0}
+#j2{top:315px;font:500 54px/1.25 'Ubuntu';opacity:0}
+#j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 18px 6px;font-weight:700}
+#j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:16px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
+#garis{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#piring{position:absolute;left:390px;top:910px;width:300px;height:300px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 0 18px rgba(255,255,255,.18),0 0 0 40px rgba(255,255,255,.08),0 30px 60px rgba(0,25,30,.4)}
+.pet{position:absolute;left:0;top:0;width:200px;height:200px;overflow:visible}
+.kartu{position:absolute;left:0;top:0;width:420px;background:#fff;border-radius:30px;padding:24px 26px 26px;box-shadow:0 24px 50px rgba(0,25,30,.4);box-sizing:border-box;opacity:0;border-top:8px solid var(--c)}
+.kartu img{display:block;height:62px}
+.kartu ul{margin:14px 0 0;padding:0 0 0 24px;font:400 25px/1.55 'Ubuntu';color:#3a4a5a}
+.kartu li{opacity:0}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="vig2"></div>
+<svg id="garis" viewBox="0 0 1080 1920"></svg>
+<div id="piring"></div>
+<div class="jud" id="j1">Digikes,</div>
+<div class="jud" id="j2"><span class="sorot">Solusi Semua</span> Bisnis Kesehatan</div>
+<!--@SCRIPT-->
+/* Logo Digikes (4 kelopak) digambar ulang sebagai vektor dari file logo. Kotak 100x100. */
+const KEL = [
+  {d: 'M3,5 C27,5 49,22 49,46 C25,46 3,29 3,5 Z', c: '#33ae6e'},                                   /* kiri atas */
+  {d: 'M97,5 C73,5 51,22 51,46 C75,46 97,29 97,5 Z', c: '#09a599'},                                /* kanan atas */
+  {d: 'M49,51 C30,51 9,55 4,65 Q3,67 3,70 L3,95 Q3,98 6,98 C22,98 40,94 49,86 Z', c: '#1166d8'},  /* kiri bawah */
+  {d: 'M51,51 C70,51 91,55 96,65 Q97,67 97,70 L97,95 Q97,98 94,98 C78,98 60,94 51,86 Z', c: '#185ab1'}];
+const UNIT = [
+  {n: 'store', c: '#1a5fd6', l: ['Apotek', 'Apotek + Praktek Dokter', 'Toko Alat Kesehatan', 'Toko Obat & Kosmetik']},
+  {n: 'clinic', c: '#14a38b', l: ['Dokter Praktek Mandiri', 'Klinik Rawat Jalan & Inap', 'Klinik Kecantikan & Gigi', 'Laboratorium']},
+  {n: 'supplier', c: '#ff7d45', l: ['Pedagang Besar Farmasi', 'Pedagang Besar Alkes', 'Distributor Umum']},
+  {n: 'hospital', c: '#dc3f3f', l: ['Rumah Sakit Umum', 'Rumah Sakit Khusus', 'Puskesmas']}];
+const POS = [[50, 540, -3], [610, 540, 3], [50, 1300, 3], [610, 1300, -3]];
+const PUSAT = [540, 1060], UK = 230;
+const T = {logo: [.15, .75], mekar: 1.3, kartu: 1.75, lagi: 2.2, j1: 2.5, j2: 2.8, sorotJ: [3.1, 3.5]};
+const PET = [], KAR = [], GRS = [];
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const campur = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
+function petal(i, induk) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', 'pet');
+  s.innerHTML = `<path d="${KEL[i].d}" fill="${KEL[i].c}"/>`; induk.appendChild(s); return s; }
+const SCENE = {
+  dur: 7.0,
+  audio: {vo: [], sfx: [], music: null},
+  sub: {gaya: 'mati'},
+  muat() {
+    KEL.forEach((_, i) => { PET.push({diam: petal(i, $('#stage')), terbang: petal(i, $('#stage'))}); });
+    UNIT.forEach(u => { const k = mk('div', 'kartu', $('#stage'), `<img src="assets/gambar/${u.n}.png"><ul>${u.l.map(x => `<li>${x}</li>`).join('')}</ul>`); k.style.setProperty('--c', u.c); KAR.push(k); });
+    POS.forEach(() => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('stroke', 'rgba(255,255,255,.55)'); p.setAttribute('stroke-width', '4'); p.setAttribute('stroke-dasharray', '4 14'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('fill', 'none'); $('#garis').appendChild(p); GRS.push(p); });
+    return Promise.all(UNIT.map(u => new Promise(r => { const g = new Image(); g.onload = g.onerror = r; g.src = `assets/gambar/${u.n}.png`; })));
+  },
+  build(tl) { wIn(tl, $('#j1'), T.j1, {st: .12, b: 14}); wIn(tl, $('#j2'), T.j2, {st: .05, b: 10}); },
+  frame(t) {
+    if (!PET.length) return;
+    $('#grid').style.transform = `translateY(${t * -14}px)`;
+    $('#j2 .sorot').style.setProperty('--k', E.out(seg(t, ...T.sorotJ)));
+    const kl = seg(t, ...T.logo), ml = E.back ? E.back(kl) : E.out(kl);
+    const putar = lerp(-30, 0, E.out(kl)) + Math.sin(t * 1.2) * 2;
+    /* piring putih muncul setelah kelopak lepas, logo utuh tumbuh lagi di tengah */
+    const kp = seg(t, T.lagi - .3, T.lagi + .3), mp = E.back ? E.back(kp) : E.out(kp);
+    $('#piring').style.opacity = clamp(kp * 3); $('#piring').style.transform = `scale(${lerp(.4, 1, mp) * (1 + .02 * Math.sin(t * 2.4))})`;
+    PET.forEach((p, i) => {
+      /* kelopak diam: logo di tengah (awal) lalu tumbuh lagi di atas piring */
+      const awal = (1 - seg(t, T.mekar - .02, T.mekar)), lagi = seg(t, T.lagi, T.lagi + .45), ml2 = E.back ? E.back(lagi) : E.out(lagi);
+      const s = awal > 0 ? lerp(.2, 1, ml) * 1.15 : lerp(.3, .78, ml2);
+      p.diam.style.opacity = awal > 0 ? clamp(kl * 3) : clamp(lagi * 3);
+      p.diam.style.transform = `translate(${PUSAT[0] - 100}px,${PUSAT[1] - 100}px) rotate(${putar}deg) scale(${s * UK / 200})`;
+      /* kelopak terbang: lepas ke pojok, berganti warna unit, lalu jadi kartu */
+      const kf = seg(t, T.mekar + i * .06, T.kartu + .1 + i * .06), mf = E.io(kf);
+      const [kx, ky] = POS[i], cx = kx + 210, cy = ky + 120;
+      const ox = PUSAT[0] + (i % 2 ? 1 : -1) * 30, oy = PUSAT[1] + (i < 2 ? -30 : 30);
+      const x = lerp(ox, cx, mf) + Math.sin(mf * Math.PI) * (i % 2 ? 60 : -60), y = lerp(oy, cy, mf);
+      p.terbang.style.opacity = kf > 0 && kf < 1 ? 1 - sstep(.6, .95, kf) : 0;
+      p.terbang.style.transform = `translate(${x - 100}px,${y - 100}px) rotate(${putar + mf * (i % 2 ? 200 : -200)}deg) scale(${lerp(1.1, 1.4, Math.sin(mf * Math.PI / 2)) * UK / 200})`;
+      p.terbang.querySelector('path').setAttribute('fill', campur(KEL[i].c, UNIT[i].c, sstep(.2, .8, kf)));
+      /* kartu */
+      const kk = seg(t, T.kartu + i * .06, T.kartu + .45 + i * .06), mk2 = E.back ? E.back(kk) : E.out(kk), k = KAR[i];
+      const ay = Math.sin(t * 1.4 + i * 1.6) * 7 * kk;
+      k.style.opacity = clamp(kk * 4);
+      k.style.transformOrigin = '50% 50%';
+      k.style.transform = `translate(${kx}px,${ky + ay}px) scale(${lerp(.2, 1, mk2)}) rotate(${POS[i][2] * kk + (1 - kk) * (i % 2 ? 30 : -30)}deg)`;
+      k.querySelectorAll('li').forEach((li, j) => { const kj = E.out(seg(t, T.kartu + .35 + i * .06 + j * .08, T.kartu + .7 + i * .06 + j * .08)); li.style.opacity = kj; li.style.transform = `translateX(${(1 - kj) * 20}px)`; });
+      /* garis putus-putus dari tengah ke kartu */
+      const kg = E.io(seg(t, T.lagi + .1 + i * .05, T.lagi + .7 + i * .05)), ex = lerp(PUSAT[0], cx, kg), ey = lerp(PUSAT[1], i < 2 ? ky + 230 : ky, kg);
+      GRS[i].setAttribute('d', `M${PUSAT[0]},${PUSAT[1]} L${ex},${ey}`); GRS[i].setAttribute('stroke-dashoffset', -t * 30);
+    });
+  }
+};
