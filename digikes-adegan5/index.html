@@ -66,7 +66,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div class="jud" id="j1">Kami juga mendukung</div>
 <div class="jud" id="j2"><span class="sorot">pertumbuhan bisnis</span> mitra</div>
 <div id="win"><div id="bar"><span class="live"><b></b>LIVE</span>Digikes Academy<s id="jam">00:00</s></div><div id="tb"><i>🎙</i><i>📷</i><i>✋</i><i>💬</i><i class="end">✆</i></div></div>
-<div id="penutup">100% online · ikut dari mana saja</div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
 <div id="grain"></div>
@@ -189,7 +188,7 @@ function siapkan() {
   for (let j = 0; j < 22; j++) RX.push({el: mk('div', 'rx', $('#stage'), E5[j % E5.length]), t0: T0 + .3 + r() * (AKHIR - T0 + .6), x: 700 + r() * 220, d: 1.4 + r() * .6, w: r() * 6, s: .7 + r() * .5});
 }
 const SCENE = {
-  dur: AKHIR + 2.0,
+  dur: AKHIR + 1.3,
   audio: {vo: [], sfx: [], music: null},
   sub: {gaya: 'mati'},
   muat() { return Promise.all(PROG.flatMap((_, i) => [cek('k' + i, `assets/video/kegiatan-${i + 1}.mp4`, 'v'), cek('k' + i, `assets/gambar/kegiatan-${i + 1}.jpg`, 'g')])).then(siapkan); },
@@ -224,10 +223,6 @@ const SCENE = {
     RX.forEach(r => { const d = (t - r.t0) / r.d; if (d < 0 || d > 1) { r.el.style.opacity = 0; return; }
       r.el.style.opacity = sstep(0, .15, d) * (1 - sstep(.7, 1, d));
       r.el.style.transform = `translate(${r.x + Math.sin(d * 7 + r.w) * 22}px,${1380 - d * 420}px) scale(${r.s * lerp(.6, 1.1, E.out(clamp(d * 3)))})`; });
-    /* penutup */
-    const kp = seg(t, AKHIR + .1, AKHIR + .55), mp = E.back ? E.back(kp) : E.out(kp), pw = $('#penutup').offsetWidth;
-    $('#penutup').style.opacity = clamp(kp * 4);
-    $('#penutup').style.transform = `translate(${540 - pw / 2}px,${1505 + Math.sin(t * 2) * 5}px) scale(${lerp(.5, 1, mp)})`;
   }
 };
 </script>
