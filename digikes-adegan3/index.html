@@ -216,7 +216,7 @@ const FITUR = [
   ['Pemeriksaan Lab', 'Catat pemeriksaan lab pasien', '⚗'],
   ['Pemeriksaan Gigi', 'Odontogram & rekam pemeriksaan gigi', '✚']];
 /* zoom per layar (px screenshot) */
-const FOKUS = [[640, 900], [683, 1050], [900, 900], [720, 800], [460, 920], [600, 900], [620, 900], [475, 950]]; /* [pusat x, lebar area]; atas selalu nempel header */
+const FOKUS = [[640, 900], [683, 1050], [1100, 540, 360], [830, 680, 430], [460, 920], [600, 900], [620, 900], [475, 950]]; /* [pusat x, lebar area] = atas nempel header; [pusat x, lebar, pusat y] = zoom ke titik itu */
 const D = 1.0, F0 = D + 1.7, LAMA = 2.0, AKHIR = F0 + FITUR.length * LAMA;
 const WAKTU = {sapu: [.15, 1.05], laptop: [D, D + .9], buka: [D + .3, D + 1.3], j1: D + .2, sorotJ: [D + .6, D + 1.0], j2: D + 1.1};
 const IMG = {}; const muatGambar = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = src; r(); }; i.onerror = () => r(); i.src = src; });
@@ -261,9 +261,9 @@ const SCENE = {
       l.style.transform = `translateX(${(1 - kin) * 100}%)`;
       const im = l.querySelector('img.zm');
       if (im && im.naturalWidth) { /* zoom pelan dari layar penuh ke bagian penting fitur */
-        const SW = l.offsetWidth, SH = l.offsetHeight, iw = im.naturalWidth, ih = im.naturalHeight, [fx, fw] = FOKUS[i];
+        const SW = l.offsetWidth, SH = l.offsetHeight, iw = im.naturalWidth, ih = im.naturalHeight, [fx, fw, fy] = FOKUS[i];
         const s0 = Math.max(SW / iw, SH / ih), s1 = Math.max(s0, SW / fw), kz = E.io(seg(t, a + .45, b - .25)), sc = s0 * Math.pow(s1 / s0, kz);
-        const cx = clamp(lerp(iw / 2, fx, kz), SW / 2 / sc, iw - SW / 2 / sc), cy = lerp(ih / 2, SH / 2 / sc, kz);
+        const cx = clamp(lerp(iw / 2, fx, kz), SW / 2 / sc, iw - SW / 2 / sc), cy = fy == null ? lerp(ih / 2, SH / 2 / sc, kz) : clamp(lerp(ih / 2, fy, kz), SH / 2 / sc, ih - SH / 2 / sc);
         im.style.transform = `translate(${SW / 2 - cx * sc}px,${SH / 2 - cy * sc}px) scale(${sc})`;
       } l.style.zIndex = 2 + i;
       const f = FIT[i], fi = seg(t, a, a + .4), fo = seg(t, b - .18, b + .05), w = f.offsetWidth, h = f.offsetHeight;
