@@ -1,0 +1,26 @@
+<!--@TITLE Digikes · Adegan 6 · contoh B-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 55%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+.jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
+#j1{top:180px;font:700 110px/1.05 'Ubuntu'}
+#j2{top:310px;font:500 54px/1.25 'Ubuntu'}
+.sorot{display:inline-block;background:#fff;color:#3d6f66;text-shadow:none;padding:0 18px 6px;border-radius:16px;font-weight:700}
+.kartu{position:absolute;background:#fff;border-radius:30px;padding:24px 26px;box-shadow:0 24px 50px rgba(0,25,30,.4);box-sizing:border-box}
+.kartu img{display:block;height:62px}
+.kartu ul{margin:14px 0 0;padding:0 0 0 24px;font:400 24px/1.55 'Ubuntu';color:#3a4a5a}
+.row{position:absolute;left:60px;width:960px;height:220px;border-radius:34px;display:flex;align-items:center;gap:24px;padding:0 26px;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,25,30,.35)}.row .lg{flex:none;width:300px;height:150px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center}.row .lg img{width:260px}.row .cp{display:flex;flex-wrap:wrap;gap:10px}.row .cp span{padding:8px 16px;border-radius:18px;background:rgba(255,255,255,.22);color:#fff;font:500 24px Ubuntu;white-space:nowrap}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="vig2"></div>
+<div class="jud" id="j1">Digikes,</div>
+<div class="jud" id="j2"><span class="sorot">Solusi Semua</span> Bisnis Kesehatan</div>
+<div class="row" style="top:560px;background:#1a5fd6;transform:translateX(20px)"><div class="lg"><img src="assets/store.png"></div><div class="cp"><span>Apotek</span><span>Apotek + Praktek Dokter</span><span>Toko Alat Kesehatan</span></div></div><div class="row" style="top:810px;background:#14a38b;transform:translateX(-20px)"><div class="lg"><img src="assets/clinic.png"></div><div class="cp"><span>Dokter Praktek Mandiri</span><span>Klinik Rawat Jalan & Inap</span><span>Klinik Kecantikan</span></div></div><div class="row" style="top:1060px;background:#ff7d45;transform:translateX(20px)"><div class="lg"><img src="assets/supplier.png"></div><div class="cp"><span>Pedagang Besar Farmasi</span><span>Pedagang Besar Alkes</span><span>Distributor Umum</span></div></div><div class="row" style="top:1310px;background:#dc3f3f;transform:translateX(-20px)"><div class="lg"><img src="assets/hospital.png"></div><div class="cp"><span>Rumah Sakit Umum</span><span>Rumah Sakit Khusus</span><span>Puskesmas</span></div></div><svg style="position:absolute;left:480.0px;top:1560.0px;width:120px;height:120px" viewBox="-90 -90 180 180"><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#1a5fd6" transform="rotate(0)"/><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#14a38b" transform="rotate(90)"/><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#ff7d45" transform="rotate(270)"/><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#dc3f3f" transform="rotate(180)"/></svg>
+<!--@SCRIPT-->
+const SCENE = {dur: 1, audio: {vo: [], sfx: [], music: null}, sub: {gaya: 'mati'}, frame(t) {}};

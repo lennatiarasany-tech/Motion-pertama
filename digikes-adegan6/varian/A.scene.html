@@ -1,0 +1,26 @@
+<!--@TITLE Digikes · Adegan 6 · contoh A-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+<script src="lib/gsap.min.js"></script>
+<style>
+#stage{font-family:'Ubuntu';background:#3f6f70}
+#latar{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 55%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(90deg,#41698c 0%,#406f80 28%,#3d7268 55%,#3f7757 80%,#437b4c 100%)}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 45%,#000 40%,transparent 100%)}
+#vig2{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
+.jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
+#j1{top:180px;font:700 110px/1.05 'Ubuntu'}
+#j2{top:310px;font:500 54px/1.25 'Ubuntu'}
+.sorot{display:inline-block;background:#fff;color:#3d6f66;text-shadow:none;padding:0 18px 6px;border-radius:16px;font-weight:700}
+.kartu{position:absolute;background:#fff;border-radius:30px;padding:24px 26px;box-shadow:0 24px 50px rgba(0,25,30,.4);box-sizing:border-box}
+.kartu img{display:block;height:62px}
+.kartu ul{margin:14px 0 0;padding:0 0 0 24px;font:400 24px/1.55 'Ubuntu';color:#3a4a5a}
+.garis{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<!--@BODY-->
+<div id="latar"></div><div id="grid"></div><div id="vig2"></div>
+<div class="jud" id="j1">Digikes,</div>
+<div class="jud" id="j2"><span class="sorot">Solusi Semua</span> Bisnis Kesehatan</div>
+<svg class="garis" viewBox="0 0 1080 1920"><path d="M540,1060 L270,690" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/><path d="M540,1060 L810,690" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/><path d="M540,1060 L270,1430" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/><path d="M540,1060 L810,1430" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/></svg><div style="position:absolute;left:390px;top:910px;width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 0 0 18px rgba(255,255,255,.18),0 0 0 40px rgba(255,255,255,.08),0 30px 60px rgba(0,25,30,.4)"></div><svg style="position:absolute;left:425.0px;top:945.0px;width:230px;height:230px" viewBox="-90 -90 180 180"><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#1a5fd6" transform="rotate(0)"/><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#14a38b" transform="rotate(90)"/><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#ff7d45" transform="rotate(270)"/><path d="M0,-6 C-8,-40 -44,-74 -84,-78 C-88,-38 -58,-8 -6,0 Z" fill="#dc3f3f" transform="rotate(180)"/></svg><div class="kartu" style="left:50px;top:540px;width:420px;transform:rotate(-3deg);border-top:8px solid #1a5fd6;"><img src="assets/store.png"><ul><li>Apotek</li><li>Apotek + Praktek Dokter</li><li>Toko Alat Kesehatan</li><li>Toko Obat</li></ul></div><div class="kartu" style="left:610px;top:540px;width:420px;transform:rotate(3deg);border-top:8px solid #14a38b;"><img src="assets/clinic.png"><ul><li>Dokter Praktek Mandiri</li><li>Klinik Rawat Jalan & Inap</li><li>Klinik Kecantikan</li><li>Laboratorium</li></ul></div><div class="kartu" style="left:50px;top:1300px;width:420px;transform:rotate(3deg);border-top:8px solid #ff7d45;"><img src="assets/supplier.png"><ul><li>Pedagang Besar Farmasi</li><li>Pedagang Besar Alkes</li><li>Distributor Umum</li></ul></div><div class="kartu" style="left:610px;top:1300px;width:420px;transform:rotate(-3deg);border-top:8px solid #dc3f3f;"><img src="assets/hospital.png"><ul><li>Rumah Sakit Umum</li><li>Rumah Sakit Khusus</li><li>Puskesmas</li></ul></div>
+<!--@SCRIPT-->
+const SCENE = {dur: 1, audio: {vo: [], sfx: [], music: null}, sub: {gaya: 'mati'}, frame(t) {}};
