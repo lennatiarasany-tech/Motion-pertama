@@ -191,7 +191,7 @@ const UL = [
   {p: 7350, x0: 37, x1: 206, atas: 7160, bawah: 8078, n: 'Gempar Larusta', q: '<mark>sangat puas</mark> menggunakan apotek digital selama 5th ini, fiturnya lengkap, mudah digunakan dan jika ada kendala respon cepat.'}
 ].map(u => ({...u, p: u.p + O, atas: u.atas + O, bawah: u.bawah + O}));
 const SK = 700 / 1080, Z = .86, HPY = 520, MAKS = 9301 - (1920 - HPY) / Z / SK + 192 / SK;
-const RT = 1.0, M0 = 3.3, LAMA = 1.8, AKHIR = M0 + UL.length * LAMA;
+const RT = 1.0, M0 = 2.8, LAMA = 1.3, AKHIR = M0 + UL.length * LAMA;
 const WAKTU = {hp: [0, .9], j1: .15, j2: .45, sorotJ: [.85, 1.25], kartu: [RT, RT + .55], hitung: [RT + .2, RT + 1.2], ke: [M0 - .55, M0 - .1]};
 const BATANG = [97, 2.5, 1.5, 1, 2];
 /* posisi kartu testimoni yang melayang: [pusat x, pusat y, miring] — kiri-kanan bergantian */
@@ -202,7 +202,7 @@ function gulir(t) { let s = 0; UL.forEach((u, i) => { const a = M0 + i * LAMA; s
 /* titik di gambar isi -> titik di panggung */
 const ke = (cx, cy, S, z) => [540 - 380 * z + z * (30 + cx * SK), HPY + z * (30 + 162 + (cy - S) * SK)];
 const SCENE = {
-  dur: AKHIR + 1.3,
+  dur: AKHIR + 1.0,
   audio: {vo: [], sfx: [], music: null},
   sub: {gaya: 'mati'},
   muat() {
