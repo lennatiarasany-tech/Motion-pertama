@@ -95,6 +95,7 @@ const SCENE = {
       tl.style.zIndex = kb > .01 ? 10 : 1;
       tl.style.transform = `translate(${(16 - x) * kb}px,${(92 - y) * kb}px) scale(${sc})`;
       tl.querySelector('.cin').style.opacity = clamp(kb * 3);
+      const gb = tl.querySelector('img'); if (gb) { gb.style.transformOrigin = '50% 50%'; gb.style.transform = `scale(${1 + .03 * seg(t, 0, SCENE.dur)})`; }
       tl.querySelector('.nm').style.transform = `scale(${lerp(1, .75, kb)})`; tl.querySelector('.nm').style.transformOrigin = '0 100%';
       tl.style.filter = `brightness(${1 - .45 * Math.max(...PROG.map((_, j) => j === i ? 0 : E.io(seg(t, T0 + j * LAMA, T0 + j * LAMA + .45)) * (1 - E.io(seg(t, T0 + (j + 1) * LAMA - .35, T0 + (j + 1) * LAMA + .05)))))})`;
       /* keterangan di bawah jendela */
