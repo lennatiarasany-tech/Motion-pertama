@@ -4,7 +4,8 @@ import subprocess
 F = ['digikes-peta/digikes-peta.mp4', 'digikes-adegan3/digikes-adegan3.mp4', 'digikes-adegan4/digikes-adegan4.mp4',
      'digikes-adegan5/digikes-adegan5.mp4', 'digikes-adegan6/digikes-adegan6.mp4', 'digikes-adegan7/B/B.mp4']
 D = [21.0, 21.3, 13.6, 10.4, 7.0, 10.0]   # durasi tiap file
-X = .7                                     # lama crossfade
+X = .8                                     # lama transisi
+TRANS = ['circleopen', 'smoothup', 'smoothleft', 'zoomin', 'fadewhite']   # 2->3, 3->4, 4->5, 5->6, 6->7
 MULAI = [0]
 for d in D[:-1]: MULAI.append(MULAI[-1] + d - X)
 TOTAL = MULAI[-1] + D[-1]
@@ -22,10 +23,13 @@ for f in F: a += ['-i', f]
 a += ['-i', 'digikes-final/vo-full.mp3']
 vi = len(F); fl = []; prev = '0:v'
 for i in range(1, len(F)):
-    fl.append(f'[{prev}][{i}:v]xfade=transition=fade:duration={X}:offset={MULAI[i]:.3f}[v{i}]'); prev = f'v{i}'
+    fl.append(f'[{prev}][{i}:v]xfade=transition={TRANS[i - 1]}:duration={X}:offset={MULAI[i]:.3f}[v{i}]'); prev = f'v{i}'
 fl.append(f'[{prev}]format=yuv420p[v]')
+# poles suara: buang dengung bawah, kurangi 'boomy', tambah kejernihan, kompresi halus, volume standar siaran
+fl.append(f'[{vi}:a]highpass=f=80,equalizer=f=250:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=2,equalizer=f=9000:t=q:w=1:g=1,'
+          f'acompressor=threshold=-20dB:ratio=3:attack=8:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100,asplit={len(VO)}' + ''.join(f'[s{j}]' for j in range(len(VO))))
 for j, (s, e, at) in enumerate(VO):
-    fl.append(f'[{vi}:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=.03,afade=t=out:st={e - s - .05:.3f}:d=.05,adelay={int(at * 1000)}:all=1[a{j}]')
+    fl.append(f'[s{j}]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=.03,afade=t=out:st={e - s - .05:.3f}:d=.05,adelay={int(at * 1000)}:all=1[a{j}]')
 fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0,apad,atrim=0:{TOTAL:.3f}[a]')
 a += ['-filter_complex', ';'.join(fl), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
       '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'digikes-final/digikes-full.mp4']
