@@ -73,7 +73,13 @@
 #kalimat{position:absolute;left:0;right:0;top:0;text-align:center;font-family:'Ubuntu';color:#ffffff;line-height:1.12;
   text-shadow:0 5px 0 rgba(6,22,36,.55),0 10px 40px rgba(4,18,32,.75)}
 #kalimat .b1{font-weight:700;font-size:118px}
-#kalimat .b2{font-weight:500;font-size:74px}
+#kalimat .b2{font-weight:500;font-size:68px}
+#kalimat .b3{display:inline-block;margin-top:14px;font-weight:700;font-size:104px}
+#kalimat .sor{display:inline-block;position:relative;z-index:0;color:#2c6a6a;text-shadow:none;padding:0 30px 12px}
+#kalimat .sor:before{content:'';position:absolute;inset:0;border-radius:26px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1;box-shadow:0 14px 40px rgba(0,20,30,.35)}
+#cip{display:flex;justify-content:center;gap:16px;margin-top:34px}
+#cip span{font:500 36px 'Ubuntu';color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);padding:10px 22px 12px;border-radius:40px;opacity:0;text-shadow:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -100,12 +106,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div class="beb" id="tahun">2026</div>
 <div id="hit"><div class="num"><span id="nv">0</span></div><div class="cap">APOTEK</div></div>
 <div id="pbf"><b>&amp;</b> PULUHAN PBF</div>
-<div id="sebar">(tersebar di seluruh Indonesia)</div>
-<div id="guna">menggunakan</div>
+<div id="sebar">di seluruh Indonesia</div>
+<div id="guna">memilih tumbuh bersama</div>
 <div id="induk">(part of Apotek Digital)</div>
 <div class="beb" id="merek">DIGIKES</div>
 <div id="adegan2"><video id="klip" src="assets/video/mitra.mp4" muted playsinline preload="auto"></video><div id="redup"></div>
-  <div id="kalimat"><span class="b1">Semua mitra</span><br><span class="b2">merasakan manfaatnya</span></div></div>
+  <div id="kalimat"><span class="b1">Semua mitra</span><br><span class="b2">sudah merasakan</span><br><span class="b3"><span class="sor">kemudahannya</span></span><div id="cip"><span>✓ Praktis</span><span>✓ Akurat</span><span>✓ Hemat waktu</span></div></div></div>
 <div id="galat">File <b>daratan-50m.js</b> belum ada di folder proyek.</div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
@@ -545,22 +551,22 @@ function gambarAwan(t) { AW.clearRect(0, 0, W, H); const tutup = sstep(.85, 1.25
   AW.globalAlpha = 1; }
 
 /* ---------------- [H] TEKS, SCENE ---------------- */
-/* waktu mengikuti VO (mulai di 0,3 dtk): '2026' 0,3–1,6 · 'lebih dari 2.000 apotek' 2,05–3,87 · 'dan puluhan PBF' 4,0–5,4 · 'yang tersebar…' 5,56–8,06 · 'menggunakan Digikes' 8,41–9,9 */
-const WAKTU = {hit: 1.85, hitung: [2.05, 3.9], pbf: 4.0, sebar: 5.6, guna: 8.4, merek: 8.9, induk: 9.6};
+/* waktu mengikuti VO baru (mulai di 0,3 dtk): '2026' 0,3–1,8 · 'lebih dari 2.000 apotek' 2,3–4,2 · 'dan puluhan PBF' 4,55–5,4 · 'di seluruh Indonesia' 5,4–7,2 · 'memilih tumbuh bersama Digikes' 7,55–9,7 */
+const WAKTU = {hit: 2.1, hitung: [2.3, 4.15], pbf: 4.55, sebar: 5.4, guna: 7.5, merek: 8.95, induk: 9.7};
 const TH = $('#tahun'), HIT = $('#hit'), PB = $('#pbf'), SB = $('#sebar'), GN = $('#guna'), MR = $('#merek'), IN = $('#induk');
 [TH, HIT, PB, SB, GN, MR, IN].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
 const TH_Y = 640;
 TH.style.top = TH_Y + 'px'; HIT.style.top = (AMAN.atas + 112) + 'px'; PB.style.top = (AMAN.atas + 352) + 'px'; SB.style.top = (AMAN.atas + 424) + 'px';
 GN.style.top = (AMAN.bawah - 330) + 'px'; MR.style.top = (AMAN.bawah - 282) + 'px'; IN.style.top = (AMAN.bawah - 100) + 'px'; HIT.style.transformOrigin = '50% 0';
 const A2 = 10.6, KLIP = $('#klip'), AD2 = $('#adegan2'), KAL = $('#kalimat');
-KAL.style.left = AMAN.kiri + 'px'; KAL.style.right = (W - AMAN.kanan) + 'px'; KAL.style.top = (H / 2 - 150) + 'px';
+KAL.style.left = AMAN.kiri + 'px'; KAL.style.right = (W - AMAN.kanan) + 'px'; KAL.style.top = (H / 2 - 290) + 'px';
 const bump = k => Math.sin(clamp(k) * Math.PI);
 
 const SCENE = {
   dur: A2 + 10.4,
   kata: [],
   sub: {gaya: 'mati'},
-  audio: {vo: [{src: 'assets/audio/vo-01.mp3', at: .3, teks: '2026. Lebih dari 2.000 apotek, dan puluhan PBF, yang tersebar di seluruh provinsi Indonesia, menggunakan Digikes.'}], sfx: [], music: null},
+  audio: {vo: [], sfx: [], music: null},   /* VO baru dipasang saat penggabungan (digikes-final) */
   muat() {
     const DAR = bacaDaratan();
     if (!DAR) { $('#galat').style.display = 'block'; __errs.push('daratan-50m.js tidak ditemukan di folder proyek'); return; }
@@ -568,7 +574,7 @@ const SCENE = {
     return new Promise(r => { if (KLIP.readyState >= 2) return r(); KLIP.addEventListener('loadeddata', r, {once: true}); KLIP.addEventListener('error', () => { __errs.push('assets/video/mitra.mp4 gagal dimuat'); r(); }, {once: true}); KLIP.load(); });
   },
   build(tl) {
-    wIn(tl, $('#kalimat .b1'), A2 + .7, {st: .09, b: 14}); wIn(tl, $('#kalimat .b2'), A2 + 1.1, {st: .08, b: 12});
+    wIn(tl, $('#kalimat .b1'), A2 + .6, {st: .09, b: 14}); wIn(tl, $('#kalimat .b2'), A2 + 1.3, {st: .08, b: 12});
   },
   siap(t) {   /* tunggu video selesai melompat ke frame yang diminta */
     if (t < A2 - .05) return Promise.resolve();
@@ -580,6 +586,12 @@ const SCENE = {
     if (!G.siap) return;
     const k2 = E.io(seg(t, A2, A2 + .6)); AD2.style.opacity = k2; KLIP.style.transform = `scale(${lerp(1.12, 1.0, E.out(seg(t, A2, A2 + 1.6))) * (1 + .03 * seg(t, A2, A2 + 10.4))})`;
     if (t >= A2 && !KLIP.seeking) KLIP.currentTime = clamp(t - A2, 0, (KLIP.duration || 10) - .04);
+    /* adegan 2: 'kemudahannya' disapu sorot putih lalu memantul, chip manfaat muncul satu per satu */
+    { const ks = seg(t, A2 + 1.95, A2 + 2.35), kb = seg(t, A2 + 2.1, A2 + 2.7), b3 = $('#kalimat .b3');
+      $('#kalimat .sor').style.setProperty('--k', E.out(ks)); b3.style.opacity = clamp(ks * 4);
+      b3.style.transform = `scale(${(E.back ? lerp(.6, 1, E.back(kb)) : lerp(.6, 1, E.out(kb))) * (1 + .015 * Math.sin(t * 2.6))})`;
+      $('#cip').querySelectorAll('span').forEach((c, i) => { const k = seg(t, A2 + 2.8 + i * .18, A2 + 3.25 + i * .18), m = E.back ? E.back(k) : E.out(k);
+        c.style.opacity = clamp(k * 3); c.style.transform = `translateY(${(1 - m) * 30 + Math.sin(t * 1.8 + i) * 4}px) scale(${lerp(.6, 1, m)})`; }); }
     if (k2 >= 1) return;
     OV.clearRect(0, 0, W, H);
     $('#angkasa').style.opacity = 0; $('#langit').style.opacity = 1; $('#tilt').style.opacity = 0;

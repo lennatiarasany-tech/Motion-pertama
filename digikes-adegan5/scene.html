@@ -12,7 +12,8 @@
 .jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
 #j1{top:160px;font:500 60px/1.18 'Ubuntu';opacity:0}
 #j3{top:350px;font:500 48px/1.2 'Ubuntu';opacity:0}
-#j2{top:232px;font:700 86px/1.15 'Ubuntu';opacity:0}
+#j2{top:232px;font:700 86px/1.15 'Ubuntu';opacity:0;white-space:nowrap}
+#j2 .kecil{font:500 56px 'Ubuntu'}
 #j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 22px 8px}
 #j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:20px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
 /* jendela kelas online */
@@ -41,9 +42,9 @@
 </style>
 <!--@BODY-->
 <div id="latar"></div><div id="grid"></div><div id="vig2"></div>
-<div class="jud" id="j1">Mendukung bisnis mitra</div>
-<div class="jud" id="j2"><span class="sorot">bertumbuh</span></div>
-<div class="jud" id="j3">melalui berbagai event</div>
+<div class="jud" id="j1">Tak hanya memberi sistem,</div>
+<div class="jud" id="j2"><span class="kecil">kami</span> <span class="sorot">mendampingi</span></div>
+<div class="jud" id="j3">mitra untuk terus bertumbuh</div>
 <div id="win"><div id="bar"><span class="live"><b></b>LIVE</span>Digikes Academy<s id="jam">00:00</s></div><div id="tb"><i>🎙</i><i>📷</i><i>✋</i><i>💬</i><i class="end">✆</i></div></div>
 <!--@SCRIPT-->
 /* 4 program pendampingan. Isi kotak: taruh assets/gambar/kegiatan-<n>.jpg atau assets/video/kegiatan-<n>.mp4 (n = 1..4).
@@ -56,7 +57,7 @@ const PROG = [
 const POS = [[16, 92], [500, 92], [16, 488], [500, 488]], BESAR = 928 / 444;
 const WIN = {x: 60, y: 470};
 const T0 = 2.3, LAMA = 1.7, AKHIR = T0 + PROG.length * LAMA;
-const WAKTU = {j1: .15, j2: .45, sorotJ: [.85, 1.25], win: [.7, 1.4], tile: 1.3};
+const WAKTU = {j1: .15, j2: 2.0, sorotJ: [2.4, 2.8], win: [.7, 1.4], tile: 1.3};
 const MEDIA = {}, TILE = [], KET = [], RX = [], VID = [];
 const cek = (k, src, jenis) => new Promise(r => { const e = jenis === 'v' ? document.createElement('video') : new Image();
   if (jenis === 'v') { e.muted = true; e.preload = 'auto'; e.onloadeddata = () => { MEDIA[k] = {v: src}; r(); }; } else e.onload = () => { if (!MEDIA[k]) MEDIA[k] = {g: src}; r(); };
@@ -79,7 +80,7 @@ const SCENE = {
   muat() { return Promise.all(PROG.flatMap((_, i) => [cek('k' + i, `assets/video/kegiatan-${i + 1}.mp4`, 'v'), cek('k' + i, `assets/gambar/kegiatan-${i + 1}.jpg`, 'g')])).then(siapkan); },
   siap(t) { return Promise.all(VID.map((v, i) => { if (!v) return; const w = Math.max(0, t - T0 + .5) % Math.max(.1, (v.duration || 10) - .1);
     if (Math.abs(v.currentTime - w) < .01) return; return new Promise(r => { v.onseeked = () => r(); v.currentTime = w; }); })); },
-  build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .05, b: 10}); wIn(tl, $('#j2'), WAKTU.j2, {st: .12, b: 14}); wIn(tl, $('#j3'), WAKTU.j2 + .35, {st: .04, b: 10}); },
+  build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .05, b: 10}); wIn(tl, $('#j2'), WAKTU.j2, {st: .12, b: 14}); wIn(tl, $('#j3'), WAKTU.j2 + .9, {st: .04, b: 10}); },
   frame(t) {
     if (!TILE.length) return;
     $('#grid').style.transform = `translateY(${t * -14}px)`;
