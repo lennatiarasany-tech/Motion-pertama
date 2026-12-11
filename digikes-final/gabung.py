@@ -10,7 +10,7 @@ X = .9; N = round(X * FPS)                 # lama transisi
 # transisi ke adegan berikutnya: [jenis, titik zoom adegan lama, titik zoom adegan baru]
 TR = [['fade', None, None],                              # 2 -> 3: awal adegan 3 sudah memudar dari testimoni
       ['zoom', (545, 1330), (540, 1290)],                # layar laptop -> layar HP
-      ['zoom', (540, 1240), (540, 1000)],                # layar HP -> jendela kelas online
+      ['zoom', (540, 1240), (540, 970)],                 # layar HP -> jendela kelas online
       ['zoom', (540, 980), (540, 1060)],                 # jendela kelas online -> logo Digikes
       ['zoom', (540, 1060), (540, 1000)]]                # logo Digikes -> tunas
 ZM = 3.2                                                  # perbesaran puncak
@@ -65,9 +65,13 @@ for j, (s, e, at) in enumerate(VO):
     fl.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={e - s - .05:.3f}:d=0.05,adelay={int(at * 1000)}:all=1[a{j}]')
 fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0:duration=longest,apad=whole_dur={TOTAL:.3f}[a]')
 subprocess.run(a + ['-filter_complex', ';'.join(fl), '-map', '[a]', 'digikes-final/.vo-tempel.wav'], check=True)
+# musik latar (digikes-final/musik.py) di bawah VO, otomatis mengecil saat VO bicara
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/.vo-tempel.wav', '-i', 'digikes-final/musik.wav', '-filter_complex',
+                '[1:a]volume=-7dB[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=450[md];'
+                '[md][v2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.9[a]', '-map', '[a]', 'digikes-final/.audio.wav'], check=True)
 # 2) video: alirkan frame tiap adegan, transisi dirakit di sambungan
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-i', 'digikes-final/.vo-tempel.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
+                        '-i', 'digikes-final/.audio.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', 'digikes-final/digikes-full.mp4'], stdin=subprocess.PIPE)
 ekor = None; ditulis = 0
 for i, path in enumerate(F):
