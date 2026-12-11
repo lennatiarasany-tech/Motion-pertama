@@ -65,10 +65,15 @@ for j, (s, e, at) in enumerate(VO):
     fl.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={e - s - .05:.3f}:d=0.05,adelay={int(at * 1000)}:all=1[a{j}]')
 fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0:duration=longest,apad=whole_dur={TOTAL:.3f}[a]')
 subprocess.run(a + ['-filter_complex', ';'.join(fl), '-map', '[a]', 'digikes-final/.vo-tempel.wav'], check=True)
-# musik latar (digikes-final/musik.py) di bawah VO, otomatis mengecil saat VO bicara
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/.vo-tempel.wav', '-i', 'digikes-final/musik.wav', '-filter_complex',
-                '[1:a]volume=-7dB[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=450[md];'
-                '[md][v2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.9[a]', '-map', '[a]', 'digikes-final/.audio.wav'], check=True)
+# musik latar (musik.py) di bawah VO, otomatis mengecil saat VO bicara; efek suara (sfx.py) di atasnya
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/.vo-tempel.wav', '-i', 'digikes-final/musik.wav', '-i', 'digikes-final/sfx.wav',
+                '-filter_complex', '[1:a]volume=-7dB[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=450[md];'
+                '[2:a]volume=-11dB[fx];[md][v2][fx]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.9[a]', '-map', '[a]', 'digikes-final/.audio.wav'], check=True)
+import sys
+if '--audio-saja' in sys.argv:   # ganti audio di video yang sudah ada, tanpa render ulang gambar
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/digikes-full.mp4', '-i', 'digikes-final/.audio.wav', '-map', '0:v', '-map', '1:a',
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'digikes-final/.full-baru.mp4'], check=True)
+    import os; os.replace('digikes-final/.full-baru.mp4', 'digikes-final/digikes-full.mp4'); print('audio diganti'); sys.exit()
 # 2) video: alirkan frame tiap adegan, transisi dirakit di sambungan
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-i', 'digikes-final/.audio.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p',
