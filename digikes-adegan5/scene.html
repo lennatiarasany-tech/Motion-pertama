@@ -10,8 +10,9 @@
   -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 40%,transparent 100%)}
 #vig2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,30,40,.35) 100%)}
 .jud{position:absolute;left:70px;right:70px;text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,30,40,.25),0 8px 30px rgba(0,30,40,.35)}
-#j1{top:165px;font:500 58px/1.18 'Ubuntu';opacity:0}
-#j2{top:312px;font:700 86px/1.15 'Ubuntu';opacity:0}
+#j1{top:160px;font:500 60px/1.18 'Ubuntu';opacity:0}
+#j3{top:350px;font:500 48px/1.2 'Ubuntu';opacity:0}
+#j2{top:232px;font:700 86px/1.15 'Ubuntu';opacity:0}
 #j2 .sorot{display:inline-block;position:relative;z-index:0;color:#3d6f66;text-shadow:none;padding:0 22px 8px}
 #j2 .sorot:before{content:'';position:absolute;inset:0;border-radius:20px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--k,0));z-index:-1}
 /* jendela kelas online */
@@ -40,8 +41,9 @@
 </style>
 <!--@BODY-->
 <div id="latar"></div><div id="grid"></div><div id="vig2"></div>
-<div class="jud" id="j1">Bukan cuma aplikasi,<br>kami juga dampingi</div>
-<div class="jud" id="j2"><span class="sorot">bisnis mitra tumbuh</span></div>
+<div class="jud" id="j1">Mendukung bisnis mitra</div>
+<div class="jud" id="j2"><span class="sorot">bertumbuh</span></div>
+<div class="jud" id="j3">melalui berbagai event</div>
 <div id="win"><div id="bar"><span class="live"><b></b>LIVE</span>Digikes Academy<s id="jam">00:00</s></div><div id="tb"><i>🎙</i><i>📷</i><i>✋</i><i>💬</i><i class="end">✆</i></div></div>
 <!--@SCRIPT-->
 /* 4 program pendampingan. Isi kotak: taruh assets/gambar/kegiatan-<n>.jpg atau assets/video/kegiatan-<n>.mp4 (n = 1..4).
@@ -77,7 +79,7 @@ const SCENE = {
   muat() { return Promise.all(PROG.flatMap((_, i) => [cek('k' + i, `assets/video/kegiatan-${i + 1}.mp4`, 'v'), cek('k' + i, `assets/gambar/kegiatan-${i + 1}.jpg`, 'g')])).then(siapkan); },
   siap(t) { return Promise.all(VID.map((v, i) => { if (!v) return; const w = Math.max(0, t - T0 + .5) % Math.max(.1, (v.duration || 10) - .1);
     if (Math.abs(v.currentTime - w) < .01) return; return new Promise(r => { v.onseeked = () => r(); v.currentTime = w; }); })); },
-  build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .05, b: 10}); wIn(tl, $('#j2'), WAKTU.j2, {st: .12, b: 14}); },
+  build(tl) { wIn(tl, $('#j1'), WAKTU.j1, {st: .05, b: 10}); wIn(tl, $('#j2'), WAKTU.j2, {st: .12, b: 14}); wIn(tl, $('#j3'), WAKTU.j2 + .35, {st: .04, b: 10}); },
   frame(t) {
     if (!TILE.length) return;
     $('#grid').style.transform = `translateY(${t * -14}px)`;
