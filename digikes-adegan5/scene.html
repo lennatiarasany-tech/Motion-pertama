@@ -56,7 +56,7 @@ const PROG = [
   ['Training Gratis', 'Upgrade skill tim, <b>gratis untuk mitra</b>', '★', 'GRATIS']];
 const POS = [[16, 92], [500, 92], [16, 488], [500, 488]], BESAR = 928 / 444;
 const WIN = {x: 60, y: 470};
-const T0 = 2.3, LAMA = 1.7, AKHIR = T0 + PROG.length * LAMA;
+const T0 = 1.8, LAMA = 1.4, AKHIR = T0 + PROG.length * LAMA;
 const WAKTU = {j1: .15, j2: .45, sorotJ: [.85, 1.25], win: [-1, -.5], tile: -1};   /* jendela sudah utuh sejak awal: transisi zoom keluar dari jendela ini */
 const MEDIA = {}, TILE = [], KET = [], RX = [], VID = [];
 const cek = (k, src, jenis) => new Promise(r => { const e = jenis === 'v' ? document.createElement('video') : new Image();

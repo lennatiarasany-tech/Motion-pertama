@@ -1,11 +1,12 @@
 """Gabung adegan 1-7 dengan transisi "zoom tembus layar" + VO per kalimat.
 Adegan lama memperbesar ke layar aplikasinya, adegan baru keluar memperkecil dari layar aplikasinya.
 Jalankan dari folder proyek: python3 digikes-final/gabung.py   (butuh: pip install opencv-python-headless)"""
-import subprocess, numpy as np, cv2
+import subprocess, sys, numpy as np, cv2
+PAKAI_MUSIK = '--musik' in sys.argv     # musik.py / sfx.py: sementara tidak dipakai
 W, H, FPS = 1080, 1920, 30
 F = ['digikes-peta/digikes-peta.mp4', 'digikes-adegan3/digikes-adegan3.mp4', 'digikes-adegan4/digikes-adegan4.mp4',
      'digikes-adegan5/digikes-adegan5.mp4', 'digikes-adegan6/digikes-adegan6.mp4', 'digikes-adegan7/B/B.mp4']
-D = [21.0, 21.3, 13.6, 10.4, 7.0, 10.0]
+D = [float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout) for f in F]
 X = .9; N = round(X * FPS)                 # lama transisi
 # transisi ke adegan berikutnya: [jenis, titik zoom adegan lama, titik zoom adegan baru]
 TR = [['fade', None, None],                              # 2 -> 3: awal adegan 3 sudah memudar dari testimoni
@@ -65,10 +66,13 @@ for j, (s, e, at) in enumerate(VO):
     fl.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={e - s - .05:.3f}:d=0.05,adelay={int(at * 1000)}:all=1[a{j}]')
 fl.append(''.join(f'[a{j}]' for j in range(len(VO))) + f'amix=inputs={len(VO)}:normalize=0:duration=longest,apad=whole_dur={TOTAL:.3f}[a]')
 subprocess.run(a + ['-filter_complex', ';'.join(fl), '-map', '[a]', 'digikes-final/.vo-tempel.wav'], check=True)
-# musik latar (musik.py) di bawah VO, otomatis mengecil saat VO bicara; efek suara (sfx.py) di atasnya
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/.vo-tempel.wav', '-i', 'digikes-final/musik.wav', '-i', 'digikes-final/sfx.wav',
-                '-filter_complex', '[1:a]volume=-7dB[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=450[md];'
-                '[2:a]volume=-11dB[fx];[md][v2][fx]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.9[a]', '-map', '[a]', 'digikes-final/.audio.wav'], check=True)
+# musik latar & efek suara hanya kalau diminta (--musik); bawaan: VO saja
+if PAKAI_MUSIK:
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/.vo-tempel.wav', '-i', 'digikes-final/musik.wav', '-i', 'digikes-final/sfx.wav',
+                    '-filter_complex', '[1:a]volume=-7dB[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=450[md];'
+                    '[2:a]volume=-11dB[fx];[md][v2][fx]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.9[a]', '-map', '[a]', 'digikes-final/.audio.wav'], check=True)
+else:
+    import shutil; shutil.copy('digikes-final/.vo-tempel.wav', 'digikes-final/.audio.wav')
 import sys
 if '--audio-saja' in sys.argv:   # ganti audio di video yang sudah ada, tanpa render ulang gambar
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'digikes-final/digikes-full.mp4', '-i', 'digikes-final/.audio.wav', '-map', '0:v', '-map', '1:a',
