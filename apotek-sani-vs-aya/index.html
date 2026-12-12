@@ -245,7 +245,7 @@ const R0 = rng(2024);
    KARAKTER STICK FIGURE
    ===================================================================== */
 const KIND = {
-  sani:  {skin: '#F6D5B6', shirt: '#FFFFFF', hair: '#8A5A35'},
+  sani:  {skin: '#F9D7BE', shirt: '#FFFFFF', hair: '#25242C', sleeve: 'long', hand: '#F4F4F6', headS: 1.12},
   aya:   {skin: '#F3D2B3', shirt: '#3F7FD9', hair: '#2B2433'},
   pa:    {skin: '#E3B48C', shirt: '#6E9BDB', plaid: '#2D5FA6', hair: '#26232A', sleeve: 'long'},
   pb:    {skin: '#D9A67C', shirt: '#4CAF6A', hair: '#26232A', cap: '#2F3E66'},
@@ -326,7 +326,7 @@ function fig(c, o) {
     if (panjang) { c.lineTo(A.ex, A.ey); c.lineTo(lerp(A.ex, A.hx, .8), lerp(A.ey, A.hy, .8)); } else c.lineTo(lerp(A.sx, A.ex, .5), lerp(A.sy, A.ey, .5));
     c.lineWidth = 25; c.strokeStyle = INKc; c.stroke(); c.lineWidth = 16; c.strokeStyle = P(K.shirt); c.stroke();
     if (K.plaid && !sil) { c.lineWidth = 3; c.strokeStyle = K.plaid; c.globalAlpha *= .6; c.stroke(); c.globalAlpha /= .6; }
-    c.fillStyle = P(K.skin); c.strokeStyle = INKc; c.lineWidth = 4; circ(c, A.hx, A.hy, 9); c.fill(); c.stroke();
+    c.fillStyle = P(K.hand || K.skin); c.strokeStyle = INKc; c.lineWidth = 4; circ(c, A.hx, A.hy, K.hand ? 11 : 9); c.fill(); c.stroke();
     const cb = depan ? o.hF : o.hB; if (cb) cb(c, A.hx, A.hy, A.ang, A.dd);
   };
   const AF = tangan(0), AB = tangan(1);
@@ -337,10 +337,12 @@ function fig(c, o) {
   if (!sil) {
     c.save(); c.clip();
     if (K.plaid) { c.strokeStyle = K.plaid; c.globalAlpha = .55; c.lineWidth = 5; for (let i = -40; i <= 40; i += 16) { ln(c, i, sh - 10, i, hy + 14); } for (let j = sh; j < hy + 14; j += 16) ln(c, -40, j, 40, j); c.globalAlpha = .25; c.lineWidth = 2; for (let i = -32; i <= 40; i += 16) ln(c, i, sh - 10, i, hy + 14); }
-    if (o.k === 'sani') { // celemek hijau
-      c.fillStyle = '#3BA776'; rr(c, -22, sh + 38, 44, hy - sh - 20, 8); c.fill();
-      c.strokeStyle = '#2C8A5E'; c.lineWidth = 3; rr(c, -12, sh + 70, 24, 18, 4); c.stroke();
-      c.strokeStyle = '#3BA776'; c.lineWidth = 5; ln(c, -18, sh + 40, -10, sh + 2); ln(c, 18, sh + 40, 10, sh + 2);
+    if (o.k === 'sani') { // jas putih, bagian tengah hijau, sabuk navy
+      c.fillStyle = '#4FB07E'; c.fillRect(-12, sh - 10, 24, hy - sh + 20);
+      c.fillStyle = '#2E8C5C'; c.beginPath(); c.moveTo(-12, sh - 4); c.lineTo(0, sh + 14); c.lineTo(12, sh - 4); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(36,35,43,.55)'; c.lineWidth = 3; ln(c, -12, sh + 2, -12, hy - 14); ln(c, 12, sh + 2, 12, hy - 14);
+      c.fillStyle = '#3BA776'; rr(c, -fx * 2 - 9, sh + 34, 18, 9, 2); c.fill();
+      c.fillStyle = '#3B4466'; c.fillRect(-34, hy - 18, 68, 20);
     }
     if (o.k === 'aya') { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-14, sh - 2); c.lineTo(0, sh + 22); c.lineTo(14, sh - 2); c.closePath(); c.fill();
       c.fillStyle = '#fff'; rr(c, fx * 6, sh + 36, 18, 10, 2); c.fill(); }
@@ -354,7 +356,7 @@ function fig(c, o) {
   c.strokeStyle = INKc; c.lineWidth = 5; c.stroke();
   // leher + kepala
   c.strokeStyle = INKc; c.lineWidth = 11; ln(c, 0, sh, 0, sh - 14);
-  c.save(); c.translate(0, sh - 4); c.rotate((o.tilt || 0) * fx); c.translate(o.headDx || 0, -64);
+  c.save(); c.translate(0, sh - 4); c.rotate((o.tilt || 0) * fx); c.translate(o.headDx || 0, -64 * (K.headS || 1)); c.scale(K.headS || 1, K.headS || 1);
   kepala(c, o, K, d, fx, t, P, INKc);
   c.restore();
   lengan(AF, true);
@@ -365,7 +367,7 @@ function fig(c, o) {
 function kepala(c, o, K, d, fx, t, P, INKc) {
   const r = 58, f = o.f || {};
   // rambut belakang
-  if (o.k === 'sani') { c.fillStyle = P(K.hair); c.strokeStyle = INKc; c.lineWidth = 5; rr(c, -68, -72, 136, 112, 50); c.fill(); c.stroke(); }
+  if (o.k === 'sani') { c.fillStyle = P(K.hair); c.strokeStyle = INKc; c.lineWidth = 5; const bx = d === 0 ? 34 : -fx * 40; circ(c, bx, -50, 25); c.fill(); c.stroke(); }
   if (o.k === 'aya') { const sw = nz(t * 1.5, 4) * .12; c.save(); c.translate(-fx * 58, -26); c.rotate(-fx * (.75 + sw)); c.fillStyle = P(K.hair); c.strokeStyle = INKc; c.lineWidth = 5;
     c.beginPath(); c.ellipse(0, 44, 22, 50, 0, 0, TAU); c.fill(); c.stroke(); c.fillStyle = P('#E9536B'); circ(c, 0, 0, 11); c.fill(); c.restore(); }
   if (o.k === 'x3') { c.fillStyle = P(K.hair); c.strokeStyle = INKc; c.lineWidth = 5; rr(c, -66, -70, 132, 150, 46); c.fill(); c.stroke(); }
@@ -377,8 +379,10 @@ function kepala(c, o, K, d, fx, t, P, INKc) {
   // rambut depan / aksesori
   c.fillStyle = P(K.hair); c.strokeStyle = INKc; c.lineWidth = 5;
   if (o.k === 'sani') {
-    c.beginPath(); c.moveTo(-61, -6); c.quadraticCurveTo(-62, -66, 0, -66); c.quadraticCurveTo(62, -66, 61, -6);
-    c.quadraticCurveTo(52, -34, 26 + fx * 6, -30); c.quadraticCurveTo(6, -44, -14 + fx * 4, -30); c.quadraticCurveTo(-44, -34, -61, -6); c.closePath(); c.fill(); c.stroke();
+    const sx = d === 0 ? 1 : fx;
+    c.beginPath(); c.moveTo(-sx * 60, 6); c.quadraticCurveTo(-sx * 64, -62, 0, -62); c.quadraticCurveTo(sx * 60, -62, sx * 59, -14);
+    c.quadraticCurveTo(sx * 40, -34, sx * 4, -36); c.quadraticCurveTo(-sx * 34, -34, -sx * 52, 4); c.closePath(); c.fill(); c.stroke();
+    if (!o.sil) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 4; c.beginPath(); c.moveTo(-sx * 36, -44); c.quadraticCurveTo(-sx * 14, -54, sx * 8, -52); c.stroke(); }
   } else if (o.k === 'aya') {
     c.beginPath(); c.moveTo(-60, -8); c.quadraticCurveTo(-60, -64, 0, -64); c.quadraticCurveTo(60, -64, 60, -8);
     c.quadraticCurveTo(40, -46, fx * 10, -40); c.quadraticCurveTo(-30, -36, -60, -8); c.closePath(); c.fill(); c.stroke();
@@ -400,7 +404,7 @@ function kepala(c, o, K, d, fx, t, P, INKc) {
   } else if (o.k === 'x2') {
     c.fillStyle = P(K.peci); rr(c, -48, -78, 96, 36, 8); c.fill();
   }
-  if (o.k === 'sani' && !o.sil) { // kacamata bulat
+  if (false) { // (kacamata lama dihapus)
     const ox = d * 14; c.strokeStyle = INK; c.lineWidth = 4;
     circ(c, ox - 18, -2, 15); c.stroke(); circ(c, ox + 18, -2, 15); c.stroke(); ln(c, ox - 3, -4, ox + 3, -4);
     if (d !== 0) ln(c, ox - fx * 33, -4, -fx * 52, -10);
@@ -443,7 +447,8 @@ function wajah(c, o, K, d, fx, t) {
   else if (m === 'o') { c.beginPath(); c.ellipse(mx, my + 2, 6, 8, 0, 0, TAU); c.fill(); }
   else if (m === 'wavy') { c.beginPath(); c.moveTo(mx - 13, my); for (let i = 1; i <= 4; i++) c.lineTo(mx - 13 + i * 6.5, my + (i % 2 ? -4 : 3)); c.stroke(); }
   else if (m === 'soft') { c.beginPath(); c.arc(mx, my - 4, 9, Math.PI * .25, Math.PI * .75); c.stroke(); }
-  if (f.blush) { c.fillStyle = `rgba(240,120,130,${.45 * f.blush})`; c.beginPath(); c.ellipse(ox - 30, 16, 10, 6, 0, 0, TAU); c.ellipse(ox + 30, 16, 10, 6, 0, 0, TAU); c.fill(); }
+  const blush = o.k === 'sani' ? Math.max(f.blush || 0, .85) : f.blush;
+  if (blush) { c.fillStyle = `rgba(240,120,130,${.45 * blush})`; c.beginPath(); c.ellipse(ox - 30, 16, 10, 6, 0, 0, TAU); c.ellipse(ox + 30, 16, 10, 6, 0, 0, TAU); c.fill(); }
   if (f.glow) { c.fillStyle = `rgba(120,190,255,${.18 * f.glow})`; circ(c, 0, 10, 56); c.fill(); }
   if (f.sweat) { c.fillStyle = '#7CC4F2'; c.strokeStyle = INK; c.lineWidth = 3; const sx = -fx * 46, sy = -26 + (t * 30 % 12);
     c.beginPath(); c.moveTo(sx, sy - 14); c.quadraticCurveTo(sx + 10, sy + 2, sx, sy + 6); c.quadraticCurveTo(sx - 10, sy + 2, sx, sy - 14); c.fill(); c.stroke(); }
@@ -947,7 +952,7 @@ function adegan8(c, t) {
   c.save(); kamera(c, 540, cy, z, W, H, t);
   fasadSani(c, t, {isi: null});
   antrean(c, t, 1, 5);
-  fig(c, {k: 'pa', x: 780, y: 1580, s: .62, dir: -1, t, seed: 1, f: {eye: 'happy', mouth: 'smile', blush: .6}, arms: POSE.rest}); // Bapak A ikut antre
+  fig(c, {k: 'pa', x: 860, y: 1585, s: .62, dir: -1, t, seed: 1, f: {eye: 'happy', mouth: 'smile', blush: .6}, arms: POSE.rest}); // Bapak A ikut antre
   fig(c, {k: 'sani', x: 755, y: 1480, s: .55, dir: -1, t, seed: 4, f: {eye: 'happy', mouth: 'big', blush: .8}, arms: {f: [POSE.rest.f[0], POSE.rest.f[1]], b: [2.3, -.9 + Math.sin(t * 7) * .3]}});
   c.restore();
   // kartu checklist
