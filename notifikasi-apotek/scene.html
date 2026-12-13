@@ -81,6 +81,7 @@
 </style>
 <!--@BODY-->
 <canvas id="bg" width="1080" height="1920"></canvas>
+<div id="zoom" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0">
 <div id="cam">
   <svg class="tangan" id="tPegangBlk" width="1080" height="1920"></svg>
   <div id="hp">
@@ -94,6 +95,8 @@
 </div>
 <div id="depan"></div>
 <svg class="tangan" id="tTunjuk" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg>
+</div>
+<div id="pita" style="position:absolute;left:0;top:0;width:1080px;height:600px;opacity:0;background:linear-gradient(#fff 0,#fff 78%,rgba(255,255,255,0) 100%)"></div>
 <div id="judul"></div>
 <div id="wipe"></div>
 <div id="titik"></div>
@@ -150,7 +153,7 @@ const GRID = (()=>{ const c = kanvas(1080,1920), x = c.getContext('2d');
 const DEBU = (()=>{ const r=rng(11), a=[]; for(let i=0;i<26;i++) a.push({x:r()*1080,y:r()*1920,s:3+r()*6,v:8+r()*22,f:r()*6,b:r()<.18,c:r()<.75?'#8FB3EE':'#F6A821'}); return a; })();
 function gambarLatar(ctx, t, geser){
   ctx.drawImage(GRID, 0, -((geser||0)%60) );
-  DEBU.forEach(d=>{ const y=((d.y - t*d.v)%2000+2000)%2000-40, x=d.x+Math.sin(t*.7+d.f)*14;
+  DEBU.forEach(d=>{ if(!d.b) return; const y=((d.y - t*d.v)%2000+2000)%2000-40, x=d.x+Math.sin(t*.7+d.f)*14;
     ctx.globalAlpha=.55+.35*Math.sin(t*1.3+d.f);
     if(d.b){ /* bintang kecil 4 sudut */
       ctx.fillStyle=d.c; ctx.save(); ctx.translate(x,y); ctx.rotate(t*.6+d.f); const s=d.s*2.4;
@@ -436,6 +439,26 @@ const SCENE = {
       wp.style.opacity=0; ti.style.opacity=0; }
     const lg=$('#logo'); tampil(lg,t,T.logo+.15,99,{dy:40,s0:.7});
     const ct=$('#cta'); tampil(ct,t,T.cta,99,{dy:60,s0:.75});
+
+    /* ---- ZOOM IN / ZOOM OUT: dorong ke bagian penting, lalu mundur lagi ---- */
+    const ZM=[];
+    POIN.forEach((p,i)=>{ const a=T.p[i], b=a+(i===3?T.p4Dur:T.pDur)-.35;
+      /* zoom kecil ke baris notif yang diketuk */
+      const r=keLayar(540,(p.baris[0]+p.baris[1])/2); ZM.push({a:a+.15,b:a+.95,s:1.16,x:r.x,y:r.y,din:.4,dout:.3});
+      /* zoom ke kartu & sorotan */
+      const K=KARTU[i].k, el=i===3?$('#kHarga'):K, top=parseFloat(el.style.top)||900, h=el.offsetHeight||600;
+      ZM.push({a:a+1.5,b:b-.3,s:i===3?1.1:1.13,x:540,y:top+h*(i===3?.7:.6),din:.45,dout:.35}); });
+    const rk=keLayar(540,375); ZM.push({a:T.klik+.2,b:T.klik+.95,s:1.18,x:rk.x,y:rk.y,din:.4,dout:.3});
+    ZM.push({a:T.klik+1.75,b:T.wipe-.1,s:1.15,x:620,y:1460,din:.45,dout:.3});
+    let zs=1,zx=540,zy=960;
+    ZM.forEach(z=>{ const k=E.io(seg(t,z.a,z.a+z.din))*(1-E.io(seg(t,z.b,z.b+z.dout))); if(k>0){ zs=lerp(1,z.s,k); zx=z.x; zy=z.y; } });
+    /* titik fokus dibatasi supaya tepi tidak kosong */
+    $('#zoom').style.transform=`translate(${zx*(1-zs)}px,${zy*(1-zs)}px) scale(${zs})`;
+    $('#pita').style.opacity=clamp((zs-1)/.08)*(t<T.wipe?1:0);
+    $('#pita').style.height=(POIN.some((p,i)=>t>T.p[i]&&i===3&&t<T.bocor)?640:560)+'px';
+    /* logo penutup: zoom in pelan */
+    const zl=1+.06*E.io(seg(t,T.logo+.3,T.dur));
+    $('#akhir').style.transform=`scale(${zl})`; $('#akhir').style.transformOrigin='540px 1000px';
     if(t>T.cta+.6){ const pu=.5+.5*Math.sin((t-T.cta)*4.2); ct.style.boxShadow=`0 0 0 ${14+pu*14}px rgba(18,104,220,${.16-.08*pu}),0 34px 50px -20px rgba(18,104,220,.55)`; }
   }
 };
