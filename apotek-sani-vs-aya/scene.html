@@ -137,7 +137,9 @@ const KIND = {
   x2:    {skin: '#D7A47C', shirt: '#E9A23B', peci: '#26232A', hair: '#BDBDC4'},
   x3:    {skin: '#F1CFAE', shirt: '#7C6CD8', hair: '#3A2A22'},
   x4:    {skin: '#DDAE86', shirt: '#E36D4F', hair: '#2A2420'},
-  x5:    {skin: '#EBC39E', shirt: '#43A3B5', hijab: '#E2A33C'}
+  x5:    {skin: '#EBC39E', shirt: '#43A3B5', hijab: '#E2A33C'},
+  x6:    {skin: '#E0B08A', shirt: '#F2C94C', hair: '#3A2A22'},
+  x7:    {skin: '#EDC7A4', shirt: '#9BC53D', hijab: '#2E8C8C'}
 };
 const POSE = {
   rest: {f: [.12, -.12], b: [-.1, -.1]},
@@ -269,7 +271,7 @@ function kepala(c, o, K, d, fx, t, P, INKc) {
   } else if (o.k === 'aya') {
     c.beginPath(); c.moveTo(-60, -8); c.quadraticCurveTo(-60, -64, 0, -64); c.quadraticCurveTo(60, -64, 60, -8);
     c.quadraticCurveTo(40, -46, fx * 10, -40); c.quadraticCurveTo(-30, -36, -60, -8); c.closePath(); c.fill(); c.stroke();
-  } else if (o.k === 'pa' || o.k === 'x4') {
+  } else if (o.k === 'pa' || o.k === 'x4' || o.k === 'x6') {
     c.beginPath(); c.moveTo(-57, -16); c.quadraticCurveTo(-58, -62, 0, -64);
     for (let i = 0; i <= 6; i++) { const a = Math.PI + i / 6 * Math.PI; c.lineTo(Math.cos(a) * (i % 2 ? 66 : 60), -6 + Math.sin(a) * (i % 2 ? 64 : 58)); }
     c.quadraticCurveTo(40, -40, fx * 6, -38); c.quadraticCurveTo(-30, -40, -57, -16); c.closePath(); c.fill(); c.stroke();
@@ -391,7 +393,7 @@ function jalan(c, y0, t, mobil = true) {
   c.fillStyle = '#C9CDD3'; c.fillRect(-1400, y0, 4000, 140); // trotoar
   c.strokeStyle = 'rgba(0,0,0,.08)'; c.lineWidth = 3; for (let x = -1400; x < 2600; x += 90) ln(c, x, y0, x - 20, y0 + 140);
   c.fillStyle = '#8E949C'; c.fillRect(-1400, y0 + 130, 4000, 14);
-  c.fillStyle = '#4A4E57'; c.fillRect(-1400, y0 + 144, 4000, 900);
+  c.fillStyle = '#4A4E57'; c.fillRect(-1400, y0 + 144, 4000, 1600);
   c.fillStyle = '#E8E3C8'; for (let x = -1400; x < 2600; x += 160) c.fillRect(x, y0 + 250, 90, 10);
   if (mobil) { const mx = ((t * 260) % 3600) - 1300; mobilSamping(c, mx, y0 + 300, '#E5553E'); const m2 = 2300 - ((t * 200 + 900) % 3600); mobilSamping(c, m2, y0 + 220, '#3E8FE5', -1); }
 }
@@ -674,7 +676,7 @@ function panelAya(c, t) {
     const talk = bicara('aya', t) ? 1 : 0;
     cc.fillStyle = '#9AA6B6'; cc.fillRect(770, 760, 60, 12); cc.fillRect(793, 770, 12, 120);
     fig(cc, {k: 'aya', x: 800, y: 830, s: 1, sit: true, dir: -1, t: tl, seed: 2, tilt: .32,
-      f: {eye: 'down', mouth: talk ? 'flatTalk' : 'flat', talk, glow: 1, brow: 0, by: -2},
+      f: (t > 35.0 && t < 37.6) ? {eye: 'happy', mouth: 'big', glow: 1, blush: .5} : {eye: 'down', mouth: talk ? 'flatTalk' : 'flat', talk, glow: 1, brow: 0, by: -2},
       arms: tunjuk > 0 ? {f: [lerp(.28, 1.62, E.out(tunjuk)), lerp(2.05, .05, E.out(tunjuk))], b: POSE.phone.b} : POSE.phone,
       hB: (c2, x, y) => prop.hp(c2, x + Math.sin(tl * 1.3) * 1, y - 4)});
     // jempol scroll: kilatan layar
@@ -985,29 +987,52 @@ function adegan12(c, t) {
    PENGATUR ADEGAN + TRANSISI
    ===================================================================== */
 function hook(c, t) {
-  const k1 = E.back(seg(t, .15, .5)), k2 = E.back(seg(t, .35, .7)), out = 1 - seg(t, 5.7, 5.98);
-  if (k1 <= 0 || out <= 0) return;
+  const out = 1 - seg(t, 5.75, 5.98);
+  const baris = ['2 apotek ini berada', 'di jalan yang sama,', 'tapi kok Apotek Aya'];
+  if (out <= 0) return;
   c.save(); c.globalAlpha = out;
-  c.save(); c.translate(540, 250); c.scale(k1, k1); c.rotate(-.02); teks(c, 'Yang lebih bagus', 0, 0, {size: 92, fill: '#fff', stroke: INK, sw: 16}); c.restore();
-  c.save(); c.translate(540, 362); c.scale(k2, k2); c.rotate(.015); const pul = 1 + Math.sin(t * 6) * .025; c.scale(pul, pul);
-  c.fillStyle = '#FFD23F'; c.strokeStyle = INK; c.lineWidth = 6; rr(c, -330, -62, 660, 124, 30); c.fill(); c.stroke();
-  teks(c, 'kok malah sepi?', 0, 6, {size: 92, fill: INK}); c.restore();
+  baris.forEach((b, i) => { const k = E.back(seg(t, .1 + i * .14, .4 + i * .14)); if (k <= 0) return;
+    c.save(); c.translate(540, 190 + i * 80); c.scale(k, k); teks(c, b, 0, 0, {size: 70, fill: '#fff', stroke: INK, sw: 14}); c.restore(); });
+  const k4 = E.back(seg(t, .55, .9));
+  if (k4 > 0) { c.save(); c.translate(540, 448); c.scale(k4, k4); c.rotate(-.015); const pul = 1 + Math.sin(t * 6) * .025; c.scale(pul, pul);
+    c.fillStyle = '#FFD23F'; c.strokeStyle = INK; c.lineWidth = 6; rr(c, -300, -56, 600, 112, 30); c.fill(); c.stroke();
+    teks(c, 'lebih sepi, ya? 🤔', 0, 6, {size: 76, fill: INK}); c.restore(); }
   c.restore();
 }
+const VP = [kanvas(540, H), kanvas(540, H)];
+const RAMAI = [{k: 'x1', x: 250, d: 1}, {k: 'x4', x: 360, d: -1}, {k: 'x2', x: 470, d: 1}, {k: 'x3', x: 590, d: 1}, {k: 'x6', x: 880, d: -1}, {k: 'x5', x: 990, d: -1}, {k: 'x7', x: 150, d: 1}];
+function keramaian(c, t) {
+  RAMAI.forEach((p, i) => { const by = Math.abs(Math.sin(t * 2.4 + i)) * 4;
+    fig(c, {k: p.k, x: p.x, y: 1610 + (i % 2) * 16 - by, s: .95, dir: p.d, t: t + i, seed: i, arms: i % 3 === 0 ? POSE.hip : POSE.rest,
+      f: {eye: i % 2 ? 'happy' : 'o', mouth: Math.sin(t * 3 + i) > .3 ? 'big' : 'smile', blush: .6, talk: (i === 1 || i === 2) ? 1 : 0}}); });
+}
+function ayaDiKaca(c, t) { // Apoteker Aya terlihat dari kaca: duduk main HP
+  c.fillStyle = '#9AA6B6'; c.fillRect(750, 1350, 50, 10); c.fillRect(770, 1360, 10, 90);
+  fig(c, {k: 'aya', x: 775, y: 1420, s: .72, sit: true, dir: -1, t, seed: 2, tilt: .32, f: {eye: 'down', mouth: 'flat', glow: 1}, arms: POSE.phone, hB: (c2, x, y) => prop.hp(c2, x, y - 4)});
+}
+function saniDiPintu(c, t) {
+  fig(c, {k: 'sani', x: 755, y: 1480, s: .62, dir: -1, t, seed: 4, f: {eye: 'happy', mouth: 'big'}, arms: {f: POSE.rest.f, b: [2.3, -.9 + Math.sin(t * 7) * .3]}});
+}
 function adegan1(c, t) {
-  if (t < WAKTU.ayaFac) { // udara + menukik
-    const dive = E.in(seg(t, WAKTU.aeroDive, WAKTU.ayaFac));
-    const z = lerp(1.0, 1.12, seg(t, 0, 2)) * lerp(1, 3.2, dive);
-    c.save(); kamera(c, 540, lerp(960, 560, dive), z, W, H, t); adeganUdara(c, t); c.restore();
-    if (dive > 0) { c.fillStyle = `rgba(255,255,255,${dive * .9})`; c.fillRect(0, 0, W, H); }
-  } else if (t < WAKTU.whip1 + .12) {
-    const k = seg(t, WAKTU.ayaFac, WAKTU.whip1);
-    c.save(); kamera(c, 540, lerp(980, 1040, k), lerp(1.12, 1.0, E.out(k)), W, H, t); fasadAya(c, t); c.restore();
-    c.fillStyle = `rgba(255,255,255,${1 - seg(t, WAKTU.ayaFac, WAKTU.ayaFac + .25)})`; c.fillRect(0, 0, W, H);
-  } else {
-    const k = seg(t, WAKTU.whip1, 6);
-    c.save(); kamera(c, 540, lerp(1120, 1080, k), lerp(1.12, 1.24, E.io(k)), W, H, t); fasadSani(c, t); c.restore();
-  }
+  // fokus: 0–2,2 seimbang · 2,2–4,1 sorot Aya · 4,1–6 sorot Sani
+  const sorotA = seg(t, 2.15, 2.4) * (1 - seg(t, 4.05, 4.3)), sorotS = seg(t, 4.05, 4.3);
+  const dimL = sorotS, dimR = sorotA;
+  const z0 = lerp(.8, .66, E.out(seg(t, 0, 1.6))), cy0 = lerp(900, 690, E.out(seg(t, 0, 1.6)));
+  const L = VP[0].getContext('2d'), R = VP[1].getContext('2d');
+  L.save(); L.clearRect(0, 0, 540, H); kamera(L, 540, cy0, z0 + .06 * E.io(sorotA), 540, H, t);
+  fasadAya(L, t, {isi: (cc) => ayaDiKaca(cc, t), kilau: 1}); daunAngin(L, t, .7); L.restore();
+  R.save(); R.clearRect(0, 0, 540, H); kamera(R, 545, cy0, z0 + .06 * E.io(sorotS), 540, H, t + 2);
+  fasadSani(R, t, {isi: (cc) => saniDiPintu(cc, t)}); keramaian(R, t); R.restore();
+  // slide masuk dari dua sisi
+  const sl = 0;
+  [[VP[0], -sl * 540, dimL], [VP[1], 540 + sl * 540, dimR]].forEach(([v, x, dm]) => {
+    c.save(); c.filter = dm < .005 ? 'none' : `brightness(${lerp(1, .5, dm)}) saturate(${lerp(1, .45, dm)})`; c.drawImage(v, x, 0); c.restore(); });
+  // garis pembatas + lencana VS
+  const g = E.out(seg(t, .2, .6));
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(536, 0, 10, H * g); c.fillStyle = '#fff'; c.fillRect(537, 0, 6, H * g);
+  const kv = E.back(seg(t, .5, .85));
+  if (kv > 0) { c.save(); c.translate(540, 1730); c.scale(kv, kv); c.rotate(Math.sin(t * 2) * .06);
+    c.fillStyle = '#E5553E'; c.strokeStyle = '#fff'; c.lineWidth = 8; circ(c, 0, 0, 62); c.fill(); c.stroke(); teks(c, 'VS', 0, 6, {size: 64, fill: '#fff'}); c.restore(); }
 }
 function adegan2(c, t) {
   if (t < WAKTU.whip2 + .12) {
@@ -1015,7 +1040,7 @@ function adegan2(c, t) {
     c.save(); kamera(c, 540, lerp(1080, 1060, k), lerp(1.24, .98, k), W, H, t); fasadSani(c, t); antrean(c, t, seg(t, 6.05, 6.9), 5); c.restore();
   } else {
     const k = seg(t, WAKTU.whip2, 9);
-    c.save(); kamera(c, 540, lerp(1060, 1100, k), lerp(1.0, 1.1, E.io(k)), W, H, t); fasadAya(c, t, {kilau: .2}); daunAngin(c, t, 1); c.restore();
+    c.save(); kamera(c, 540, lerp(1060, 1100, k), lerp(1.0, 1.1, E.io(k)), W, H, t); fasadAya(c, t, {kilau: .2, isi: (cc) => ayaDiKaca(cc, t)}); daunAngin(c, t, 1); c.restore();
   }
 }
 function adegan36(c, t) { gambarSplit(c, t, panelAya, panelSani); }
@@ -1032,7 +1057,7 @@ function render(c, t) {
   else adegan12(c, t);
 }
 // transisi slide cepat (whip) di batas-batas berikut: [waktu, arah]
-const SLIDE = [[WAKTU.whip1 + .1, -1], [WAKTU.whip2 + .1, 1], [9.0, -1], [40.0, -1], [46.0, -1], [68.0, -1], [72.0, -1]];
+const SLIDE = [[6.0, -1], [WAKTU.whip2 + .1, 1], [9.0, -1], [40.0, -1], [46.0, -1], [68.0, -1], [72.0, -1]];
 function frameUtama(t) {
   X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'none'; X.globalAlpha = 1; X.clearRect(0, 0, W, H);
   const sl = SLIDE.find(([ts]) => t >= ts - .14 && t < ts + .16);
