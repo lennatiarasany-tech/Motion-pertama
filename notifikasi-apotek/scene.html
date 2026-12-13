@@ -110,12 +110,15 @@
 /* ================= 1. WAKTU & ISI =================
    Semua detik penting di sini. Nanti disesuaikan dengan waktu VO. */
 const WAKTU = {
-  ketuk: 1.55, notif: 1.85, ternyata: 2.45,
-  p: [3.5, 7.15, 10.8, 14.45],   /* empat poin */
-  pDur: 3.55, p4Dur: 4.45,
-  bocor: 18.9, klik: 22.55, wipe: 25.35, logo: 25.95, cta: 26.7, dur: 29.8
+  /* disesuaikan dengan vo.mp3 (jeda antar kalimat terdeteksi otomatis) */
+  ketuk: 1.5, notif: 1.8, ternyata: 2.7,
+  p: [3.8, 6.05, 8.85, 11.25],   /* empat poin: ikut awal kalimat VO 3-6 */
+  bocor: 15.45, terdeteksi: 17.95, klik: 20.05, wipe: 23.55, logo: 24.15, cta: 24.85, dur: 29.8
 };
 const T = WAKTU;
+/* durasi tiap poin & faktor pemadatan (animasi aslinya dirancang 3,55 dtk per poin) */
+const PD = i => (i<3 ? T.p[i+1] : T.bocor) - T.p[i];
+const F  = i => clamp(PD(i)/3.55, .62, 1);
 const POIN = [
   {key:'kad',   baris:[513,746],  layar:'kad',   kartu:'k_kad',   warna:'#E5484D',
    judul:'Produk <span class="hl oranye">mendekati kadaluarsa</span>',
@@ -178,7 +181,7 @@ function bangunLayar(){
 }
 /* urutan layar: [detik mulai transisi, layar, arah (1 = maju, -1 = kembali)] */
 const ALUR = [[0,'dash',0],[T.notif,'notif',1]];
-POIN.forEach((p,i)=>{ if(p.layar){ ALUR.push([T.p[i]+.95,p.layar,1]); ALUR.push([T.p[i]+T.pDur-.3,'notif',-1]); } });
+POIN.forEach((p,i)=>{ if(p.layar){ ALUR.push([T.p[i]+.95*F(i),p.layar,1]); ALUR.push([T.p[i]+PD(i)-.3,'notif',-1]); } });
 ALUR.push([T.klik+1.0,'retur',1]);
 function aturLayar(t){
   let i=0; for(let j=0;j<ALUR.length;j++) if(t>=ALUR[j][0]) i=j;
@@ -310,24 +313,52 @@ function bangunPil(){
 let TUNJUK, PEGANG;
 /* jadwal ketukan jari: [detik ketuk, x layar, y layar] (koordinat screenshot) */
 const KETUK = [[T.ketuk, 1006, 160]];
-POIN.forEach((p,i)=>{ KETUK.push([T.p[i]+.75, 600, (p.baris[0]+p.baris[1])/2]); });
+POIN.forEach((p,i)=>{ KETUK.push([T.p[i]+.75*F(i), 600, (p.baris[0]+p.baris[1])/2]); });
 KETUK.push([T.klik+.8, 600, 375]);
-KETUK.push([T.klik+2.15, -1, -1]);   /* tombol "Segera tindak lanjut" (koordinat panggung, diisi di frame) */
+KETUK.push([T.klik+2.75, -1, -1]);   /* tombol "Segera tindak lanjut" (koordinat panggung, diisi di frame) */
 
+
+/* ================= 10. AUDIO: VO + musik (ducking otomatis) + efek suara ================= */
+const SFX = [];
+const bunyi = (n, at, vol) => SFX.push({src:`assets/audio/sfx_${n}.wav`, at:+at.toFixed(3), vol:+(vol*.6).toFixed(3)});
+bunyi('ping', .25, .32);
+bunyi('tap', T.ketuk, .5);
+bunyi('swipe', T.notif, .28);
+bunyi('ping', T.notif+.45, .22);
+bunyi('whoosh', T.ternyata-.12, .3);
+POIN.forEach((p,i)=>{ const a=T.p[i], f=F(i);
+  bunyi('pop', a+.03, .34);
+  bunyi('tap', a+.75*f, .45);
+  if(p.layar) bunyi('swipe', a+.95*f, .2);
+  bunyi('whoosh', a+1.1*f, .24);
+  if(i===3) bunyi('alert', a+2.5, .3); });
+bunyi('whoosh', T.bocor, .3);
+[.75,1.15,1.55,1.95].forEach((d,j)=>bunyi('plip', T.bocor+d, .2));
+bunyi('sukses', T.terdeteksi+.1, .38);
+bunyi('tap', T.klik+.8, .45);
+bunyi('swipe', T.klik+1.0, .22);
+bunyi('pop', T.klik+2.2, .3);
+bunyi('tap', T.klik+2.75, .5);
+bunyi('ping', T.klik+2.85, .22);
+bunyi('riser', T.wipe-.2, .38);
+bunyi('kilau', T.logo+.1, .32);
+bunyi('pop', T.cta, .38);
+const AUDIO = { vo:[{src:'assets/audio/vo.mp3', at:0, vol:1}], music:{src:'assets/audio/musik.wav', vol:.11}, sfx:SFX };
 bangunLayar(); bangunKartu(); bangunPil(); bangunJudul(); TUNJUK=tanganTunjuk();
 const SCENE = {
   dur: T.dur,
   muat: () => Promise.all(BERKAS.map(f=>muatGambar(f,`assets/gambar/${f}.png`))),
   sub: {gaya:'mati'},
+  audio: AUDIO,
   build(tl){
     const hl=(el,at,d=.35)=>{ $$('.hl',el).forEach(h=>tl.fromTo(h,{'--k':0},{'--k':1,duration:d,ease:'power2.out',immediateRender:true},at)); };
     /* hook */
     wIn(tl,JD.j0,0.02,{st:.06,d:.45}); hl(JD.j0,.22); wOut(tl,JD.j0,T.ternyata-.3);
     wIn(tl,JD.j1,T.ternyata,{st:.05,d:.4}); hl(JD.j1,T.ternyata+.02,.25); wOut(tl,JD.j1,T.p[0]-.3);
-    POIN.forEach((p,i)=>{ const a=T.p[i], dur=i===3?T.p4Dur:T.pDur; const el=JD['p'+i];
-      wIn(tl,el,a+.05,{st:.05,d:.42}); hl(el,a+.35,.35); wOut(tl,el,a+dur-.32,{d:.28}); });
-    wIn(tl,JD.j5,T.bocor+.05,{st:.05}); hl(JD.j5,T.bocor+.45); wOut(tl,JD.j5,T.bocor+1.75,{d:.28});
-    wIn(tl,JD.j6,T.bocor+2.05,{st:.05}); hl(JD.j6,T.bocor+2.3); wOut(tl,JD.j6,T.klik-.32,{d:.28});
+    POIN.forEach((p,i)=>{ const a=T.p[i], dur=PD(i); const el=JD['p'+i];
+      wIn(tl,el,a+.03,{st:.04,d:.38}); hl(el,a+.25,.3); wOut(tl,el,a+dur-.3,{d:.26}); });
+    wIn(tl,JD.j5,T.bocor+.05,{st:.05}); hl(JD.j5,T.bocor+.45); wOut(tl,JD.j5,T.terdeteksi-.3,{d:.28});
+    wIn(tl,JD.j6,T.terdeteksi,{st:.05}); hl(JD.j6,T.terdeteksi+.25); wOut(tl,JD.j6,T.klik-.32,{d:.28});
     wIn(tl,JD.j7,T.klik+.05,{st:.05}); hl(JD.j7,T.klik+.3); wOut(tl,JD.j7,T.wipe-.3,{d:.25});
     wIn(tl,$('#tagline'),T.logo+.45,{st:.05,d:.5});
     wIn(tl,$('#kunjungi'),T.cta+.45,{st:.06,d:.5});
@@ -359,7 +390,7 @@ const SCENE = {
     SCR.notif._ping.forEach((d,i)=>{ const a=T.notif+.35+i*.07, k=seg(t,a,a+.6); d.style.opacity=t>a&&k<1?(1-k):0; d.style.transform=`scale(${1+k*2.4})`; });
     /* sorot baris notif yang dibahas */
     let hlA=null;
-    POIN.forEach((p,i)=>{ const a=T.p[i]; if(t>=a+.2&&t<a+1.0) hlA={p,k:seg(t,a+.2,a+.45)}; });
+    POIN.forEach((p,i)=>{ const a=T.p[i], f=F(i); if(t>=a+.2*f&&t<a+1.0*f) hlA={p,k:seg(t,a+.2*f,a+.45*f)}; });
     if(t>=T.klik+.3&&t<T.klik+1.05) hlA={p:POIN[1],k:seg(t,T.klik+.3,T.klik+.55)};
     const h=SCR.notif._hl;
     if(hlA){ h.style.top=(hlA.p.baris[0]+6)+'px'; h.style.height=(hlA.p.baris[1]-hlA.p.baris[0]-12)+'px'; h.style.opacity=E.out(hlA.k); h.style.transform=`scale(${lerp(1.06,1,E.back(hlA.k))})`; h.style.borderColor=hlA.p.warna; h.style.boxShadow=`0 0 0 12px ${hlA.p.warna}2e,0 0 44px ${hlA.p.warna}55`; }
@@ -388,18 +419,18 @@ const SCENE = {
 
     /* ---- empat poin: ikon cek, kartu, chip ---- */
     POIN.forEach((p,i)=>{
-      const a=T.p[i], dur=i===3?T.p4Dur:T.pDur, b=a+dur-.35, K=KARTU[i];
+      const a=T.p[i], dur=PD(i), b=a+dur-.35, K=KARTU[i], f=F(i);
       const c=CEK[i]; const ck=seg(t,a,a+.4), co=seg(t,b,b+.25);
       c.style.opacity=t>=a&&t<b+.25?Math.min(1,ck*3)*(1-co):0; c.style.transform=`scale(${E.back(ck)*(1-co*.4)}) rotate(${(1-E.out(ck))*-90}deg)`;
       const top = i===3 ? 820 : 850;
       K.k.style.top = top+'px';
-      tampil(K.k,t,a+1.1,b,{dy:120,s0:.8,r:i%2?2:-2,ox:-80});
-      $$('.sr',K.k).forEach((s,j)=>{ const sk=seg(t,a+1.55+j*.18,a+1.85+j*.18); s.style.opacity=E.out(sk); s.style.transform=`scale(${lerp(1.25,1,E.back(sk))})`; });
-      $$('.tag',K.k).forEach((g,j)=>{ const sk=seg(t,a+1.8+j*.25,a+2.1+j*.25); g.style.opacity=E.out(sk); g.style.transform=`translateX(${(1-E.back(sk))*30}px) scale(${lerp(.6,1,E.back(sk))})`; });
-      if(K.c){ K.c.style.top=(top+K.k.offsetHeight+26)+'px'; tampil(K.c,t,a+1.75,b-.05,{dy:60,s0:.9,ox:-80}); }
+      tampil(K.k,t,a+1.1*f,b,{dy:120,s0:.8,r:i%2?2:-2,ox:-80});
+      $$('.sr',K.k).forEach((s,j)=>{ const sk=seg(t,a+(1.55+j*.18)*f,a+(1.85+j*.18)*f); s.style.opacity=E.out(sk); s.style.transform=`scale(${lerp(1.25,1,E.back(sk))})`; });
+      $$('.tag',K.k).forEach((g,j)=>{ const sk=seg(t,a+(1.8+j*.25)*f,a+(2.1+j*.25)*f); g.style.opacity=E.out(sk); g.style.transform=`translateX(${(1-E.back(sk))*30}px) scale(${lerp(.6,1,E.back(sk))})`; });
+      if(K.c){ K.c.style.top=(top+K.k.offsetHeight+26)+'px'; tampil(K.c,t,a+1.75*f,b-.05,{dy:60,s0:.9,ox:-80}); }
     });
     /* poin 4: kartu contoh harga di bawah baris notif */
-    const kh=$('#kHarga'), a4=T.p[3], b4=a4+T.p4Dur-.35;
+    const kh=$('#kHarga'), a4=T.p[3], b4=a4+PD(3)-.35;
     kh.style.top=(820+KARTU[3].k.offsetHeight+26)+'px';
     tampil(kh,t,a4+1.6,b4,{dy:80,s0:.9,ox:-80});
     /* harga jual berdenyut merah */
@@ -408,7 +439,7 @@ const SCENE = {
     const rg=$('#kHarga .rugi'); if(rg){ const rk=seg(t,a4+2.5,a4+2.9); rg.style.transform=`scale(${lerp(.9,1,E.back(rk))})`; rg.style.opacity=E.out(rk); }
 
     /* ---- adegan kebocoran ---- */
-    const bA=T.bocor, bB=T.klik-.35, deteksi=T.bocor+2.05;
+    const bA=T.bocor, bB=T.klik-.35, deteksi=T.terdeteksi+.1;
     PIL.forEach((p,i)=>{ const a=bA+.35+i*.15;
       tampil(p.el,t,a,bB,{dy:50,s0:.7,x:Math.sin(t*1.2+i)*6,ay:Math.cos(t*1.1+i*2)*8});
       const hk=E.back(seg(t,deteksi+i*.12,deteksi+.35+i*.12));
@@ -424,8 +455,8 @@ const SCENE = {
     bgx.save(); for(let r=0;r<3;r++){ const k=seg(t,deteksi-.2+r*.22,deteksi+.9+r*.22); if(k>0&&k<1){ bgx.strokeStyle=`rgba(47,174,107,${(1-k)*.55})`; bgx.lineWidth=10*(1-k)+2; bgx.beginPath(); bgx.arc(540,1150,120+k*620,0,7); bgx.stroke(); } } bgx.restore();
 
     /* ---- tinggal klik: tombol tindak lanjut ---- */
-    tb.style.top='1500px'; tampil(tb,t,T.klik+1.75,T.wipe+.4,{dy:60,s0:.8,ox:0});
-    const tt2=T.klik+2.15; if(t>tt2-.05&&t<tt2+.3){ const k=Math.sin(Math.PI*seg(t,tt2-.05,tt2+.3)); tb.style.transform+=` scale(${1-.06*k})`; }
+    tb.style.top='1500px'; tampil(tb,t,T.klik+2.2,T.wipe+.4,{dy:60,s0:.8,ox:0});
+    const tt2=T.klik+2.75; if(t>tt2-.05&&t<tt2+.3){ const k=Math.sin(Math.PI*seg(t,tt2-.05,tt2+.3)); tb.style.transform+=` scale(${1-.06*k})`; }
     if(t>tt2+.05) tb.style.background='#23985A';
 
     /* ---- penutup: wipe biru → titik putih → logo & CTA ---- */
@@ -442,14 +473,14 @@ const SCENE = {
 
     /* ---- ZOOM IN / ZOOM OUT: dorong ke bagian penting, lalu mundur lagi ---- */
     const ZM=[];
-    POIN.forEach((p,i)=>{ const a=T.p[i], b=a+(i===3?T.p4Dur:T.pDur)-.35;
+    POIN.forEach((p,i)=>{ const a=T.p[i], b=a+PD(i)-.35, f=F(i);
       /* zoom kecil ke baris notif yang diketuk */
-      const r=keLayar(540,(p.baris[0]+p.baris[1])/2); ZM.push({a:a+.15,b:a+.95,s:1.16,x:r.x,y:r.y,din:.4,dout:.3});
+      const r=keLayar(540,(p.baris[0]+p.baris[1])/2); ZM.push({a:a+.15*f,b:a+.95*f,s:1.16,x:r.x,y:r.y,din:.4,dout:.3});
       /* zoom ke kartu & sorotan */
       const K=KARTU[i].k, el=i===3?$('#kHarga'):K, top=parseFloat(el.style.top)||900, h=el.offsetHeight||600;
-      ZM.push({a:a+1.5,b:b-.3,s:i===3?1.1:1.13,x:540,y:top+h*(i===3?.7:.6),din:.45,dout:.35}); });
+      ZM.push({a:a+1.5*f,b:b-.3,s:i===3?1.1:1.13,x:540,y:top+h*(i===3?.7:.6),din:.45,dout:.35}); });
     const rk=keLayar(540,375); ZM.push({a:T.klik+.2,b:T.klik+.95,s:1.18,x:rk.x,y:rk.y,din:.4,dout:.3});
-    ZM.push({a:T.klik+1.75,b:T.wipe-.1,s:1.15,x:620,y:1460,din:.45,dout:.3});
+    ZM.push({a:T.klik+2.2,b:T.wipe-.1,s:1.15,x:620,y:1460,din:.45,dout:.3});
     let zs=1,zx=540,zy=960;
     ZM.forEach(z=>{ const k=E.io(seg(t,z.a,z.a+z.din))*(1-E.io(seg(t,z.b,z.b+z.dout))); if(k>0){ zs=lerp(1,z.s,k); zx=z.x; zy=z.y; } });
     /* titik fokus dibatasi supaya tepi tidak kosong */
