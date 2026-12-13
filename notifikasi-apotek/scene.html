@@ -320,26 +320,22 @@ KETUK.push([T.klik+2.75, -1, -1]);   /* tombol "Segera tindak lanjut" (koordinat
 
 /* ================= 10. AUDIO: VO + musik (ducking otomatis) + efek suara ================= */
 const SFX = [];
-const bunyi = (n, at, vol) => SFX.push({src:`assets/audio/sfx_${n}.wav`, at:+at.toFixed(3), vol:+(vol*.6).toFixed(3)});
+const bunyi = (n, at, vol) => SFX.push({src:`assets/audio/sfx_${n}.wav`, at:+at.toFixed(3), vol:+(vol*.32).toFixed(3)});
 bunyi('ping', .25, .32);
 bunyi('tap', T.ketuk, .5);
-bunyi('swipe', T.notif, .28);
 bunyi('ping', T.notif+.45, .22);
 bunyi('whoosh', T.ternyata-.12, .3);
 POIN.forEach((p,i)=>{ const a=T.p[i], f=F(i);
   bunyi('pop', a+.03, .34);
   bunyi('tap', a+.75*f, .45);
-  if(p.layar) bunyi('swipe', a+.95*f, .2);
-  bunyi('whoosh', a+1.1*f, .24);
+  bunyi('whoosh', a+1.1*f, .18);
   if(i===3) bunyi('alert', a+2.5, .3); });
 bunyi('whoosh', T.bocor, .3);
-[.75,1.15,1.55,1.95].forEach((d,j)=>bunyi('plip', T.bocor+d, .2));
+[.75,1.55].forEach((d,j)=>bunyi('plip', T.bocor+d, .16));
 bunyi('sukses', T.terdeteksi+.1, .38);
 bunyi('tap', T.klik+.8, .45);
-bunyi('swipe', T.klik+1.0, .22);
-bunyi('pop', T.klik+2.2, .3);
+bunyi('pop', T.klik+2.2, .22);
 bunyi('tap', T.klik+2.75, .5);
-bunyi('ping', T.klik+2.85, .22);
 bunyi('riser', T.wipe-.2, .38);
 bunyi('kilau', T.logo+.1, .32);
 bunyi('pop', T.cta, .38);

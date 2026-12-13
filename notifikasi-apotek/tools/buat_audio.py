@@ -150,10 +150,22 @@ def musik(dur=30.5):
     st = np.tanh(st * 1.1) / np.tanh(1.1)
     return st
 
+def haluskan(x):
+    """Redam bunyi tajam: low-pass, fade masuk/keluar, gema ruang tipis."""
+    x = lp(lp(np.asarray(x, dtype=np.float64), 4200), 6000)
+    n = len(x); fi = min(n, int(SR * .008)); fo = min(n, int(SR * .06))
+    x[:fi] *= np.linspace(0, 1, fi); x[n - fo:] *= np.linspace(1, 0, fo)
+    y = np.concatenate([x, np.zeros(int(SR * .25))])
+    for d, g in ((.019, .22), (.037, .16), (.061, .11), (.089, .07), (.13, .04)):
+        tambah(y, lp(x, 2500) * g, SR * d)
+    return y
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     for nama, fn in [('tap', sfx_tap), ('ping', sfx_ping), ('whoosh', lambda: sfx_whoosh()), ('pop', sfx_pop),
                      ('swipe', sfx_swipe), ('plip', sfx_plip), ('alert', sfx_alert), ('sukses', sfx_sukses),
                      ('kilau', sfx_kilau), ('riser', sfx_riser)]:
-        simpan(f'sfx_{nama}.wav', fn()); print('sfx', nama)
-    m = musik(); simpan('musik.wav', None, m); print('musik', m.shape[0] / SR, 'dtk')
+        simpan(f'sfx_{nama}.wav', haluskan(fn())); print('sfx', nama)
+    import sys
+    if '--sfx-saja' not in sys.argv:
+        m = musik(); simpan('musik.wav', None, m); print('musik', m.shape[0] / SR, 'dtk')
