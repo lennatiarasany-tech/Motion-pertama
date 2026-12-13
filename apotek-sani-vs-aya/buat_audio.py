@@ -13,9 +13,23 @@ Suasana:  0–9    ceria & penasaran (marimba + pizzicato)
 import numpy as np, wave, pathlib
 
 SR = 44100
-DUR = 76.0
+DUR = 108.2
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
+import re as _re, json as _json
+_src = pathlib.Path(__file__).with_name('scene.html').read_text(encoding='utf-8')
+WARP = _json.loads(_re.search(r'const WARP = (\[.*?\]);', _src).group(1))
+
+
+def w(tc):
+    """detik cerita -> detik video (kebalikan peta WARP di scene.html)"""
+    for (a, ta), (b, tb) in zip(WARP, WARP[1:]):
+        if tc <= tb:
+            return a + (b - a) * (tc - ta) / (tb - ta) if tb > ta else a
+    return WARP[-1][0]
+
+
+TA1, TB1, TC1, TD0 = w(9.0), w(40.0), w(55.0), w(59.0) - .1
 musik = np.zeros((N, 2))
 sfx = np.zeros((N, 2))
 
@@ -140,35 +154,35 @@ ROOT = {'C': 'C2', 'Am': 'A1', 'F': 'F2', 'G': 'G2', 'Dm': 'D2', 'Bb': 'Bb1', 'E
 
 # A: 0–9 ceria & penasaran, 112 bpm
 b = 60 / 112
-prog = ['C', 'Am', 'F', 'G', 'C']
+prog = ['C', 'Am', 'F', 'G'] * 2
 mel = [['E5', None, 'G5', 'A5', None, 'G5', 'E5', None], ['C5', None, 'E5', 'F#5', 'G5', None, 'E5', None],
-       ['A5', None, 'G5', 'F5', None, 'A5', 'C6', None], ['B5', None, 'G5', None, 'D5', 'F5', 'G5', None], ['C6', None, None, None, None, None, None, None]]
+       ['A5', None, 'G5', 'F5', None, 'A5', 'C6', None], ['B5', None, 'G5', None, 'D5', 'F5', 'G5', None]] * 2
 for bar, ch in enumerate(prog):
     t0 = .05 + bar * 4 * b
-    if t0 > 9: break
+    if t0 > TA1: break
     add(musik, t0, bass(mf(nm(ROOT[ch]) + 12)), .5)
     add(musik, t0 + 2 * b, bass(mf(nm(ROOT[ch]) + 19)), .4)
     for i, n in enumerate(mel[bar]):
         tn = t0 + i * b / 2
-        if n and tn < 9: add(musik, tn, marimba(mf(nm(n))), .32, pan=.25)
+        if n and tn < TA1: add(musik, tn, marimba(mf(nm(n))), .32, pan=.25)
     for k in range(8):
         tk = t0 + k * b / 2 + b / 4
-        if tk < 9: add(musik, tk, hat(), .5 if k % 2 else .3, pan=-.4)
+        if tk < TA1: add(musik, tk, hat(), .5 if k % 2 else .3, pan=-.4)
     for k in (1, 3):
         for j, n in enumerate(CH[ch]):
-            if t0 + k * b < 9: add(musik, t0 + k * b, pizz(mf(nm(n) + 12)), .12, pan=-.2 + j * .2)
+            if t0 + k * b < TA1: add(musik, t0 + k * b, pizz(mf(nm(n) + 12)), .12, pan=-.2 + j * .2)
 
 # B: 9–40 komedi ringan (oom-pah), 112 bpm
 progB = ['F', 'C', 'G', 'C', 'F', 'C', 'Dm', 'G']
 melB = [['A4', 'C5', 'F5', None], ['E5', None, 'G5', 'E5'], ['D5', 'B4', 'G4', None], ['C5', None, None, 'G4'],
         ['A4', 'C5', 'F5', 'A5'], ['G5', 'E5', 'C5', None], ['D5', 'F5', 'A5', 'F5'], ['G5', None, 'B4', None]]
-t0 = 9.0; bar = 0
-while t0 < 40:
+t0 = TA1; bar = 0
+while t0 < TB1:
     ch = progB[bar % 8]
     r = nm(ROOT[ch]) + 12
     for k in range(4):
         tk = t0 + k * b
-        if tk >= 40: break
+        if tk >= TB1: break
         if k % 2 == 0:
             add(musik, tk, tuba(mf(r if k == 0 else r + 7)), .42)
         else:
@@ -181,31 +195,31 @@ while t0 < 40:
 # C: 40–55 lembut, 90 bpm
 b2 = 60 / 90
 progC = ['Am', 'F', 'C', 'G', 'Am', 'F', 'Dm', 'G']
-t0 = 40.0; bar = 0
-while t0 < 55:
+t0 = TB1; bar = 0
+while t0 < TC1:
     ch = progC[bar % 8]
     add(musik, t0, pad([mf(nm(n)) for n in CH[ch]], 4 * b2 + .6, .6), .16)
     add(musik, t0, bass(mf(nm(ROOT[ch]) + 12), 1.2), .32)
     arp = CH[ch] + [CH[ch][1]]
     for k in range(8):
         tk = t0 + k * b2 / 2
-        if tk < 55: add(musik, tk, pizz(mf(nm(arp[k % 4]) + 12), .5), .13, pan=(-.3 if k % 2 else .3))
+        if tk < TC1: add(musik, tk, pizz(mf(nm(arp[k % 4]) + 12), .5), .13, pan=(-.3 if k % 2 else .3))
     t0 += 4 * b2; bar += 1
 
 # D: 59.3–76 hangat & penuh harapan, 76 bpm
-b3 = 60 / 76
+b3 = 60 / 88
 progD = ['F', 'Am', 'Bb', 'C', 'F', 'Dm', 'Bb', 'C', 'F']
-t0 = 59.3; bar = 0
-while t0 < 75.5 and bar < len(progD):
+t0 = TD0; bar = 0
+while t0 < DUR - .5 and bar < len(progD):
     ch = progD[bar]
     last = bar == len(progD) - 1
-    dur = (76 - t0) if last else 4 * b3 + .8
+    dur = (DUR - t0) if last else 4 * b3 + .8
     add(musik, t0, pad([mf(nm(n)) for n in CH[ch]], dur, 1.2), .2)
     add(musik, t0, piano(mf(nm(ROOT[ch]) + 12), min(dur, 3.0)), .3)
     arp = [CH[ch][0], CH[ch][1], CH[ch][2], CH[ch][1]]
     for k in range(8 if not last else 4):
         tk = t0 + k * b3 / 2
-        if tk < 75.6: add(musik, tk, piano(mf(nm(arp[k % 4]) + 12), 2.0), .16 + .02 * (k % 2), pan=(-.25 if k % 2 else .25))
+        if tk < DUR - .4: add(musik, tk, piano(mf(nm(arp[k % 4]) + 12), 2.0), .16 + .02 * (k % 2), pan=(-.25 if k % 2 else .25))
     if bar >= 4 and not last:  # melodi naik penuh harapan
         top = ['A5', 'C6', 'D6', 'E6'][bar - 4]
         add(musik, t0 + b3, piano(mf(nm(top)), 2.6), .14, pan=.1)
@@ -224,11 +238,12 @@ for ch in range(2):
 # otomasi volume musik
 tm = np.arange(N) / SR
 g = np.ones(N)
-g *= np.where((tm >= 9) & (tm < 40), .78, 1)             # di bawah dialog split
-g *= 1 - .85 * np.clip((tm - 27.05) / .12, 0, 1) * np.clip((28.6 - tm) / .3, 0, 1)   # ruang untuk "dun dun dunnn"
-g *= np.where((tm < 53) | (tm >= 55), 1, 1 - (tm - 53) / 2.0 * .35)  # mengecil menjelang twist
-g *= np.clip((55.0 - tm) / .04, 0, 1) * (tm < 55.0) + (tm >= 59.3) * np.clip((tm - 59.3) / 2.5, 0, 1)
-g *= np.clip((76 - tm) / 1.5, 0, 1)
+g *= np.where((tm >= TA1) & (tm < TB1), .78, 1)             # di bawah dialog split
+g *= 1 - .85 * np.clip((tm - w(27.05)) / .12, 0, 1) * np.clip((w(28.6) - tm) / .3, 0, 1)   # ruang untuk "dun dun dunnn"
+T53 = w(53.0)
+g *= np.where((tm < T53) | (tm >= TC1), 1, 1 - (tm - T53) / (TC1 - T53) * .35)  # mengecil menjelang twist
+g *= np.clip((TC1 - tm) / .04, 0, 1) * (tm < TC1) + (tm >= TD0) * np.clip((tm - TD0) / 2.5, 0, 1)
+g *= np.clip((DUR - tm) / 1.5, 0, 1)
 musik *= g[:, None]
 
 
@@ -318,20 +333,21 @@ for m in re.finditer(r"\{p: '([AS])', who: '\w+',\s+a: ([\d.]+), b: ([\d.]+), tx
 S += [(16.3, bwomp(), .4, -.2)]
 S += [(27.25, brass(['D3', 'F3', 'A3'], .32), .55, 0), (27.65, brass(['D3', 'F3', 'A3'], .32), .55, 0), (28.05, brass(['C#3', 'E3', 'G3', 'Bb3'], 1.5), .6, 0)]
 S += [(28.45, kilauSfx(), .35, .3), (31.9, chime([1318, 1568, 2093], 1.0), .28, .2)]
-S += [(39.9, whoosh(.3), .5, 0), (41.2, mobil(2.0), .35, 0), (43.35, whoosh(.5), .35, 0), (44.75, ding(1568), .2, .3)]
+S += [(39.9, whoosh(.3), .5, 0), (41.2, mobil(w(43.2) - w(41.2)), .35, 0), (43.35, whoosh(.5), .35, 0), (44.75, ding(1568), .2, .3)]
 S += [(45.9, whoosh(.3), .5, 0), (46.2, pop(600), .35, 0)]
 for i in range(5):
     S.append((46.8 + i * 1.05 + .12, ding(1046 * 2 ** (i * 2 / 12)), .3, 0))
 S += [(52.95, whoosh(.9, True), .45, 0), (53.6, kilauSfx(), .25, 0)]
-S += [(60.6, whoosh(.25), .2, 0), (61.6, coret(2.8), .16, .3), (64.5, coret(.5), .16, .3)]
+S += [(60.6, whoosh(.25), .2, 0), (61.6, coret(w(64.4) - w(61.6)), .16, .3), (64.5, coret(.5), .16, .3)]
 for i in range(3):
     S.append((65.1 + i * .7, coret(.6), .14, .3))
 S += [(67.9, whoosh(.3), .5, 0), (68.15, pop(700), .3, 0), (71.9, whoosh(.3), .5, 0), (72.15, pop(500), .45, 0), (72.35, pop(700), .45, 0), (72.7, pop(900), .45, 0)]
+H0, H1 = w(55.0), w(56.0)
 for t0, sig, v, pan in S:
     if 55.0 <= t0 < 56.0:
         continue  # jeda hening wajib
-    add(sfx, t0, sig, v, pan)
-sfx[int(55.0 * SR):int(56.0 * SR)] = 0
+    add(sfx, w(t0), sig, v, pan)
+sfx[int(H0 * SR):int(H1 * SR)] = 0
 
 # ---------------- campur & level ----------------
 def rms_db(x):
@@ -343,10 +359,97 @@ pk = np.abs(sfx).max()
 sfx *= 10 ** (-10 / 20) / pk                       # puncak SFX -10 dBFS
 mix = musik + sfx
 mix *= min(1, 10 ** (-3 / 20) / np.abs(mix).max())
-mix[int(55.0 * SR):int(56.0 * SR)] = 0
+mix[int(H0 * SR):int(H1 * SR)] = 0
 out = pathlib.Path(__file__).with_name('assets') / 'audio' / 'soundtrack.wav'
 out.parent.mkdir(parents=True, exist_ok=True)
-with wave.open(str(out), 'wb') as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-    w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
+with wave.open(str(out), 'wb') as wf:
+    wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
+    wf.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
 print('tulis', out, f'musik RMS {rms_db(musik[aktif]):.1f} dBFS, puncak total {20*np.log10(np.abs(mix).max()):.1f} dBFS')
+
+
+# =====================================================================
+# VO (rekaman user dari ElevenLabs) -> dipotong per kalimat & ditempatkan
+# =====================================================================
+import subprocess
+VO_DIR = pathlib.Path(__file__).with_name('assets') / 'audio' / 'vo'
+
+
+def muat_mp3(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 's16le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, '<i2').reshape(-1, 2).astype(float) / 32768
+
+
+# (file, potong_mulai, potong_akhir, ucapan_mulai_di_klip, detik_video_ucapan, volume, pembicara, teks)
+KLIP = [
+    ('narator-dhawa', 0.00, 11.02, 0.00, 0.30, 1, 'Narasi', 'Di jalan yang sama, ada dua apotek. Apotek Aya: baru, luas, ber-AC. Apotek Sani: kecil dan sederhana.'),
+    ('narator-dhawa', 11.06, 15.30, 11.14, 11.70, 1, 'Narasi', 'Tapi yang selalu ramai justru Apotek Sani. Kenapa, ya?'),
+    ('bapak-mahaputra', 0.00, 4.25, 0.00, 17.00, 1, 'Bapak A (layar atas)', 'Permisi, Mbak. Ada obat batuk merek X? Buat anak saya.'),
+    ('sani-jessica', 0.00, 2.70, 0.00, 21.30, 1, 'Apoteker Sani (layar bawah)', 'Selamat siang, Pak! Ada yang bisa dibantu?'),
+    ('bapak-mahaputra', 7.08, 9.98, 7.18, 24.00, 1, 'Bapak B (layar bawah)', 'Ada obat batuk merek X, Mbak? Buat anak saya.'),
+    ('aya-defasyalala', 0.00, 1.72, 0.00, 26.95, 1, 'Apoteker Aya (layar atas)', 'Kosong, Pak.'),
+    ('sani-jessica', 2.92, 8.45, 2.99, 28.82, 1, 'Apoteker Sani (layar bawah)', 'Anaknya umur berapa, Pak? Batuknya berdahak atau kering? Ada demam juga?'),
+    ('bapak-mahaputra', 10.22, 13.68, 10.31, 34.33, 1, 'Bapak B (layar bawah)', 'Lima tahun. Berdahak, nggak demam.'),
+    ('bapak-mahaputra', 4.50, 5.88, 4.58, 37.75, 1, 'Bapak A (layar atas)', 'Ada yang lain, nggak?'),
+    ('aya-defasyalala', 1.95, 6.14, 2.02, 39.10, 1, 'Apoteker Aya (layar atas)', 'Lihat aja di rak sebelah, Pak. Yang botol oranye.'),
+    ('sani-jessica', 8.72, 15.18, 8.79, 44.77, 1, 'Apoteker Sani (layar bawah)', 'Merek X lagi kosong, Pak. Tapi ini isinya sama, cocok untuk anak, dan harganya lebih hemat.'),
+    ('bapak-mahaputra', 13.80, 15.49, 13.88, 51.11, 1, 'Bapak B (layar bawah)', 'Wah, boleh, Mbak!'),
+    ('sani-jessica', 15.44, 24.69, 15.51, 52.92, 1, 'Apoteker Sani (layar bawah)', 'Diminum tiga kali sehari, satu sendok takar ini, ya. Kalau tiga hari belum membaik, sebaiknya dibawa ke dokter. Semoga adeknya cepat sembuh, Pak.'),
+    ('bapak-mahaputra', 5.95, 6.80, 6.05, w(35.4), .45, 'Bapak A (layar atas, pelan)', '(menghela napas)'),
+    ('aya-defasyalala', 6.20, 7.00, 6.28, w(35.4) + .9, .45, 'Apoteker Aya (layar atas, pelan)', '(cekikikan lihat HP)'),
+    ('narator-dhawa', 15.48, 22.45, 15.56, 63.70, 1, 'Narasi', 'Satu pulang dengan lega. Satu lagi pulang dengan tangan kosong… lalu menyeberang jalan.'),
+    ('narator-dhawa', 22.50, 29.20, 22.60, 70.90, 1, 'Narasi', 'Karena sering kali, yang membuat pasien kembali bukan bangunannya… tapi orang-orang di dalamnya.'),
+    ('narator-dhawa', 29.30, 30.95, 29.39, 78.10, 1, 'Narasi', 'Dan Apotek Aya itu…'),
+    ('narator-dhawa', 31.64, 33.48, 31.73, 80.75, 1, 'Narasi', '…dulu apotek saya.'),
+    ('narator-dhawa', 33.62, 49.95, 33.71, 83.70, 1, 'Narasi', 'Saya pikir pasien datang karena bangunan yang bagus. Ternyata, mereka datang karena merasa diperhatikan. Sejak itu, saya bikin SOP pelayanan, supaya semua petugas melayani dengan cara yang sama… bukan cuma yang kebetulan ramah.'),
+    ('narator-dhawa', 50.02, 53.25, 50.12, 100.40, 1, 'Narasi', 'Pelan-pelan, Apotek Aya mulai ramai lagi.'),
+    ('narator-dhawa', 53.30, 56.92, 53.39, 104.30, 1, 'Narasi', 'Nah, apotekmu sudah punya SOP pelayanan seperti ini?'),
+]
+sumber = {}
+for f in {k[0] for k in KLIP}:
+    a = muat_mp3(VO_DIR / f'{f}.mp3')
+    akt = a[np.abs(a).max(1) > .02]
+    a *= 10 ** ((-17 - rms_db(akt)) / 20)        # samakan level tiap suara (±-17 dBFS RMS)
+    sumber[f] = a
+vo = np.zeros((N, 2))
+baris = []
+for f, a0, a1, u0, tv, vol, siapa, teks in KLIP:
+    seg = sumber[f][int(a0 * SR):int(a1 * SR)].copy()
+    fd = int(.012 * SR); r = np.linspace(0, 1, fd)[:, None]
+    seg[:fd] *= r; seg[-fd:] *= r[::-1]
+    mulai = tv - (u0 - a0)
+    add(vo, mulai, seg[:, 0] * 0 + seg.mean(1), vol, 0)
+    baris.append((tv, tv + (a1 - u0) - .1, siapa, teks))
+vo[int(H0 * SR):int(H1 * SR)] = 0
+
+# ducking musik saat ada VO
+envl = np.abs(vo).max(1)
+k = int(.25 * SR)
+envl = np.convolve(envl, np.ones(k) / k, mode='same')
+duck = 1 - .5 * np.clip(envl / .02, 0, 1)
+final = vo + musik * duck[:, None] + sfx * .85
+final[int(H0 * SR):int(H1 * SR)] = 0
+tmp = pathlib.Path(__file__).with_name('assets') / 'audio' / '_final_raw.wav'
+with wave.open(str(tmp), 'wb') as wv:
+    wv.setnchannels(2); wv.setsampwidth(2); wv.setframerate(SR)
+    wv.writeframes((np.clip(final * .5, -1, 1) * 32767).astype('<i2').tobytes())
+outf = tmp.with_name('final-dengan-vo.wav')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), str(outf)], check=True)
+tmp.unlink()
+print('tulis', outf)
+
+# timing-vo.txt (detik di video baru)
+def adegan(t):
+    batas = [w(x) for x in (6, 9, 16, 23, 33, 40, 46, 53, 59, 68, 72)]
+    return 1 + sum(t >= b for b in batas)
+txt = ['TIMING VO — Apotek Sani vs Apotek Aya (versi mengikuti rekaman VO, durasi video %.1f detik, 30 fps)' % DUR,
+       'Format: [mulai – selesai detik]  Pembicara: kalimat',
+       'Catatan: detik %.2f–%.2f hening total (musik & suara berhenti) sebelum "…dulu apotek saya."' % (H0, H1), '']
+last = 0
+for a, b_, siapa, teks in sorted(baris):
+    ad = adegan(a)
+    if ad != last:
+        txt.append(''); txt.append(f'— Adegan {ad} —'); last = ad
+    txt.append(f'[{a:5.1f} – {b_:5.1f}]  {siapa}: {teks}')
+pathlib.Path(__file__).with_name('timing-vo.txt').write_text('\n'.join(txt) + '\n', encoding='utf-8')
+print('tulis timing-vo.txt')
