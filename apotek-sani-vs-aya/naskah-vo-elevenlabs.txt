@@ -1,0 +1,114 @@
+NASKAH VO — Apotek Sani vs Apotek Aya (untuk ElevenLabs, model Eleven v3)
+=========================================================================
+Tag [ ] = arahan emosi/aksi untuk ElevenLabs v3. Tag tidak ikut terbaca.
+Detik di kurung kotak paling kiri = posisi di video (sama dengan timing-vo.txt), JANGAN ikut di-copy.
+Narator = pemilik Apotek Aya (twist di adegan 9: "dulu apotek saya"), jadi pakai suara pria paruh baya yang hangat.
+
+Saran suara:
+- Narator / Owner  : pria 40–50 th, hangat, bercerita, sedikit berat
+- Bapak A          : pria 35–45 th, sopan, makin lama makin kecewa
+- Bapak B          : pria 30–40 th, khawatir lalu lega
+- Apoteker Sani    : perempuan muda, ramah, ceria, tenang
+- Apoteker Aya     : perempuan muda, datar, malas, cuek
+
+
+#########################################################################
+1) NARATOR — generate per blok (satu blok = satu klip)
+#########################################################################
+
+[0.3–5.9]
+[curious] Di jalan yang sama, ada dua apotek. [short pause] [impressed] Apotek Aya: baru, luas, ber-AC. [short pause] [softly] Apotek Sani: kecil dan sederhana.
+
+[6.1–8.9]
+[intrigued] Tapi yang selalu ramai... justru Apotek Sani. [pause] [curious] Kenapa, ya?
+
+[40.2–45.6]
+[warmly] Satu pulang dengan lega. [pause] [sad] Satu lagi pulang dengan tangan kosong... [short pause] [thoughtful] lalu menyeberang jalan.
+
+[46.3–52.7]
+[thoughtful] Karena sering kali, yang membuat pasien kembali bukan bangunannya... [pause] [warmly] tapi orang-orang di dalamnya.
+
+[53.3–54.9]
+[slowly] [mysterious] Dan Apotek Aya itu...
+
+(55.0–56.0 = HENING 1 detik — jangan isi apa pun)
+
+[56.0–57.8]
+[softly] [regretful] ...dulu apotek saya.
+
+[59.2–67.9]
+[reflective] Saya pikir pasien datang karena bangunan yang bagus. [pause] [sighs] Ternyata, mereka datang karena merasa diperhatikan. [pause] [determined] Sejak itu, saya bikin SOP pelayanan, supaya semua petugas melayani dengan cara yang sama... [short pause] bukan cuma yang kebetulan ramah.
+
+[68.5–71.6]
+[hopeful] [warmly] Pelan-pelan, Apotek Aya mulai ramai lagi.
+
+[72.3–75.5]
+[friendly] [curious] Nah, apotekmu sudah punya SOP pelayanan seperti ini?
+
+
+#########################################################################
+2) BAPAK A (pasien di Apotek Aya)
+#########################################################################
+
+[9.8–12.3]
+[politely] Permisi, Mbak. Ada obat batuk merek X? [worried] Buat anak saya.
+
+[23.1–24.4]
+[hesitant] Ada yang lain, nggak?
+
+(opsional, efek di adegan 6 ±35.3)
+[sighs heavily]
+
+
+#########################################################################
+3) APOTEKER AYA
+#########################################################################
+
+[16.2–17.4]
+[bored] [flatly] Kosong, Pak.
+
+[24.6–26.8]
+[uninterested] [lazily] Lihat aja di rak sebelah, Pak. [short pause] Yang botol oranye.
+
+(opsional, Aya cekikikan lihat HP di adegan 6 ±35.5)
+[giggles softly]
+
+
+#########################################################################
+4) APOTEKER SANI
+#########################################################################
+
+[12.5–14.0]
+[cheerfully] [warmly] Selamat siang, Pak! Ada yang bisa dibantu?
+
+[17.7–20.9]
+[caring] [curious] Anaknya umur berapa, Pak? [short pause] Batuknya berdahak atau kering? [short pause] Ada demam juga?
+
+[28.5–31.8]
+[reassuring] Merek X lagi kosong, Pak. [short pause] [brightly] Tapi ini isinya sama, cocok untuk anak, dan harganya lebih hemat.
+
+[33.2–38.6]
+[calmly] [friendly] Diminum tiga kali sehari, satu sendok takar ini, ya. [short pause] [caring] Kalau tiga hari belum membaik, sebaiknya dibawa ke dokter. [short pause] [warmly] Semoga adeknya cepat sembuh, Pak.
+
+
+#########################################################################
+5) BAPAK B (pasien di Apotek Sani)
+#########################################################################
+
+[14.1–15.9]
+[worried] Ada obat batuk merek X, Mbak? Buat anak saya.
+
+[21.1–22.9]
+[thinking] Lima tahun. [short pause] Berdahak, nggak demam.
+
+[31.9–33.0]
+[relieved] [happy] Wah, boleh, Mbak!
+
+
+#########################################################################
+Tips
+- Model: Eleven v3 (tag [ ] hanya bekerja di v3). Bahasa: Indonesian.
+- Stability "Creative" atau "Natural" supaya emosinya keluar; generate 2–3 kali, pilih yang paling pas.
+- Blok Sani [33.2–38.6] dan Narator [59.2–67.9] cukup padat: kalau hasilnya lebih panjang dari jatah detik,
+  potong jeda di CapCut atau naikkan speed 1.05–1.1x.
+- Angka "3" sengaja ditulis "tiga" supaya dibaca benar.
