@@ -1,0 +1,156 @@
+<!--@TITLE Margin Turun, Bukan Error — Apotek Digital-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:'PJS';src:url(assets/font/pjs.woff2) format('woff2');font-weight:200 800;font-display:block}
+#stage{background:#fff;font-family:'PJS',sans-serif;
+  --tinta:#14253A;--biru:#1F6ADA;--hijau:#31AA6B;--merah:#E5484D;--kuning:#F2B705}
+#latar{position:absolute;inset:0}
+#dunia{position:absolute;inset:0;transform-origin:540px 1080px}
+/* ---------- teks utama ---------- */
+.kal{position:absolute;left:84px;width:900px;font:800 92px/1.13 'PJS';color:var(--tinta);letter-spacing:-.025em;z-index:40}
+.kal .w{display:inline-block;white-space:nowrap;margin-right:.24em;transform-origin:50% 80%;opacity:0}
+.kal .hl{position:relative;color:#fff;padding:0 .14em;margin-left:-.04em}
+.kal .hl::before{content:'';position:absolute;left:0;right:0;top:.08em;bottom:.02em;border-radius:12px;background:var(--c);z-index:-1;transform:scaleX(var(--k,0));transform-origin:0 50%}
+.kal .hl.kuning{color:var(--tinta)}
+.kal .ck{display:inline-block;width:.92em;height:.92em;vertical-align:-.12em;margin-right:.22em;opacity:0}
+/* ---------- laptop ---------- */
+#laptop{position:absolute;left:60px;top:880px;width:960px;height:640px}
+#tutup{position:absolute;left:30px;top:0;width:900px;height:580px;background:#1B1E25;border-radius:30px 30px 10px 10px;
+  box-shadow:0 0 0 3px #2A2E37 inset,0 40px 80px rgba(30,50,90,.16)}
+#kamera{position:absolute;left:446px;top:10px;width:8px;height:8px;border-radius:50%;background:#3A3F4A}
+#layar{position:absolute;left:22px;top:26px;width:856px;height:535px;background:#F3F5F9;overflow:hidden;border-radius:4px}
+#layar img{position:absolute;left:0;top:0;width:100%;display:block}
+#alas{position:absolute;left:0;top:572px;width:960px;height:34px;border-radius:4px 4px 40px 40px;
+  background:linear-gradient(#E3E6EB,#C4C9D1 60%,#A9AEB7);box-shadow:0 30px 50px rgba(30,50,90,.18)}
+#alas::before{content:'';position:absolute;left:400px;top:0;width:160px;height:12px;border-radius:0 0 14px 14px;background:#B5BAC3}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  font:600 30px/1.4 'PJS';color:#8A94A6;border:4px dashed #C9D1DE;margin:20px;border-radius:16px}
+/* ---------- tangan ---------- */
+#tangan{position:absolute;left:0;top:0;width:0;height:0;z-index:60}
+#tangan svg{position:absolute;left:-200px;top:-40px;overflow:visible}
+#riak{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid var(--biru);opacity:0;z-index:59}
+</style>
+<!--@BODY-->
+<canvas id="latar"></canvas>
+<div id="dunia">
+  <div id="laptop">
+    <div id="tutup"><div id="kamera"></div>
+      <div id="layar"><div class="ph">Screenshot aplikasi<br>(menunggu dari kamu)</div></div>
+    </div>
+    <div id="alas"></div>
+  </div>
+</div>
+<div id="riak"></div>
+<div id="tangan"></div>
+<!--@SCRIPT-->
+/* =============== 1. WAKTU (perkiraan; nanti diturunkan dari VO) =============== */
+const WAKTU = {dur: 30};
+
+/* =============== 2. LATAR: putih + grid tipis + kilau kecil =============== */
+const LC = $('#latar'); LC.width = W; LC.height = H; const lx = LC.getContext('2d');
+const BINTIK = (()=>{const r = rng(5); return Array.from({length: 9}, () => ({x: 80 + r()*920, y: 300 + r()*1500, s: 8 + r()*10, f: r()*6, c: r() < .5 ? '#8FB3F0' : '#F5C451'}));})();
+function latar(t, geser) {
+  lx.fillStyle = '#fff'; lx.fillRect(0, 0, W, H);
+  const sel = 72, ox = (geser.x % sel + sel) % sel, oy = (geser.y % sel + sel) % sel;
+  lx.lineWidth = 2;
+  for (let x = ox - sel; x < W + sel; x += sel) { lx.strokeStyle = '#EEF1F6'; lx.beginPath(); lx.moveTo(x, 0); lx.lineTo(x, H); lx.stroke(); }
+  for (let y = oy - sel; y < H + sel; y += sel) { lx.strokeStyle = '#EEF1F6'; lx.beginPath(); lx.moveTo(0, y); lx.lineTo(W, y); lx.stroke(); }
+  // grid memudar ke atas (area teks bersih seperti video contoh)
+  const g = lx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.32, 'rgba(255,255,255,.85)'); g.addColorStop(.6, 'rgba(255,255,255,0)');
+  lx.fillStyle = g; lx.fillRect(0, 0, W, H);
+  BINTIK.forEach(b => { const k = .5 + .5*Math.sin(t*1.6 + b.f), s = b.s*(.6 + .4*k); lx.globalAlpha = .35 + .5*k; lx.fillStyle = b.c;
+    lx.beginPath(); lx.moveTo(b.x, b.y - s); lx.quadraticCurveTo(b.x, b.y, b.x + s, b.y); lx.quadraticCurveTo(b.x, b.y, b.x, b.y + s);
+    lx.quadraticCurveTo(b.x, b.y, b.x - s, b.y); lx.quadraticCurveTo(b.x, b.y, b.x, b.y - s); lx.fill(); });
+  lx.globalAlpha = 1;
+}
+
+/* =============== 3. TEKS: kalimat per kata + kotak warna + centang =============== */
+const WARNA = {biru: '#1F6ADA', hijau: '#31AA6B', merah: '#E5484D', kuning: '#F2B705'};
+const CEK = '<svg class="ck" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#31AA6B"/><path d="M28 52 l15 15 l30 -32" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// teks: "Cek [biru:daftar produk] di aplikasi apotekmu," · awali "✓ " untuk poin bercentang
+function kalimat(teks, {y = 230, a, b, st = .09, ukuran}) {
+  const el = mk('div', 'kal'); el.style.top = y + 'px'; if (ukuran) el.style.fontSize = ukuran + 'px';
+  let cek = null; if (teks.startsWith('✓ ')) { el.insertAdjacentHTML('beforeend', CEK); cek = el.lastChild; teks = teks.slice(2); }
+  const kata = []; const re = /\[(\w+):([^\]]+)\]|(\S+)/g; let m;
+  while ((m = re.exec(teks))) {
+    if (m[3]) { const s = mk('span', 'w', el, m[3]); kata.push({s}); }
+    else { const s = mk('span', 'w hl ' + m[1], el, m[2]); s.style.setProperty('--c', WARNA[m[1]]); kata.push({s, hl: 1}); }
+  }
+  return {el, atur(t) {
+    const vis = t > a - .05 && t < b + .5; el.style.display = vis ? 'block' : 'none'; if (!vis) return;
+    const keluar = E.in(seg(t, b, b + .35));
+    if (cek) { const k = E.back(seg(t, a - .1, a + .3)); cek.style.opacity = Math.min(1, k*2)*(1 - keluar); cek.style.transform = `scale(${k}) rotate(${(1 - k)*-40}deg)`; }
+    kata.forEach((o, i) => {
+      const t0 = a + i*st, k = E.back(seg(t, t0, t0 + .38)), kb = E.ox(seg(t, t0, t0 + .45));
+      o.s.style.opacity = clamp(kb*1.6)*(1 - keluar);
+      o.s.style.transform = `translateY(${(1 - kb)*46 - keluar*40}px) scale(${.82 + .18*k})`;
+      o.s.style.filter = `blur(${(1 - kb)*10 + keluar*8}px)`;
+      if (o.hl) o.s.style.setProperty('--k', E.out(seg(t, t0 + .05, t0 + .4)));
+    });
+  }};
+}
+
+/* =============== 4. TANGAN KARTUN (ujung telunjuk = titik 0,0) =============== */
+$('#tangan').innerHTML = `<svg width="520" height="760" viewBox="-200 -40 520 760">
+  <g id="tgRot">
+    <path d="M-48 330 L172 330 L230 760 L-10 760 Z" fill="#DCE8FA"/>
+    <path d="M150 330 L172 330 L230 760 L200 760 Z" fill="#C3D6F3"/>
+    <rect x="-58" y="314" width="240" height="46" rx="18" fill="#fff" stroke="#C3D6F3" stroke-width="4"/>
+    <path d="M-44 190 Q-50 160 -24 150 L150 150 Q196 160 192 210 L188 300 Q182 336 140 336 L-20 336 Q-50 330 -50 290 Z" fill="#B8703F"/>
+    <ellipse cx="128" cy="186" rx="64" ry="36" fill="#C47D4B"/><ellipse cx="136" cy="238" rx="60" ry="34" fill="#C47D4B"/><ellipse cx="126" cy="288" rx="58" ry="32" fill="#C47D4B"/>
+    <path d="M86 206 q36 8 70 -2 M92 258 q32 8 66 -2" stroke="#8E5229" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="-30" y="0" width="64" height="230" rx="32" fill="#C47D4B"/>
+    <path d="M-30 40 L-30 230 L-10 230 L-10 40 Z" fill="#B06A39" opacity=".55"/>
+    <ellipse cx="2" cy="34" rx="20" ry="24" fill="#EDBE98"/>
+    <path d="M-14 128 q16 8 32 0" stroke="#8E5229" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M-56 236 Q-60 210 -30 208 L60 212 Q84 218 78 244 Q70 268 40 266 L-30 262 Q-54 258 -56 236 Z" fill="#CF8A57"/>
+  </g></svg>`;
+const TG = $('#tangan'), RIAK = $('#riak');
+// jalur: daftar titik {t, x, y, ketuk}; tangan meluncur di antaranya, masuk/keluar dari kanan bawah
+function tangan(t, jalur) {
+  if (!jalur.length || t < jalur[0].t - .6 || t > jalur[jalur.length - 1].t + .8) { TG.style.display = 'none'; RIAK.style.opacity = 0; return; }
+  TG.style.display = 'block';
+  const luar = {x: 1250, y: 2250}; let x, y;
+  const p0 = jalur[0], pn = jalur[jalur.length - 1];
+  if (t < p0.t) { const k = E.out(seg(t, p0.t - .6, p0.t)); x = lerp(luar.x, p0.x, k); y = lerp(luar.y, p0.y, k); }
+  else if (t > pn.t + .3) { const k = E.in(seg(t, pn.t + .3, pn.t + .8)); x = lerp(pn.x, luar.x, k); y = lerp(pn.y, luar.y, k); }
+  else { let i = 0; while (i < jalur.length - 1 && t > jalur[i + 1].t) i++; const A = jalur[i], B = jalur[i + 1] || A;
+    const k = B === A ? 1 : E.io(seg(t, A.t + .35, B.t)); x = lerp(A.x, B.x, k); y = lerp(A.y, B.y, k); }
+  // ketukan: jari menekan (skala turun) + riak biru
+  let tekan = 0, riak = -1;
+  jalur.forEach(p => { if (p.ketuk) { const d = t - p.t; if (d > -.15 && d < .2) tekan = Math.max(tekan, 1 - Math.abs(d)/.18); if (d >= 0 && d < .5) riak = d/.5; } });
+  const goy = nz(t*.8, 3)*4;
+  TG.style.transform = `translate(${x + goy}px,${y + goy}px) rotate(-24deg) scale(${1 - .07*tekan})`;
+  if (riak >= 0) { RIAK.style.left = x + 'px'; RIAK.style.top = y + 'px'; RIAK.style.opacity = 1 - riak; RIAK.style.transform = `scale(${.4 + riak*1.1})`; }
+  else RIAK.style.opacity = 0;
+}
+
+/* =============== 5. KAMERA: zoom ke bagian layar yang dibahas =============== */
+// kunci kamera: {t, s (skala), x, y (titik dunia yang ditaruh di tengah layar bawah)}
+function kamera(t, kunci) {
+  let i = 0; while (i < kunci.length - 1 && t > kunci[i + 1].t) i++;
+  const A = kunci[i], B = kunci[i + 1] || A, k = B === A ? 1 : E.io(seg(t, B.t - (B.d ?? .7), B.t));
+  const s = lerp(A.s, B.s, k), fx = lerp(A.x, B.x, k), fy = lerp(A.y, B.y, k);
+  const tx = 540 - fx*s, ty = 1150 - fy*s;
+  $('#dunia').style.transform = `translate(${tx + nz(t*.4, 1)*3}px,${ty + nz(t*.4, 2)*3}px) scale(${s})`;
+  return {tx, ty, s};
+}
+
+/* =============== 6. ADEGAN (uji kerangka) =============== */
+const K1 = kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {a: .1, b: 3.0});
+const K2 = kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: 3.3, b: 5.6});
+const K3 = kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: 6, b: 8.6});
+
+const SCENE = {
+  dur: 9,
+  sub: {gaya: 'mati'},
+  audio: {vo: [], sfx: [], music: null},
+  frame(t) {
+    const cam = kamera(t, [{t: 0, s: 1, x: 540, y: 1150}, {t: 2.6, s: 1.45, x: 600, y: 1150, d: 1.6}, {t: 4.2, s: .9, x: 540, y: 1180, d: .6}]);
+    latar(t, {x: cam.tx*.2, y: cam.ty*.2});
+    [K1, K2, K3].forEach(k => k.atur(t));
+    tangan(t, [{t: 1.2, x: 640, y: 1250, ketuk: 1}, {t: 2.4, x: 760, y: 1320}]);
+  }
+};
