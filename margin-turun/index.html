@@ -53,7 +53,7 @@
 #pin{position:absolute;left:50%;top:170px;z-index:45;white-space:nowrap;background:#1E2A3A;color:#fff;font:800 40px/1 'PJS';
   padding:24px 38px 26px;border-radius:60px;letter-spacing:-.015em;opacity:0;box-shadow:0 14px 30px rgba(20,37,58,.18)}
 /* ---------- tangan mengetik ---------- */
-#tangan{position:absolute;left:0;top:-54px;z-index:30;overflow:visible}
+#tangan{display:none}
 #kabut{position:absolute;left:0;top:0;width:100%;height:780px;z-index:35;pointer-events:none;background:linear-gradient(#fff 0,#fff 84%,rgba(255,255,255,0) 100%)}
 /* ---------- centang besar & kartu info ---------- */
 #cekBesar{position:absolute;left:540px;top:1080px;width:0;height:0;z-index:50}
@@ -76,7 +76,10 @@
 .pilF{position:absolute;display:flex;align-items:center;justify-content:center;font:700 12px 'UB';color:#fff;border-radius:11px}
 .ketik::after{content:'';display:inline-block;width:1px;height:12px;background:#222;margin-left:1px;vertical-align:-1px;opacity:var(--c,0)}
 .kilat{position:absolute;border-radius:5px;background:rgba(242,183,5,.28);opacity:0}
-.kartu .slot{overflow:hidden;height:0}
+.kartu #pgg{position:relative;overflow:hidden}
+.kartu .slot{position:absolute;left:0;right:0;top:0;opacity:0}
+.tny{position:absolute;z-index:47;font:800 150px/1 'PJS';opacity:0;-webkit-text-stroke:12px #fff;paint-order:stroke fill;filter:drop-shadow(0 16px 26px rgba(30,50,90,.18))}
+#sel1{position:absolute;border:3px solid #1F6ADA;border-radius:6px;background:rgba(31,106,218,.07);opacity:0;box-shadow:0 0 0 4px rgba(31,106,218,.14)}
 .kartu .baris{opacity:1}
 .kartu .kecil{font:700 34px/1 'PJS';color:#E5484D;margin-top:14px}
 .kartu .biru{font:800 30px/1 'PJS';color:#fff;background:#1F6ADA;padding:10px 16px;border-radius:12px}
@@ -87,11 +90,10 @@
 .lbl .ik>*{position:absolute;inset:0}
 #tutupan{position:absolute;inset:0;z-index:55;pointer-events:none}
 #tutupan>*{position:absolute;left:0;width:100%;text-align:center;opacity:0}
-#logo{top:560px}#logo img{width:560px}
-#tagline{top:800px;font:600 44px/1.2 'PJS';color:#14253A}
-#bantu{top:1000px;font:800 64px/1.15 'PJS';color:#14253A;letter-spacing:-.02em}
-#bantu2{top:1086px;font:600 42px/1.2 'PJS';color:#6B7789}
-#tombol{top:1190px}
+#logo{top:1150px}#logo img{width:500px}
+#bantu{top:700px;font:800 64px/1.15 'PJS';color:#14253A;letter-spacing:-.02em}
+#bantu2{top:788px;font:600 42px/1.2 'PJS';color:#6B7789}
+#tombol{top:900px}
 #tombol span{display:inline-flex;align-items:center;gap:22px;background:#1F6ADA;color:#fff;font:800 66px/1 'PJS';padding:34px 56px;border-radius:80px;
   box-shadow:0 0 0 14px rgba(31,106,218,.14),0 26px 50px rgba(31,106,218,.35)}
 #tombol svg{width:58px;height:58px}
@@ -128,14 +130,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <path id="cbPath" d="M-52 4 L-14 42 L58 -34" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
 <div class="kartu" id="kInfo">
   <div class="judul">Amoxicillin 500 mg</div><div class="sub">contoh · per strip</div>
-  <div class="slot" id="sBeli"><div class="baris" id="bBeli"><span>Harga beli dari supplier</span><span class="nilai"><span class="coret">Rp10.000</span><span class="panah">→</span><span>Rp11.000</span></span></div></div>
+  <div id="pgg"><div class="slot" id="sBeli"><div class="baris" id="bBeli"><span>Harga beli dari supplier</span><span class="nilai"><span class="coret">Rp10.000</span><span class="panah">→</span><span>Rp11.000</span></span></div></div>
   <div class="slot" id="sJual"><div class="baris" id="bJual"><span>Harga jual kamu</span><span class="nilai"><span>Rp12.500</span><span class="biru">tetap</span></span></div></div>
   <div class="slot" id="sUnt"><div class="baris" id="bUnt"><span>Untung per strip</span><span class="nilai"><span class="coret">Rp2.500</span><span class="panah">→</span><span class="merah">Rp1.500</span></span>
-    <div class="kecil" id="mgn">Margin 20% → 12%</div></div></div>
+    <div class="kecil" id="mgn">Margin 20% → 12%</div></div></div></div>
 </div>
 <div id="tutupan">
   <div id="logo"><img src="assets/gambar/logo-apotek-digital.png"></div>
-  <div id="tagline">Permudah operasional apotekmu.</div>
   <div id="bantu">Butuh bantuan lebih lanjut?</div>
   <div id="bantu2">Hubungi tim CS kami di sini!</div>
   <div id="tombol"><span><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0852-2393-2189</span></div>
@@ -333,7 +334,7 @@ function buatTangan(cx, cy, sisi) {
   svgEl('rect', {x: cx - 84, y: cy + 70, width: 168, height: 36, rx: 15, fill: '#fff', stroke: LENGAN2, 'stroke-width': 4}, g);
   return g;
 }
-const TKiri = buatTangan(310, 730, -1), TKanan = buatTangan(650, 730, 1);
+
 // ketik: 0 = diam, 1 = mengetik penuh. Jari naik-turun bergantian (deterministik dari t)
 function tangan(t, ketik) {
   JARI.forEach(f => {
@@ -475,10 +476,27 @@ function kartu(el, t, a, b, asal, tujuanY) {
   el.style.top = y + 'px'; el.style.opacity = clamp(m*3);
   el.style.transform = `translateX(${x}px) scale(${lerp(.25, 1, t < b ? k : m)})`;
 }
-function slot(id, t, a, tinggi) {
-  const k = E.out(seg(t, a, a + .4)), S = $(id); S.style.height = k*tinggi + 'px';
-  S.firstElementChild.style.opacity = clamp(k*1.5); S.firstElementChild.style.transform = `translateY(${(1 - k)*24}px)`;
+// panggung kartu: satu poin tampil, lalu diganti poin berikutnya (tinggi kartu ikut menyesuaikan)
+function tahap(t, daftar) {
+  let h = 0;
+  daftar.forEach(([id, a, b, tinggi], i) => {
+    const k = E.out(seg(t, a, a + .4)), o = E.in(seg(t, b - .2, b)), S = $(id);
+    S.style.opacity = clamp(k*1.5)*(1 - o); S.style.transform = `translateY(${(1 - k)*40 - o*30}px)`;
+    if (t >= a - .05) h = lerp(h || tinggi, tinggi, E.io(seg(t, a - .05, a + .35)));
+  });
+  $('#pgg').style.height = h + 'px';
 }
+// tanda tanya di pembuka
+const TANYA = [[90, 790, 190, '#1F6ADA', -14], [860, 720, 210, '#F2B705', 12], [60, 1390, 140, '#E5484D', -8], [900, 1450, 170, '#1F6ADA', 16], [700, 1610, 110, '#F2B705', -10]]
+  .map(([x, y, u, w, r]) => { const el = mk('div', 'tny', null, '?'); Object.assign(el.style, {left: x + 'px', top: y + 'px', fontSize: u + 'px', color: w}); return {el, r}; });
+function tandaTanya(t, a, b) {
+  TANYA.forEach((q, i) => {
+    const k = E.back(seg(t, a + i*.14, a + i*.14 + .45)), out = E.in(seg(t, b + i*.05, b + i*.05 + .3));
+    q.el.style.opacity = clamp(k*2)*(1 - out);
+    q.el.style.transform = `translateY(${nz(t*1.1, 20 + i)*12 - out*40}px) rotate(${q.r + Math.sin(t*3 + i)*8}deg) scale(${k*(1 - out*.5)})`;
+  });
+}
+const SEL1 = mk('div', '', HDAF.el); SEL1.id = 'sel1';
 // empat label di sekeliling laptop, ikon berubah jadi centang hijau
 const IKON = {
   het: '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#FDEBC8"/><text x="30" y="38" text-anchor="middle" font-family="PJS" font-weight="800" font-size="20" fill="#B7791F">Rp</text></svg>',
@@ -500,10 +518,10 @@ function label4(t, a, cek, b) {
   });
 }
 function penutup(t, a) {
-  const urut = [['#logo', 0], ['#tagline', .35], ['#bantu', .9], ['#bantu2', 1.15], ['#tombol', 1.4]];
+  const urut = [['#bantu', 0], ['#bantu2', .25], ['#tombol', .5], ['#logo', .95]];
   urut.forEach(([id, d]) => { const k = E.back(seg(t, a + d, a + d + .5)), el = $(id);
     el.style.opacity = clamp(k*2); el.style.transform = `translateY(${(1 - k)*50}px) scale(${.85 + .15*k})`; });
-  const tb = $('#tombol span'), dp = t - (a + 2.1);
+  const tb = $('#tombol span'), dp = t - (a + 1.2);
   if (dp > 0) tb.style.transform = `scale(${1 + .04*Math.max(0, Math.sin(dp*5))})`;
 }
 
@@ -535,6 +553,7 @@ const K = [
 const fokus1 = DUN(HDAF, 965, 216), fokusNama = DUN(HDAF, 715, 216), fokusTitik = DUN(HDAF, 1180, 260),
       fokusModal = DUN(HDAF, 660, 455), fokusFak = DUN(HFAK, 663, 335), fokusTerap = DUN(HFAK, 860, 520);
 const LEBAR = {s: .92, x: 540, y: 1260};
+const fPokok = DUN(HDAF, 864, 216), fJual = DUN(HDAF, 989, 216), fMarkup = DUN(HDAF, 1060, 216), fKolom = DUN(HDAF, 960, 330);
 
 const SCENE = {
   dur: T.dur,
@@ -547,10 +566,16 @@ const SCENE = {
       {t: T.ubah + .2, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .6},
       {t: T.s2 - .1, s: 3.1, x: fokus1.x + 10, y: fokus1.y + 40, d: 1},
       {t: T.s2 + .55, ...LEBAR, d: .6},
-      {t: T.s3 + .4, s: .86, x: 540, y: 1330, d: .5},
-      {t: T.s6 - .2, s: .86, x: 540, y: 1340, d: 2},
-      {t: T.s6 + .5, s: .7, x: 540, y: 1250, d: .6},
-      {t: T.s8 - .2, s: .7, x: 540, y: 1240, d: 2},
+      {t: T.s3 + .5, s: 2.8, x: fPokok.x, y: fokus1.y - 30, d: .6},
+      {t: T.s4 - .05, s: 2.8, x: fPokok.x + 6, y: fokus1.y - 30, d: 2},
+      {t: T.s4 + .45, s: 2.8, x: fJual.x, y: fokus1.y - 30, d: .5},
+      {t: T.s5 - .05, s: 2.8, x: fJual.x + 6, y: fokus1.y - 30, d: 1.5},
+      {t: T.s5 + .45, s: 2.8, x: fMarkup.x, y: fokus1.y - 30, d: .5},
+      {t: T.s6 - .1, s: 2.8, x: fMarkup.x + 6, y: fokus1.y - 30, d: 1.5},
+      {t: T.s6 + .55, s: .7, x: 540, y: 1250, d: .6},
+      {t: T.s7 + .95, s: .7, x: 540, y: 1240, d: 2},
+      {t: T.s7 + 1.5, s: 1.9, x: fKolom.x, y: fKolom.y, d: .55},
+      {t: T.s8 - .1, s: 1.9, x: fKolom.x, y: fKolom.y + 5, d: 1},
       {t: T.s8 + .6, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .8},
       {t: T.s9 - .1, s: 3.1, x: fokus1.x + 15, y: fokus1.y + 40, d: 2},
       {t: T.klikTitik - .05, s: 3.4, x: fokusTitik.x, y: fokusTitik.y, d: .5},
@@ -565,8 +590,6 @@ const SCENE = {
     // laptop naik di awal, turun keluar di penutup
     const naik = E.out(seg(t, 0, .6)), turun = E.in(seg(t, T.s11, T.s11 + .5));
     $('#laptop').style.transform = `translateY(${(1 - naik)*900 + turun*1700}px)`;
-    tangan(t, seg(t, .3, .6));
-    $('#tangan').style.opacity = 1 - seg(cam.s, 1.15, 1.45);
     // layar
     tampil(t, [[0, HDASH], [T.pindah, HDAF], [T.faktur, HFAK]]);
     klik(t, [{t: T.klikMenu, h: HDASH, x: 80, y: 115}, {t: T.klikTitik, h: HDAF, x: 1311, y: 216}, {t: T.klikEdit, h: HDAF, x: 1266, y: 309},
@@ -574,7 +597,7 @@ const SCENE = {
     const ks = E.back(seg(t, T.sorot, T.sorot + .35)), ks2 = E.back(seg(t, T.s8 + .5, T.s8 + .85));
     SOROT.style.opacity = Math.max(clamp(ks*2)*(1 - seg(t, T.s2 + .2, T.s2 + .5)), clamp(ks2*2)*(1 - seg(t, T.s9 + .2, T.s9 + .4)));
     SOROT.style.transform = `scale(${1.04 - .04*(t < T.s8 ? ks : ks2)})`;
-    const kk = E.back(seg(t, T.s7 + .5, T.s7 + .85)); SKOL.style.opacity = clamp(kk*2)*(1 - seg(t, T.s8, T.s8 + .3)); SKOL.style.transform = `scale(${1.06 - .06*kk})`;
+    const kk = E.back(seg(t, T.s7 + 1.3, T.s7 + 1.65)); SKOL.style.opacity = clamp(kk*2)*(1 - seg(t, T.s8, T.s8 + .3)); SKOL.style.transform = `scale(${1.06 - .06*kk})`;
     versi(R1.pokok, E.out(seg(t, T.ubah, T.ubah + .35)));
     versi(R1.markup, E.out(seg(t, T.ubah + .35, T.ubah + .7)) + E.out(seg(t, T.simpan + .45, T.simpan + .8)));
     versi(R1.jual, E.out(seg(t, T.simpan + .3, T.simpan + .65)));
@@ -599,11 +622,16 @@ const SCENE = {
     // kartu info: keluar dari baris obat di layar → beli, jual, untung → masuk lagi
     const asal = {x: cam.tx + fokus1.x*cam.s, y: cam.ty + fokus1.y*cam.s};
     kartu($('#kInfo'), t, T.s3 + .3, T.s6 - .1, asal, 610);
-    slot('#sBeli', t, T.beli, 178); slot('#sJual', t, T.jual, 178); slot('#sUnt', t, T.untung, 232);
+    tahap(t, [['#sBeli', T.beli, T.s4 + .1, 178], ['#sJual', T.s4 + .15, T.s5 + .1, 178], ['#sUnt', T.s5 + .15, 99, 236]]);
+    // sorot sel yang sedang dibahas: Harga Pokok → Harga Jual → Min. Markup
+    const sx = lerp(lerp(791, 941, E.io(seg(t, T.s4, T.s4 + .45))), 1041, E.io(seg(t, T.s5, T.s5 + .45))), sw = t < T.s4 + .2 ? 146 : 96;
+    Object.assign(SEL1.style, {left: sx + 'px', top: '193px', width: sw + 'px', height: '47px'});
+    const ksl = E.back(seg(t, T.s3 + .45, T.s3 + .8)); SEL1.style.opacity = clamp(ksl*2)*(1 - seg(t, T.s6, T.s6 + .3));
+    tandaTanya(t, .3, 3.0);
     $('#bBeli .coret').style.setProperty('--k', E.out(seg(t, T.beli + .6, T.beli + .9)));
     $('#bUnt .coret').style.setProperty('--k', E.out(seg(t, T.untung + .5, T.untung + .8)));
     const mg = E.back(seg(t, T.untung + .9, T.untung + 1.2)); $('#mgn').style.opacity = clamp(mg*2); $('#mgn').style.transform = `translateX(${(1 - mg)*-30}px)`;
-    label4(t, T.s6 + .4, T.s7 + .3, T.s8 - .3);
+    label4(t, T.s6 + .4, T.s7 + .05, T.s7 + 1.0);
     penutup(t, T.s11 + .3);
   }
 };
