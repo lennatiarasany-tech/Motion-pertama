@@ -4,6 +4,9 @@
 <script src="gsap.min.js"></script>
 <style>
 @font-face{font-family:'NS';src:url(assets/font/nunitosans.woff2) format('woff2');font-weight:200 1000;font-display:block}
+@font-face{font-family:'UB';src:url(assets/font/ubuntu-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'UB';src:url(assets/font/ubuntu-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'UB';src:url(assets/font/ubuntu-700.woff2) format('woff2');font-weight:700}
 @font-face{font-family:'PJS';src:url(assets/font/pjs.woff2) format('woff2');font-weight:200 800;font-display:block}
 #stage{background:#fff;font-family:'PJS',sans-serif;
   --tinta:#14253A;--biru:#1F6ADA;--hijau:#31AA6B;--merah:#E5484D;--kuning:#F2B705}
@@ -27,9 +30,10 @@
 .app .sb{position:absolute;left:0;top:0;bottom:0;background:#1166D7}
 .app .bg{position:absolute;right:0;top:0;bottom:0;background:#EEEEF5}
 .app img{position:absolute;left:0;top:0;display:block}
-.tb{position:absolute;background:#fff;display:flex;flex-direction:column;justify-content:center;font-family:'NS';color:#50555A;font-size:13px;line-height:1.25;white-space:nowrap}
+.tb{position:absolute;background:#fff;display:flex;flex-direction:column;justify-content:center;font-family:'UB';color:#50555A;font-size:12.5px;line-height:1.25;white-space:nowrap}
+.tb.r{align-items:flex-end;padding-right:3px}
 .tb.c{align-items:center;text-align:center}
-.tb .nm{color:#3A3F44;font-size:13.5px}.tb .sku{font-size:9.6px;color:#50555A;margin-top:3px}
+.tb .nm{color:#3A3F44;font-size:13px}.tb .sku{font-size:9.4px;color:#50555A;margin-top:3px}
 .ubah{position:relative;display:inline-block}
 .ubah .lama,.ubah .baru{display:block}.ubah .baru{position:absolute;left:0;right:0;top:0}
 #sorot{position:absolute;border:3px solid #1F6ADA;border-radius:8px;opacity:0;box-shadow:0 0 0 4px rgba(31,106,218,.14)}
@@ -55,6 +59,34 @@
 .kartu .coret::after{content:'';position:absolute;left:-4px;right:-4px;top:52%;height:5px;border-radius:3px;background:#A3ADBB;transform:scaleX(var(--k,0));transform-origin:0 50%}
 .kartu .panah{color:#A3ADBB;font-weight:700}
 .kartu .chip{font:800 34px/1 'PJS';padding:12px 18px;border-radius:14px;color:#14253A;background:#F2B705;margin-left:auto}
+/* overlay di layar aplikasi */
+.lap{position:absolute;opacity:0}
+.tirai{position:absolute;inset:0;background:rgba(31,41,54,.8);opacity:0}
+.fk{position:absolute;display:flex;align-items:center;gap:5px;font-family:'UB';font-size:11.6px;white-space:nowrap}
+.fk .g{color:#9C9D96}.fk b{font-weight:700;color:#2A2B2E}.fk .ar{color:#A9AEB3}
+.fk .hpp{background:#FDAC06;color:#2B2200;font-weight:500;border-radius:9px;padding:2px 7px;margin-left:4px}
+.pilF{position:absolute;display:flex;align-items:center;justify-content:center;font:700 12px 'UB';color:#fff;border-radius:11px}
+.ketik::after{content:'';display:inline-block;width:1px;height:12px;background:#222;margin-left:1px;vertical-align:-1px;opacity:var(--c,0)}
+.kilat{position:absolute;border-radius:5px;background:rgba(242,183,5,.28);opacity:0}
+.kartu .slot{overflow:hidden;height:0}
+.kartu .baris{opacity:1}
+.kartu .kecil{font:700 34px/1 'PJS';color:#E5484D;margin-top:14px}
+.kartu .biru{font:800 30px/1 'PJS';color:#fff;background:#1F6ADA;padding:10px 16px;border-radius:12px}
+.kartu .merah{color:#E5484D}
+.lbl{position:absolute;display:flex;align-items:center;gap:16px;background:#fff;border-radius:60px;padding:14px 30px 14px 14px;z-index:48;opacity:0;
+  box-shadow:0 18px 40px rgba(30,50,90,.16);font:800 38px/1 'PJS';color:#14253A;white-space:nowrap}
+.lbl .ik{position:relative;width:60px;height:60px;flex:none}
+.lbl .ik>*{position:absolute;inset:0}
+#tutupan{position:absolute;inset:0;z-index:55;pointer-events:none}
+#tutupan>*{position:absolute;left:0;width:100%;text-align:center;opacity:0}
+#logo{top:560px}#logo img{width:560px}
+#tagline{top:800px;font:600 44px/1.2 'PJS';color:#14253A}
+#bantu{top:1000px;font:800 64px/1.15 'PJS';color:#14253A;letter-spacing:-.02em}
+#bantu2{top:1086px;font:600 42px/1.2 'PJS';color:#6B7789}
+#tombol{top:1190px}
+#tombol span{display:inline-flex;align-items:center;gap:22px;background:#1F6ADA;color:#fff;font:800 66px/1 'PJS';padding:34px 56px;border-radius:80px;
+  box-shadow:0 0 0 14px rgba(31,106,218,.14),0 26px 50px rgba(31,106,218,.35)}
+#tombol svg{width:58px;height:58px}
 </style>
 <!--@BODY-->
 <canvas id="latar"></canvas>
@@ -72,8 +104,18 @@
 <div id="cekBesar"><svg viewBox="-150 -150 300 300"><circle r="146" fill="#31AA6B" opacity=".16" id="cbHalo"/><circle r="112" fill="#31AA6B"/>
   <path id="cbPath" d="M-52 4 L-14 42 L58 -34" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
 <div class="kartu" id="kInfo">
-  <div class="judul">Amoxicillin 500 mg</div><div class="sub">per strip</div>
-  <div class="baris" id="bBeli"><span>Harga beli dari supplier</span><span class="nilai"><span class="coret">Rp10.000</span><span class="panah">→</span><span>Rp11.000</span></span></div>
+  <div class="judul">Amoxicillin 500 mg</div><div class="sub">contoh · per strip</div>
+  <div class="slot" id="sBeli"><div class="baris" id="bBeli"><span>Harga beli dari supplier</span><span class="nilai"><span class="coret">Rp10.000</span><span class="panah">→</span><span>Rp11.000</span></span></div></div>
+  <div class="slot" id="sJual"><div class="baris" id="bJual"><span>Harga jual kamu</span><span class="nilai"><span>Rp12.500</span><span class="biru">tetap</span></span></div></div>
+  <div class="slot" id="sUnt"><div class="baris" id="bUnt"><span>Untung per strip</span><span class="nilai"><span class="coret">Rp2.500</span><span class="panah">→</span><span class="merah">Rp1.500</span></span>
+    <div class="kecil" id="mgn">Margin 20% → 12%</div></div></div>
+</div>
+<div id="tutupan">
+  <div id="logo"><img src="assets/gambar/logo-apotek-digital.png"></div>
+  <div id="tagline">Permudah operasional apotekmu.</div>
+  <div id="bantu">Butuh bantuan lebih lanjut?</div>
+  <div id="bantu2">Hubungi tim CS kami di sini!</div>
+  <div id="tombol"><span><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>0852-2393-2189</span></div>
 </div>
 <!--@SCRIPT-->
 /* =============== 1. WAKTU (perkiraan; nanti diturunkan dari VO) =============== */
@@ -199,25 +241,28 @@ function kamera(t, kunci) {
 
 /* =============== 6. LAYAR APLIKASI (screenshot asli + data contoh ditempel rapi) =============== */
 const LAYAR = $('#layar'), LW = 856, LH = 481;
-// buat satu halaman dari screenshot: ukuran asli w×h, lebar sidebar biru sb
-function halaman(src, w, h, sb) {
+// satu halaman dari screenshot: ukuran asli w×h, lebar sidebar biru sb (warna sidebar/latar bisa diganti)
+function halaman(src, w, h, sb, wSb = '#1166D7', wBg = '#EEEEF5') {
   const el = mk('div', 'app', LAYAR), tinggi = Math.ceil(LH*w/LW);
   el.style.cssText += `width:${w}px;height:${tinggi}px;transform:scale(${LW/w})`;
-  mk('div', 'sb', el).style.width = sb + 'px'; mk('div', 'bg', el).style.left = sb + 'px';
+  const a = mk('div', 'sb', el); a.style.width = sb + 'px'; a.style.background = wSb;
+  const b = mk('div', 'bg', el); b.style.left = sb + 'px'; b.style.background = wBg;
   const im = mk('img', '', el); im.src = src; im.style.width = w + 'px';
   return {el, w, h, k: LW/w};
 }
-// tempel sel: kotak putih menutup isi lama, lalu isi baru (koordinat = piksel screenshot)
-function sel(hal, x, y, w, h, html, c = true, bg = '#fff') {
-  const d = mk('div', 'tb' + (c ? ' c' : ''), hal.el, html); d.style.cssText += `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg}`;
-  if (!c) d.style.paddingLeft = '8px'; return d;
+// tempel sel: kotak menutup isi lama, lalu isi baru (koordinat = piksel screenshot)
+function sel(par, x, y, w, h, html, rata = 'c', bg = '#fff', css = '') {
+  const d = mk('div', 'tb' + (rata === 'c' ? ' c' : rata === 'r' ? ' r' : ''), par.el || par, html);
+  d.style.cssText += `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};${css}`;
+  if (rata === 'l') d.style.paddingLeft = '8px'; return d;
 }
 const HDASH = halaman('assets/gambar/dashboard.jpg', 1337, 648, 230);
 const HDAF = halaman('assets/gambar/daftar-produk.jpg', 1359, 652, 230);
+const HFAK = halaman('assets/gambar/faktur-rekomendasi.jpg', 1325, 632, 0, '#4A525C', '#4A525C');
 // dashboard: keuntungan dibuat positif (data contoh)
-sel(HDASH, 1087, 228, 220, 34, '<span style="font:800 27px NS;color:#1F2328">21.864.200</span>', false, '#fff');
+sel(HDASH, 1087, 228, 220, 34, '<span style="font:700 27px UB;color:#1F2328">21.864.200</span>', 'l', '#fff');
 
-// daftar produk: 7 baris data contoh. Kolom: No | Nama | Rak | Stok | Harga Pokok | Harga Jual | Min. Markup
+/* ---- daftar produk: 7 baris data contoh ---- */
 const KOL = {nama: [288, 300], rak: [591, 96], stok: [691, 96], pokok: [791, 146], jual: [941, 96], markup: [1041, 96]};
 const PRODUK = [
   ['Amoxicillin 500 mg', 'OB-00101', 'RAK 2', '120 Strip', '10.000', '12.500', '25%'],
@@ -227,36 +272,74 @@ const PRODUK = [
   ['Vitamin C 500 mg', 'OB-00105', 'RAK 5', '150 Botol', '18.000', '22.500', '25%'],
   ['Antasida Doen', 'OB-00106', 'RAK 1', '108 Strip', '2.300', '3.000', '30%'],
   ['Omeprazole 20 mg', 'OB-00107', 'RAK 2', '95 Strip', '7.000', '8.500', '21%']];
+// isi bertahap: tiap sel baris 1 punya beberapa versi angka (lama → baru → sesudah diedit)
+const ver = (arr, css = []) => `<span class="ubah">${arr.map((v, i) => `<span style="${css[i] || ''}">${v}</span>`).join('')}</span>`;
 const R1 = {};
 PRODUK.forEach((r, i) => {
   const y = 192 + 50*i, h = 49;
-  sel(HDAF, KOL.nama[0], y, KOL.nama[1], h, `<span class="nm">${r[0]}</span><span class="sku">SKU: ${r[1]}</span>`, false);
+  sel(HDAF, KOL.nama[0], y, KOL.nama[1], h, `<span class="nm">${r[0]}</span><span class="sku">SKU: ${r[1]}</span>`, 'l');
   sel(HDAF, KOL.rak[0], y, KOL.rak[1], h, r[2]);
   sel(HDAF, KOL.stok[0], y, KOL.stok[1], h, r[3]);
-  const pk = sel(HDAF, KOL.pokok[0], y, KOL.pokok[1], h, i ? r[4] : `<span class="ubah"><span class="lama">${r[4]}</span><span class="baru">11.000</span></span>`);
-  sel(HDAF, KOL.jual[0], y, KOL.jual[1], h, r[5]);
-  const mk_ = sel(HDAF, KOL.markup[0], y, KOL.markup[1], h, i ? r[6] : `<span class="ubah"><span class="lama">${r[6]}</span><span class="baru" style="color:#E5484D;font-weight:800">14%</span></span>`);
-  if (!i) { R1.pokok = pk.querySelector('.ubah'); R1.markup = mk_.querySelector('.ubah'); }
+  const pk = sel(HDAF, KOL.pokok[0], y, KOL.pokok[1], h, i ? r[4] : ver([r[4], '11.000']));
+  const jl = sel(HDAF, KOL.jual[0], y, KOL.jual[1], h, i ? r[5] : ver([r[5], '13.750'], ['', 'color:#1E9E5A;font-weight:700']));
+  const mu = sel(HDAF, KOL.markup[0], y, KOL.markup[1], h, i ? r[6] : ver([r[6], '14%', '25%'], ['', 'color:#E5484D;font-weight:700', 'color:#1E9E5A;font-weight:700']));
+  if (!i) { R1.pokok = pk.querySelector('.ubah'); R1.jual = jl.querySelector('.ubah'); R1.markup = mu.querySelector('.ubah'); }
 });
 const SOROT = mk('div', '', HDAF.el); SOROT.id = 'sorot'; Object.assign(SOROT.style, {left: '250px', top: '189px', width: '1088px', height: '52px'});
+const SKOL = mk('div', '', HDAF.el); SKOL.id = 'sorot'; Object.assign(SKOL.style, {left: '939px', top: '150px', width: '102px', height: '392px'});
+// menu aksi (⋮) dan modal Edit Produk dipotong dari screenshot asli
+const MENU = mk('img', 'lap', HDAF.el); MENU.src = 'assets/gambar/menu-aksi.png'; Object.assign(MENU.style, {left: '1236px', top: '234px', width: '116px'});
+const TIRAI = mk('div', 'tirai', HDAF.el);
+const MODAL = mk('div', 'lap', HDAF.el); Object.assign(MODAL.style, {left: '440px', top: '28px', width: '444px', height: '590px', transformOrigin: '50% 40%'});
+mk('img', '', MODAL).src = 'assets/gambar/modal-edit.png';
+// isi modal (koordinat di dalam modal): harga pokok terbaru, margin, markup, harga jual
+const fld = (xEnd, cy, w, html) => sel(MODAL, xEnd - w, cy - 9, w + 3, 18, html, 'r', '#fff', 'font-size:12.6px;color:#222;');
+fld(327, 227, 90, '11.000');
+const MG = fld(183, 405, 70, ver(['12,00', '20,00'])).querySelector('.ubah');
+const MU = fld(377, 405, 80, ver(['13,64', '25,00'])).querySelector('.ubah');
+const HJ = fld(364, 485, 90, '<span class="ketik" id="hjTeks">12.500</span>');
+const KIL = [[115, 396, 72, 20], [300, 396, 80, 20]].map(([x, y, w, h]) => { const k = mk('div', 'kilat', MODAL); Object.assign(k.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'}); return k; });
+
+/* ---- faktur pembelian: rekomendasi harga jual (Premium & Pro) ---- */
+['Paracetamol 500 mg', 'Amoxicillin 500 mg', 'Cetirizine 10 mg', 'Vitamin C 500 mg'].forEach((n, i) =>
+  sel(HFAK, 40, 222 + 50*i, 150, 18, n, 'l', '#4D555F', 'color:#1F2731;font-size:11.6px;padding-left:4px'));
+const FROW = [
+  {dy: 0, bg: '#FEFAEA', nama: 'Paracetamol 500 mg', lama: 'Rp 3.200', baru: 'Rp 3.040', wBaru: '#1FB25E', hpp: 'Rp 3.200', pil: '↘ -5%', wPil: '#2DB37C', jLama: 'Rp 4.000', jBaru: '3.800'},
+  {dy: 125, bg: '#FEFAE6', nama: 'Amoxicillin 500 mg', lama: 'Rp 10.000', baru: 'Rp 11.000', wBaru: '#E84C3D', hpp: 'Rp 10.000', pil: '↗ +10%', wPil: '#F5593A', jLama: 'Rp 12.500', jBaru: '13.750'}];
+FROW.forEach(r => {
+  sel(HFAK, 262, 303 + r.dy, 190, 22, r.nama, 'l', r.bg, 'font:700 14px UB;color:#16181C;padding-left:2px');
+  const f = mk('div', 'fk', HFAK.el, `<span class="g">Harga beli / Strip</span><b>${r.lama}</b><span class="ar">→</span><b style="color:${r.wBaru}">${r.baru}</b><span class="hpp">HPP ${r.hpp} masih ada di stok</span>`);
+  Object.assign(f.style, {left: '266px', top: (330 + r.dy) + 'px', width: '440px', height: '21px', background: r.bg});
+  sel(HFAK, 936, 300 + r.dy, 142, 28, '', 'c', r.bg);
+  const p = mk('div', 'pilF', HFAK.el, r.pil); Object.assign(p.style, {left: '1003px', top: (304 + r.dy) + 'px', width: '70px', height: '20px', background: r.wPil});
+  sel(HFAK, 862, 371 + r.dy, 62, 17, `<s>${r.jLama}</s>`, 'r', '#F8F9FB', 'color:#959B9D;font-size:11.4px');
+  sel(HFAK, 1006, 371 + r.dy, 56, 17, r.jBaru, 'r', '#fff', 'color:#212226;font-size:12px');
+});
+sel(HFAK, 434, 259, 12, 15, '0', 'c', '#FFF6E8', 'color:#C47932;font:700 12.5px UB');
+const SOROT2 = mk('div', '', HFAK.el); SOROT2.id = 'sorot'; Object.assign(SOROT2.style, {left: '226px', top: '417px', width: '858px', height: '124px', borderRadius: '12px'});
+
 const RIAK = mk('div', '', LAYAR); RIAK.id = 'riak';
-// angka berganti: yang lama naik-hilang, yang baru masuk dari bawah
-function ganti(el, k) { const a = el.children[0], b = el.children[1];
-  a.style.transform = `translateY(${-k*14}px)`; a.style.opacity = 1 - k; b.style.transform = `translateY(${(1 - k)*14}px) scale(${1 + .25*Math.sin(Math.PI*k)})`; b.style.opacity = k; }
+// angka berganti: versi ke-n tampil (k pecahan untuk transisi)
+function versi(el, n) {
+  [...el.children].forEach((c, i) => { const d = clamp(1 - Math.abs(n - i));
+    c.style.position = i ? 'absolute' : 'relative'; c.style.left = 0; c.style.right = 0; c.style.top = 0;
+    c.style.opacity = d; c.style.transform = `translateY(${(i - n)*14}px) scale(${1 + .25*Math.sin(Math.PI*clamp(n - i + 1))*(i ? 1 : 0)*(n <= i ? 1 : 0)})`; });
+}
 // halaman tampil: crossfade cepat
-function tampil(t, jadwal) { const hs = [HDASH, HDAF];
-  hs.forEach(h => { let o = 0; jadwal.forEach(([tt, hh], i) => { const nx = jadwal[i + 1]; if (hh === h && t >= tt - .12 && (!nx || t < nx[0])) o = clamp((t - tt + .12)/.12); }); h.el.style.opacity = o; }); }
-// klik: riak biru di titik layar laptop (koordinat layar 856×535)
+function tampil(t, jadwal) {
+  [HDASH, HDAF, HFAK].forEach(h => { let o = 0; jadwal.forEach(([tt, hh], i) => { const nx = jadwal[i + 1]; if (hh === h && t >= tt - .12 && (!nx || t < nx[0])) o = clamp((t - tt + .12)/.12); }); h.el.style.opacity = o; });
+}
+// klik: riak biru di titik layar (x,y = piksel screenshot pada halaman h)
 function klik(t, daftar) {
   let r = -1, p = null; daftar.forEach(d => { const k = t - d.t; if (k >= 0 && k < .55) { r = k/.55; p = d; } });
   if (r < 0) { RIAK.style.opacity = 0; return; }
-  RIAK.style.left = p.x + 'px'; RIAK.style.top = p.y + 'px'; RIAK.style.opacity = 1 - r; RIAK.style.transform = `scale(${.4 + r*1.2})`;
+  RIAK.style.left = p.x*p.h.k + 'px'; RIAK.style.top = p.y*p.h.k + 'px'; RIAK.style.opacity = 1 - r; RIAK.style.transform = `scale(${.4 + r*1.2})`;
 }
 // titik screenshot → titik dunia (untuk kamera)
 const LX = 60 + 30 + 22, LY = 800 + 26;
 const DUN = (hal, x, y) => ({x: LX + x*hal.k, y: LY + y*hal.k});
 
-/* =============== 7. PIL, CENTANG BESAR, KARTU INFO =============== */
+/* =============== 7. PIL, CENTANG BESAR, KARTU INFO, LABEL, PENUTUP =============== */
 function pil(t, a, b) {
   const k = E.back(seg(t, a, a + .5)), keluar = E.in(seg(t, b, b + .35)), P = $('#pin');
   P.style.opacity = clamp(k*2)*(1 - keluar);
@@ -268,54 +351,142 @@ function cekBesar(t, a, b) {
   $('#cbPath').setAttribute('stroke-dashoffset', 1 - E.out(seg(t, a + .2, a + .55)));
   $('#cbHalo').setAttribute('r', 120 + 30*E.out(seg(t, a + .1, a + .8)) + 4*Math.sin(t*5));
 }
-// kartu keluar dari layar laptop (dari titik asal di layar), lalu membesar
+// kartu keluar dari layar laptop (titik asal), membesar; saat selesai kembali masuk ke layar
 function kartu(el, t, a, b, asal, tujuanY) {
-  const k = E.back(seg(t, a, a + .55)), kp = E.io(seg(t, a, a + .55)), out = E.in(seg(t, b, b + .3));
-  const x = lerp(asal.x - 540, 0, kp), y = lerp(asal.y, tujuanY, kp);
-  el.style.top = y + 'px'; el.style.opacity = clamp(kp*3)*(1 - out);
-  el.style.transform = `translateX(${x}px) scale(${lerp(.25, 1, k)*(1 - out*.1)})`;
+  const k = E.back(seg(t, a, a + .55)), kp = E.io(seg(t, a, a + .55)), out = E.io(seg(t, b, b + .45));
+  const m = kp*(1 - out), x = lerp(asal.x - 540, 0, m), y = lerp(asal.y, tujuanY, m);
+  el.style.top = y + 'px'; el.style.opacity = clamp(m*3);
+  el.style.transform = `translateX(${x}px) scale(${lerp(.25, 1, t < b ? k : m)})`;
+}
+function slot(id, t, a, tinggi) {
+  const k = E.out(seg(t, a, a + .4)), S = $(id); S.style.height = k*tinggi + 'px';
+  S.firstElementChild.style.opacity = clamp(k*1.5); S.firstElementChild.style.transform = `translateY(${(1 - k)*24}px)`;
+}
+// empat label di sekeliling laptop, ikon berubah jadi centang hijau
+const IKON = {
+  het: '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#FDEBC8"/><text x="30" y="38" text-anchor="middle" font-family="PJS" font-weight="800" font-size="20" fill="#B7791F">Rp</text></svg>',
+  rak: '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#DCE8FA"/><path d="M17 20h26M17 30h26M17 40h26M17 16v28M43 16v28" stroke="#1F6ADA" stroke-width="4" stroke-linecap="round"/></svg>',
+  plg: '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#FDE2E3"/><circle cx="30" cy="24" r="8" fill="#E5484D"/><path d="M16 44c2-8 8-11 14-11s12 3 14 11z" fill="#E5484D"/></svg>',
+  apt: '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#E3F4EA"/><path d="M16 26l4-9h20l4 9zM18 26h24v16H18z" fill="#31AA6B"/><path d="M28 30h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#fff" transform="translate(0 -3) scale(1)"/></svg>'};
+const CENTANG = '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#31AA6B"/><path d="M17 31l9 9 17-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LABEL = [['het', 'HET', 70, 700], ['rak', 'Harga di rak', 560, 760], ['plg', 'Pelanggan tetap', 50, 1420], ['apt', 'Harga apotek lain', 470, 1490]].map(([ik, teks, x, y]) => {
+  const el = mk('div', 'lbl', null, `<span class="ik"><span class="a">${IKON[ik]}</span><span class="b">${CENTANG}</span></span>${teks}`);
+  el.style.left = x + 'px'; el.style.top = y + 'px'; return el;
+});
+function label4(t, a, cek, b) {
+  LABEL.forEach((el, i) => {
+    const k = E.back(seg(t, a + i*.18, a + i*.18 + .45)), out = E.in(seg(t, b, b + .3)), c = E.back(seg(t, cek + i*.14, cek + i*.14 + .35));
+    el.style.opacity = clamp(k*2)*(1 - out);
+    el.style.transform = `translateY(${(1 - k)*40 + nz(t*.7, 10 + i)*6}px) scale(${(.6 + .4*k)*(1 + .08*Math.sin(Math.PI*clamp(c)))})`;
+    el.querySelector('.a').style.opacity = 1 - clamp(c); el.querySelector('.b').style.opacity = clamp(c);
+    el.querySelector('.b').style.transform = `scale(${c}) rotate(${(1 - c)*-60}deg)`;
+  });
+}
+function penutup(t, a) {
+  const urut = [['#logo', 0], ['#tagline', .35], ['#bantu', .9], ['#bantu2', 1.15], ['#tombol', 1.4]];
+  urut.forEach(([id, d]) => { const k = E.back(seg(t, a + d, a + d + .5)), el = $(id);
+    el.style.opacity = clamp(k*2); el.style.transform = `translateY(${(1 - k)*50}px) scale(${.85 + .15*k})`; });
+  const tb = $('#tombol span'), dp = t - (a + 2.1);
+  if (dp > 0) tb.style.transform = `scale(${1 + .04*Math.max(0, Math.sin(dp*5))})`;
 }
 
 /* =============== 8. ADEGAN =============== */
 const T = {
-  s1: 0, klikMenu: .9, pindah: 1.05, zoom: 1.3, sorot: 1.8, ubah: 2.45,
-  s2: 3.5, s3: 5.8, akhir: 8.6
+  klikMenu: .9, pindah: 1.05, zoom: 1.3, sorot: 1.8, ubah: 2.45,
+  s2: 3.4,                     // Tenang, bukan eror
+  s3: 5.5, beli: 6.0,          // harga beli naik
+  s4: 8.0, jual: 8.3,          // harga jual masih sama
+  s5: 10.0, untung: 10.3,      // untung berkurang
+  s6: 12.4,                    // aplikasi tidak mengubah harga jual
+  s7: 15.2,                    // yang menentukan tetap kamu
+  s8: 17.6,                    // margin ikut harga beli terbaru
+  s9: 20.4, klikTitik: 20.9, klikEdit: 21.45, modal: 21.6, ketik: 22.15, hitung: 22.75, simpan: 23.15,
+  s10: 23.7, faktur: 23.9, terapkan: 25.9,
+  s11: 26.8, dur: 30
 };
-const K1 = kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {y: 200, a: .1, b: T.s2 - .4, st: .11, ukuran: 100});
-const K2 = kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: T.s2, b: T.s3 - .35});
-const K3 = kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: T.s3, b: 99});
-const fokus1 = DUN(HDAF, 965, 216), fokusNama = DUN(HDAF, 715, 216);
+const K = [
+  kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {y: 200, a: .1, b: T.s2 - .4, st: .11, ukuran: 100}),
+  kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: T.s2, b: T.s3 - .35}),
+  kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: T.s3, b: T.s4 - .35}),
+  kalimat('✓ Harga jual kamu [biru:masih sama]', {a: T.s4, b: T.s5 - .35}),
+  kalimat('✓ Jadi untungnya [merah:berkurang]', {a: T.s5, b: T.s6 - .35}),
+  kalimat('Aplikasi [kuning:tidak mengubah] harga jual sendiri,', {a: T.s6, b: T.s7 - .35}),
+  kalimat('yang menentukan harga jual [hijau:tetap kamu.]', {a: T.s7, b: T.s8 - .35}),
+  kalimat('Margin selalu ikut [biru:harga beli terbaru], jadi langsung kelihatan.', {a: T.s8, b: T.s9 - .35, ukuran: 76, st: .07}),
+  kalimat('Cara mengatasinya? Tinggal klik [biru:Edit], lalu ubah harga jualnya.', {a: T.s9, b: T.s10 - .35, ukuran: 76, st: .07}),
+  kalimat('Pengguna [biru:Premium & Pro] bisa langsung ubah harga jual saat simpan faktur.', {a: T.s10, b: T.s11 - .45, ukuran: 76, st: .065})];
+const fokus1 = DUN(HDAF, 965, 216), fokusNama = DUN(HDAF, 715, 216), fokusTitik = DUN(HDAF, 1180, 260),
+      fokusModal = DUN(HDAF, 660, 455), fokusFak = DUN(HFAK, 663, 335), fokusTerap = DUN(HFAK, 860, 520);
+const LEBAR = {s: .92, x: 540, y: 1260};
 
 const SCENE = {
-  dur: T.akhir,
+  dur: T.dur,
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {
     const cam = kamera(t, [
-      {t: 0, s: .92, x: 540, y: 1260},
+      {t: 0, ...LEBAR},
       {t: T.zoom + .8, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .9},
       {t: T.ubah + .2, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .6},
       {t: T.s2 - .1, s: 3.1, x: fokus1.x + 10, y: fokus1.y + 40, d: 1},
-      {t: T.s2 + .55, s: .92, x: 540, y: 1260, d: .6},
-      {t: T.s3 + .4, s: .86, x: 540, y: 1330, d: .5}]);
+      {t: T.s2 + .55, ...LEBAR, d: .6},
+      {t: T.s3 + .4, s: .86, x: 540, y: 1330, d: .5},
+      {t: T.s6 - .2, s: .86, x: 540, y: 1340, d: 2},
+      {t: T.s6 + .5, s: .7, x: 540, y: 1250, d: .6},
+      {t: T.s8 - .2, s: .7, x: 540, y: 1240, d: 2},
+      {t: T.s8 + .6, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .8},
+      {t: T.s9 - .1, s: 3.1, x: fokus1.x + 15, y: fokus1.y + 40, d: 2},
+      {t: T.klikTitik - .05, s: 3.4, x: fokusTitik.x, y: fokusTitik.y, d: .5},
+      {t: T.modal + .45, s: 3.3, x: fokusModal.x, y: fokusModal.y, d: .5},
+      {t: T.simpan + .2, s: 3.3, x: fokusModal.x, y: fokusModal.y + 8, d: 1},
+      {t: T.s10 + .1, s: 1.4, x: 540, y: 1066, d: .45},
+      {t: T.faktur + .55, s: 1.9, x: fokusFak.x, y: fokusFak.y, d: .5},
+      {t: T.terapkan - .2, s: 2.2, x: fokusTerap.x, y: fokusTerap.y, d: .8},
+      {t: T.s11 - .2, s: 2.2, x: fokusTerap.x, y: fokusTerap.y, d: 1},
+      {t: T.s11 + .3, ...LEBAR, d: .5}]);
     latar(t, {x: cam.tx*.2, y: cam.ty*.2});
-    const naik = E.out(seg(t, 0, .6));
-    $('#laptop').style.transform = `translateY(${(1 - naik)*900}px)`;
-    tangan(t, seg(t, .3, .6)*(1 - seg(t, T.zoom, T.zoom + .3)) + seg(t, T.s2 + .3, T.s2 + .6)*.6);
-    tampil(t, [[0, HDASH], [T.pindah, HDAF]]);
-    klik(t, [{t: T.klikMenu, x: 80*HDASH.k, y: 115*HDASH.k}]);
-    // baris obat disorot, lalu angka berganti
-    const ks = E.back(seg(t, T.sorot, T.sorot + .35));
-    SOROT.style.opacity = clamp(ks*2)*(1 - seg(t, T.s2 + .2, T.s2 + .5)); SOROT.style.transform = `scale(${1.04 - .04*ks})`;
-    ganti(R1.pokok, E.out(seg(t, T.ubah, T.ubah + .35))); ganti(R1.markup, E.out(seg(t, T.ubah + .35, T.ubah + .7)));
-    pil(t, T.s2, 99);
-    K1.atur(t); K2.atur(t); K3.atur(t);
+    // laptop naik di awal, turun keluar di penutup
+    const naik = E.out(seg(t, 0, .6)), turun = E.in(seg(t, T.s11, T.s11 + .5));
+    $('#laptop').style.transform = `translateY(${(1 - naik)*900 + turun*1700}px)`;
+    tangan(t, seg(t, .3, .6));
+    $('#tangan').style.opacity = 1 - seg(cam.s, 1.15, 1.45);
+    // layar
+    tampil(t, [[0, HDASH], [T.pindah, HDAF], [T.faktur, HFAK]]);
+    klik(t, [{t: T.klikMenu, h: HDASH, x: 80, y: 115}, {t: T.klikTitik, h: HDAF, x: 1311, y: 216}, {t: T.klikEdit, h: HDAF, x: 1266, y: 309},
+             {t: T.simpan, h: HDAF, x: 824, y: 578}, {t: T.terapkan, h: HFAK, x: 990, y: 572}]);
+    const ks = E.back(seg(t, T.sorot, T.sorot + .35)), ks2 = E.back(seg(t, T.s8 + .5, T.s8 + .85));
+    SOROT.style.opacity = Math.max(clamp(ks*2)*(1 - seg(t, T.s2 + .2, T.s2 + .5)), clamp(ks2*2)*(1 - seg(t, T.s9 + .2, T.s9 + .4)));
+    SOROT.style.transform = `scale(${1.04 - .04*(t < T.s8 ? ks : ks2)})`;
+    const kk = E.back(seg(t, T.s7 + .5, T.s7 + .85)); SKOL.style.opacity = clamp(kk*2)*(1 - seg(t, T.s8, T.s8 + .3)); SKOL.style.transform = `scale(${1.06 - .06*kk})`;
+    versi(R1.pokok, E.out(seg(t, T.ubah, T.ubah + .35)));
+    versi(R1.markup, E.out(seg(t, T.ubah + .35, T.ubah + .7)) + E.out(seg(t, T.simpan + .45, T.simpan + .8)));
+    versi(R1.jual, E.out(seg(t, T.simpan + .3, T.simpan + .65)));
+    // menu ⋮ → Edit → modal
+    const km = E.back(seg(t, T.klikTitik + .08, T.klikTitik + .3)); MENU.style.opacity = clamp(km*2)*(1 - seg(t, T.modal, T.modal + .1));
+    MENU.style.transform = `scale(${.9 + .1*km})`; MENU.style.transformOrigin = '100% 0';
+    const kd = E.back(seg(t, T.modal, T.modal + .4)), tutup = E.in(seg(t, T.simpan + .15, T.simpan + .35));
+    MODAL.style.opacity = clamp(kd*2)*(1 - tutup); MODAL.style.transform = `scale(${(.85 + .15*kd)*(1 - .05*tutup)})`;
+    TIRAI.style.opacity = clamp(seg(t, T.modal, T.modal + .25))*(1 - tutup);
+    // mengetik harga jual baru 13.750, lalu margin & markup ikut berubah
+    const teks = ['12.500', '', '1', '13', '13.7', '13.75', '13.750'], ik = t < T.ketik ? 0 : Math.min(6, 1 + Math.floor((t - T.ketik)/.09));
+    const hj = $('#hjTeks'); if (hj.textContent !== teks[ik]) hj.textContent = teks[ik];
+    hj.style.setProperty('--c', t > T.ketik - .1 && t < T.hitung + .2 && Math.floor(t*4) % 2 === 0 ? 1 : 0);
+    versi(MG, E.out(seg(t, T.hitung, T.hitung + .3))); versi(MU, E.out(seg(t, T.hitung + .08, T.hitung + .38)));
+    KIL.forEach(k => k.style.opacity = Math.sin(Math.PI*seg(t, T.hitung, T.hitung + .8)));
+    // faktur: kartu Amoxicillin disorot
+    const kf = E.back(seg(t, T.faktur + .7, T.faktur + 1.05)); SOROT2.style.opacity = clamp(kf*2); SOROT2.style.transform = `scale(${1.03 - .03*kf})`;
+    // teks
+    pil(t, T.s2, T.s11 - .3);
+    K.forEach(k => k.atur(t));
     cekBesar(t, T.s2 + .35, T.s3 - .3);
-    // kartu harga beli keluar dari baris obat di layar
+    // kartu info: keluar dari baris obat di layar → beli, jual, untung → masuk lagi
     const asal = {x: cam.tx + fokus1.x*cam.s, y: cam.ty + fokus1.y*cam.s};
-    kartu($('#kInfo'), t, T.s3 + .3, 99, asal, 640);
-    const kb = E.back(seg(t, T.s3 + .7, T.s3 + 1.05)); const B = $('#bBeli'); B.style.opacity = clamp(kb*2); B.style.transform = `translateY(${(1 - kb)*20}px)`;
-    B.querySelector('.coret').style.setProperty('--k', E.out(seg(t, T.s3 + 1.2, T.s3 + 1.5)));
-    
+    kartu($('#kInfo'), t, T.s3 + .3, T.s6 - .1, asal, 610);
+    slot('#sBeli', t, T.beli, 178); slot('#sJual', t, T.jual, 178); slot('#sUnt', t, T.untung, 232);
+    $('#bBeli .coret').style.setProperty('--k', E.out(seg(t, T.beli + .6, T.beli + .9)));
+    $('#bUnt .coret').style.setProperty('--k', E.out(seg(t, T.untung + .5, T.untung + .8)));
+    const mg = E.back(seg(t, T.untung + .9, T.untung + 1.2)); $('#mgn').style.opacity = clamp(mg*2); $('#mgn').style.transform = `translateX(${(1 - mg)*-30}px)`;
+    label4(t, T.s6 + .4, T.s7 + .3, T.s8 - .3);
+    penutup(t, T.s11 + .3);
   }
 };

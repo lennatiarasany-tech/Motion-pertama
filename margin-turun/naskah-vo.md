@@ -1,0 +1,28 @@
+# Naskah VO — Margin Turun, Bukan Error (Apotek Digital)
+
+Durasi video: 30 detik. Satu baris = satu file audio. Kolom "Jendela" adalah slot waktu
+baris itu di video sekarang; setelah VO masuk, animasi aku geser mengikuti suara aslinya.
+
+| # | File | Jendela (detik) | Teks VO (kirim ke ElevenLabs persis begini) | Yang terlihat |
+|---|---|---|---|---|
+| 1 | vo-01.mp3 | 0,1 – 3,2 | Kenapa ada margin produk yang beda dari sebelumnya? | Dashboard → Daftar Produk, zoom: markup 25% → 14% merah |
+| 2 | vo-02.mp3 | 3,4 – 5,3 | Tenang, ini bukan sistem eror! | Centang hijau besar di layar |
+| 3 | vo-03.mp3 | 5,5 – 7,8 | Ada harga beli dari supplier yang naik, | Kartu: harga beli Rp10.000 → Rp11.000 |
+| 4 | vo-04.mp3 | 8,0 – 9,8 | tapi harga jual kamu masih sama, | Kartu: harga jual Rp12.500 (tetap) |
+| 5 | vo-05.mp3 | 10,0 – 12,1 | jadi... untungnya berkurang. | Kartu: untung Rp2.500 → Rp1.500, margin 20% → 12% |
+| 6 | vo-06.mp3 | 12,4 – 15,0 | Aplikasi tidak mengubah harga jual sendiri, | 4 label di sekeliling laptop |
+| 7 | vo-07.mp3 | 15,2 – 17,4 | yang menentukan harga jual tetap kamu. | Label jadi centang hijau, kolom Harga Jual disorot |
+| 8 | vo-08.mp3 | 17,6 – 20,2 | Margin selalu ikut harga beli terbaru, jadi langsung kelihatan. | Zoom ke baris Amoxicillin |
+| 9 | vo-09.mp3 | 20,4 – 23,5 | Cara mengatasinya? Gampang! Tinggal klik Edit, lalu ubah harga jualnya. | Menu ⋮ → Edit → harga jual 13.750 → Simpan |
+| 10 | vo-10.mp3 | 23,7 – 26,6 | Pengguna Premium dan Pro bahkan bisa langsung ubah harga jual, saat simpan faktur. | Rekomendasi Penyesuaian Harga Jual → Terapkan |
+| 11 | vo-11.mp3 | 26,8 – 30,0 | Butuh bantuan lebih lanjut? Hubungi tim si-es kami di sini! | Logo, tagline, tombol 0852-2393-2189 |
+
+Total ±560 karakter (perkiraan kredit ElevenLabs ±560).
+
+## Setelan ElevenLabs yang disarankan
+- Model: Eleven Multilingual v2 (atau v3), bahasa Indonesia.
+- Suara: ramah, hangat, tempo agak cepat (seperti narator video notifikasi sebelumnya; kalau ada, pakai suara yang sama supaya seri konsisten).
+- Speed: 1,05–1,10. Baris 8, 9, dan 10 paling padat; kalau hasilnya lebih panjang dari jendela, naikkan speed khusus baris itu.
+- Stability ±45%, Similarity ±75%, Style rendah (0–15%).
+- "si-es" sengaja ditulis begitu supaya dibaca seperti orang Indonesia menyebut "CS". Di layar tetap tertulis "CS".
+- Ekspor MP3 44,1 kHz, satu file per baris, nama file sesuai kolom "File".
