@@ -401,68 +401,60 @@ function label4(t, a, cek, b) {
     el.querySelector('.b').style.transform = `scale(${c}) rotate(${(1 - c)*-60}deg)`;
   });
 }
-function penutup(t, a) {
-  const urut = [['#bantu', 0], ['#bantu2', .25], ['#tombol', .5], ['#logo', .95]];
+function penutup(t, a, a2) {
+  const urut = [['#bantu', 0], ['#bantu2', a2 - a], ['#tombol', a2 - a + .3], ['#logo', a2 - a + .8]];
   urut.forEach(([id, d]) => { const k = E.back(seg(t, a + d, a + d + .5)), el = $(id);
     el.style.opacity = clamp(k*2); el.style.transform = `translateY(${(1 - k)*50}px) scale(${.85 + .15*k})`; });
-  const tb = $('#tombol span'), dp = t - (a + 1.2);
+  const tb = $('#tombol span'), dp = t - (a2 + 1);
   if (dp > 0) tb.style.transform = `scale(${1 + .04*Math.max(0, Math.sin(dp*5))})`;
 }
 
 /* =============== 8. ADEGAN =============== */
-// waktu VO (detik mulai tiap kalimat, sudah dirapatkan & dipercepat 1,2x) — semua adegan mengikuti ini
-const VO = [[0.15, 2.80], [3.15, 2.29], [5.64, 2.55], [8.39, 2.49], [11.08, 3.05], [14.33, 2.03], [16.57, 2.29], [19.06, 3.27], [22.53, 5.12], [27.85, 4.52], [32.57, 3.36], [36.23, 3.13]];
-const VT = VO.map(v => v[0]);
-// perkiraan mulai tiap kata (detik dari awal kalimat), dari analisis jeda suara + jumlah suku kata
-const KATA_VO = [[0.07, 0.5, 0.79, 1.09, 1.38, 1.67, 1.94, 2.22], [0.02, 0.92, 1.26, 1.6, 1.93], [0.02, 0.42, 0.82, 1.22, 1.62, 2.02, 2.22], [0.01, 0.48, 0.95, 1.18, 1.79, 2.13], [0.02, 1.11, 2.06], [0.01, 0.55, 0.81, 1.22, 1.48, 1.62], [0.02, 0.21, 0.95, 1.32, 1.51, 1.88], [0.01, 0.33, 0.81, 1.14, 1.46, 1.78, 2.41, 2.62, 2.82], [0.02, 0.25, 0.96, 1.84, 2.32, 2.56, 3.19, 3.66, 4.13, 4.61], [0.06, 0.64, 1.02, 1.22, 1.41, 1.79, 2.18, 2.56, 2.95, 3.33, 3.53, 3.72, 4.1], [0.07, 0.4, 0.88, 1.2, 1.86, 2.58], [0.02, 0.6, 0.91, 1.22, 1.66, 2.05, 2.18, 2.43, 2.69, 2.82]];
-const WK = (b, i) => VT[b - 1] + KATA_VO[b - 1][i];            // waktu kata ke-i di kalimat VO ke-b
+// VO asli dipakai apa adanya (tanpa dipotong/dipercepat); semua adegan mengikuti waktu kata di VO
+// sumber: vo-a = VO asli 0–39,40 dtk; vo-x = kalimat tambahan; vo-b = VO asli 39,40 dtk–akhir (CTA)
+const VO_X = 39.70, VO_B = 44.03;
+// waktu mulai tiap kata (detik dari awal video), dari transkripsi per potongan suara + jumlah suku kata
+const KATA_VO = [[0.09, 0.61, 0.96, 1.31, 1.66, 2.0, 2.33, 2.65], [3.8, 4.87, 5.27, 5.68, 6.08], [6.9, 7.32, 7.75, 8.17, 8.6, 9.02, 9.45, 9.66], [10.2, 10.39, 10.79, 10.98, 11.37, 11.76], [12.32, 13.31, 13.89], [14.87, 15.47, 15.77, 16.23, 16.53, 16.68], [17.45, 17.62, 18.3, 18.64, 19.24, 19.56], [20.31, 20.62, 20.78, 21.09, 21.56, 21.87, 22.19, 22.5, 23.24, 23.54, 23.84, 24.43, 24.73, 25.03, 25.32, 25.62, 25.77], [26.31, 26.58, 27.53, 28.68, 29.02, 29.2, 29.74, 30.09, 30.45, 30.8], [31.52, 31.75, 32.2, 32.87, 33.32, 33.55, 33.89, 34.2, 34.51, 34.82, 35.13, 35.44, 35.6, 35.91, 36.22, 36.37, 36.68, 37.23, 37.59, 37.77, 38.13, 38.5, 39.04], [39.81, 40.72, 41.13, 41.74, 42.15, 42.73, 43.19], [44.21, 44.96, 45.23, 45.51, 45.78, 46.4, 46.87, 47.02, 47.18, 47.33, 47.64, 47.8]];
+const VT = KATA_VO.map(k => k[0]);
+const WK = (b, i) => KATA_VO[b - 1][i];                    // waktu kata ke-i di kalimat VO ke-b
 const TW = (b, idx) => { let p = 0; return idx.map(i => (p = i == null ? p + .06 : WK(b, i) - .08)); };
 const T = {
-  klikMenu: .5, pindah: .65, ubah: WK(1, 5) - .4,             // markup berubah tepat di kata "beda"
-  s2: VT[1],                                               // Tenang, bukan eror
-  s3: VT[2], beli: WK(3, 1) - .1, naik: WK(3, 6),              // harga beli ... naik
-  s4: VT[3], sama: WK(4, 4),                                // harga jual ... masih sama
-  s5: VT[4], untung: WK(5, 1), kurang: WK(5, 2),             // untungnya ... berkurang
-  s6: VT[5], tetap: WK(7, 4), hjKol: WK(7, 2),               // aplikasi tidak mengubah / tetap kamu
+  klikMenu: .5, pindah: .65, ubah: WK(1, 5) - .4,           // markup berubah tepat di kata "beda"
+  s2: VT[1],                                               // Tenang! Ini bukan sistem error
+  s3: VT[2], beli: WK(3, 2) - .1, naik: WK(3, 7),          // tapi ada harga beli dari supplier yang naik
+  s4: VT[3], sama: WK(4, 4),                               // dan harga jual kamu masih sama
+  s5: VT[4], untung: WK(5, 1), kurang: WK(5, 2),           // jadi... untungnya berkurang
+  s6: VT[5], tetap: WK(7, 4), hjKol: WK(7, 2),             // aplikasi tidak mengubah... / tetap kamu
   s7: VT[6],
-  s8: VT[7], terbaru: WK(8, 3),                             // margin ikut harga beli terbaru
+  s8: VT[7], terbaru: WK(8, 5), naik2: WK(8, 13),          // margin ... harga beli terbaru, jadi langsung kelihatan ...
   s9: VT[8], klikTitik: WK(9, 3) + .05, klikEdit: WK(9, 5) - .05, modal: WK(9, 5) + .1, ketik: WK(9, 7), hitung: WK(9, 7) + .62, simpan: WK(9, 9) + .45,
-  s10: VT[9], faktur: VT[9] + .2, terapkan: WK(10, 11),
-  s12: VT[10],                                             // margin berubah itu tanda, bukan error
-  s11: VT[11], dur: 40.1
+  s10: VT[9], s10b: WK(10, 6), faktur: VT[9] + .2, terapkan: WK(10, 19),
+  s12: VT[10],                                             // jadi, margin berubah itu tanda, bukan error
+  s11: VT[11], dur: 49.1                                   // Gimana? Butuh bantuan lebih lanjut? ...
 };
 const K = [
   kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {y: 200, a: WK(1, 0), b: T.s2 - .4, ukuran: 100, tw: TW(1, [0, 1, 2, 3, 4, 5, 6, 7])}),
-  kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: WK(2, 0), b: T.s3 - .35, tw: TW(2, [0, 1, 2])}),
-  kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: WK(3, 1), b: T.s4 - .3, tw: TW(3, [1, 2, 3, 4, 6])}),
+  kalimat('Tenang! Ini [hijau:bukan sistem error.]', {a: WK(2, 0), b: T.s3 - .35, tw: TW(2, [0, 1, 2])}),
+  kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: WK(3, 2), b: T.s4 - .3, tw: TW(3, [2, 3, 4, 5, 7])}),
   kalimat('✓ Harga jual kamu [biru:masih sama]', {a: WK(4, 1), b: T.s5 - .3, tw: TW(4, [1, 2, 3, 4])}),
-  kalimat('✓ Jadi untungnya [merah:berkurang]', {a: WK(5, 0), b: T.s6 - .3, tw: TW(5, [0, 1, 2])}),
+  kalimat('✓ Jadi... untungnya [merah:berkurang]', {a: WK(5, 0), b: T.s6 - .3, tw: TW(5, [0, 1, 2])}),
   kalimat('Aplikasi [kuning:tidak mengubah] harga jual sendiri,', {a: WK(6, 0), b: T.s7 - .3, tw: TW(6, [0, 1, 3, 4, 5])}),
-  kalimat('yang menentukan harga jual [hijau:tetap kamu.]', {a: WK(7, 0), b: T.s8 - .3, tw: TW(7, [0, 1, 2, 3, 4])}),
-  kalimat('Margin selalu ikut [biru:harga beli terbaru], jadi langsung kelihatan.', {a: WK(8, 0), b: T.s9 - .3, ukuran: 76, tw: TW(8, [0, 1, 2, 3, null, 6, 7, 8])}),
+  kalimat('yang menentukan harga jualnya [hijau:tetap kamu.]', {a: WK(7, 0), b: T.s8 - .3, tw: TW(7, [0, 1, 2, 3, 4])}),
+  kalimat('Margin di sini selalu ikut [biru:harga beli terbaru],', {a: WK(8, 0), b: WK(8, 8) - .25, ukuran: 84, tw: TW(8, [0, 1, 2, 3, 4, 5, null])}),
+  kalimat('jadi langsung [hijau:kelihatan] jika ada harga beli yang [kuning:naik].', {a: WK(8, 8), b: T.s9 - .3, ukuran: 84, tw: TW(8, [8, 9, 10, 11, 12, 13, 14, 15, 16, null])}),
   kalimat('Cara mengatasinya? Gampang! Tinggal klik [biru:Edit], lalu ubah harga jualnya.', {a: WK(9, 0), b: T.s10 - .3, ukuran: 72, tw: TW(9, [0, 1, 2, 3, 4, 5, null, 6, 7, 8, 9])}),
-  kalimat('Pengguna [biru:Premium & Pro] bisa langsung ubah harga jual saat simpan faktur.', {a: WK(10, 0), b: T.s12 - .45, ukuran: 76, tw: TW(10, [0, 1, 5, 6, 7, 8, 9, 10, 11, 12])}),
-  kalimat('Margin berubah itu [kuning:tanda], bukan [hijau:error.]', {y: 200, a: WK(11, 0), b: T.s11 - .35, ukuran: 100, tw: TW(11, [0, 1, 2, 3, 4, 5])})];
+  kalimat('Nah, untuk pengguna [biru:Premium & Pro],', {a: WK(10, 0), b: T.s10b - .25, ukuran: 92, tw: TW(10, [0, 1, 2, 3, null])}),
+  kalimat('kamu bisa langsung ubah harga jual dengan [hijau:margin yang sama] ketika input & [biru:simpan faktur] pembelian.', {a: WK(10, 6), b: T.s12 - .4, ukuran: 66, tw: TW(10, [6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21])}),
+  kalimat('Jadi, margin berubah itu [kuning:tanda], bukan [hijau:error.]', {y: 200, a: WK(11, 0), b: T.s11 - .35, ukuran: 100, tw: TW(11, [0, 1, 2, 3, 4, null, 5, 6])})];
 const fokus1 = DUN(HDAF, 965, 216), fokusNama = DUN(HDAF, 715, 216), fokusTitik = DUN(HDAF, 1180, 260),
       fokusModal = DUN(HDAF, 660, 455), fokusFak = DUN(HFAK, 663, 335), fokusTerap = DUN(HFAK, 860, 520);
 const LEBAR = {s: .92, x: 540, y: 1260};
 const fPokok = DUN(HDAF, 864, 216), fJual = DUN(HDAF, 989, 216), fMarkup = DUN(HDAF, 1060, 216), fKolom = DUN(HDAF, 960, 330);
 
-const SCENE = {
-  dur: T.dur,
-  sub: {gaya: 'mati'},
-  audio: {vo: VO.map(([at], i) => ({src: `assets/audio/vo-${String(i + 1).padStart(2, '0')}.wav`, at, vol: 1})), sfx: [
-    ...[.55, 5.54, 8.94, 11.89, 14.28, 18.48, 20.1, 23.87, 27.55, T.s12 - .1, T.s12 + .55, T.s11 - .2].map(at => ({src: 'assets/audio/sfx-whoosh.wav', at, vol: .28})),
-    ...[.3, .58, 1.8, T.beli, WK(4, 1) - .15, T.s5 + .15, T.kurang + .35, T.s6 + .3, T.s6 + .66, T.s12 + 1.95, T.s11 + .3, T.s11 + .75].map(at => ({src: 'assets/audio/sfx-pop.wav', at, vol: .35})),
-    ...[T.klikMenu, T.klikTitik, T.klikEdit, T.simpan, T.terapkan].map(at => ({src: 'assets/audio/sfx-klik.wav', at, vol: .5})),
-    {src: 'assets/audio/sfx-ketik.wav', at: T.ketik, vol: .4},
-    ...[T.s2 + .4, T.tetap - .05, T.simpan + .4, T.terapkan + .35, WK(11, 5) + .1, T.s11 + 1.1].map(at => ({src: 'assets/audio/sfx-ding.wav', at, vol: .3}))],
-    music: {src: 'assets/audio/musik.wav', vol: .22}},
-  frame(t) {
-    const cam = kamera(t, [
+const KAM = [
       {t: 0, ...LEBAR},
-      {t: 1.2, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .6},
-      {t: 1.75, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .5},
+      {t: T.ubah - .35, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .6},
+      {t: T.ubah + .25, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .5},
       {t: T.s2 - .1, s: 3.1, x: fokus1.x + 10, y: fokus1.y + 40, d: 1},
       {t: T.s2 + .55, ...LEBAR, d: .6},
       {t: T.s3 + .5, s: 2.8, x: fPokok.x, y: fokus1.y - 30, d: .6},
@@ -476,6 +468,7 @@ const SCENE = {
       {t: T.tetap + .95, s: 1.9, x: fKolom.x, y: fKolom.y, d: .55},
       {t: T.terbaru - .1, s: 1.9, x: fKolom.x, y: fKolom.y + 5, d: 1},
       {t: T.terbaru + .45, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .55},
+      {t: T.naik2 + .15, s: 2.8, x: (fPokok.x + fMarkup.x)/2, y: fokus1.y - 30, d: .5},
       {t: T.klikTitik - .05, s: 3.4, x: fokusTitik.x, y: fokusTitik.y, d: .5},
       {t: T.modal + .45, s: 3.3, x: fokusModal.x, y: fokusModal.y, d: .5},
       {t: T.simpan - .05, s: 3.3, x: fokusModal.x, y: fokusModal.y + 8, d: 1},
@@ -487,7 +480,20 @@ const SCENE = {
       {t: T.s12 + 1.25, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .7},
       {t: T.s12 + 1.85, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .55},
       {t: T.s11 - .2, s: 3.1, x: fokus1.x + 10, y: fokus1.y + 40, d: 1.2},
-      {t: T.s11 + .3, ...LEBAR, d: .5}]);
+      {t: T.s11 + .3, ...LEBAR, d: .5}];
+
+const SCENE = {
+  dur: T.dur,
+  sub: {gaya: 'mati'},
+  audio: {vo: [{src: 'assets/audio/vo-a.wav', at: 0, vol: 1}, {src: 'assets/audio/vo-x.wav', at: VO_X, vol: 1}, {src: 'assets/audio/vo-b.wav', at: VO_B, vol: 1}], sfx: [
+    ...KAM.filter((k, i) => i > 0 && (k.d ?? .7) <= .8).map(k => ({src: 'assets/audio/sfx-whoosh.wav', at: k.t - (k.d ?? .7) - .05, vol: .26})),
+    ...[.3, .58, T.ubah + .35, T.beli, WK(4, 1) - .15, T.s5 + .15, T.kurang + .35, T.s6 + .3, T.s6 + .66, T.naik2 - .1, T.s12 + 1.75, WK(12, 1) - .15, WK(12, 5) + .3].map(at => ({src: 'assets/audio/sfx-pop.wav', at, vol: .35})),
+    ...[T.klikMenu, T.klikTitik, T.klikEdit, T.simpan, T.terapkan].map(at => ({src: 'assets/audio/sfx-klik.wav', at, vol: .5})),
+    {src: 'assets/audio/sfx-ketik.wav', at: T.ketik, vol: .4},
+    ...[T.s2 + .4, T.tetap - .05, T.simpan + .4, T.terapkan + .35, WK(11, 6) + .1, WK(12, 5) + .8].map(at => ({src: 'assets/audio/sfx-ding.wav', at, vol: .3}))],
+    music: {src: 'assets/audio/musik.wav', vol: .22}},
+  frame(t) {
+    const cam = kamera(t, KAM);
     latar(t, {x: cam.tx*.2, y: cam.ty*.2});
     // laptop naik di awal, turun keluar di penutup
     const naik = E.out(seg(t, 0, .6)), turun = E.in(seg(t, T.s11, T.s11 + .5));
@@ -529,11 +535,16 @@ const SCENE = {
     const sx = lerp(lerp(791, 941, E.io(seg(t, WK(4, 2) - .2, WK(4, 2) + .25))), 1041, E.io(seg(t, T.untung - .3, T.untung + .15))), sw = t < WK(4, 2) ? 146 : 96;
     Object.assign(SEL1.style, {left: sx + 'px', top: '193px', width: sw + 'px', height: '47px'});
     const ksl = E.back(seg(t, T.beli + .3, T.beli + .65)); SEL1.style.opacity = clamp(ksl*2)*(1 - seg(t, T.s6, T.s6 + .3));
+    if (t > T.s8) {   // "...jika ada harga beli yang naik": sorot lagi Harga Pokok 11.000
+      const kn = E.back(seg(t, T.naik2 - .1, T.naik2 + .25));
+      Object.assign(SEL1.style, {left: '791px', width: '146px'});
+      SEL1.style.opacity = clamp(kn*2)*(1 - seg(t, T.klikTitik - .5, T.klikTitik - .3));
+    }
     tandaTanya(t, .3, 3.0);
     $('#bBeli .coret').style.setProperty('--k', E.out(seg(t, T.naik - .15, T.naik + .15)));
     $('#bUnt .coret').style.setProperty('--k', E.out(seg(t, T.kurang - .1, T.kurang + .2)));
     const mg = E.back(seg(t, T.kurang + .35, T.kurang + .65)); $('#mgn').style.opacity = clamp(mg*2); $('#mgn').style.transform = `translateX(${(1 - mg)*-30}px)`;
     label4(t, T.s6 + .3, T.tetap - .1, T.tetap + .45);
-    penutup(t, T.s11 + .3);
+    penutup(t, WK(12, 1) - .15, WK(12, 5) - .1);
   }
 };

@@ -45,11 +45,23 @@ Pakai model **Eleven v3**. Tag di dalam [ ] tidak dibaca, hanya mengatur gaya bi
 | 10 | vo-10.mp3 | 23,7 – 26,6 | [excited] Pengguna Premium dan Pro bahkan bisa langsung ubah harga jual, saat simpan faktur. |
 | 11 | vo-11.mp3 | 26,8 – 30,0 | [warm] Butuh bantuan lebih lanjut? [friendly] Hubungi tim si-es kami di sini! |
 
-## Baris tambahan (dipasang sebelum CTA)
+## Waktu VO final (VO asli dipakai apa adanya, tanpa dipotong atau dipercepat)
 
-| # | File | Teks (perkiraan, dari jeda suara) | Visual |
-|---|---|---|---|
-| 11b | vo-11.wav (sumber: vo-tambahan-asli.mp3) | Margin berubah itu tanda, bukan error. | Judul besar seperti adegan 1, zoom ke baris Amoxicillin (harga jual sudah 13.750, markup 25% hijau) |
+Hasil transkripsi VO kamu. Semua adegan mengikuti waktu ini. Durasi video 49,1 dtk.
 
-Catatan: CTA sekarang ada di file vo-12.wav. Semua baris dirapatkan dan dipercepat 1,2x. Durasi video 40,1 dtk.
+| Detik | Isi VO | Yang terlihat |
+|---|---|---|
+| 0,1 – 3,3 | Kenapa ada margin produk yang... beda dari sebelumnya? | Daftar Produk, zoom: markup 25% → 14% merah tepat di "beda" |
+| 3,8 – 6,5 | Tenang! Ini bukan sistem error. | Centang hijau besar |
+| 6,9 – 9,9 | Tapi ada harga beli dari supplier yang naik, | Kartu: Rp10.000 dicoret → Rp11.000 di "naik" |
+| 10,2 – 12,2 | dan harga jual kamu masih sama. | Kartu: harga jual Rp12.500 (tetap) |
+| 12,3 – 14,5 | Jadi... untungnya berkurang. | Untung Rp2.500 → Rp1.500, margin 20% → 12% |
+| 14,9 – 17,1 | Aplikasi tidak mengubah harga jual sendiri, | 4 label di sekeliling laptop |
+| 17,5 – 19,9 | yang menentukan harga jualnya... tetap kamu. | Kolom Harga Jual disorot, label jadi centang di "tetap kamu" |
+| 20,3 – 25,9 | Margin di sini selalu ikut harga beli terbaru, jadi langsung kelihatan jika ada harga beli yang naik. | Zoom ke baris Amoxicillin, Harga Pokok 11.000 disorot |
+| 26,3 – 31,2 | Cara mengatasinya? Gampang! Tinggal klik Edit, lalu ubah harga jualnya. | Menu ⋮ → Edit → ketik 13.750 → Simpan |
+| 31,5 – 39,2 | Nah, untuk pengguna Premium dan Pro, kamu bisa langsung ubah harga jual dengan margin yang sama ketika input dan simpan faktur pembelian loh. | Rekomendasi Penyesuaian Harga Jual → Terapkan di "simpan" |
+| 39,8 – 43,9 | Jadi, margin berubah itu tanda, bukan error. (VO tambahan) | Judul besar seperti adegan 1, zoom ke baris yang sudah 13.750 / 25% hijau |
+| 44,2 – 48,1 | Gimana? Butuh bantuan lebih lanjut? Hubungi tim CS kami di sini. | CTA: tombol 0852-2393-2189, logo |
+
 Musik latar dan efek suara (whoosh, pop, klik, ketik, ding) dibuat dengan synth di skrip, tanpa kredit ElevenLabs.
