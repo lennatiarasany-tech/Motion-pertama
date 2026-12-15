@@ -16,34 +16,32 @@
 .kal .hl.kuning{color:var(--tinta)}
 .kal .ck{display:inline-block;width:.92em;height:.92em;vertical-align:-.12em;margin-right:.22em;opacity:0}
 /* ---------- laptop ---------- */
-#laptop{position:absolute;left:60px;top:880px;width:960px;height:640px}
+#laptop{position:absolute;left:60px;top:800px;width:960px;height:900px}
 #tutup{position:absolute;left:30px;top:0;width:900px;height:580px;background:#1B1E25;border-radius:30px 30px 10px 10px;
   box-shadow:0 0 0 3px #2A2E37 inset,0 40px 80px rgba(30,50,90,.16)}
 #kamera{position:absolute;left:446px;top:10px;width:8px;height:8px;border-radius:50%;background:#3A3F4A}
 #layar{position:absolute;left:22px;top:26px;width:856px;height:535px;background:#F3F5F9;overflow:hidden;border-radius:4px}
 #layar img{position:absolute;left:0;top:0;width:100%;display:block}
-#alas{position:absolute;left:0;top:572px;width:960px;height:34px;border-radius:4px 4px 40px 40px;
-  background:linear-gradient(#E3E6EB,#C4C9D1 60%,#A9AEB7);box-shadow:0 30px 50px rgba(30,50,90,.18)}
-#alas::before{content:'';position:absolute;left:400px;top:0;width:160px;height:12px;border-radius:0 0 14px 14px;background:#B5BAC3}
+#alas{position:absolute;left:0;top:0;overflow:visible}
 .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
   font:600 30px/1.4 'PJS';color:#8A94A6;border:4px dashed #C9D1DE;margin:20px;border-radius:16px}
-/* ---------- tangan ---------- */
-#tangan{position:absolute;left:0;top:0;width:0;height:0;z-index:60}
-#tangan svg{position:absolute;left:-200px;top:-40px;overflow:visible}
-#riak{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid var(--biru);opacity:0;z-index:59}
+/* ---------- tangan mengetik ---------- */
+#tangan{position:absolute;left:0;top:0;z-index:30;overflow:visible}
+#kabut{position:absolute;left:0;top:0;width:100%;height:700px;z-index:35;pointer-events:none;background:linear-gradient(#fff 0,#fff 62%,rgba(255,255,255,0) 100%)}
+#riak{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid var(--biru);opacity:0;z-index:5}
 </style>
 <!--@BODY-->
 <canvas id="latar"></canvas>
 <div id="dunia">
   <div id="laptop">
     <div id="tutup"><div id="kamera"></div>
-      <div id="layar"><div class="ph">Screenshot aplikasi<br>(menunggu dari kamu)</div></div>
+      <div id="layar"><div id="riak"></div><div class="ph">Screenshot aplikasi<br>(menunggu dari kamu)</div></div>
     </div>
-    <div id="alas"></div>
+    <svg id="alas" width="960" height="900" viewBox="0 0 960 900"></svg>
+    <svg id="tangan" width="960" height="1300" viewBox="0 0 960 1300"></svg>
   </div>
 </div>
-<div id="riak"></div>
-<div id="tangan"></div>
+<div id="kabut"></div>
 <!--@SCRIPT-->
 /* =============== 1. WAKTU (perkiraan; nanti diturunkan dari VO) =============== */
 const WAKTU = {dur: 30};
@@ -92,39 +90,75 @@ function kalimat(teks, {y = 230, a, b, st = .09, ukuran}) {
   }};
 }
 
-/* =============== 4. TANGAN KARTUN (ujung telunjuk = titik 0,0) =============== */
-$('#tangan').innerHTML = `<svg width="520" height="760" viewBox="-200 -40 520 760">
-  <g id="tgRot">
-    <path d="M-48 330 L172 330 L230 760 L-10 760 Z" fill="#DCE8FA"/>
-    <path d="M150 330 L172 330 L230 760 L200 760 Z" fill="#C3D6F3"/>
-    <rect x="-58" y="314" width="240" height="46" rx="18" fill="#fff" stroke="#C3D6F3" stroke-width="4"/>
-    <path d="M-44 190 Q-50 160 -24 150 L150 150 Q196 160 192 210 L188 300 Q182 336 140 336 L-20 336 Q-50 330 -50 290 Z" fill="#B8703F"/>
-    <ellipse cx="128" cy="186" rx="64" ry="36" fill="#C47D4B"/><ellipse cx="136" cy="238" rx="60" ry="34" fill="#C47D4B"/><ellipse cx="126" cy="288" rx="58" ry="32" fill="#C47D4B"/>
-    <path d="M86 206 q36 8 70 -2 M92 258 q32 8 66 -2" stroke="#8E5229" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <rect x="-30" y="0" width="64" height="230" rx="32" fill="#C47D4B"/>
-    <path d="M-30 40 L-30 230 L-10 230 L-10 40 Z" fill="#B06A39" opacity=".55"/>
-    <ellipse cx="2" cy="34" rx="20" ry="24" fill="#EDBE98"/>
-    <path d="M-14 128 q16 8 32 0" stroke="#8E5229" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M-56 236 Q-60 210 -30 208 L60 212 Q84 218 78 244 Q70 268 40 266 L-30 262 Q-54 258 -56 236 Z" fill="#CF8A57"/>
-  </g></svg>`;
-const TG = $('#tangan'), RIAK = $('#riak');
-// jalur: daftar titik {t, x, y, ketuk}; tangan meluncur di antaranya, masuk/keluar dari kanan bawah
-function tangan(t, jalur) {
-  if (!jalur.length || t < jalur[0].t - .6 || t > jalur[jalur.length - 1].t + .8) { TG.style.display = 'none'; RIAK.style.opacity = 0; return; }
-  TG.style.display = 'block';
-  const luar = {x: 1250, y: 2250}; let x, y;
-  const p0 = jalur[0], pn = jalur[jalur.length - 1];
-  if (t < p0.t) { const k = E.out(seg(t, p0.t - .6, p0.t)); x = lerp(luar.x, p0.x, k); y = lerp(luar.y, p0.y, k); }
-  else if (t > pn.t + .3) { const k = E.in(seg(t, pn.t + .3, pn.t + .8)); x = lerp(pn.x, luar.x, k); y = lerp(pn.y, luar.y, k); }
-  else { let i = 0; while (i < jalur.length - 1 && t > jalur[i + 1].t) i++; const A = jalur[i], B = jalur[i + 1] || A;
-    const k = B === A ? 1 : E.io(seg(t, A.t + .35, B.t)); x = lerp(A.x, B.x, k); y = lerp(A.y, B.y, k); }
-  // ketukan: jari menekan (skala turun) + riak biru
-  let tekan = 0, riak = -1;
-  jalur.forEach(p => { if (p.ketuk) { const d = t - p.t; if (d > -.15 && d < .2) tekan = Math.max(tekan, 1 - Math.abs(d)/.18); if (d >= 0 && d < .5) riak = d/.5; } });
-  const goy = nz(t*.8, 3)*4;
-  TG.style.transform = `translate(${x + goy}px,${y + goy}px) rotate(-24deg) scale(${1 - .07*tekan})`;
-  if (riak >= 0) { RIAK.style.left = x + 'px'; RIAK.style.top = y + 'px'; RIAK.style.opacity = 1 - riak; RIAK.style.transform = `scale(${.4 + riak*1.1})`; }
-  else RIAK.style.opacity = 0;
+/* =============== 4. ALAS KEYBOARD + DUA TANGAN MENGETIK =============== */
+(function alas() {
+  const g = $('#alas'), Y0 = 576, Y1 = 836, xl = y => lerp(22, -48, (y - Y0)/(Y1 - Y0)), xr = y => lerp(938, 1008, (y - Y0)/(Y1 - Y0));
+  g.innerHTML = `<defs><linearGradient id="gAl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9DDE3"/><stop offset="1" stop-color="#C7CCD4"/></linearGradient></defs>
+    <path d="M22 ${Y0} L938 ${Y0} L1008 ${Y1} L-48 ${Y1} Z" fill="url(#gAl)"/>
+    <path d="M-48 ${Y1} L1008 ${Y1} L1000 ${Y1 + 22} Q996 ${Y1 + 30} 980 ${Y1 + 30} L-20 ${Y1 + 30} Q-36 ${Y1 + 30} -40 ${Y1 + 22} Z" fill="#A9AEB7"/>
+    <ellipse cx="480" cy="${Y1 + 60}" rx="560" ry="26" fill="rgba(30,50,90,.10)"/>`;
+  // tombol: 5 baris dalam perspektif
+  const top = 594, bot = 742, rows = 5;
+  for (let r = 0; r < rows; r++) {
+    const ya = lerp(top, bot, r/rows) + 3, yb = lerp(top, bot, (r + 1)/rows) - 3, n = r === 4 ? 0 : 14;
+    const la = xl(ya) + 60, ra = xr(ya) - 60, lb = xl(yb) + 60, rb = xr(yb) - 60;
+    const cols = r === 4 ? [0, .12, .24, .76, .88, 1] : Array.from({length: n + 1}, (_, i) => i/n);
+    for (let c = 0; c < cols.length - 1; c++) {
+      if (r === 4 && c === 2) { cols[c + 1] = .76; }
+      const u0 = cols[c] + .004, u1 = cols[c + 1] - .004;
+      svgEl('path', {d: `M${lerp(la, ra, u0)} ${ya} L${lerp(la, ra, u1)} ${ya} L${lerp(lb, rb, u1)} ${yb} L${lerp(lb, rb, u0)} ${yb} Z`, fill: '#2B2F38', rx: 3}, g);
+    }
+  }
+  svgEl('path', {d: `M${380 - 6} 760 L${586} 760 L${596} 822 L${364} 822 Z`, fill: '#CDD2D9', stroke: '#BCC2CB', 'stroke-width': 2}, g);
+})();
+
+const KULIT = '#C47D4B', KULIT2 = '#B06A39', KUKU = '#E3AD86', LENGAN = '#DCE8FA', LENGAN2 = '#C3D6F3';
+const JARI = [];
+function buatTangan(cx, cy, sisi) {
+  const T = $('#tangan'), g = svgEl('g', {}, T);
+  // lengan baju dari bawah layar, melebar & condong ke luar
+  const bx = cx + sisi*170;
+  svgEl('path', {d: `M${cx - 74} ${cy + 78} L${cx + 74} ${cy + 78} L${bx + 125} 1300 L${bx - 125} 1300 Z`, fill: LENGAN}, g);
+  svgEl('path', {d: `M${cx + sisi*74} ${cy + 78} L${cx + sisi*48} ${cy + 78} L${bx + sisi*80} 1300 L${bx + sisi*125} 1300 Z`, fill: LENGAN2}, g);
+  // 4 jari (agak mengembang), digambar dulu supaya pangkalnya tertutup punggung tangan
+  const xs = [-54, -19, 17, 52], pj = [58, 80, 76, 56], rot = [-9, -3, 3, 9];
+  xs.forEach((dx, j) => {
+    const fx = cx - dx*sisi, jj = svgEl('g', {}, g), r = svgEl('g', {transform: `rotate(${-rot[j]*sisi} ${fx} ${cy - 20})`}, jj);
+    svgEl('rect', {x: fx - 16.5, y: cy - 30 - pj[j], width: 33, height: pj[j] + 40, rx: 16.5, fill: KULIT}, r);
+    svgEl('path', {d: `M${fx - 16.5} ${cy - 14 - pj[j]} L${fx - 16.5} ${cy} L${fx - 8} ${cy} L${fx - 8} ${cy - 14 - pj[j]} Z`, fill: KULIT2, opacity: .45}, r);
+    svgEl('ellipse', {cx: fx, cy: cy - 19 - pj[j], rx: 10, ry: 9, fill: KUKU}, r);
+    JARI.push({el: jj, sisi, j});
+  });
+  // punggung tangan membulat
+  svgEl('path', {d: `M${cx - 76} ${cy - 22} Q${cx - 78} ${cy - 46} ${cx - 50} ${cy - 48} L${cx + 50} ${cy - 48} Q${cx + 78} ${cy - 46} ${cx + 76} ${cy - 22}
+    L${cx + 62} ${cy + 50} Q${cx + 58} ${cy + 80} ${cx + 30} ${cy + 82} L${cx - 30} ${cy + 82} Q${cx - 58} ${cy + 80} ${cx - 62} ${cy + 50} Z`, fill: KULIT}, g);
+  svgEl('path', {d: `M${cx - 52} ${cy - 34} q52 -10 104 0`, stroke: '#9E5C31', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: .45}, g);
+  // ibu jari di sisi dalam, rebah ke spasi
+  const ix = cx - sisi*58, ib = svgEl("g", {transform: `rotate(${-sisi*50} ${ix} ${cy + 46})`}, g);
+  svgEl('rect', {x: ix - 17, y: cy - 34, width: 34, height: 90, rx: 17, fill: KULIT}, ib);
+  svgEl('ellipse', {cx: ix, cy: cy - 22, rx: 10, ry: 9, fill: KUKU}, ib);
+  // manset putih
+  svgEl('rect', {x: cx - 84, y: cy + 70, width: 168, height: 36, rx: 15, fill: '#fff', stroke: LENGAN2, 'stroke-width': 4}, g);
+  return g;
+}
+const TKiri = buatTangan(310, 730, -1), TKanan = buatTangan(650, 730, 1);
+// ketik: 0 = diam, 1 = mengetik penuh. Jari naik-turun bergantian (deterministik dari t)
+function tangan(t, ketik) {
+  JARI.forEach(f => {
+    const ph = t*13 + f.j*2.1 + (f.sisi > 0 ? 1.3 : 0) + hash(f.j + (f.sisi > 0 ? 9 : 0))*6;
+    const naik = Math.pow(Math.max(0, Math.sin(ph)), 4)*ketik;
+    f.el.setAttribute('transform', `translate(0 ${-naik*16})`);
+  });
+  const gk = ketik*.6 + .4;
+  TKiri.setAttribute('transform', `translate(${nz(t*1.3, 4)*6*gk} ${nz(t*2.1, 5)*4*gk})`);
+  TKanan.setAttribute('transform', `translate(${nz(t*1.2, 6)*6*gk} ${nz(t*2.3, 7)*4*gk})`);
+}
+// klik di layar: riak biru di titik layar (koordinat #layar 856x535)
+const RIAK = $('#riak');
+function klik(t, daftar) {
+  let r = -1, p = null; daftar.forEach(d => { const k = t - d.t; if (k >= 0 && k < .55) { r = k/.55; p = d; } });
+  if (r < 0) { RIAK.style.opacity = 0; return; }
+  RIAK.style.left = p.x + 'px'; RIAK.style.top = p.y + 'px'; RIAK.style.opacity = 1 - r; RIAK.style.transform = `scale(${.3 + r*1.1})`;
 }
 
 /* =============== 5. KAMERA: zoom ke bagian layar yang dibahas =============== */
@@ -148,9 +182,10 @@ const SCENE = {
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {
-    const cam = kamera(t, [{t: 0, s: 1, x: 540, y: 1150}, {t: 2.6, s: 1.45, x: 600, y: 1150, d: 1.6}, {t: 4.2, s: .9, x: 540, y: 1180, d: .6}]);
+    const cam = kamera(t, [{t: 0, s: .92, x: 540, y: 1260}, {t: 2.4, s: 1.6, x: 480, y: 1010, d: 1.2}, {t: 4.2, s: .92, x: 540, y: 1260, d: .6}]);
     latar(t, {x: cam.tx*.2, y: cam.ty*.2});
     [K1, K2, K3].forEach(k => k.atur(t));
-    tangan(t, [{t: 1.2, x: 640, y: 1250, ketuk: 1}, {t: 2.4, x: 760, y: 1320}]);
+    tangan(t, 1 - seg(t, 2.6, 3.0)*.8);
+    klik(t, [{t: 1.6, x: 430, y: 300}]);
   }
 };
