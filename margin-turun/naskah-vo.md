@@ -26,3 +26,21 @@ Total ±560 karakter (perkiraan kredit ElevenLabs ±560).
 - Stability ±45%, Similarity ±75%, Style rendah (0–15%).
 - "si-es" sengaja ditulis begitu supaya dibaca seperti orang Indonesia menyebut "CS". Di layar tetap tertulis "CS".
 - Ekspor MP3 44,1 kHz, satu file per baris, nama file sesuai kolom "File".
+
+## Versi dengan tag ElevenLabs v3 (siap salin)
+
+Pakai model **Eleven v3**. Tag di dalam [ ] tidak dibaca, hanya mengatur gaya bicara.
+
+| # | File | Jendela (dtk) | Teks dengan tag |
+|---|---|---|---|
+| 1 | vo-01.mp3 | 0,1 – 3,2 | [curious] Kenapa ada margin produk yang... [surprised] beda dari sebelumnya? |
+| 2 | vo-02.mp3 | 3,4 – 5,3 | [reassuring] Tenang, [warm] ini bukan sistem eror! |
+| 3 | vo-03.mp3 | 5,5 – 7,8 | [explaining] Ada harga beli dari supplier yang naik, |
+| 4 | vo-04.mp3 | 8,0 – 9,8 | [explaining] tapi harga jual kamu... masih sama, |
+| 5 | vo-05.mp3 | 10,0 – 12,1 | [thoughtful] jadi... [sighs] untungnya berkurang. |
+| 6 | vo-06.mp3 | 12,4 – 15,0 | [serious] Aplikasi tidak mengubah harga jual sendiri, |
+| 7 | vo-07.mp3 | 15,2 – 17,4 | [confident] yang menentukan harga jual... tetap kamu. |
+| 8 | vo-08.mp3 | 17,6 – 20,2 | [explaining] Margin selalu ikut harga beli terbaru, [upbeat] jadi langsung kelihatan. |
+| 9 | vo-09.mp3 | 20,4 – 23,5 | [curious] Cara mengatasinya? [excited] Gampang! [upbeat] Tinggal klik Edit, lalu ubah harga jualnya. |
+| 10 | vo-10.mp3 | 23,7 – 26,6 | [excited] Pengguna Premium dan Pro bahkan bisa langsung ubah harga jual, saat simpan faktur. |
+| 11 | vo-11.mp3 | 26,8 – 30,0 | [warm] Butuh bantuan lebih lanjut? [friendly] Hubungi tim si-es kami di sini! |
