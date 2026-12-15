@@ -15,6 +15,7 @@
 /* ---------- teks utama ---------- */
 .kal{position:absolute;left:84px;width:900px;font:800 92px/1.13 'PJS';color:var(--tinta);letter-spacing:-.025em;z-index:40}
 .kal .w{display:inline-block;white-space:nowrap;margin-right:.24em;transform-origin:50% 80%;opacity:0}
+.kal .tb{margin-left:-.22em}
 .kal .hl{position:relative;color:#fff;padding:0 .14em;margin-left:-.04em}
 .kal .hl::before{content:'';position:absolute;left:0;right:0;top:.08em;bottom:.02em;border-radius:12px;background:var(--c);z-index:-1;transform:scaleX(var(--k,0));transform-origin:0 50%}
 .kal .hl.kuning{color:var(--tinta)}
@@ -144,20 +145,20 @@ function latar(t, geser) {
 const WARNA = {biru: '#1F6ADA', hijau: '#31AA6B', merah: '#E5484D', kuning: '#F2B705'};
 const CEK = '<svg class="ck" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#31AA6B"/><path d="M28 52 l15 15 l30 -32" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // teks: "Cek [biru:daftar produk] di aplikasi apotekmu," · awali "✓ " untuk poin bercentang
-function kalimat(teks, {y = 330, a, b, st = .09, ukuran, wadah}) {
+function kalimat(teks, {y = 330, a, b, st = .09, ukuran, wadah, tw}) {
   const el = mk('div', 'kal', wadah); el.style.top = y + 'px'; if (ukuran) el.style.fontSize = ukuran + 'px';
   let cek = null; if (teks.startsWith('✓ ')) { el.insertAdjacentHTML('beforeend', CEK); cek = el.lastChild; teks = teks.slice(2); }
   const kata = []; const re = /\[(\w+):([^\]]+)\]|(\S+)/g; let m;
   while ((m = re.exec(teks))) {
-    if (m[3]) { const s = mk('span', 'w', el, m[3]); kata.push({s}); }
+    if (m[3]) { const s = mk('span', /^[,.!?]$/.test(m[3]) ? 'w tb' : 'w', el, m[3]); kata.push({s}); }
     else { const s = mk('span', 'w hl ' + m[1], el, m[2]); s.style.setProperty('--c', WARNA[m[1]]); kata.push({s, hl: 1}); }
   }
   return {el, atur(t) {
     const vis = t > a - .05 && t < b + .5; el.style.display = vis ? 'block' : 'none'; if (!vis) return;
     const keluar = E.in(seg(t, b, b + .35));
-    if (cek) { const k = E.back(seg(t, a - .1, a + .3)); cek.style.opacity = Math.min(1, k*2)*(1 - keluar); cek.style.transform = `scale(${k}) rotate(${(1 - k)*-40}deg)`; }
+    if (cek) { const k = E.back(seg(t, a - .25, a + .15)); cek.style.opacity = Math.min(1, k*2)*(1 - keluar); cek.style.transform = `scale(${k}) rotate(${(1 - k)*-40}deg)`; }
     kata.forEach((o, i) => {
-      const t0 = a + i*st, k = E.back(seg(t, t0, t0 + .38)), kb = E.ox(seg(t, t0, t0 + .45));
+      const t0 = tw ? tw[i] : a + i*st, k = E.back(seg(t, t0, t0 + .38)), kb = E.ox(seg(t, t0, t0 + .45));
       o.s.style.opacity = clamp(kb*1.6)*(1 - keluar);
       o.s.style.transform = `translateY(${(1 - kb)*46 - keluar*40}px) scale(${.82 + .18*k})`;
       o.s.style.filter = `blur(${(1 - kb)*10 + keluar*8}px)`;
@@ -410,32 +411,38 @@ function penutup(t, a) {
 
 /* =============== 8. ADEGAN =============== */
 // waktu VO (detik mulai tiap kalimat, sudah dirapatkan & dipercepat 1,2x) — semua adegan mengikuti ini
-const VO = [[0.15, 2.80], [3.15, 2.29], [5.64, 2.55], [8.39, 2.49], [11.08, 3.05], [14.33, 2.03], [16.57, 2.29], [19.06, 3.27], [22.53, 5.12], [27.85, 4.52], [32.57, 3.13]];
+const VO = [[0.15, 2.80], [3.15, 2.29], [5.64, 2.55], [8.39, 2.49], [11.08, 3.05], [14.33, 2.03], [16.57, 2.29], [19.06, 3.27], [22.53, 5.12], [27.85, 4.52], [32.57, 3.36], [36.23, 3.13]];
 const VT = VO.map(v => v[0]);
+// perkiraan mulai tiap kata (detik dari awal kalimat), dari analisis jeda suara + jumlah suku kata
+const KATA_VO = [[0.07, 0.5, 0.79, 1.09, 1.38, 1.67, 1.94, 2.22], [0.02, 0.92, 1.26, 1.6, 1.93], [0.02, 0.42, 0.82, 1.22, 1.62, 2.02, 2.22], [0.01, 0.48, 0.95, 1.18, 1.79, 2.13], [0.02, 1.11, 2.06], [0.01, 0.55, 0.81, 1.22, 1.48, 1.62], [0.02, 0.21, 0.95, 1.32, 1.51, 1.88], [0.01, 0.33, 0.81, 1.14, 1.46, 1.78, 2.41, 2.62, 2.82], [0.02, 0.25, 0.96, 1.84, 2.32, 2.56, 3.19, 3.66, 4.13, 4.61], [0.06, 0.64, 1.02, 1.22, 1.41, 1.79, 2.18, 2.56, 2.95, 3.33, 3.53, 3.72, 4.1], [0.07, 0.4, 0.88, 1.2, 1.86, 2.58], [0.02, 0.6, 0.91, 1.22, 1.66, 2.05, 2.18, 2.43, 2.69, 2.82]];
+const WK = (b, i) => VT[b - 1] + KATA_VO[b - 1][i];            // waktu kata ke-i di kalimat VO ke-b
+const TW = (b, idx) => { let p = 0; return idx.map(i => (p = i == null ? p + .06 : WK(b, i) - .08)); };
 const T = {
-  klikMenu: .7, pindah: .85, zoom: 1.1, sorot: 1.5, ubah: 2.0,
-  s2: VT[1],                   // Tenang, bukan eror
-  s3: VT[2], beli: VT[2] + .45, // harga beli naik
-  s4: VT[3], jual: VT[3] + .3, // harga jual masih sama
-  s5: VT[4], untung: VT[4] + .3, // untung berkurang
-  s6: VT[5],                   // aplikasi tidak mengubah harga jual
-  s7: VT[6],                   // yang menentukan tetap kamu
-  s8: VT[7],                   // margin ikut harga beli terbaru
-  s9: VT[8], klikTitik: VT[8] + 1.9, klikEdit: VT[8] + 2.5, modal: VT[8] + 2.65, ketik: VT[8] + 3.3, hitung: VT[8] + 3.9, simpan: VT[8] + 4.45,
-  s10: VT[9], faktur: VT[9] + .2, terapkan: VT[9] + 3.5,
-  s11: VT[10], dur: 36.4
+  klikMenu: .5, pindah: .65, ubah: WK(1, 5) - .4,             // markup berubah tepat di kata "beda"
+  s2: VT[1],                                               // Tenang, bukan eror
+  s3: VT[2], beli: WK(3, 1) - .1, naik: WK(3, 6),              // harga beli ... naik
+  s4: VT[3], sama: WK(4, 4),                                // harga jual ... masih sama
+  s5: VT[4], untung: WK(5, 1), kurang: WK(5, 2),             // untungnya ... berkurang
+  s6: VT[5], tetap: WK(7, 4), hjKol: WK(7, 2),               // aplikasi tidak mengubah / tetap kamu
+  s7: VT[6],
+  s8: VT[7], terbaru: WK(8, 3),                             // margin ikut harga beli terbaru
+  s9: VT[8], klikTitik: WK(9, 3) + .05, klikEdit: WK(9, 5) - .05, modal: WK(9, 5) + .1, ketik: WK(9, 7), hitung: WK(9, 7) + .62, simpan: WK(9, 9) + .45,
+  s10: VT[9], faktur: VT[9] + .2, terapkan: WK(10, 11),
+  s12: VT[10],                                             // margin berubah itu tanda, bukan error
+  s11: VT[11], dur: 40.1
 };
 const K = [
-  kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {y: 200, a: .1, b: T.s2 - .4, st: .11, ukuran: 100}),
-  kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: T.s2, b: T.s3 - .35}),
-  kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: T.s3, b: T.s4 - .35}),
-  kalimat('✓ Harga jual kamu [biru:masih sama]', {a: T.s4, b: T.s5 - .35}),
-  kalimat('✓ Jadi untungnya [merah:berkurang]', {a: T.s5, b: T.s6 - .35}),
-  kalimat('Aplikasi [kuning:tidak mengubah] harga jual sendiri,', {a: T.s6, b: T.s7 - .35}),
-  kalimat('yang menentukan harga jual [hijau:tetap kamu.]', {a: T.s7, b: T.s8 - .35}),
-  kalimat('Margin selalu ikut [biru:harga beli terbaru], jadi langsung kelihatan.', {a: T.s8, b: T.s9 - .35, ukuran: 76, st: .07}),
-  kalimat('Cara mengatasinya? Tinggal klik [biru:Edit], lalu ubah harga jualnya.', {a: T.s9, b: T.s10 - .35, ukuran: 76, st: .07}),
-  kalimat('Pengguna [biru:Premium & Pro] bisa langsung ubah harga jual saat simpan faktur.', {a: T.s10, b: T.s11 - .45, ukuran: 76, st: .065})];
+  kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {y: 200, a: WK(1, 0), b: T.s2 - .4, ukuran: 100, tw: TW(1, [0, 1, 2, 3, 4, 5, 6, 7])}),
+  kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: WK(2, 0), b: T.s3 - .35, tw: TW(2, [0, 1, 2])}),
+  kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: WK(3, 1), b: T.s4 - .3, tw: TW(3, [1, 2, 3, 4, 6])}),
+  kalimat('✓ Harga jual kamu [biru:masih sama]', {a: WK(4, 1), b: T.s5 - .3, tw: TW(4, [1, 2, 3, 4])}),
+  kalimat('✓ Jadi untungnya [merah:berkurang]', {a: WK(5, 0), b: T.s6 - .3, tw: TW(5, [0, 1, 2])}),
+  kalimat('Aplikasi [kuning:tidak mengubah] harga jual sendiri,', {a: WK(6, 0), b: T.s7 - .3, tw: TW(6, [0, 1, 3, 4, 5])}),
+  kalimat('yang menentukan harga jual [hijau:tetap kamu.]', {a: WK(7, 0), b: T.s8 - .3, tw: TW(7, [0, 1, 2, 3, 4])}),
+  kalimat('Margin selalu ikut [biru:harga beli terbaru], jadi langsung kelihatan.', {a: WK(8, 0), b: T.s9 - .3, ukuran: 76, tw: TW(8, [0, 1, 2, 3, null, 6, 7, 8])}),
+  kalimat('Cara mengatasinya? Gampang! Tinggal klik [biru:Edit], lalu ubah harga jualnya.', {a: WK(9, 0), b: T.s10 - .3, ukuran: 72, tw: TW(9, [0, 1, 2, 3, 4, 5, null, 6, 7, 8, 9])}),
+  kalimat('Pengguna [biru:Premium & Pro] bisa langsung ubah harga jual saat simpan faktur.', {a: WK(10, 0), b: T.s12 - .45, ukuran: 76, tw: TW(10, [0, 1, 5, 6, 7, 8, 9, 10, 11, 12])}),
+  kalimat('Margin berubah itu [kuning:tanda], bukan [hijau:error.]', {y: 200, a: WK(11, 0), b: T.s11 - .35, ukuran: 100, tw: TW(11, [0, 1, 2, 3, 4, 5])})];
 const fokus1 = DUN(HDAF, 965, 216), fokusNama = DUN(HDAF, 715, 216), fokusTitik = DUN(HDAF, 1180, 260),
       fokusModal = DUN(HDAF, 660, 455), fokusFak = DUN(HFAK, 663, 335), fokusTerap = DUN(HFAK, 860, 520);
 const LEBAR = {s: .92, x: 540, y: 1260};
@@ -444,46 +451,55 @@ const fPokok = DUN(HDAF, 864, 216), fJual = DUN(HDAF, 989, 216), fMarkup = DUN(H
 const SCENE = {
   dur: T.dur,
   sub: {gaya: 'mati'},
-  audio: {vo: VO.map(([at], i) => ({src: `assets/audio/vo-${String(i + 1).padStart(2, '0')}.wav`, at, vol: 1})), sfx: [], music: null},
+  audio: {vo: VO.map(([at], i) => ({src: `assets/audio/vo-${String(i + 1).padStart(2, '0')}.wav`, at, vol: 1})), sfx: [
+    ...[.55, 5.54, 8.94, 11.89, 14.28, 18.48, 20.1, 23.87, 27.55, T.s12 - .1, T.s12 + .55, T.s11 - .2].map(at => ({src: 'assets/audio/sfx-whoosh.wav', at, vol: .28})),
+    ...[.3, .58, 1.8, T.beli, WK(4, 1) - .15, T.s5 + .15, T.kurang + .35, T.s6 + .3, T.s6 + .66, T.s12 + 1.95, T.s11 + .3, T.s11 + .75].map(at => ({src: 'assets/audio/sfx-pop.wav', at, vol: .35})),
+    ...[T.klikMenu, T.klikTitik, T.klikEdit, T.simpan, T.terapkan].map(at => ({src: 'assets/audio/sfx-klik.wav', at, vol: .5})),
+    {src: 'assets/audio/sfx-ketik.wav', at: T.ketik, vol: .4},
+    ...[T.s2 + .4, T.tetap - .05, T.simpan + .4, T.terapkan + .35, WK(11, 5) + .1, T.s11 + 1.1].map(at => ({src: 'assets/audio/sfx-ding.wav', at, vol: .3}))],
+    music: {src: 'assets/audio/musik.wav', vol: .22}},
   frame(t) {
     const cam = kamera(t, [
       {t: 0, ...LEBAR},
-      {t: T.zoom + .8, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .9},
-      {t: T.ubah + .2, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .6},
+      {t: 1.2, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .6},
+      {t: 1.75, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .5},
       {t: T.s2 - .1, s: 3.1, x: fokus1.x + 10, y: fokus1.y + 40, d: 1},
       {t: T.s2 + .55, ...LEBAR, d: .6},
       {t: T.s3 + .5, s: 2.8, x: fPokok.x, y: fokus1.y - 30, d: .6},
-      {t: T.s4 - .05, s: 2.8, x: fPokok.x + 6, y: fokus1.y - 30, d: 2},
-      {t: T.s4 + .45, s: 2.8, x: fJual.x, y: fokus1.y - 30, d: .5},
-      {t: T.s5 - .05, s: 2.8, x: fJual.x + 6, y: fokus1.y - 30, d: 1.5},
-      {t: T.s5 + .45, s: 2.8, x: fMarkup.x, y: fokus1.y - 30, d: .5},
+      {t: WK(4, 1) - .05, s: 2.8, x: fPokok.x + 6, y: fokus1.y - 30, d: 2},
+      {t: WK(4, 2) + .1, s: 2.8, x: fJual.x, y: fokus1.y - 30, d: .5},
+      {t: T.untung - .3, s: 2.8, x: fJual.x + 6, y: fokus1.y - 30, d: 1.5},
+      {t: T.untung + .2, s: 2.8, x: fMarkup.x, y: fokus1.y - 30, d: .5},
       {t: T.s6 - .1, s: 2.8, x: fMarkup.x + 6, y: fokus1.y - 30, d: 1.5},
       {t: T.s6 + .55, s: .7, x: 540, y: 1250, d: .6},
-      {t: T.s7 + .95, s: .7, x: 540, y: 1240, d: 2},
-      {t: T.s7 + 1.5, s: 1.9, x: fKolom.x, y: fKolom.y, d: .55},
-      {t: T.s8 - .1, s: 1.9, x: fKolom.x, y: fKolom.y + 5, d: 1},
-      {t: T.s8 + .6, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .8},
-      {t: T.s9 - .1, s: 3.1, x: fokus1.x + 15, y: fokus1.y + 40, d: 2},
+      {t: T.tetap + .4, s: .7, x: 540, y: 1240, d: 2},
+      {t: T.tetap + .95, s: 1.9, x: fKolom.x, y: fKolom.y, d: .55},
+      {t: T.terbaru - .1, s: 1.9, x: fKolom.x, y: fKolom.y + 5, d: 1},
+      {t: T.terbaru + .45, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .55},
       {t: T.klikTitik - .05, s: 3.4, x: fokusTitik.x, y: fokusTitik.y, d: .5},
       {t: T.modal + .45, s: 3.3, x: fokusModal.x, y: fokusModal.y, d: .5},
-      {t: T.simpan + .2, s: 3.3, x: fokusModal.x, y: fokusModal.y + 8, d: 1},
-      {t: T.s10 + .1, s: 1.4, x: 540, y: 1066, d: .45},
-      {t: T.faktur + .55, s: 1.9, x: fokusFak.x, y: fokusFak.y, d: .5},
+      {t: T.simpan - .05, s: 3.3, x: fokusModal.x, y: fokusModal.y + 8, d: 1},
+      {t: T.s10 + .3, s: 1.4, x: 540, y: 1066, d: .6},
+      {t: T.faktur + .75, s: 1.9, x: fokusFak.x, y: fokusFak.y, d: .5},
       {t: T.terapkan - .2, s: 2.2, x: fokusTerap.x, y: fokusTerap.y, d: .8},
-      {t: T.s11 - .2, s: 2.2, x: fokusTerap.x, y: fokusTerap.y, d: 1},
+      {t: T.s12 - .1, s: 2.2, x: fokusTerap.x, y: fokusTerap.y, d: 1},
+      {t: T.s12 + .45, ...LEBAR, d: .55},
+      {t: T.s12 + 1.25, s: 2.0, x: fokusNama.x, y: fokus1.y - 40, d: .7},
+      {t: T.s12 + 1.85, s: 3.1, x: fokus1.x, y: fokus1.y + 40, d: .55},
+      {t: T.s11 - .2, s: 3.1, x: fokus1.x + 10, y: fokus1.y + 40, d: 1.2},
       {t: T.s11 + .3, ...LEBAR, d: .5}]);
     latar(t, {x: cam.tx*.2, y: cam.ty*.2});
     // laptop naik di awal, turun keluar di penutup
     const naik = E.out(seg(t, 0, .6)), turun = E.in(seg(t, T.s11, T.s11 + .5));
     $('#laptop').style.transform = `translateY(${(1 - naik)*900 + turun*1700}px)`;
     // layar
-    tampil(t, [[0, HDASH], [T.pindah, HDAF], [T.faktur, HFAK]]);
+    tampil(t, [[0, HDASH], [T.pindah, HDAF], [T.faktur, HFAK], [T.s12 + .15, HDAF]]);
     klik(t, [{t: T.klikMenu, h: HDASH, x: 80, y: 115}, {t: T.klikTitik, h: HDAF, x: 1311, y: 216}, {t: T.klikEdit, h: HDAF, x: 1266, y: 309},
              {t: T.simpan, h: HDAF, x: 824, y: 578}, {t: T.terapkan, h: HFAK, x: 990, y: 572}]);
-    const ks = E.back(seg(t, T.sorot, T.sorot + .35)), ks2 = E.back(seg(t, T.s8 + .5, T.s8 + .85));
-    SOROT.style.opacity = Math.max(clamp(ks*2)*(1 - seg(t, T.s2 + .2, T.s2 + .5)), clamp(ks2*2)*(1 - seg(t, T.s9 + .2, T.s9 + .4)));
-    SOROT.style.transform = `scale(${1.04 - .04*(t < T.s8 ? ks : ks2)})`;
-    const kk = E.back(seg(t, T.s7 + 1.3, T.s7 + 1.65)); SKOL.style.opacity = clamp(kk*2)*(1 - seg(t, T.s8, T.s8 + .3)); SKOL.style.transform = `scale(${1.06 - .06*kk})`;
+    const ks = E.back(seg(t, 1.3, 1.65)), ks2 = E.back(seg(t, T.terbaru, T.terbaru + .35));
+    SOROT.style.opacity = Math.max(clamp(ks*2)*(1 - seg(t, T.s2 + .2, T.s2 + .5)), clamp(ks2*2)*(1 - seg(t, T.klikTitik - .3, T.klikTitik - .1)), clamp(E.back(seg(t, T.s12 + 1.7, T.s12 + 2.05))*2)*(1 - seg(t, T.s11, T.s11 + .3)));
+    SOROT.style.transform = `scale(${1.04 - .04*(t < T.s8 + 1 ? ks : ks2)})`;
+    const kk = E.back(seg(t, T.hjKol - .1, T.hjKol + .25)); SKOL.style.opacity = clamp(kk*2)*(1 - seg(t, T.terbaru - .25, T.terbaru)); SKOL.style.transform = `scale(${1.06 - .06*kk})`;
     versi(R1.pokok, E.out(seg(t, T.ubah, T.ubah + .35)));
     versi(R1.markup, E.out(seg(t, T.ubah + .35, T.ubah + .7)) + E.out(seg(t, T.simpan + .45, T.simpan + .8)));
     versi(R1.jual, E.out(seg(t, T.simpan + .3, T.simpan + .65)));
@@ -502,22 +518,22 @@ const SCENE = {
     // faktur: kartu Amoxicillin disorot
     const kf = E.back(seg(t, T.faktur + .7, T.faktur + 1.05)); SOROT2.style.opacity = clamp(kf*2); SOROT2.style.transform = `scale(${1.03 - .03*kf})`;
     // teks
-    pil(t, T.s2, T.s11 - .3);
+    pil(t, T.s2, T.s12 - .3);
     K.forEach(k => k.atur(t));
-    cekBesar(t, T.s2 + .35, T.s3 - .3);
+    cekBesar(t, T.s2 + .3, T.s3 - .3);
     // kartu info: keluar dari baris obat di layar → beli, jual, untung → masuk lagi
     const asal = {x: cam.tx + fokus1.x*cam.s, y: cam.ty + fokus1.y*cam.s};
-    kartu($('#kInfo'), t, T.s3 + .3, T.s6 - .1, asal, 610);
-    tahap(t, [['#sBeli', T.beli, T.s4 + .1, 178], ['#sJual', T.s4 + .15, T.s5 + .1, 178], ['#sUnt', T.s5 + .15, 99, 236]]);
+    kartu($('#kInfo'), t, T.beli - .25, T.s6 - .1, asal, 610);
+    tahap(t, [['#sBeli', T.beli, WK(4, 1) - .2, 178], ['#sJual', WK(4, 1) - .15, T.s5 + .1, 178], ['#sUnt', T.s5 + .15, 99, 236]]);
     // sorot sel yang sedang dibahas: Harga Pokok → Harga Jual → Min. Markup
-    const sx = lerp(lerp(791, 941, E.io(seg(t, T.s4, T.s4 + .45))), 1041, E.io(seg(t, T.s5, T.s5 + .45))), sw = t < T.s4 + .2 ? 146 : 96;
+    const sx = lerp(lerp(791, 941, E.io(seg(t, WK(4, 2) - .2, WK(4, 2) + .25))), 1041, E.io(seg(t, T.untung - .3, T.untung + .15))), sw = t < WK(4, 2) ? 146 : 96;
     Object.assign(SEL1.style, {left: sx + 'px', top: '193px', width: sw + 'px', height: '47px'});
-    const ksl = E.back(seg(t, T.s3 + .45, T.s3 + .8)); SEL1.style.opacity = clamp(ksl*2)*(1 - seg(t, T.s6, T.s6 + .3));
+    const ksl = E.back(seg(t, T.beli + .3, T.beli + .65)); SEL1.style.opacity = clamp(ksl*2)*(1 - seg(t, T.s6, T.s6 + .3));
     tandaTanya(t, .3, 3.0);
-    $('#bBeli .coret').style.setProperty('--k', E.out(seg(t, T.beli + .6, T.beli + .9)));
-    $('#bUnt .coret').style.setProperty('--k', E.out(seg(t, T.untung + .5, T.untung + .8)));
-    const mg = E.back(seg(t, T.untung + .9, T.untung + 1.2)); $('#mgn').style.opacity = clamp(mg*2); $('#mgn').style.transform = `translateX(${(1 - mg)*-30}px)`;
-    label4(t, T.s6 + .4, T.s7 + .05, T.s7 + 1.0);
+    $('#bBeli .coret').style.setProperty('--k', E.out(seg(t, T.naik - .15, T.naik + .15)));
+    $('#bUnt .coret').style.setProperty('--k', E.out(seg(t, T.kurang - .1, T.kurang + .2)));
+    const mg = E.back(seg(t, T.kurang + .35, T.kurang + .65)); $('#mgn').style.opacity = clamp(mg*2); $('#mgn').style.transform = `translateX(${(1 - mg)*-30}px)`;
+    label4(t, T.s6 + .3, T.tetap - .1, T.tetap + .45);
     penutup(t, T.s11 + .3);
   }
 };

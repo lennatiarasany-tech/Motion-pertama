@@ -44,3 +44,12 @@ Pakai model **Eleven v3**. Tag di dalam [ ] tidak dibaca, hanya mengatur gaya bi
 | 9 | vo-09.mp3 | 20,4 – 23,5 | [curious] Cara mengatasinya? [excited] Gampang! [upbeat] Tinggal klik Edit, lalu ubah harga jualnya. |
 | 10 | vo-10.mp3 | 23,7 – 26,6 | [excited] Pengguna Premium dan Pro bahkan bisa langsung ubah harga jual, saat simpan faktur. |
 | 11 | vo-11.mp3 | 26,8 – 30,0 | [warm] Butuh bantuan lebih lanjut? [friendly] Hubungi tim si-es kami di sini! |
+
+## Baris tambahan (dipasang sebelum CTA)
+
+| # | File | Teks (perkiraan, dari jeda suara) | Visual |
+|---|---|---|---|
+| 11b | vo-11.wav (sumber: vo-tambahan-asli.mp3) | Margin berubah itu tanda, bukan error. | Judul besar seperti adegan 1, zoom ke baris Amoxicillin (harga jual sudah 13.750, markup 25% hijau) |
+
+Catatan: CTA sekarang ada di file vo-12.wav. Semua baris dirapatkan dan dipercepat 1,2x. Durasi video 40,1 dtk.
+Musik latar dan efek suara (whoosh, pop, klik, ketik, ding) dibuat dengan synth di skrip, tanpa kredit ElevenLabs.
