@@ -25,6 +25,20 @@
 #alas{position:absolute;left:0;top:0;overflow:visible}
 .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
   font:600 30px/1.4 'PJS';color:#8A94A6;border:4px dashed #C9D1DE;margin:20px;border-radius:16px}
+/* ---------- kartu pertanyaan (pembuka) + label topik yang menempel ---------- */
+#tanya{position:absolute;inset:0;z-index:45;pointer-events:none}
+#tPil{position:absolute;left:50%;top:400px;transform:translateX(-50%);white-space:nowrap;background:#1E2A3A;color:#fff;font:800 46px/1 'PJS';padding:22px 40px 24px;border-radius:50px;letter-spacing:-.01em}
+#tKartu{position:absolute;left:90px;top:540px;width:900px;height:560px;background:#fff;border-radius:60px;box-shadow:0 30px 70px rgba(30,50,90,.14),0 4px 14px rgba(30,50,90,.06);transform-origin:20% 100%}
+#tKartu::after{content:'';position:absolute;left:150px;bottom:-78px;border-style:solid;border-width:80px 0 0 90px;border-color:#fff transparent transparent transparent;filter:drop-shadow(0 14px 10px rgba(30,50,90,.06))}
+#tKartu .kal{position:absolute;left:64px;top:74px;width:790px;font-size:104px;line-height:1.08}
+#tOrang{position:absolute;left:120px;top:1190px;display:flex;align-items:center;gap:44px}
+#tAva{width:230px;height:230px;border-radius:50%;background:#DCE8FA;display:flex;align-items:center;justify-content:center;font-size:150px;line-height:1;box-shadow:0 20px 40px rgba(30,50,90,.12);font-family:'Noto Color Emoji'}
+#tNama{font:800 56px/1.1 'PJS';color:#14253A}#tNama small{display:block;font:600 42px/1.4 'PJS';color:#6B7A90;margin-top:6px}
+#pin{position:absolute;left:70px;top:150px;width:940px;height:124px;background:#fff;border-radius:62px;box-shadow:0 14px 34px rgba(30,50,90,.13);display:flex;align-items:center;gap:22px;padding:0 34px 0 14px;opacity:0}
+#pin .ava{width:96px;height:96px;flex:none;border-radius:50%;background:#DCE8FA;display:flex;align-items:center;justify-content:center;font:60px/1 'Noto Color Emoji'}
+#pin .tx{font:800 40px/1.15 'PJS';color:#14253A;letter-spacing:-.015em}
+#pin .tx b{color:#fff;background:#E5484D;border-radius:8px;padding:0 .16em}
+#pin .lbl{display:block;font:700 26px/1.2 'PJS';color:#6B7A90;letter-spacing:.02em;margin-bottom:4px}
 /* ---------- tangan mengetik ---------- */
 #tangan{position:absolute;left:0;top:0;z-index:30;overflow:visible}
 #kabut{position:absolute;left:0;top:0;width:100%;height:700px;z-index:35;pointer-events:none;background:linear-gradient(#fff 0,#fff 62%,rgba(255,255,255,0) 100%)}
@@ -42,6 +56,12 @@
   </div>
 </div>
 <div id="kabut"></div>
+<div id="tanya">
+  <div id="tPil">Pertanyaan pengguna</div>
+  <div id="tKartu"></div>
+  <div id="tOrang"><div id="tAva">🤷‍♀️</div><div id="tNama">Owner apotek<small>pengguna Apotek Digital</small></div></div>
+  <div id="pin"><div class="ava">🤷‍♀️</div><div class="tx"><span class="lbl">PERTANYAAN PENGGUNA</span>Kenapa margin produk <b>beda</b> dari sebelumnya?</div></div>
+</div>
 <!--@SCRIPT-->
 /* =============== 1. WAKTU (perkiraan; nanti diturunkan dari VO) =============== */
 const WAKTU = {dur: 30};
@@ -68,8 +88,8 @@ function latar(t, geser) {
 const WARNA = {biru: '#1F6ADA', hijau: '#31AA6B', merah: '#E5484D', kuning: '#F2B705'};
 const CEK = '<svg class="ck" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#31AA6B"/><path d="M28 52 l15 15 l30 -32" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // teks: "Cek [biru:daftar produk] di aplikasi apotekmu," · awali "✓ " untuk poin bercentang
-function kalimat(teks, {y = 230, a, b, st = .09, ukuran}) {
-  const el = mk('div', 'kal'); el.style.top = y + 'px'; if (ukuran) el.style.fontSize = ukuran + 'px';
+function kalimat(teks, {y = 330, a, b, st = .09, ukuran, wadah}) {
+  const el = mk('div', 'kal', wadah); el.style.top = y + 'px'; if (ukuran) el.style.fontSize = ukuran + 'px';
   let cek = null; if (teks.startsWith('✓ ')) { el.insertAdjacentHTML('beforeend', CEK); cek = el.lastChild; teks = teks.slice(2); }
   const kata = []; const re = /\[(\w+):([^\]]+)\]|(\S+)/g; let m;
   while ((m = re.exec(teks))) {
@@ -173,8 +193,22 @@ function kamera(t, kunci) {
 }
 
 /* =============== 6. ADEGAN (uji kerangka) =============== */
-const K1 = kalimat('Kenapa ada margin produk yang [merah:beda] dari sebelumnya?', {a: .1, b: 3.0});
-const K2 = kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: 3.3, b: 5.6});
+const K1 = kalimat('Kenapa margin produk [merah:beda] dari sebelumnya?', {a: .25, b: 99, st: .1, wadah: $('#tKartu')});
+K1.el.style.top = '74px';
+// pembuka: kartu pertanyaan besar → mengecil jadi label topik di atas (menempel sampai penutup)
+function tanya(t, {pindah, akhir}) {
+  const kp = E.back(seg(t, 0, .45)), kk = E.back(seg(t, .08, .6)), ko = E.back(seg(t, .5, 1.0));
+  const m = E.io(seg(t, pindah, pindah + .55)), hilang = 1 - m;
+  $('#tPil').style.opacity = clamp(kp*2)*hilang; $('#tPil').style.transform = `translateX(-50%) translateY(${(1 - kp)*30 - m*120}px) scale(${.7 + .3*kp})`;
+  const kar = $('#tKartu'); kar.style.opacity = clamp(kk*2)*(1 - E.in(seg(t, pindah + .2, pindah + .5)));
+  kar.style.transform = `translate(${m*-20}px,${m*-390}px) scale(${(.6 + .4*kk)*(1 - m*.55)})`;
+  $('#tOrang').style.opacity = clamp(ko*2)*(1 - seg(t, pindah, pindah + .25)); $('#tOrang').style.transform = `translateX(${(1 - ko)*-80 - m*200}px)`;
+  const kpin = E.back(seg(t, pindah + .3, pindah + .75)), tutup = E.in(seg(t, akhir, akhir + .35));
+  $('#pin').style.opacity = clamp(kpin*2)*(1 - tutup); $('#pin').style.transform = `translateY(${(1 - kpin)*-30 - tutup*60}px) scale(${.85 + .15*kpin})`;
+  K1.atur(t);
+  return m;
+}
+const K2 = kalimat('Tenang, ini [hijau:bukan sistem eror!]', {a: 3.6, b: 5.8});
 const K3 = kalimat('✓ Harga beli dari supplier [kuning:naik]', {a: 6, b: 8.6});
 
 const SCENE = {
@@ -182,10 +216,13 @@ const SCENE = {
   sub: {gaya: 'mati'},
   audio: {vo: [], sfx: [], music: null},
   frame(t) {
-    const cam = kamera(t, [{t: 0, s: .92, x: 540, y: 1260}, {t: 2.4, s: 1.6, x: 480, y: 1010, d: 1.2}, {t: 4.2, s: .92, x: 540, y: 1260, d: .6}]);
+    const cam = kamera(t, [{t: 0, s: .92, x: 540, y: 1260}, {t: 5.2, s: 1.6, x: 480, y: 1010, d: 1.0}, {t: 6.6, s: .92, x: 540, y: 1260, d: .6}]);
     latar(t, {x: cam.tx*.2, y: cam.ty*.2});
-    [K1, K2, K3].forEach(k => k.atur(t));
-    tangan(t, 1 - seg(t, 2.6, 3.0)*.8);
-    klik(t, [{t: 1.6, x: 430, y: 300}]);
+    const m = tanya(t, {pindah: 2.8, akhir: 99});
+    [K2, K3].forEach(k => k.atur(t));
+    const naik = E.out(seg(t, 3.0, 3.75));
+    $('#laptop').style.transform = `translateY(${(1 - naik)*1500}px)`;
+    tangan(t, seg(t, 3.4, 3.6));
+    klik(t, [{t: 5.3, x: 430, y: 300}]);
   }
 };
