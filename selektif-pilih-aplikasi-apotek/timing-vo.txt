@@ -17,6 +17,8 @@ ADEGAN 3 (14-18 dtk)
 05 | 15.0 - 17.6 | Saat itu aku langsung chat adminnya dan bertanya:
 
 ADEGAN 4-6 (18-41 dtk): tidak ada narasi di naskah, cukup musik + SFX chat.
+   Alur layar: adegan 2 = web apotekdigital (2000+ Mitra Berlangganan) -> ketuk "Agendakan Demo" (13.8)
+   -> WhatsApp terbuka dgn pesan otomatis, dikirim di 15.1 -> lalu pertanyaan 1 diketik (15.6-18.6).
    OPSIONAL, kalau kamu mau membacakan isi chat-nya:
    04a | 19.0 - 22.3 | (aku)   Kak, aplikasinya ada kebijakan privasinya nggak? Data apotekku disimpan dan dipakai untuk apa?
    04b | 22.5 - 25.8 | (admin) Ada, Kak. Data apotek hanya dipakai untuk operasional aplikasi dan tidak dibagikan ke pihak lain.
@@ -24,7 +26,7 @@ ADEGAN 4-6 (18-41 dtk): tidak ada narasi di naskah, cukup musik + SFX chat.
    05b | 29.7 - 31.4 | (admin) Tidak, Kak. Kami murni penyedia software.
    06a | 33.9 - 36.0 | (aku)   Kalau pindah dari aplikasi lama, ribet nggak? Ada yang bantu?
    06b | 36.3 - 40.0 | (admin) Migrasi datanya gratis, Kak. Ada training juga, dan tim support mendampingi selama pemakaian.
-   (bubble muncul di 18.9 / 22.4 / 26.8 / 29.6 / 33.8 / 36.2; centang hijau di 23.0 / 30.2 / 37.0)
+   (bubble muncul di 15.1 (pesan otomatis) / 18.9 / 22.4 / 26.8 / 29.6 / 33.8 / 36.2; centang hijau di 23.0 / 30.2 / 37.0)
 
 ADEGAN 7 (41-50 dtk)
 06 | 41.3 - 43.6 | Fiturnya juga lengkap dan gampang dipakai.
