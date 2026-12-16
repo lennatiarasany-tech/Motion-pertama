@@ -220,11 +220,13 @@ for t0 in (14.3, 28.5, 35.5, 48.8):
 tambah(fx, 7.0, whoosh(.4, True, .15)); tambah(fx, 14.0, whoosh(.35, True, .12), .3)
 tambah(fx, 29.5, whoosh(.35, True, .1), .3); tambah(fx, 32.15, whoosh(.3, True, .08), .3); tambah(fx, 36.3, whoosh(.35, True, .1), -.3)
 tambah(fx, 53.95, whoosh(.45, True, .22), -.3)
-tambah(fx, 40.5, whoosh(.8, True, .1))
+tambah(fx, 40.55, whoosh(.45, True, .2)); tambah(fx, 48.45, whoosh(.45, False, .16))
+# adegan 7: grafik laptop tumbuh, tooltip
+tambah(fx, 43.1, whoosh(.9, True, .05)); tambah(fx, 45.0, tik(.08, 2600)); tambah(fx, 41.2, pop(700, .18), 0); tambah(fx, 41.35, pop(560, .18), -.4)
 # angka 2000+ disorot
 tambah(fx, 9.7, pop(900, .25)); tambah(fx, 9.75, ting(2093, .1))
 # tap layar
-for t0 in (13.8, 15.05, 32.0, 43.85, 44.3, 45.55, 46.15):
+for t0 in (13.8, 15.05, 32.0):
     tambah(fx, t0, tap(.22))
 # ketik keyboard
 for a, b in ((15.65, 18.6), (29.9, 30.85), (36.45, 37.1)):

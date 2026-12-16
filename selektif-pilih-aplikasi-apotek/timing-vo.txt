@@ -34,7 +34,7 @@ ADEGAN 4-6 (18-41 dtk): tidak ada narasi di naskah, cukup musik + SFX.
    06b | 39.0 - 40.4 | (admin) Migrasi datanya gratis, Kak. Ada training juga, dan tim support mendampingi.
    (bubble muncul di 15.1 / 18.9 / 20.4 / 21.2 / 37.2 / 39.0; centang hijau di 26.9 / 33.6 / 39.3)
 
-ADEGAN 7 (41-50 dtk)
+ADEGAN 7 (41-50 dtk)  - layar dibagi 2: atas Versi Laptop (web), bawah Versi HP (rekaman aplikasi)
 06 | 41.3 - 43.6 | Fiturnya juga lengkap dan gampang dipakai.
 07 | 43.8 - 47.2 | Sistemnya langganan, jadi nggak perlu keluar biaya besar di awal.
 08 | 47.4 - 50.0 | Kalau cocok lanjut, kalau nggak, bisa berhenti kapan saja.
