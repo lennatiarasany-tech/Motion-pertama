@@ -1,55 +1,69 @@
-TIMING VO - selektif-pilih-aplikasi-apotek.mp4
-Durasi video 67 detik, 30 fps. Format waktu: detik mulai - detik selesai.
-Tempo yang dipakai sekitar 3,3 kata per detik (tempo TikTok yang cukup cepat).
-Kalau rekamanmu lebih lambat, di CapCut cukup naikkan speed klip VO 1,05x-1,15x.
+TIMING VO - selektif-pilih-aplikasi-apotek.mp4 (versi dengan VO asli)
+Durasi video 94 detik, 30 fps. VO: audio/vo-dhawa.mp3 (ElevenLabs, Dhawa - Storytelling Calm Cinematic).
+Video sudah diregangkan mengikuti VO ini, jadi tiap adegan jatuh pas di kalimatnya.
+Waktu kalimat dihitung dari jeda bicara di rekaman (perkiraan, akurat sekitar 0,2 dtk).
 
-ADEGAN 1 (0-7 dtk)
-01 | 00.2 - 05.5 | Setelah tergiur harga murah di aplikasi PBF kemarin, aku baru sadar ternyata data apotek itu sepenting itu, ya.
-02 | 05.6 - 07.8 | Karena datanya bisa dimanfaatkan untuk kebutuhan komersial.
-   (kalimat 02 boleh melewati batas adegan sampai 07.8)
 
-ADEGAN 2 (7-14 dtk)
-03 | 08.0 - 11.0 | Sekarang aku lebih selektif memilih aplikasi yang aku pakai.
-04 | 11.1 - 14.8 | Dan ada satu yang menarik perhatianku, karena sudah dipakai 2.000 lebih apotek.
-   (angka "2.000+" langsung tampil di web, disorot kuning di 09.7)
+ADEGAN 1 · menyesal
+01 | 00.13 - 04.25 | Setelah tergiur harga murah di aplikasi PBF kemarin
+02 | 04.57 - 08.78 | aku baru sadar, ternyata data apotek itu sepenting itu, ya.
+03 | 09.13 - 12.90 | Karena datanya bisa dimanfaatkan
+04 | 13.22 - 15.22 | untuk kebutuhan komersial.
 
-ADEGAN 3 (14-18 dtk)
-05 | 15.0 - 17.6 | Saat itu aku langsung chat adminnya dan bertanya:
+ADEGAN 2 · web 2000+
+05 | 15.35 - 19.60 | Sekarang, aku jauh lebih selektif milih aplikasi yang aku pakai.
+06 | 19.79 - 22.14 | Sampai ada satu yang bikin penasaran
+07 | 22.44 - 25.42 | udah dipakai lebih dari dua ribu apotek!
 
-ADEGAN 4-6 (18-41 dtk): tidak ada narasi di naskah, cukup musik + SFX.
-   Alur layar: adegan 2 = web apotekdigital (2000+ Mitra Berlangganan) -> ketuk "Agendakan Demo" (13.8)
-   -> WhatsApp terbuka dgn pesan otomatis, dikirim di 15.1 -> lalu pertanyaan 1 diketik (15.6-18.6).
-   Adegan 4 (18-28.5): tanya privasi -> admin mengarahkan ke kebijakan privasi (20.4) dan mengirim
-     gambar "Keamanan Data Mitra" (21.2) -> 7 poin keamanan keluar dari layar (21.5-26.9) -> centang 26.9.
-   Adegan 5 (29.4-35.5): cek sendiri lewat pencarian + profil media sosial -> ceklis muncul 33.6:
-     "Pemiliknya ga punya apotek pribadi, ga punya PBF, dan murni penyedia software. Lebih tenang"
-   Adegan 6 (36.4-40.5): tanya migrasi ke admin -> centang 39.3.
-   OPSIONAL, kalau kamu mau membacakan isi chat / poinnya:
-   04a | 19.0 - 20.3 | (aku)   Kak, aplikasinya ada kebijakan privasinya nggak? Data apotekku disimpan dan dipakai untuk apa?
-   04b | 20.5 - 22.0 | (admin) Ada, Kak. Silakan cek poin-poinnya ya.
-   04c | 22.0 - 26.8 | (poin)  SSL, password terenkripsi, aman dari DDoS, hak akses diatur mitra, PIN shift, data tak diakses pihak lain, tak pernah minta password.
-   05a | 29.6 - 33.4 | (aku)   Aku juga cek sendiri, pemiliknya punya bisnis lain nggak.
-   05b | 33.6 - 35.3 | (ceklis) Pemiliknya ga punya apotek pribadi, ga punya PBF, dan murni penyedia software. Lebih tenang.
-   06a | 37.2 - 38.9 | (aku)   Kalau pindah dari aplikasi lama, ribet nggak? Ada yang bantu?
-   06b | 39.0 - 40.4 | (admin) Migrasi datanya gratis, Kak. Ada training juga, dan tim support mendampingi.
-   (bubble muncul di 15.1 / 18.9 / 20.4 / 21.2 / 37.2 / 39.0; centang hijau di 26.9 / 33.6 / 39.3)
+ADEGAN 3 · mulai chat admin
+08 | 25.65 - 29.05 | Aku langsung chat adminnya, dan cek tiga hal penting.
 
-ADEGAN 7 (41-50 dtk)  - layar dibagi 2: atas Versi Laptop (web), bawah Versi HP (rekaman aplikasi)
-06 | 41.3 - 43.6 | Fiturnya juga lengkap dan gampang dipakai.
-07 | 43.8 - 47.2 | Sistemnya langganan, jadi nggak perlu keluar biaya besar di awal.
-08 | 47.4 - 50.0 | Kalau cocok lanjut, kalau nggak, bisa berhenti kapan saja.
+ADEGAN 4 · privasi data (poin keamanan keluar layar)
+09 | 29.36 - 30.21 | Pertama
+10 | 30.38 - 31.62 | privasi datanya gimana?
+11 | 31.80 - 33.26 | Dijelasin lengkap!
+12 | 33.41 - 36.01 | SSL, password dienkripsi, aman dari DDoS
+13 | 36.13 - 38.05 | bahkan nggak pernah minta password kita.
+14 | 38.30 - 38.46 | Oke
+15 | 38.58 - 40.09 | lolos satu.
 
-ADEGAN 8 (50-54 dtk)  - mulut karakter bergerak di sini
-09 | 50.3 - 52.3 | Dan ternyata lolos tiga-tiganya.
-10 | 52.5 - 54.0 | Namanya Apotek Digital.
-   (tiga centang muncul di 51.0 / 51.35 / 51.7)
+ADEGAN 5 · cek sendiri di pencarian & media sosial
+16 | 40.36 - 42.03 | Kedua, aku cek sendiri
+17 | 42.27 - 45.14 | pemiliknya punya apotek atau PBF juga, nggak?
+18 | 45.40 - 46.22 | Ternyata nggak.
+19 | 46.42 - 47.82 | Murni penyedia software.
+20 | 48.05 - 50.01 | Lebih tenang.
 
-ADEGAN 9 (54-63 dtk)  - mulut karakter bergerak di sini
-11 | 54.3 - 57.9 | Kebetulan, sekarang lagi ada promo akhir tahun, diskon sampai 50%.
-12 | 58.0 - 61.1 | Kalau kamu juga lagi cari aplikasi apotek, coba tanya-tanya dulu aja ke adminnya.
-13 | 61.2 - 63.5 | Tanya juga soal privasi datanya, biar sama-sama tenang.
-   (poster promo muncul 55.45, berdenyut 57.2, keluar 60.9; ikon perisai privasi 61.35)
+ADEGAN 6 · migrasi
+21 | 50.27 - 50.96 | Ketiga
+22 | 51.15 - 53.66 | kalau pindah dari aplikasi lama, ribet nggak?
+23 | 53.88 - 56.85 | Migrasinya gratis, ada yang dampingi!
 
-ADEGAN 10 (63-67 dtk): karakter bertanya ke penonton (latar apotek yang sama) - mulut bergerak
-14 | 63.7 - 66.4 | Kamu sudah cek 3 hal ini di aplikasi apotekmu?
-   (tiga centang muncul 63.5 / 63.68 / 63.86, logo di bawah 64.1)
+ADEGAN 7 · split screen laptop + HP
+24 | 57.05 - 59.95 | Fiturnya juga lengkap, bisa di HP maupun laptop.
+25 | 60.18 - 63.90 | Sistemnya langganan, jadi nggak perlu keluar biaya besar di awal.
+26 | 64.11 - 64.75 | Kalau cocok, lanjut.
+27 | 64.96 - 65.37 | Kalau nggak
+28 | 65.62 - 66.49 | ya berhenti kapan aja.
+
+ADEGAN 8 · tiga centang + logo (mulut bergerak)
+29 | 66.66 - 69.29 | Dan ternyata
+30 | 69.46 - 71.73 | lolos tiga-tiganya!
+31 | 71.93 - 73.04 | Namanya
+32 | 73.26 - 74.34 | Apotek Digital.
+
+ADEGAN 9 · promo + poster (mulut bergerak)
+33 | 74.56 - 78.89 | Kebetulan lagi ada promo akhir tahun, diskon sampai lima puluh persen!
+34 | 79.07 - 83.55 | Kalau kamu lagi cari aplikasi apotek, coba tanya-tanya dulu aja ke adminnya.
+35 | 83.71 - 86.21 | Tanya juga soal privasi datanya, biar sama-sama tenang.
+
+ADEGAN 10 · karakter bertanya (mulut bergerak)
+36 | 86.34 - 87.72 | Nah, kamu sendiri
+37 | 87.88 - 92.62 | udah cek tiga hal ini di aplikasi apotekmu?
+
+Momen visual penting:
+  22.5  angka 2000+ disorot      | 25.6 ketuk "Agendakan Demo" | 26.6 pesan otomatis WhatsApp terkirim
+  31.0  admin balas + kirim gambar Keamanan Data Mitra | 32.2-36.0 tujuh poin keamanan keluar dari layar
+  38.6  centang hijau 1         | 45.4 ceklis "Pemiliknya ga punya apotek pribadi..." | 54.6 centang hijau 3
+  57.0  split screen laptop + HP | 68.0 HP diputar pamer logo | 69.5 / 70.0 / 70.6 tiga centang
+  75.6  poster promo muncul     | 83.9 ikon perisai privasi  | 86.3 karakter bertanya, 86.8 tiga centang

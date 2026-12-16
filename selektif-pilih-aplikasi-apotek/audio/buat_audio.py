@@ -4,7 +4,13 @@ Semua deterministik (seed tetap)."""
 import numpy as np, wave, os
 
 SR = 48000
-DUR = 67.0
+DUR = 94.0
+import json as _json
+WARP = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'warp.json')))
+def W(t):
+    """waktu adegan lama -> waktu video baru (sinkron VO)"""
+    return float(np.interp(t, [b for a, b in WARP], [a for a, b in WARP]))
+S1 = W(7.0)  # akhir adegan 1
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -110,24 +116,26 @@ def hat(vol=.05):
 
 # ---------------- musik ----------------
 mus = np.zeros((N, 2))
-# Adegan 1 (0-7 dtk): Am - F, lambat, suram
-for t0, ch in ((0.0, [57, 60, 64]), (3.5, [53, 57, 60])):
+# Adegan 1 (0 - S1 dtk): Am - F - Dm - E, lambat, suram
+CH1 = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]]
+L1 = S1 / 4
+for k, ch in enumerate(CH1):
     for i, m in enumerate(ch):
-        tambah(mus, t0, lowpass(pad(hz(m), 4.3, .11, .5), 1800), pan=(i - 1) * .4)
-    tambah(mus, t0, bass(hz(ch[0] - 24), 3.6, .16))
+        tambah(mus, k * L1, lowpass(pad(hz(m), L1 + .6, .11, .5), 1800), pan=(i - 1) * .4)
+    tambah(mus, k * L1, bass(hz(ch[0] - 24), L1 - .2, .16))
 # piano tunggal yang turun pelan
-for t0, m in ((0.4, 76), (1.6, 72), (2.8, 71), (4.0, 69), (5.2, 65), (6.2, 64)):
-    tambah(mus, t0, keys(hz(m), 1.6, .07), pan=.2)
+for k, m in enumerate((76, 72, 71, 69, 72, 69, 65, 64, 65, 62, 64, 68)):
+    tambah(mus, .4 + k * (S1 - 1.2) / 12, keys(hz(m), 1.8, .065), pan=.2)
 
 # Adegan 2-akhir (7-67 dtk): C - G - Am - F, 96 bpm, lo-fi santai positif
 BPM = 96; B = 60 / BPM; BAR = 4 * B
 PROG = [[48, [60, 64, 67, 71]], [43, [59, 62, 67, 74]], [45, [60, 64, 69, 72]], [41, [60, 65, 69, 76]]]
-t0 = 7.0; bar = 0
+t0 = S1; bar = 0
 MEL = [[76, 0, 1], [79, 1.5, .5], [76, 2, 1], [74, 3, 1]], [[74, 0, 1.5], [71, 1.5, .5], [74, 2, 2]], \
       [[72, 0, 1], [76, 1, 1], [79, 2, 1.5], [76, 3.5, .5]], [[77, 0, 1], [76, 1, 1], [74, 2, 2]]
 while t0 < DUR - .5:
     root, ch = PROG[bar % 4]
-    akhir = t0 + BAR > 63.0
+    akhir = t0 + BAR > W(63.0)
     for i, m in enumerate(ch):
         tambah(mus, t0, pad(hz(m), BAR + .3, .055, .8), pan=(i - 1.5) * .3)
     # keys: rhythm chord stab di ketukan 1 dan 2.5 dan 3
@@ -135,7 +143,7 @@ while t0 < DUR - .5:
         for m in ch:
             tambah(mus, t0 + bt * B + rng.uniform(0, .012), keys(hz(m), .9, .045), pan=-.2)
     tambah(mus, t0, bass(hz(root), 2 * B, .2)); tambah(mus, t0 + 2.5 * B, bass(hz(root), 1.4 * B, .17))
-    if bar >= 2 and not akhir:  # melodi muncul setelah 2 bar
+    if bar >= 2 and not akhir and (bar // 4) % 2 == 0:  # melodi muncul setelah 2 bar, selang-seling 4 bar
         for m, bt, ln in MEL[bar % 4]:
             tambah(mus, t0 + bt * B, keys(hz(m), ln * B + .4, .075), pan=.25)
     if bar >= 1:
@@ -160,6 +168,10 @@ mus += lowpass(highpass(crk + rng.standard_normal(N) * .0015, 800), 6000)[:, Non
 
 # ---------------- SFX ----------------
 fx = np.zeros((N, 2))
+_tambah = tambah
+def tambah(buf, t, sig, pan=0.0):
+    """SFX ditulis dengan waktu adegan lama; dipetakan ke waktu video baru"""
+    return _tambah(buf, W(t) if buf is fx else t, sig, pan)
 
 
 def whoosh(dur=.45, naik=True, vol=.22):
