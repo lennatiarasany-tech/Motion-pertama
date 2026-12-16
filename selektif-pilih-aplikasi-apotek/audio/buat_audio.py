@@ -211,50 +211,52 @@ for t0 in (1.2, 4.6):
     n = int(1.3 * SR); tt2 = np.arange(n) / SR
     tambah(fx, t0, lowpass(highpass(rng.standard_normal(n), 300), 1400) * np.sin(np.pi * tt2 / 1.3) ** 2 * .09)
 tambah(fx, 0.6, whoosh(1.2, False, .06), -.4); tambah(fx, 3.0, whoosh(1.2, False, .05), .4)
-# zoom masuk/keluar
-for t0 in (8.6, 18.0, 26.0, 33.0, 41.0):
+# zoom masuk/keluar (close-up POV)
+for t0 in (8.6, 18.0, 29.4, 36.4):
     tambah(fx, t0 - .1, whoosh(.45, True, .2))
-for t0 in (14.3, 25.1, 32.1, 39.7, 48.8):
+for t0 in (14.3, 28.5, 35.5, 48.8):
     tambah(fx, t0 - .05, whoosh(.5, False, .16))
-# transisi slide
+# HP diangkat & dibalik, transisi layar
 tambah(fx, 7.0, whoosh(.4, True, .15)); tambah(fx, 14.0, whoosh(.35, True, .12), .3)
-tambah(fx, 53.95, whoosh(.45, True, .22), -.3); tambah(fx, 62.95, whoosh(.45, True, .22))
+tambah(fx, 29.5, whoosh(.35, True, .1), .3); tambah(fx, 32.15, whoosh(.3, True, .08), .3); tambah(fx, 36.3, whoosh(.35, True, .1), -.3)
+tambah(fx, 53.95, whoosh(.45, True, .22), -.3)
 tambah(fx, 40.5, whoosh(.8, True, .1))
-# counter 0 -> 2000 (9.6 - 13.3): tik makin rapat
-tt3 = 9.6
-while tt3 < 13.3:
-    p = (tt3 - 9.6) / 3.7
-    tambah(fx, tt3, tik(.07 + .05 * p, 1800 + 900 * p), .1)
-    tt3 += .16 - .1 * p
-tambah(fx, 13.3, pop(900, .3)); tambah(fx, 13.35, ting(2093, .12))
+# angka 2000+ disorot
+tambah(fx, 9.7, pop(900, .25)); tambah(fx, 9.75, ting(2093, .1))
 # tap layar
-for t0 in (13.8, 15.05, 43.85, 44.3, 45.55, 46.15):
+for t0 in (13.8, 15.05, 32.0, 43.85, 44.3, 45.55, 46.15):
     tambah(fx, t0, tap(.22))
 # ketik keyboard
-for a, b in ((15.65, 18.6), (26.05, 26.7), (33.05, 33.7)):
+for a, b in ((15.65, 18.6), (29.9, 30.85), (36.45, 37.1)):
     tt4 = a
     while tt4 < b:
         tambah(fx, tt4, tik(.06, 3000 + rng.uniform(-400, 400)), rng.uniform(-.3, .3))
         tt4 += rng.uniform(.08, .16)
 # pop per gelembung chat
-for t0, f in ((15.1, 620), (18.9, 620), (22.4, 520), (26.8, 620), (29.6, 520), (33.8, 620), (36.2, 520)):
+for t0, f in ((15.1, 620), (18.9, 620), (20.4, 520), (21.2, 520), (37.2, 620), (39.0, 520)):
     tambah(fx, t0, pop(f, .3))
-# ting per centang besar
-for t0 in (23.0, 30.2, 37.0):
+# poin keamanan keluar dari layar
+tambah(fx, 21.45, whoosh(.4, True, .14)); tambah(fx, 21.5, pop(500, .25))
+for i in range(7):
+    tambah(fx, 21.75 + i * .5, pop(560 + 70 * i, .22), (i % 2 - .5) * .5)
+tambah(fx, 26.5, whoosh(.4, False, .12))
+# hasil pencarian & sorotan
+tambah(fx, 31.0, whoosh(.3, True, .06)); tambah(fx, 31.45, ting(1760, .06)); tambah(fx, 32.85, ting(1760, .06))
+# centang hijau & ceklis "lebih tenang"
+for t0 in (26.9, 39.3):
     tambah(fx, t0, chime([84, 88, 91], .07, .12))
-# scroll di aplikasi
-tambah(fx, 42.2, whoosh(.5, True, .05)); tambah(fx, 47.0, whoosh(.5, True, .05))
-# "!" kaget
-tambah(fx, 31.9, pop(1100, .22))
-# adegan 8: logo + 3 centang di atas kepala
+tambah(fx, 33.6, chime([79, 84, 88, 91], .07, .12)); tambah(fx, 33.6, pop(600, .2))
+tambah(fx, 35.0, whoosh(.35, False, .08))
+# adegan 8: HP dibalik pamer logo + 3 centang di atas kepala
 tambah(fx, 50.0, whoosh(.5, True, .14)); tambah(fx, 52.85, chime([91, 96], .08, .08))
 for i, t0 in enumerate((51.0, 51.35, 51.7)):
     tambah(fx, t0, ting(hz(79 + 4 * i), .16), (i - 1) * .4)
-# adegan 9: badge promo + punch + perisai
+# adegan 9: poster promo + punch + perisai
 tambah(fx, 55.45, thump(.35)); tambah(fx, 55.45, pop(500, .3)); tambah(fx, 55.5, chime([79, 84, 88, 91], .06, .1))
-tambah(fx, 57.2, thump(.3))
+tambah(fx, 57.2, thump(.3)); tambah(fx, 60.85, whoosh(.4, True, .14), .5)
 tambah(fx, 61.35, pop(700, .25)); tambah(fx, 61.4, ting(1760, .1))
-# kartu akhir: 3 centang
+# penutup: karakter bertanya, 3 centang, logo
+tambah(fx, 63.0, whoosh(.5, True, .08))
 for i, t0 in enumerate((63.5, 63.68, 63.86)):
     tambah(fx, t0, ting(hz(84 + 3 * i), .14))
 tambah(fx, 64.1, pop(700, .2))
