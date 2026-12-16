@@ -1,0 +1,88 @@
+NASKAH VO (ElevenLabs v3, pakai audio tag [ ])
+Video: selektif-pilih-aplikasi-apotek.mp4 · 67 detik
+- Tag [ ] ditulis dalam bahasa Inggris karena ElevenLabs v3 paling akurat membaca tag berbahasa Inggris.
+  Tag tidak ikut diucapkan; tag hanya mengatur emosi dan jeda.
+- Angka ditulis dengan huruf ("dua ribu", "lima puluh persen") supaya pengucapannya tepat.
+- "..." = jeda pendek alami. Kalimat bertanda (BARU) mengisi adegan 4-6 yang tadinya tanpa narasi,
+  supaya tidak ada jeda hening panjang (18-41 dtk). Boleh dipakai atau dilewati.
+
+
+========================================================================
+A. PER KALIMAT + TIMING (untuk ditempel di timeline)
+========================================================================
+
+ADEGAN 1 · menyesal (0-7 dtk)
+01 | 00.2 - 05.5 | [sighs] Setelah tergiur harga murah di aplikasi PBF kemarin... [regretful] aku baru sadar, ternyata data apotek itu sepenting itu, ya.
+02 | 05.6 - 07.8 | [serious] Karena datanya bisa dimanfaatkan... untuk kebutuhan komersial.
+
+ADEGAN 2 · web 2000+ (7-14 dtk)
+03 | 08.0 - 11.0 | [determined] Sekarang, aku jauh lebih selektif milih aplikasi yang aku pakai.
+04 | 11.1 - 14.8 | [curious] Sampai ada satu yang bikin penasaran... [impressed] udah dipakai lebih dari dua ribu apotek!
+
+ADEGAN 3 · mulai chat (14-18 dtk)
+05 | 15.0 - 17.6 | [excited] Aku langsung chat adminnya, dan cek tiga hal penting.
+
+ADEGAN 4 · privasi data (18-28 dtk)
+05a (BARU) | 18.3 - 20.2 | [curious] Pertama... privasi datanya gimana?
+05b (BARU) | 21.6 - 26.6 | [impressed] Dijelasin lengkap! SSL, password dienkripsi, aman dari DDoS... [pause] bahkan nggak pernah minta password kita.
+05c (BARU) | 27.0 - 28.4 | [relieved] Oke... lolos satu.
+
+ADEGAN 5 · cek sendiri (29-36 dtk)
+05d (BARU) | 29.6 - 33.3 | [suspicious] Kedua, aku cek sendiri... pemiliknya punya apotek atau PBF juga, nggak?
+05e (BARU) | 33.7 - 35.4 | [relieved] Ternyata nggak. Murni penyedia software. [sighs happily] Lebih tenang.
+
+ADEGAN 6 · migrasi (36-41 dtk)
+05f (BARU) | 36.6 - 39.1 | [curious] Ketiga... kalau pindah dari aplikasi lama, ribet nggak?
+05g (BARU) | 39.3 - 40.6 | [delighted] Migrasinya gratis, ada yang dampingi!
+
+ADEGAN 7 · laptop + HP (41-50 dtk)
+06 | 41.3 - 43.6 | [enthusiastic] Fiturnya juga lengkap, bisa di HP maupun laptop.
+07 | 43.8 - 47.2 | [casual] Sistemnya langganan, jadi nggak perlu keluar biaya besar di awal.
+08 | 47.4 - 50.0 | [playful] Kalau cocok, lanjut. Kalau nggak... ya berhenti kapan aja.
+
+ADEGAN 8 · tiga centang + logo (50-54 dtk)
+09 | 50.3 - 52.3 | [proud] Dan ternyata... lolos tiga-tiganya!
+10 | 52.5 - 54.0 | [warmly] Namanya... Apotek Digital.
+
+ADEGAN 9 · promo (54-63 dtk)
+11 | 54.3 - 57.9 | [excited] Kebetulan lagi ada promo akhir tahun, diskon sampai lima puluh persen!
+12 | 58.0 - 61.1 | [friendly] Kalau kamu lagi cari aplikasi apotek, coba tanya-tanya dulu aja ke adminnya.
+13 | 61.2 - 63.5 | [sincere] Tanya juga soal privasi datanya, biar sama-sama tenang.
+
+ADEGAN 10 · pertanyaan penutup (63-67 dtk)
+14 | 63.7 - 66.4 | [teasing] Nah, kamu sendiri... [curious] udah cek tiga hal ini di aplikasi apotekmu?
+
+
+========================================================================
+B. SATU BLOK (langsung paste ke ElevenLabs, lalu potong per kalimat)
+========================================================================
+
+[sighs] Setelah tergiur harga murah di aplikasi PBF kemarin... [regretful] aku baru sadar, ternyata data apotek itu sepenting itu, ya. [serious] Karena datanya bisa dimanfaatkan... untuk kebutuhan komersial.
+
+[determined] Sekarang, aku jauh lebih selektif milih aplikasi yang aku pakai. [curious] Sampai ada satu yang bikin penasaran... [impressed] udah dipakai lebih dari dua ribu apotek!
+
+[excited] Aku langsung chat adminnya, dan cek tiga hal penting.
+
+[curious] Pertama... privasi datanya gimana? [impressed] Dijelasin lengkap! SSL, password dienkripsi, aman dari DDoS... [pause] bahkan nggak pernah minta password kita. [relieved] Oke... lolos satu.
+
+[suspicious] Kedua, aku cek sendiri... pemiliknya punya apotek atau PBF juga, nggak? [relieved] Ternyata nggak. Murni penyedia software. [sighs happily] Lebih tenang.
+
+[curious] Ketiga... kalau pindah dari aplikasi lama, ribet nggak? [delighted] Migrasinya gratis, ada yang dampingi!
+
+[enthusiastic] Fiturnya juga lengkap, bisa di HP maupun laptop. [casual] Sistemnya langganan, jadi nggak perlu keluar biaya besar di awal. [playful] Kalau cocok, lanjut. Kalau nggak... ya berhenti kapan aja.
+
+[proud] Dan ternyata... lolos tiga-tiganya! [warmly] Namanya... Apotek Digital.
+
+[excited] Kebetulan lagi ada promo akhir tahun, diskon sampai lima puluh persen! [friendly] Kalau kamu lagi cari aplikasi apotek, coba tanya-tanya dulu aja ke adminnya. [sincere] Tanya juga soal privasi datanya, biar sama-sama tenang.
+
+[teasing] Nah, kamu sendiri... [curious] udah cek tiga hal ini di aplikasi apotekmu?
+
+
+========================================================================
+TIPS ELEVENLABS
+========================================================================
+- Model: Eleven v3 (audio tag hanya bekerja di v3).
+- Stability: "Creative" atau "Natural" supaya tag emosi lebih terasa; "Robust" membuat tag kurang berpengaruh.
+- Kalau satu kalimat kepanjangan dari slot waktunya, generate ulang kalimat itu saja,
+  atau naikkan speed klipnya 1,05x-1,15x di CapCut.
+- Mulut karakter bergerak di kalimat 09-14 (adegan 8-10), jadi kalimat-kalimat itu paling penting pas timing-nya.
