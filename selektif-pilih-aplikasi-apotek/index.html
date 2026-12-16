@@ -815,11 +815,14 @@ function gerakMulut(t) { const q = Math.floor(t * 12) / 12; return .18 + .62 * M
 const ANK = [540, 760];
 const PZ = { cx: 540, cy: 1329 - 840 / 3.63, z: 3.63 };
 const RX = { cx: 540, cy: 930, z: 1.6 };
+const ZIN = { cx: 540, cy: 1110, z: 2.5 };
+const POVW = [[8.6, 14.0], [18.0, 24.8], [26.0, 31.8], [33.0, 39.4], [41.0, 48.5]];
+function povAktif(t) { for (const [a, b] of POVW) if (t >= a + .35 && t < b + .3) return [a, b]; return null; }
 const KAM_MEJA = [[0, { cx: 540, cy: 880, z: 1.7 }], [0.001, { cx: 540, cy: 850, z: 1.95 }, 6.95, E.s],
   [7.0, { cx: 540, cy: 990, z: 1.62 }, .001], [7.001, { cx: 540, cy: 1000, z: 1.42 }, .55, E.out],
-  [8.6, PZ, .7], [14.0, { cx: 540, cy: 960, z: 1.55 }, .7], [14.75, { cx: 540, cy: 1060, z: 1.85 }, 3.2, E.s],
-  [18.0, PZ, .6], [24.8, RX, .6], [26.0, PZ, .6], [31.8, RX, .6], [33.0, PZ, .6], [39.4, RX, .6], [41.0, PZ, .6],
-  [48.5, { cx: 540, cy: 950, z: 1.55 }, .6], [50.0, { cx: 625, cy: 830, z: 1.25 }, .7], [52.4, { cx: 635, cy: 815, z: 1.36 }, 1.6, E.s]];
+  [8.6, ZIN, .35, E.in], [14.3, { cx: 540, cy: 960, z: 1.55 }, .45, E.out], [14.8, { cx: 540, cy: 1060, z: 1.85 }, 3.1, E.s],
+  [18.0, ZIN, .35, E.in], [25.1, RX, .45, E.out], [26.0, ZIN, .35, E.in], [32.1, RX, .45, E.out], [33.0, ZIN, .35, E.in], [39.7, RX, .45, E.out], [41.0, ZIN, .35, E.in],
+  [48.8, { cx: 540, cy: 950, z: 1.55 }, .45, E.out], [50.0, { cx: 625, cy: 830, z: 1.25 }, .7], [52.4, { cx: 635, cy: 815, z: 1.36 }, 1.6, E.s]];
 function kameraMeja(t) {
   const c0 = Object.assign({}, jalur(t, KAM_MEJA));
   c0.z *= 1 + .07 * bump(t, 5.4, 6.0) + .04 * bump(t, 13.28, 13.75) + .03 * (bump(t, 23.0, 23.4) + bump(t, 30.2, 30.6) + bump(t, 37.0, 37.4)) + .025 * (bump(t, 51.0, 51.3) + bump(t, 51.35, 51.65) + bump(t, 51.7, 52.0));
@@ -872,12 +875,59 @@ function stateMeja(t) {
   if (gL > .6 && fm < .3) jL = kt ? lerp2(rest(LH, -1), uvKeDunia(ph, kt.L[0], kt.L[1]), kt.w) : rest(LH, -1);
   if (gR > .6) jR = kt ? lerp2(rest(RH, 1), uvKeDunia(ph, kt.R[0], kt.R[1]), kt.w) : rest(RH, 1);
   if (t > 50.25) tL = 'jempol';
-  return { ax, ay, dy, hx: 0, hy, tilt, e, LE, LH, RE, RH, jL, jR, tL, tR, ph };
+  return { ax, ay, dy, hx: 0, hy, tilt, e, LE, LH, RE, RH, jL, jR, tL, tR, ph, fm, gL, gR, kt };
+}
+
+
+/* close-up HP: sudut pandang orang pertama (hanya tangan) */
+let BGBLUR = null;
+function bangunBlur() {
+  BGBLUR = kanvas(W, H); const g = BGBLUR.getContext('2d');
+  const z = 2.3, cx = 540, cy = 1000; g.setTransform(z, 0, 0, z, W / 2 - cx * z, H / 2 - cy * z);
+  g.filter = 'blur(7px)'; g.drawImage(BG, -160, 0, 1400, 1920); g.drawImage(MEJA, -160, 1080, 1400, 840);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.fillStyle = 'rgba(20,30,45,.18)'; g.fillRect(0, 0, W, H);
+}
+function gambarPOV(t, st, win) {
+  const [a, b] = win;
+  const ps = lerp(.8, 1, E.out(seg(t, a + .35, a + .7))) * lerp(1, .84, E.in(seg(t, b, b + .3)));
+  setLayar();
+  x.save(); x.translate(W / 2, H / 2); const bz = 1 + .06 * (ps - .8) / .2; x.scale(bz, bz); x.translate(-W / 2, -H / 2); x.drawImage(BGBLUR, 0, 0); x.restore();
+  const SK = 3.4 * ps;
+  const ph = { x: 540 + 6 * nz(t * .5, 4), y: 1040 + 70 * (1 - ps) / .2 + 6 * nz(t * .5, 5), rot: .012 * nz(t * .4, 6), sc: SK, flat: 0, on: st.ph.on };
+  gambarHP(x, ph);
+  const K = SK / 3.4, rH = 66 * K, lw = 27 * K;
+  let LH = hpKeDunia(ph, -104, 185), RH = hpKeDunia(ph, 104, 185);
+  const lengBawah = (Hd, s) => { x.strokeStyle = INK; x.lineCap = 'round'; x.lineWidth = lw; x.beginPath(); x.moveTo(Hd[0], Hd[1]); x.lineTo(Hd[0] + s * 230, H + 300); x.stroke(); };
+  let jL = null, jR = null, telunjuk = false;
+  if (st.fm > .001) {
+    const uv = jalur(t, JARI), pr = tekan(t), tip = uvKeDunia(ph, uv[0], uv[1] + pr * 8);
+    const hand = [tip[0] + 80 * K - pr * 10, tip[1] + 210 * K - pr * 16];
+    LH = lerp2(LH, hand, st.fm); if (st.fm > .35) { jL = lerp2(LH, tip, clamp((st.fm - .35) / .4)); telunjuk = true; }
+  }
+  const rest = (Hd, s) => [Hd[0] - s * 46 * K, Hd[1] - 110 * K];
+  const kt = st.kt;
+  if (!telunjuk) jL = kt ? lerp2(rest(LH, -1), uvKeDunia(ph, kt.L[0], kt.L[1]), kt.w) : rest(LH, -1);
+  jR = kt ? lerp2(rest(RH, 1), uvKeDunia(ph, kt.R[0], kt.R[1]), kt.w) : rest(RH, 1);
+  lengBawah(LH, -1); lengBawah(RH, 1);
+  for (const [Hd, tip, tun] of [[LH, jL, telunjuk], [RH, jR, false]]) {
+    if (tip) { x.strokeStyle = INK; x.lineWidth = lw; x.beginPath(); x.moveTo(Hd[0], Hd[1]); x.lineTo(tip[0], tip[1]); x.stroke(); if (tun) { x.fillStyle = PAL.tangan; x.beginPath(); x.arc(tip[0], tip[1], 18 * K, 0, 7); x.fill(); x.lineWidth = 12 * K; x.stroke(); } }
+    x.beginPath(); x.arc(Hd[0], Hd[1], rH, 0, 7); x.fillStyle = PAL.tangan; x.fill(); x.strokeStyle = INK; x.lineWidth = 20 * K; x.stroke();
+  }
+  return ph;
 }
 
 /* ============ 7. ADEGAN ============ */
 const CEKS = [[23.0, 24.85, 2], [30.2, 31.85, 4], [37.0, 39.45, 6]];
 function gambarMeja(t) {
+  const win = povAktif(t);
+  if (win) {
+    const st = stateMeja(t), ph = gambarPOV(t, st, win), ID = { cx: W / 2, cy: H / 2, z: 1 };
+    setLayar(); vinyet(.25);
+    { const g = x.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, 'rgba(20,30,45,.55)'); g.addColorStop(1, 'rgba(20,30,45,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 380); }
+    cekBesar(t, ph, ID);
+    tulisanOverlay(t, 9.45, 13.9, ['Dipakai 2.000+ apotek 👀'], 190);
+    return;
+  }
   const cam = kameraMeja(t); setCam(cam);
   x.drawImage(BG, -160, 0, 1400, 1920);
   if (t < 7.0) ikonHantu(t);
@@ -908,16 +958,16 @@ function gambarMeja(t) {
     x.globalCompositeOperation = 'multiply'; x.globalAlpha = .3; x.fillStyle = '#8FA3C0'; x.fillRect(0, 0, W, H); x.restore();
     vinyet(.55);
   } else vinyet(.28);
-  { const zk = clamp((cam.z - 2.4) / .8); if (zk > 0) { const g = x.createLinearGradient(0, 0, 0, 430); g.addColorStop(0, `rgba(20,30,45,${.72 * zk})`); g.addColorStop(1, 'rgba(20,30,45,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 430); } }
+  tulisanOverlay(t, .3, 6.8, ['Ternyata data apotek', 'sepenting itu 😮‍💨']);
+}
+function cekBesar(t, ph, cam) {
   for (const [a, b, i] of CEKS) {
     if (t < a || t > b + .3) continue; const m = PESAN[i]; if (m._cy == null) continue;
-    const w = uvKeDunia(st.ph, 610, m._cy), [sx, sy] = keLayar(cam, w[0], w[1]);
+    const w = uvKeDunia(ph, 610, m._cy), [sx, sy] = keLayar(cam, w[0], w[1]);
     const k = E.back(seg(t, a, a + .4)), out = E.in(seg(t, b, b + .3));
     ledakan(x, sx + 30, sy, seg(t, a, a + .55), 80, '#FFD84D');
     centang(x, sx + 30, sy + 6 * Math.sin(t * 3), 160 * k * (1 - .5 * out), 1 - out, -.2 * (1 - k));
   }
-  tulisanOverlay(t, .3, 6.8, ['Ternyata data apotek', 'sepenting itu 😮‍💨']);
-  tulisanOverlay(t, 9.45, 13.9, ['Dipakai 2.000+ apotek 👀'], 222);
 }
 
 /* adegan 9: berdiri di balik etalase */
@@ -1033,7 +1083,7 @@ const SCENE = {
   sub: { gaya: 'mati' },
   audio: { vo: [], sfx: [], music: null },
   muat: () => Promise.all([`700 70px Fredoka`, `600 50px Fredoka`, `500 40px Fredoka`, `900 40px Nunito`, `800 40px Nunito`, `700 38px Nunito`, `600 30px Nunito`].map(f => document.fonts.load(f)).concat([document.fonts.load(`700 42px 'Maven Pro'`), muatGambar('web', 'assets/gambar/web-apotekdigital.png'), muatGambar('logo', 'assets/gambar/logo-apotekdigital.png'), muatGambar('mark', 'assets/gambar/logo-mark.png'), muatGambar('kata', 'assets/gambar/wordmark.png')]))
-    .then(() => { bangunBG(); bangunMeja(); bangunEtalase(); bangunPolaWA(); }),
+    .then(() => { bangunBG(); bangunMeja(); bangunEtalase(); bangunPolaWA(); bangunBlur(); }),
   frame(t) {
     layarHP(t);
     x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
