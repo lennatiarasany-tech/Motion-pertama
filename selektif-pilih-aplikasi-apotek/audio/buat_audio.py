@@ -218,11 +218,34 @@ def thump(vol=.4):
     return np.sin(2 * np.pi * (70 + 60 * np.exp(-t * 25)) * t) * np.exp(-t * 12) * vol
 
 
-# Adegan 1: hembusan napas (noise lembut) + ikon data melayang pergi
-for t0 in (1.2, 4.6):
-    n = int(1.3 * SR); tt2 = np.arange(n) / SR
-    tambah(fx, t0, lowpass(highpass(rng.standard_normal(n), 300), 1400) * np.sin(np.pi * tt2 / 1.3) ** 2 * .09)
-tambah(fx, 0.6, whoosh(1.2, False, .06), -.4); tambah(fx, 3.0, whoosh(1.2, False, .05), .4)
+# Adegan 1 (waktu VO langsung, lewat _tambah): helaan napas, balon data menggembung,
+# balon terbang membangun apotek jaringan lantai demi lantai, papan nama & spanduk promo
+def kembang(vol=.12):
+    n = int(.42 * SR); tt = np.arange(n) / SR
+    f = 260 + 520 * (tt / .42) ** 1.5
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / .42) ** 2 * vol + highpass(rng.standard_normal(n), 2500) * .02 * np.sin(np.pi * tt / .42)
+def dengung(dur=.5, vol=.08):
+    n = int(dur * SR); tt = np.arange(n) / SR
+    sq = np.sign(np.sin(2 * np.pi * 120 * tt)) * .5 + np.sin(2 * np.pi * 240 * tt) * .5
+    kedip = (np.sin(2 * np.pi * 9 * tt) > -.2).astype(float)
+    return lowpass(sq, 1800) * kedip * np.exp(-tt * 3) * vol
+n = int(1.3 * SR); tt2 = np.arange(n) / SR
+_tambah(fx, 1.2, lowpass(highpass(rng.standard_normal(n), 300), 1400) * np.sin(np.pi * tt2 / 1.3) ** 2 * .09)
+for i in range(5):
+    _tambah(fx, .55 + i * .7, kembang(.1), (i - 2) * .2)
+_tambah(fx, 4.35, whoosh(.45, True, .2)); _tambah(fx, 12.9, whoosh(.45, False, .18))
+for i, lt in enumerate((5.9, 6.7, 7.5, 8.3, 9.1)):
+    _tambah(fx, lt - 1.3, whoosh(.9, True, .05), .4)
+    _tambah(fx, lt, thump(.32)); _tambah(fx, lt + .02, pop(300 + 40 * i, .14), .3)
+_tambah(fx, 9.55, dengung(.6, .09), .3); _tambah(fx, 9.7, ting(1318, .08), .3)
+for t0 in (11.4, 11.65, 11.9):
+    _tambah(fx, t0, pop(520, .22), .35)
+# Adegan 2a: cari "aplikasi apotek" -> hasil teratas -> klik -> website
+tt4 = 15.0
+while tt4 < 16.4:
+    _tambah(fx, tt4, tik(.06, 3000 + rng.uniform(-400, 400)), rng.uniform(-.3, .3)); tt4 += rng.uniform(.08, .14)
+_tambah(fx, 16.45, tap(.18)); _tambah(fx, 16.7, whoosh(.3, True, .07)); _tambah(fx, 17.4, ting(1760, .08))
+_tambah(fx, 18.9, tap(.24)); _tambah(fx, 19.45, whoosh(.35, True, .12), .3)
 # zoom masuk/keluar (close-up POV)
 for t0 in (8.6, 18.0, 29.4, 36.4):
     tambah(fx, t0 - .1, whoosh(.45, True, .2))
@@ -236,7 +259,7 @@ tambah(fx, 40.55, whoosh(.45, True, .2)); tambah(fx, 48.45, whoosh(.45, False, .
 # adegan 7: grafik laptop tumbuh, tooltip
 tambah(fx, 43.1, whoosh(.9, True, .05)); tambah(fx, 45.0, tik(.08, 2600)); tambah(fx, 41.2, pop(700, .18), 0); tambah(fx, 41.35, pop(560, .18), -.4)
 # angka 2000+ disorot
-tambah(fx, 9.7, pop(900, .25)); tambah(fx, 9.75, ting(2093, .1))
+tambah(fx, 10.9, pop(900, .25)); tambah(fx, 10.95, ting(2093, .1))
 # tap layar
 for t0 in (13.8, 15.05, 32.0):
     tambah(fx, t0, tap(.22))
