@@ -7,7 +7,7 @@ mulai - selesai (detik) | siapa | kalimat
 09.65 - 12.21 | Narasi | Waktu itu ada panggilan dari sebuah apotek.
 12.10 - 14.47 | Narasi | Dicari APJ, katanya.
 14.45 - 16.06 | Narasi | Dan aku langsung diterima.
-16.30 - 19.42 | Narasi | Jam kerja dari jam 7 pagi sampai 5 sore.
+16.30 - 19.42 | Narasi | Jam kerja dari jam 7 pagi sampai jam 5 sore.
 19.45 - 21.85 | Narasi | Isi surat kerja samanya terlihat normal.
 21.85 - 24.70 | Narasi | Tanpa pikir panjang, aku tanda tangan.
 25.90 - 27.72 | Owner  | Mbak, titip Dede sebentar, ya.

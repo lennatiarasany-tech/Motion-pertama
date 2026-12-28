@@ -31,7 +31,7 @@ function adegan1(d){ /* depan apotek -> zoom ke papan nama */
       [[-376,94],[376,94],[-376,378],[376,378]].forEach(p=>O(p[0],p[1],9,9,'#cfd6d9',INK,4))});
   });
   vinyet(.25);
-  overlay([[{t:'Apoteker Penanggung'}],[{t:'Jawab… '},{t:'katanya',w:KU},{t:' 🙂',emo:1}]],1500,74,seg(d,2.7,3.15),-.025)}
+  overlay([[{t:'Apoteker Penanggung'}],[{t:'Jawab… '},{t:'katanya',w:KU},{t:' 🙂',emo:1}]],1410,74,seg(d,2.7,3.15),-.025)}
 
 function adegan5(d){ /* owner menitipkan Dede */
   const masuk=io(seg(d,0,1)),z=lerp(.96,1.05,io(seg(d,.2,2)))+.03*seg(d,2,5),k=io(seg(d,3.1,3.9));
@@ -114,5 +114,5 @@ const peta=(P,d)=>{let i=1;while(i<P.length-1&&d>=P[i][0])i++;const[a,b]=[P[i-1]
 const ADEGAN=WAKTU.reduce((r,w)=>{const a=r.length?r.at(-1).b:0,[f,g]=ISI[w.n];r.push({n:w.n,a,b:a+w.lama,g,f:d=>f(peta(w.peta,d))});return r},[]);
 const DUR=ADEGAN.at(-1).b;
 function gambar(t){TT=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';let i=ADEGAN.findIndex(s=>t>=s.a-1e-6&&t<s.b-1e-6);if(i<0)i=ADEGAN.length-1;const s=ADEGAN[i],d=Math.max(0,t-s.a);
-  if(s.g&&d<.26){const k=io(d/.26),q=ADEGAN[i-1];for(const[f,dd,x]of[[q.f,q.b-q.a-.01,-W*k],[s.f,d,W*(1-k)]]){c.save();c.beginPath();c.translate(x,0);c.rect(0,0,W,H);c.clip();f(dd);c.restore()}}else s.f(d)}
+  if(s.g&&d<.26){const k=io(d/.26),q=ADEGAN[i-1];for(const[f,dd,x]of[[q.f,q.b-q.a-.01,-W*k],[s.f,d,W*(1-k)]]){c.save();c.beginPath();c.translate(x,0);c.rect(0,0,W,H);c.clip();f(dd);c.restore()}}else s.f(d);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';subtitle(t,s.n===1?1590:1530)}
 Promise.all(['800 40px Nun','900 40px Nun','800 40px Bal'].map(f=>document.fonts.load(f))).then(()=>{window.siap=true;gambar(+(new URLSearchParams(location.search).get('t')||0))});

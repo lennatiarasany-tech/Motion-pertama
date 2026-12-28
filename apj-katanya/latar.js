@@ -29,4 +29,15 @@ function overlay(baris,y,ukuran,k,r=0){if(k<=0)return;c.save();c.translate(488,y
 function balon(x,y,w,h,ekor,baris,k,uk=58){if(k<=0)return;const s=back(clamp(k));grp(ekor[0],ekor[1],s,0,()=>{c.translate(-ekor[0],-ekor[1]);
   const bx=clamp(ekor[0],x+70,x+w-70);c.save();c.globalAlpha=.18;R(x+10,y+14,w,h,56,INK,null);c.restore();
   R(x,y,w,h,56,'#fff');P(`M${bx-34},${y+h-6} L${ekor[0]},${ekor[1]} L${bx+34},${y+h-6} Z`,'#fff');R(bx-38,y+h-26,76,22,0,'#fff',null);
-  c.fillStyle=INK;c.font=`800 ${uk}px Nun`;c.textAlign='center';c.textBaseline='middle';baris.forEach((b,i)=>c.fillText(b,x+w/2,y+h/2+(i-(baris.length-1)/2)*uk*1.18+4))})}
+  c.fillStyle=INK;c.font=`800 ${uk}px Nun`;c.textAlign='left';c.textBaseline='middle';let n=0;const kk=(KATA.find(v=>v.s==='o'&&v.k[0][0]===baris[0].split(' ')[0])||{k:[]}).k;baris.forEach((b,i)=>{let xx=x+w/2-c.measureText(b).width/2;const yy=y+h/2+(i-(baris.length-1)/2)*uk*1.18+4;b.split(' ').forEach(p=>{const q=kk[n],q2=kk[n+1];n++;c.fillStyle=!q||TT>=(q2?q2[1]:q[2])?INK:TT>=q[1]?'#d8344f':'#b4b4bd';c.fillText(p,xx,yy);xx+=c.measureText(p+' ').width})})})}
+
+/* SUBTITLE berjalan: satu frasa tampil utuh, kata yang sedang diucapkan kuning dan membesar.
+   PENGGAL = jumlah kata per frasa untuk tiap kalimat narator, urut */
+const UK_SUB=78,PENGGAL=['3212','2','333','322','21','22','244','222','33','3223','2222','3','22','322','33','232','222','22','2221222','123','34','222'];let FRASA;
+function siapkanSub(){FRASA=[];KATA.filter(v=>v.s==='n').forEach((v,n)=>{let i=0;for(const j of PENGGAL[n]){FRASA.push(v.k.slice(i,i+ +j));i+=+j}if(i!==v.k.length)throw Error('PENGGAL kalimat '+n)});
+  FRASA=FRASA.map((k,i)=>({k,a:k[0][1]-.06,b:Math.min(k.at(-1)[2]+.4,FRASA[i+1]?FRASA[i+1][0][1]-.06:1e9)}))}
+function subtitle(t,y){if(!FRASA)siapkanSub();const f=FRASA.find(f=>t>=f.a&&t<f.b);if(!f)return;c.save();c.font=`900 ${UK_SUB}px Nun`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  const sp=c.measureText(' ').width*1.55,w=f.k.map(k=>c.measureText(k[0]).width),tot=w.reduce((a,b)=>a+b,0)+sp*(w.length-1),pos=[];let x=-tot/2;w.forEach(l=>{pos.push(x+l/2);x+=l+sp});
+  let akt=-1;f.k.forEach((k,i)=>{if(t>=k[1]-.05)akt=i});if(akt>=0&&t>f.k[akt][2]+.3)akt=-1;
+  const m=seg(t,f.a,f.a+.12);grp(488,y+(1-out(m))*18,Math.min(1,840/tot)*(.85+.15*back(m)),0,()=>{c.globalAlpha=clamp(m*3);
+    for(const garis of[1,0])f.k.forEach((k,i)=>{const s=i===akt?1+.1*back(seg(t,k[1]-.05,k[1]+.09)):1;grp(pos[i],0,s,0,()=>{if(garis){c.strokeStyle=INK;c.lineWidth=25;c.strokeText(k[0],0,5)}else{c.fillStyle=i===akt?'#ffd54f':'#fff';c.fillText(k[0],0,0)}})})});c.restore()}
