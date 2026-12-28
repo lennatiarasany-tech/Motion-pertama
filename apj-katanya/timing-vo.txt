@@ -1,0 +1,55 @@
+TIMING VO - APJ, KATANYA  (DRAF 1, sebelum VO direkam)
+Format: mulai - selesai (detik) | siapa | kalimat
+
+ADEGAN 1 (0-5)
+00.3 - 03.3 | Narasi | Di papan nama, memang tertulis apoteker penanggung jawab.
+03.5 - 04.8 | Narasi | Tapi kenyataannya...
+
+ADEGAN 2 (5-9)
+05.2 - 08.8 | Narasi | Awal lulus kuliah, aku semangat banget untuk langsung kerja.
+
+ADEGAN 3 (9-14)
+09.4 - 11.4 | Narasi | Waktu itu ada panggilan dari sebuah apotek.
+11.5 - 12.5 | Narasi | Dicari APJ, katanya.
+12.6 - 13.9 | Narasi | Dan aku langsung diterima.
+
+ADEGAN 4 (14-21)
+14.2 - 17.0 | Narasi | Jam kerja dari jam 7 pagi sampai 5 sore.
+17.1 - 19.0 | Narasi | Isi surat kerja samanya terlihat normal.
+19.1 - 20.9 | Narasi | Tanpa pikir panjang, aku tanda tangan.
+
+ADEGAN 5 (21-26)  ** padat, lihat catatan **
+21.9 - 23.4 | Owner  | Mbak, titip Dede sebentar, ya.
+23.5 - 26.0 | Narasi | Sampai suatu hari, aku diminta membantu mengasuh anak pemilik apotek.
+
+ADEGAN 6 (26-30)
+26.2 - 27.0 | Narasi | Awalnya seru.
+27.2 - 29.9 | Narasi | Aku pikir, nggak apa-apa, cuma sesekali.
+
+ADEGAN 7 (30-36)
+30.6 - 33.6 | Narasi | Tapi 'sesekali' itu jadi hampir setiap hari.
+
+ADEGAN 8 (36-43)
+36.2 - 38.4 | Narasi | Sampai suatu sore, aku ada urusan mendadak.
+38.5 - 40.2 | Narasi | Jam 5 tepat, aku langsung pulang.
+40.3 - 42.9 | Narasi | Saking buru-burunya, aku lupa pamit ke pemilik.
+
+ADEGAN 9 (43-47)
+43.3 - 45.4 | Narasi | Besok paginya, wajah pemilik apotek masam.
+45.6 - 46.9 | Narasi | Aku nggak tahu kenapa.
+
+ADEGAN 10 (47-53)  ** padat, lihat catatan **
+47.4 - 49.9 | Owner  | Kemarin repot banget. Dede nggak ada yang jagain...
+50.0 - 53.0 | Narasi | Sampai akhirnya aku dengar, kemarin dia kerepotan karena anaknya nggak ada yang menjaga.
+
+ADEGAN 11 (53-57)
+53.0 - 54.2 | (hening total)
+54.2 - 56.8 | Narasi | Padahal... aku pulang sesuai jam kerja.
+
+ADEGAN 12 (57-61)
+57.2 - 59.4 | Narasi | Kamu pernah ada di posisi seperti ini?
+59.5 - 60.9 | Narasi | Apa yang kamu lakukan?
+
+CATATAN
+Adegan 5 dan 10 terlalu padat: narasinya perlu sekitar 4 kata per detik, padahal bicara santai sekitar 2,5-3.
+Rekam dengan tempo wajar saja. Panjang adegan bisa disesuaikan mengikuti rekaman VO.
