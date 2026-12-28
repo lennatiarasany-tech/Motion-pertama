@@ -18,7 +18,7 @@ function adegan1(d){ /* depan apotek -> zoom ke papan nama */
     tanaman(1010,1660,1);
     /* aku berdiri di bawah papan */
     const ks=seg(d,3.3,3.7);
-    tokoh({x:470,y:1700,s:.98,t:d,kepala:nz(d,4)*.03-.07*ks,t2:[lerp(262,215,ks)+Math.sin(d*9)*16*(1-ks),lerp(-650,-560,ks),1],
+    tokoh({x:470,y:1700,s:.98,t:d,kepala:nz(d,4)*.03-.07*ks,t2:[lerp(300,262,ks)+Math.sin(d*9)*16*(1-ks),lerp(-590,-520,ks),1],
       f:{mata:'buka',kedip:kedip(d+.4),lihat:[lerp(.3,0,ks),lerp(-.9,0,ks)],alis:ks*.9,alisY:lerp(8,2,ks),mulut:ks>.4?'kaku':'lebar',keringat:ks>.5?(d-3.5)*.7:null}});
     /* papan nama praktik bergoyang */
     const ay=Math.sin(d*2.1)*.022*(1+2*(1-seg(d,1.7,3)));
@@ -37,7 +37,7 @@ function adegan5(d){ /* owner menitipkan Dede */
   const masuk=io(seg(d,0,1)),z=lerp(.96,1.05,io(seg(d,.2,2)))+.03*seg(d,2,5),k=io(seg(d,2.9,3.7));
   kamera(z,540+nz(d,2)*8,960,()=>{ruang();rak(80,560,920,4,10);jam(935,400,70,9,10);etalase(300,1290,860,70);tanaman(60,1520,1.1);
     const ox=lerp(-260,285,masuk)-45*k,lx=lerp(ox+236,600,k),ly=lerp(1345,1400,k)+Math.sin(d*8)*5;
-    tokoh({x:822,y:1680,s:1.02,t:d,balik:true,kepala:-.05+nz(d,6)*.03,kx:4,belakang1:true,
+    tokoh({x:822,y:1680,s:1.02,t:d,balik:true,kepala:-.05+nz(d,6)*.03,belakang1:true,
       f:{mata:k>.8?'senang':'lebar',kedip:0,lihat:[.55,.35],putar:.5,alis:.65,alisY:16,mulut:k>.8?'lebar':'o',pipi:.75},t1:[lerp(150,190,k),lerp(-400,-300,k),1],t2:[lerp(225,215,k),lerp(-370,-262,k),1]});
     tokoh({x:ox,y:1690,s:1.08,t:d+1,jenis:'owner',jalan:masuk<1?d*1.7:null,arah:1,belakang1:true,tanpa2:k<.6,kepala:.05,
       f:{mata:'senang',putar:.55,mulut:'senyum',alis:.1,alisY:8,pipi:.6},
@@ -45,7 +45,7 @@ function adegan5(d){ /* owner menitipkan Dede */
       diBadan(){} });
     dede({x:lx,y:ly,s:.9,r:Math.sin(d*5)*.05,ayun:Math.sin(d*9),kepala:Math.sin(d*4)*.08,t1:[-104,-196+Math.sin(d*11)*24],t2:[116,-206+Math.cos(d*11)*24],f:{mata:'titik',mulut:'lebar',lihat:[.4,0],putar:.3,alisY:4}});
     /* tangan owner di depan Dede */
-    if(k<.6){const hx=lx+30,hy=ly-34,g=`M${ox+100},1226 L${ox+98},1366 L${hx},${hy}`;O(hx+10,hy-4,24,24,KULIT);L(g,48);L(g,31,'#5d86cf');O(hx+10,hy-4,23,23,KULIT)}
+    if(k<.6){const hx=lx+30,hy=ly-34,g=`M${ox+96},1180 L${ox+106},1340 L${hx},${hy}`;garisLengan(g,hx+10,hy-4)}
   });
   vinyet(.28);
   balon(80,306,740,200,[330,640],['Mbak, titip Dede','sebentar, ya.'],seg(d,.9,1.3),66)}
@@ -67,8 +67,8 @@ function adegan7(d){const t=d;
   const i=d<3?0:d<4.45?1:2,p=d-[1.6,3,4.45][i],z=1.13-.09*out(seg(p,0,.35))+.05*seg(p,.3,1.5),f={...LELAH[i],kedip:0};
   kamera(z,540+nz(d,3)*6,960,()=>{
     if(i===0){/* menyuapi */ruang();rak(80,470,920,4,120);tanaman(1010,1510,1.1);
-      tokoh({x:330,y:1700,s:1.08,t:d,miring:.03,kepala:.09,belakang1:true,f:{...f,putar:.6,lihat:[.7,.4]},t1:[70,-300,-1],t2:[250+Math.sin(p*7)*26,-418,1],
-        palingDepan(){const sx=262+Math.sin(p*7)*26;L(`M${sx},-424 L${sx+76},-446`,13);L(`M${sx},-424 L${sx+76},-446`,5,'#dfe6ea');O(sx+92,-450,24,14,'#ffe9b0',INK,7);P('M10,-318 L140,-318 Q132,-240 76,-240 Q18,-240 10,-318 Z','#f07f9f');O(75,-320,62,14,'#ffe9b0',INK,7)}});
+      tokoh({x:330,y:1700,s:1.08,t:d,miring:.03,kepala:.09,belakang1:true,f:{...f,putar:.6,lihat:[.7,.4]},t1:[70,-300,-1],t2:[250+Math.sin(p*7)*26,-456,1],
+        palingDepan(){const sx=262+Math.sin(p*7)*26;L(`M${sx},-462 L${sx+76},-486`,13);L(`M${sx},-462 L${sx+76},-486`,5,'#dfe6ea');O(sx+92,-490,24,14,'#ffe9b0',INK,7);P('M10,-318 L140,-318 Q132,-240 76,-240 Q18,-240 10,-318 Z','#f07f9f');O(75,-320,62,14,'#ffe9b0',INK,7)}});
       /* kursi makan */L('M690,1330 L650,1690',24);L('M890,1330 L930,1690',24);L('M690,1330 L650,1690',8,'#d79a5b');L('M890,1330 L930,1690',8,'#d79a5b');R(670,1080,240,270,30,'#e8ad6b');
       dede({x:790,y:1330,s:1.02,ayun:Math.sin(d*12),kepala:-.05+Math.sin(d*6)*.06,balik:true,t1:[-130,-150+Math.sin(d*14)*26],t2:[120,-150-Math.sin(d*14)*26],f:{mata:'titik',mulut:'o',putar:.4,lihat:[.6,0],alisY:6}});
       R(640,1262,300,44,18,'#f4c88d')}
@@ -79,9 +79,9 @@ function adegan7(d){const t=d;
         P(`M40,${-92+nf} Q160,${-122+nf} 300,${-78} L318,48 L48,48 Z`,'#f59a58');L(`M96,${-60} Q180,${-84+nf} 280,${-46}`,7,'#ffd9b8')});}
     if(i===2){/* gendong sambil melayani */ruang({atas:'#cfcac9',bawah:'#e3ddd2',lantai:'#86a886'});rak(80,430,920,4,320);
       tokoh({x:390,y:1660,s:1.1,t:d,miring:-.02,kepala:-.1+Math.sin(p*4)*.02,belakang1:true,f:{...f,putar:.35,lihat:[.4,.3],keringat:p*.8},t1:[-222,-300,1],t2:[250,-345,1],
-        diDepan(){dede({x:-158,y:-262,s:.8,r:-.12,ayun:Math.sin(d*13),kepala:-.1+Math.sin(d*7)*.09,t1:[-128,-190+Math.sin(d*15)*36],t2:[70,-120],f:{mata:'senang',mulut:'lebar',putar:-.1}});const g='M-232,-312 L-66,-284';L(g,46);L(g,29,'#fff');O(-54,-282,21,21,KULIT)},
+        diDepan(){dede({x:-158,y:-262,s:.8,r:-.12,ayun:Math.sin(d*13),kepala:-.1+Math.sin(d*7)*.09,t1:[-128,-190+Math.sin(d*15)*36],t2:[70,-120],f:{mata:'senang',mulut:'lebar',putar:-.1}});const g='M-232,-312 L-66,-284';garisLengan(g,-54,-282,V==='B')},
         palingDepan(){R(246,-412,92,72,10,'#fff',INK,7);salib(292,-376,20,'#e25d52')}});
-      tokoh({x:890,y:1670,s:1.0,t:d+2,jenis:'hijab',balik:true,f:{mata:'titik',mulut:'datar',putar:.45,lihat:[.5,0],alis:.5,alisY:6},t2:[165,-352,1]});
+      tokoh({x:890,y:1670,s:1.0,t:d+2,jenis:'bapak',balik:true,f:{mata:'titik',mulut:'datar',putar:.45,lihat:[.5,0],alis:.5,alisY:6},t2:[165,-352,1]});
       etalase(-60,1425,1240,400)}
   });
   vinyet([.22,.32,.45][i]);
@@ -92,8 +92,8 @@ function adegan9(d){ /* pagi, owner masam */
   kamera(z,fx+nz(d,5)*6,fy,()=>{ruang();pintuKaca(40,640,440,866);rak(600,560,620,4,510);jam(540,430,78,7,0);
     c.save();c.globalAlpha=.3;P('M70,1500 L450,1500 L760,1960 L120,1960 Z','#fff3b0',null);c.restore();
     const m=out(seg(d,0,1)),tahu=seg(d,1.3,1.7);
-    tokoh({x:lerp(60,262,m),y:1640,s:.98,t:d,jalan:m<.98?d*1.6:null,arah:1,kepala:.06-tahu*.03,f:{mata:tahu>.5?'buka':'senang',putar:.45,lihat:[.8,0],mulut:tahu>.5?'kaku':'lebar',alis:tahu*.8,alisY:12},t2:[244+Math.sin(d*13)*32*(1-tahu*.9),lerp(-660,-560,tahu),1]});
-    tokoh({x:800,y:1700,s:1.14,t:d+.7,jenis:'owner',sedekap:true,balik:true,kepala:.05,f:{mata:'sinis',putar:.15,lihat:[lerp(-.7,.85,seg(d,2.5,2.8)),.3],alis:-1.15,alisY:-14,mulut:'masam',pipi:0}});
+    tokoh({x:lerp(60,262,m),y:1640,s:.98,t:d,jalan:m<.98?d*1.6:null,arah:1,kepala:.06-tahu*.03,f:{mata:tahu>.5?'buka':'senang',putar:.45,lihat:[.8,0],mulut:tahu>.5?'kaku':'lebar',alis:tahu*.8,alisY:12},t2:[298+Math.sin(d*13)*24*(1-tahu*.9),lerp(-590,-500,tahu),1]});
+    tokoh({x:800,y:1700,s:1.14,t:d+.7,jenis:'owner',sedekap:true,balik:true,kepala:.05,f:{mata:'sinis',putar:.15,lihat:[lerp(-.7,.85,seg(d,2.5,2.8)),.3],alis:-1.1,alisY:16,mulut:'masam',pipi:0}});
     /* awan kusut di atas kepala */
     const a=back(seg(d,.7,1.1));grp(800,755+nz(d,8)*8,a,Math.sin(d*3)*.05,()=>{P('M20,40 L-14,96 L10,96 L-10,146 L48,80 L22,80 L44,40 Z','#ffd54f',INK,8);P('M-110,50 Q-160,40 -146,-6 Q-136,-46 -92,-38 Q-70,-100 -4,-78 Q50,-108 82,-44 Q140,-52 142,0 Q146,48 100,50 Z','#565769');L('M-70,-6 Q-40,-40 -10,-14',8,'#7f8096')});
   });
