@@ -141,9 +141,11 @@ let _buram;function latarKabur(z){if(!_buram){const k=document.createElement('ca
 function latarBuram(){latarKabur(1.4);c.fillStyle='rgba(70,84,120,.28)';c.fillRect(0,0,W,H);const g=c.createRadialGradient(520,860,60,520,860,760);g.addColorStop(0,'rgba(255,246,222,.5)');g.addColorStop(1,'rgba(255,246,222,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function adegan12(d){
   if(d<1.5){latarBuram();const m=io(seg(d,.25,.75));kamera(1.16-.06*io(seg(d,0,1.2)),540,960,()=>tokoh({x:530,y:2420,s:2.55,t:d*.5,kepala:lerp(.07,-.03,m),f:{mata:'lebar',kedip:d>.42&&d<.55?1:0,putar:lerp(-.8,.23,m),lihat:[lerp(-1,0,m),lerp(.3,0,m)],alis:lerp(.9,.7,m),alisY:-2,mulut:m>.6?'kaku':'datar',pipi:.6}}));vinyet(.6*(1-m*.4),'14,18,40')}
-  if(d>1.25){const k=out(seg(d,1.25,1.6));c.save();c.translate(0,H*(1-k));c.fillStyle='#cdeedb';c.fillRect(0,0,W,H);
+  if(d>1.25){const k=out(seg(d,1.25,1.6));c.save();c.translate(0,H*(1-k));c.beginPath();c.rect(0,0,W,H);c.clip();
+    kamera(1.0+.05*seg(d,1.6,4.5),540,820,()=>{ruang();jam(905,120,62,7,5);rak(70,1050,940,2,720);tanaman(50,1540,1.15);tanaman(1010,1540,1.15);
+      tokoh({x:488,y:1700,s:.98,t:d,kepala:Math.sin(d*2)*.05,f:{mata:'buka',kedip:kedip(d),mulut:'kaku',alis:.7,alisY:12,putar:.23},t1:[-235,-420+Math.sin(d*3)*10,1],t2:[235,-420+Math.sin(d*3)*10,-1]})});vinyet(.24);
     const b=(s,y,u,a,w)=>overlay([s],y,u,seg(d,a,a+.35),0);
-    b([{t:'Pernah di'}],480,122,1.55);b([{t:'posisi ini?'}],625,122,1.65);
-    b([{t:'Apa yang',w:KU}],820,112,2.3);b([{t:'kamu lakukan?',w:KU}],955,112,2.4);
-    const kj=back(seg(d,2.8,3.1));if(kj>0)grp(488,1125+Math.sin(d*7)*16,kj,0,()=>{c.font='130px "Noto Color Emoji"';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText('👇',0,0)});
-    tokoh({x:488,y:1890,s:.88,t:d,kepala:Math.sin(d*2)*.05,f:{mata:'buka',kedip:kedip(d),mulut:'kaku',alis:.7,alisY:12,putar:.23},t1:[-225,-420+Math.sin(d*3)*10,1],t2:[225,-420+Math.sin(d*3)*10,-1]});c.restore()}}
+    b([{t:'Pernah di'}],400,122,1.55);b([{t:'posisi ini?'}],545,122,1.65);
+    b([{t:'Apa yang',w:KU}],725,112,2.3);b([{t:'kamu lakukan?',w:KU}],860,112,2.4);
+    const kj=back(seg(d,2.8,3.1));if(kj>0)grp(488,1010+Math.sin(d*7)*16,kj,0,()=>{c.font='130px "Noto Color Emoji"';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText('👇',0,0)});
+    c.restore()}}
