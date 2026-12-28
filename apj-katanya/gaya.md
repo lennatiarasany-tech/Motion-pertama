@@ -5,5 +5,5 @@
 - Font: Nunito 900 (overlay), Nunito 800 (balon), Baloo 2 800 (papan). Aksen kuning #ffd54f.
 - End card: latar apotek, teks di tembok kosong di atas rak.
 - Overlay di dalam zona aman: x < 930, y 180-1620.
-- Narasi tidak ditampilkan sebagai teks. Tanpa logo brand.
-- Render penuh: `bash render.sh`. Cek gambar: `node potret.js nama=detik`. Waktu adegan ada di daftar ADEGAN (adegan.js), suara di suara.py.
+- Narasi tidak ditampilkan sebagai teks. Tanpa logo brand. Mulut owner dan aku (adegan 12) mengikuti VO.
+- Render penuh: `bash render.sh`. Waktu adegan dan posisi VO diatur di waktu.json; musik dan SFX di suara.py. Cek gambar: `node potret.js nama=detik`.

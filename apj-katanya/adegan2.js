@@ -1,3 +1,5 @@
+/* mulut bergerak mengikuti suara: true kalau suara sedang terdengar */
+let TT=0;const bicara=(m,b=2)=>+(m[Math.floor(Math.round(TT*30)/3)*3]||0)>=b;
 /* Adegan 2, 3, 4, 6, 8, 10, 12 */
 function kilas(){/* kilas balik: warna hangat + pinggiran memudar */
   c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(255,226,176,.55)';c.fillRect(0,0,W,H);c.restore();
@@ -88,7 +90,11 @@ function adegan6(d){/* cilukba */
 function tasBadan(){L('M-70,-470 L112,-210',16);L('M-70,-470 L112,-210',7,'#a5673f');R(84,-250,104,92,16,'#b87442');P('M84,-236 h104 v34 q-52,30 -104,0 z','#cf8a55',INK,6)}
 function adegan8(d){
   const sore={atas:'#f0c79a',bawah:'#fbe3bd'};
-  if(d<2.35){/* jam -> aku kaget */const z=lerp(2.5,1.06,io(seg(d,1.0,1.7))),menit=d<.55?59:0,jm=d<.55?16:17,g=d>.55&&d<1.6?Math.sin(d*70)*7*(1-seg(d,.55,1.6)):0;
+  if(d<0){/* baca pesan mendadak, d -2..0 */const p=d+2,kg=seg(p,.55,.75);
+    kamera(1+.16*back(kg)+.03*p,540,1000+60*kg,()=>{ruang(sore);jam(540,400,96,16,58);rak(-420,560,620,4,30);rak(860,560,620,4,60);const gt=p<.5?Math.sin(p*90)*5:0;
+      tokoh({x:520,y:1730,s:1.24,t:d,kepala:.07-kg*.06,f:{mata:kg>.5?'lebar':'buka',lihat:kg>.5?[.7,.5]:[.8,.7],putar:.35,mulut:kg>.5?'o':'senyum',alis:kg*.9,alisY:14,keringat:kg>.5?p*.9:null,kuncir:kg*(1-kg)*1.5},t1:[-138,-150-kg*180,kg>.5?-1:1],t2:[190+gt,-420,1],palingDepan(){hp(206+gt,-440,.19,.12,()=>{c.fillStyle='#8ccaa1';c.fillRect(-190,-370,380,740);R(-150,-120,300,170,30,'#fff',INK,10)})}});
+      if(kg>.5&&p<1.5)for(let i=0;i<3;i++){const a=-Math.PI/2+(i-1)*.38;L(`M${520+Math.cos(a)*205},${958+Math.sin(a)*205} L${520+Math.cos(a)*258},${958+Math.sin(a)*258}`,13,'#e25d52')}})}
+  else if(d<2.35){/* jam -> aku kaget */const z=lerp(2.5,1.06,io(seg(d,1.0,1.7))),menit=d<.55?59:0,jm=d<.55?16:17,g=d>.55&&d<1.6?Math.sin(d*70)*7*(1-seg(d,.55,1.6)):0;
     kamera(z,540,lerp(520,980,io(seg(d,1.0,1.7))),()=>{ruang(sore);rak(-420,560,620,4,30);rak(860,560,620,4,60);
       grp(540,520,1,g*.012,()=>{jam(0,0,170,jm,menit)});
       if(d>.55&&d<1.4)for(const s of[-1,1])for(let i=0;i<3;i++)L(`M${540+s*(222+i*34)},${470-i*16} q${s*26},52 0,${104+i*30}`,11,'#e25d52');
@@ -120,7 +126,7 @@ function adegan10(d){const kata=['Kemarin repot banget.','Dede nggak ada','yang 
       const gx=Math.sin(d*7)*40*(1-stop);
       tokoh({x:lerp(500,640,jl),y:1740,s:1.18,t:d,jalan:jl>0&&jl<1?d*1.4:null,balik:stop<.5,kepala:stop*.05,f:stop<.5?{mata:'buka',putar:.4,lihat:[.6,.3],mulut:'senyum'}:{mata:'lebar',putar:.55,lihat:[1,-.1],mulut:'o',alis:.8,alisY:14},t1:[lerp(20,-60,jl),-330+gx*.5,1],t2:[lerp(170,150,jl),lerp(-340,-300,jl)+gx*.5,1],palingDepan(){if(jl<=0)grp(96,-340+gx*.5,1,0,()=>kardus(-90,-90,180,150,1))}});
       if(jl>0)kardus(330,1560,190,160,1);
-      if(stop>0&&d<2.2)for(let i=0;i<3;i++)L(`M${650+i*44},${930-i*50} l34,-34`,12,'#e25d52')});
+      if(stop>0&&d<2.2)for(let i=0;i<3;i++){const a=-Math.PI/2+(i-1)*.38;L(`M${505+Math.cos(a)*205},${1005+Math.sin(a)*205} L${505+Math.cos(a)*258},${1005+Math.sin(a)*258}`,13,'#e25d52')}});
     vinyet(.42);balon(150,270,790,300,[930,690],kata,seg(d,.35,.7),66)}
   else{/* mengintip dari balik pintu */const p=d-3.3,z=lerp(1,1.75,io(seg(p,1.6,2.7)))+.02*p,k=io(seg(p,1.6,2.7));
     kamera(z,lerp(540,350,k),lerp(960,1040,k),()=>{ruang();rak(620,440,560,4,150);R(-120,560,560,946,10,'#6f8f86');R(-90,592,500,914,4,'#4a4a5c',INK,7);
@@ -140,10 +146,10 @@ let _buram;function latarKabur(z){if(!_buram){const k=document.createElement('ca
   kamera(z,560,960,()=>c.drawImage(_buram,-110,-140))}
 function latarBuram(){latarKabur(1.4);c.fillStyle='rgba(70,84,120,.28)';c.fillRect(0,0,W,H);const g=c.createRadialGradient(520,860,60,520,860,760);g.addColorStop(0,'rgba(255,246,222,.5)');g.addColorStop(1,'rgba(255,246,222,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 function adegan12(d){
-  if(d<1.5){latarBuram();const m=io(seg(d,.25,.75));kamera(1.16-.06*io(seg(d,0,1.2)),540,960,()=>tokoh({x:530,y:2420,s:2.55,t:d*.5,kepala:lerp(.07,-.03,m),f:{mata:'lebar',kedip:d>.42&&d<.55?1:0,putar:lerp(-.8,.23,m),lihat:[lerp(-1,0,m),lerp(.3,0,m)],alis:lerp(.9,.7,m),alisY:-2,mulut:m>.6?'kaku':'datar',pipi:.6}}));vinyet(.6*(1-m*.4),'14,18,40')}
+  if(d<1.5){latarBuram();const m=io(seg(d,.25,.75));kamera(1.16-.06*io(seg(d,0,1.2)),540,960,()=>tokoh({x:530,y:2420,s:2.55,t:d*.5,kepala:lerp(.07,-.03,m),f:{mata:'lebar',kedip:d>.42&&d<.55?1:0,putar:lerp(-.8,.23,m),lihat:[lerp(-1,0,m),lerp(.3,0,m)],alis:lerp(.9,.7,m),alisY:-2,mulut:bicara(MULUT_N)?(Math.floor(TT*6)%2?'o':'lebar'):m>.6?'kaku':'datar',pipi:.6}}));vinyet(.6*(1-m*.4),'14,18,40')}
   if(d>1.25){const k=out(seg(d,1.25,1.6));c.save();c.translate(0,H*(1-k));c.beginPath();c.rect(0,0,W,H);c.clip();
     kamera(1.0+.05*seg(d,1.6,4.5),540,820,()=>{ruang();jam(905,120,62,7,5);rak(70,1050,940,2,720);tanaman(50,1540,1.15);tanaman(1010,1540,1.15);
-      tokoh({x:488,y:1700,s:.98,t:d,kepala:Math.sin(d*2)*.05,f:{mata:'buka',kedip:kedip(d),mulut:'kaku',alis:.7,alisY:12,putar:.23},t1:[-235,-420+Math.sin(d*3)*10,1],t2:[235,-420+Math.sin(d*3)*10,-1]})});vinyet(.24);
+      tokoh({x:488,y:1700,s:.98,t:d,kepala:Math.sin(d*2)*.05,f:{mata:'buka',kedip:kedip(d),mulut:bicara(MULUT_N)?(Math.floor(TT*6)%2?'o':'lebar'):'kaku',alis:.7,alisY:12,putar:.23},t1:[-235,-420+Math.sin(d*3)*10,1],t2:[235,-420+Math.sin(d*3)*10,-1]})});vinyet(.24);
     const b=(s,y,u,a,w)=>overlay([s],y,u,seg(d,a,a+.35),0);
     b([{t:'Pernah di'}],400,122,1.55);b([{t:'posisi ini?'}],545,122,1.65);
     b([{t:'Apa yang',w:KU}],725,112,2.3);b([{t:'kamu lakukan?',w:KU}],860,112,2.4);

@@ -40,7 +40,7 @@ function adegan5(d){ /* owner menitipkan Dede */
     tokoh({x:822,y:1680,s:1.02,t:d,balik:true,kepala:-.05+nz(d,6)*.03,belakang1:true,
       f:{mata:k>.8?'senang':'lebar',kedip:0,lihat:[.55,.35],putar:.5,alis:.65,alisY:16,mulut:k>.8?'lebar':'o',pipi:.75},t1:[lerp(150,190,k),lerp(-400,-300,k),1],t2:[lerp(225,215,k),lerp(-370,-262,k),1]});
     tokoh({x:ox,y:1690,s:1.08,t:d+1,jenis:'owner',jalan:masuk<1?d*1.7:null,arah:1,belakang1:true,tanpa2:k<.6,kepala:.05,
-      f:{mata:'senang',putar:.55,mulut:'senyum',alis:.1,alisY:8,pipi:.6},
+      f:{mata:'senang',putar:.55,mulut:bicara(MULUT_O)?'lebar':'senyum',alis:.1,alisY:8,pipi:.6},
       t1:[lerp(190,-130,seg(k,.6,1)),lerp(-300,-150,seg(k,.6,1)),1],t2:[lerp(214,130,seg(k,.6,1)),lerp(-300,-150,seg(k,.6,1)),k<.9?1:-1],
       diBadan(){} });
     dede({x:lx,y:ly,s:.9,r:Math.sin(d*5)*.05,ayun:Math.sin(d*9),kepala:Math.sin(d*4)*.08,t1:[-104,-196+Math.sin(d*11)*24],t2:[116,-206+Math.cos(d*11)*24],f:{mata:'titik',mulut:'lebar',lihat:[.4,0],putar:.3,alisY:4}});
@@ -108,9 +108,11 @@ function adegan11(d){ /* close-up terdiam */
     tokoh({x:530,y:2420,s:2.55,t:d*.5,kepala:.045+nz(d*.5,3)*.015,f:{mata:'lebar',kedip:kedip(d+1.35),putar:-.8*io(seg(d,3.1,3.7)),lihat:d<3.1?lh:[lerp(.1,-1,io(seg(d,3.1,3.7))),.4],alis:1.15,alisY:-4,mulut:d>2.6?'sedih':'ombak',pipi:.4,keringat:d*.34+.12}})});
   vinyet(.6,'14,18,40')}
 
-/* geser:1 = masuk dengan slide cepat, selain itu cut */
-const ADEGAN=[[1,5,adegan1],[2,4,adegan2,1],[3,5,adegan3],[4,7,adegan4,1],[5,6.5,adegan5,1],[6,4,adegan6],[7,6,adegan7],[8,7,adegan8,1],[9,4,adegan9],[10,7.5,adegan10,1],[11,4,adegan11],[12,4.5,adegan12]].reduce((r,[n,l,f,g])=>{const a=r.length?r.at(-1).b:0;r.push({n,a,b:a+l,f,g});return r},[]);
+/* geser:1 = slide cepat. Lama adegan & peta waktu berasal dari waktu.js (mengikuti VO) */
+const ISI={1:[adegan1],2:[adegan2,1],3:[adegan3],4:[adegan4,1],5:[adegan5,1],6:[adegan6],7:[adegan7],8:[adegan8,1],9:[adegan9],10:[adegan10,1],11:[adegan11],12:[adegan12]};
+const peta=(P,d)=>{let i=1;while(i<P.length-1&&d>=P[i][0])i++;const[a,b]=[P[i-1],P[i]];return b[1]-a[1]>3?b[1]:lerp(a[1],b[1],seg(d,a[0],b[0]))};
+const ADEGAN=WAKTU.reduce((r,w)=>{const a=r.length?r.at(-1).b:0,[f,g]=ISI[w.n];r.push({n:w.n,a,b:a+w.lama,g,f:d=>f(peta(w.peta,d))});return r},[]);
 const DUR=ADEGAN.at(-1).b;
-function gambar(t){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';let i=ADEGAN.findIndex(s=>t>=s.a-1e-6&&t<s.b-1e-6);if(i<0)i=ADEGAN.length-1;const s=ADEGAN[i],d=Math.max(0,t-s.a);
+function gambar(t){TT=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';let i=ADEGAN.findIndex(s=>t>=s.a-1e-6&&t<s.b-1e-6);if(i<0)i=ADEGAN.length-1;const s=ADEGAN[i],d=Math.max(0,t-s.a);
   if(s.g&&d<.26){const k=io(d/.26),q=ADEGAN[i-1];for(const[f,dd,x]of[[q.f,q.b-q.a-.01,-W*k],[s.f,d,W*(1-k)]]){c.save();c.beginPath();c.translate(x,0);c.rect(0,0,W,H);c.clip();f(dd);c.restore()}}else s.f(d)}
 Promise.all(['800 40px Nun','900 40px Nun','800 40px Bal'].map(f=>document.fonts.load(f))).then(()=>{window.siap=true;gambar(+(new URLSearchParams(location.search).get('t')||0))});
