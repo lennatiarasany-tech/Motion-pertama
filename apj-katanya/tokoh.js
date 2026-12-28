@@ -15,7 +15,7 @@ function bayang(x,y,w){c.save();c.globalAlpha=.2;O(x,y,w,w*.14,'#12202a',null);c
 
 /* VARIAN tokoh utama. A = rambut kuncir + jas putih, B = kacamata + celemek hijau */
 const V='A'; /* tokoh terpilih: A */
-const RAMBUT='#262530',TANGAN='#f6f6f6';
+const KU2='#ffd54f',RAMBUT='#262530',TANGAN='#f6f6f6';
 /* lengan: garis tipis + tangan bulat putih. Varian B: lengan baju putih tebal */
 function garisLengan(g,hx,hy,tabung){if(tabung){L(g,46);L(g,28,'#fff');O(hx,hy,17,17,KULIT,INK,8)}else{L(g,15);O(hx,hy,20,20,TANGAN,INK,9)}}
 function lengan(sx,sy,hx,hy,o={}){const n=150,b=o.siku??1;let dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy)||1;const m=2*n-2;if(d>m){hx=sx+dx/d*m;hy=sy+dy/d*m;dx=hx-sx;dy=hy-sy;d=m}
@@ -69,7 +69,7 @@ function kepalaOwner(f){/* ibu paruh baya berkerudung */
   c.globalAlpha=.5;const tx=(f.putar||0)*34;for(const s of[-1,1])L(`M${tx+s*36},62 Q${tx+s*46},74 ${tx+s*42},88`,5,'#a8765c');c.globalAlpha=1;
   L('M-120,-84 Q-84,-130 -26,-142',9,'#d17c93')}
 function dadaKerudung(){P('M-104,-486 Q-124,-400 -40,-372 Q4,-342 50,-374 Q124,-404 104,-486 Z',KRDG);L('M-66,-440 Q-10,-388 74,-430',6,KRDG2);O(30,-404,12,12,'#ffd54f',INK,6)}
-function kepalaPasien(f){O(0,0,148,146,KULIT);wajah(f);c.save();c.beginPath();c.ellipse(0,0,145,143,0,0,TAU);c.clip();P('M-160,10 Q-126,-10 -112,-62 Q0,-104 112,-62 Q126,-10 160,10 L160,-190 L-160,-190 Z','#9a9aa3',null);c.restore();O(0,0,148,146,null)}
+function kepalaPasien(f){O(0,0,148,146,KULIT);wajah(f);c.save();c.beginPath();c.ellipse(0,0,145,143,0,0,TAU);c.clip();P('M-160,10 Q-126,-10 -112,-62 Q0,-104 112,-62 Q126,-10 160,10 L160,-190 L-160,-190 Z',f.rambut||'#9a9aa3',null);c.restore();O(0,0,148,146,null)}
 function kepalaDede(f){O(0,0,118,114,KULIT);
   wajah({pipi:1,...f},{jarak:40,mataY:12,mulutY:52,geser:24});
   c.save();c.beginPath();c.ellipse(0,0,115,111,0,0,TAU);c.clip();P('M-130,-20 Q-60,-66 0,-64 Q70,-66 130,-20 L130,-140 L-130,-140 Z',RAMBUT,null);c.restore();O(0,0,118,114,null);
@@ -82,7 +82,9 @@ function tokoh(o){const s=(o.s||1)*.92;bayang(o.x,o.y+4,150*s);
     const bl=tb?-62:-98,by=(tb?-420:-448)+nap*.5,t1=o.t1||[-138,-150,1],t2=o.t2||[138,-150,-1];
     const la=()=>o.tanpa1||lengan(bl,by,t1[0],t1[1],{siku:t1[2],tabung:tb}),lb=()=>o.tanpa2||lengan(-bl,by,t2[0],t2[1],{siku:t2[2],tabung:tb});
     if(o.belakang1)la();if(o.belakang2)lb();
-    if(jenis==='aku'&&!tb){
+    if(o.baju==='toga'){P('M-104,-478 L104,-478 L156,-118 Q0,-96 -156,-118 Z','#2f3042');L('M0,-400 L0,-112',6,'#555770');P('M-66,-478 L0,-372 L66,-478 L36,-478 L0,-424 L-36,-478 Z',HIJAU,INK,7);L('M-70,-300 L-92,-130',8,KU2);L('M70,-300 L92,-130',8,KU2)}
+    else if(o.baju==='polos'){R(-106,-478,212,330,4,'#8ccaa1');P('M-34,-478 L0,-432 L34,-478 Z',KULIT,INK,7);R(-106,-194,212,46,3,'#464f74')}
+    else if(jenis==='aku'&&!tb){
       const g=c.createLinearGradient(0,-480,0,-150);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#e9e9ec');
       R(-106,-478,212,330,4,g);P('M-28,-478 L30,-478 L25,-190 L-20,-190 Z','#8ccaa1',INK,8);R(-106,-194,212,46,3,'#464f74');R(-74,-396,48,34,7,'#3fae6c',INK,7);
     }else if(tb){

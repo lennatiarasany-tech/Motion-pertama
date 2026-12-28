@@ -5,4 +5,4 @@
 - Font: Nunito 900 (overlay), Nunito 800 (balon), Baloo 2 800 (papan). Aksen kuning #ffd54f.
 - Overlay di dalam zona aman: x < 930, y 180-1620.
 - Narasi tidak ditampilkan sebagai teks. Tanpa logo brand.
-- Cek gambar: `node potret.js nama=detik`. Adegan 1, 5, 7, 9, 11 sudah dibuat; 2, 3, 4, 6, 8, 10, 12 belum.
+- Render penuh: `bash render.sh`. Cek gambar: `node potret.js nama=detik`. Waktu adegan ada di daftar ADEGAN (adegan.js), suara di suara.py.

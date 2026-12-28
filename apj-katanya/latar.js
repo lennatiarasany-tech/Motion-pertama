@@ -25,7 +25,7 @@ function vinyet(a=.35,w='10,16,30'){const g=c.createRadialGradient(540,900,560,5
 function overlay(baris,y,ukuran,k,r=0){if(k<=0)return;c.save();c.translate(488,y);c.rotate(r);const s=back(clamp(k));c.scale(s,s);c.globalAlpha=clamp(k*3);
   c.font=`900 ${ukuran}px Nun,"Noto Color Emoji"`;c.textBaseline='middle';c.textAlign='left';c.lineJoin='round';
   baris.forEach((b,i)=>{const w=b.reduce((a,p)=>a+c.measureText(p.t).width,0);let x=-w/2;const yy=(i-(baris.length-1)/2)*ukuran*1.16;
-    b.forEach(p=>{if(!p.emo){c.strokeStyle=INK;c.lineWidth=ukuran*.3;c.strokeText(p.t,x,yy+5)}x+=c.measureText(p.t).width});x=-w/2;b.forEach(p=>{c.fillStyle=p.w||'#fff';c.fillText(p.t,x,yy);x+=c.measureText(p.t).width})});c.restore()}
+    b.forEach(p=>{if(!p.emo){c.strokeStyle=INK;c.lineWidth=ukuran*.3;c.strokeText(p.t,x,yy+5)}x+=c.measureText(p.t).width});x=-w/2;b.forEach(p=>{c.fillStyle=p.w||'#fff';if(p.balik){const w1=c.measureText(p.t).width;c.save();c.translate(x+w1,0);c.scale(-1,1);c.fillText(p.t,0,yy);c.restore()}else c.fillText(p.t,x,yy);x+=c.measureText(p.t).width})});c.restore()}
 function balon(x,y,w,h,ekor,baris,k,uk=58){if(k<=0)return;const s=back(clamp(k));grp(ekor[0],ekor[1],s,0,()=>{c.translate(-ekor[0],-ekor[1]);
   const bx=clamp(ekor[0],x+70,x+w-70);c.save();c.globalAlpha=.18;R(x+10,y+14,w,h,56,INK,null);c.restore();
   R(x,y,w,h,56,'#fff');P(`M${bx-34},${y+h-6} L${ekor[0]},${ekor[1]} L${bx+34},${y+h-6} Z`,'#fff');R(bx-38,y+h-26,76,22,0,'#fff',null);
