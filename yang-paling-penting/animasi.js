@@ -119,7 +119,7 @@ function bagian4(d,h){/* d 0..2 aksi, h 0..1 selama tatapan ditahan */
     if(buka>0){tokoh({x:lerp(1180,905,buka),y:1600,s:1.0,t:d+h*1.5,jenis:'bapak',balik:true,kepala:beku?.04:Math.sin(d*20)*.05,f:{mata:'senang',mulut:d<1.25?'lebar':'senyum',putar:.5},t1:[-130,-150,1],t2:[215,-610+(d<1.3?Math.sin(d*24)*26:0),1]})}
     P(`M728,728 L${lerp(1072,790,buka)},${728-40*buka} L${lerp(1072,790,buka)},${1506+60*buka} L728,1506 Z`,'rgba(216,239,251,.92)');O(lerp(1040,772,buka),1130,14,14,'#ffd54f',INK,6);
     const kun=beku?0:Math.sin(d*26)*.02;
-    tokoh({x:370,y:1790,s:1.46,t:beku?0:d,kepala:kun+.03*(1-tol),f:{mata:d<.5?'binar':beku?'kosong':'senang',lihat:beku?[lerp(.95,.0,tol),0]:[0,0],putar:lerp(beku?.75:.23,.23,tol),mulut:suap<.75?'lebar':'kunyah',alis:beku?.55:.3,alisY:beku?10:20,pipi:1,kedip:h>.45&&h<.5?1:0},t1:[-125,-262,1],tanpa2:true,
+    tokoh({x:370,y:1790,s:1.46,baju:'polos',t:beku?0:d,kepala:kun+.03*(1-tol),f:{mata:d<.5?'binar':beku?'kosong':'senang',lihat:beku?[lerp(.95,.0,tol),0]:[0,0],putar:lerp(beku?.75:.23,.23,tol),mulut:suap<.75?'lebar':'kunyah',alis:beku?.55:.3,alisY:beku?10:20,pipi:1,kedip:h>.45&&h<.5?1:0},t1:[-125,-262,1],tanpa2:true,
       palingDepan(){const px=lerp(beku?.75:.23,.23,tol)*34-8,mx=lerp(150,px+6,suap),my=lerp(-300,-530,suap);L(`M${mx},${my} L${mx+128},${my+44}`,16);L(`M${mx},${my} L${mx+128},${my+44}`,7,'#dfe6ea');if(suap<.8){O(mx-14,my-4,30,18,'#dfe6ea',INK,7);O(mx-14,my-14,24,14,'#fffdf4',INK,6)}
         garisLengan(`M98,-448 L205,-372 L${mx+126},${my+52}`,mx+128,my+44);if(suap>.8){O(px+40,-512,6,5,'#fff',INK,4)}}});
     mejaPutih(-140,1520,760);nasiBungkus(300,1494,.86,beku?0:d)});
