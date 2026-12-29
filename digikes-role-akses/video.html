@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><title>Role Akses Digikes Supplier</title><link rel="stylesheet" href="gaya.css"><style>body{background:#fff}.f{position:absolute;left:0;top:0}</style></head><body>
 <script src="alat.js"></script><script src="app.js"></script><script src="adegan.js"></script><script>
-/* ====== WAKTU (detik mulai tiap adegan). Setelah VO masuk, cukup geser angka di sini. ====== */
-const WAKTU={s1:0,s2:4.0,s3:6.8,s4:7.75,s5:12.9,s6:17.5,s7:22.4,s8:25.3,s9:28.6,habis:33.1};
+/* ====== WAKTU (detik mulai tiap adegan), sudah dicocokkan dengan VO. Kalau digeser, sesuaikan juga POTONG di suara.py. ====== */
+const WAKTU={s1:0,s2:4.35,s3:7.5,s4:8.3,s5:13.9,s6:18.3,s7:23.0,s8:25.95,s9:29.45,habis:35.4};
 const el=id=>document.getElementById(id),A=(r,q)=>[...r.querySelectorAll(q)];
 const peta={};F.forEach(h=>peta[h.match(/id="(s\d)"/)[1]]=h);
 document.body.innerHTML=`<div class="f" id="panggung">${peta.s1+peta.s2}<div class="f" id="ap" style="background:none"><div class="g" id="latar">${terang}<div class="g" id="bt"></div></div>
@@ -22,7 +22,7 @@ const kr4=A(s4,'.kr'),rot4=[-3,0,3],k7=A(s7,'.kartu'),muka7=k7.map(k=>A(k,'.chip
 A(s7,':scope>div').slice(0,2).forEach(e=>e.remove());s7.style.background='none';A(s7,':scope>svg').forEach(e=>e.remove());
 const q9=c=>s9.querySelector(c),bt9=A(s9,':scope>svg:not(.bunga)');
 const BT=[[60,255,30,'#3DBFB0'],[945,505,24,'#FFC845'],[905,1640,28,'#3DBFB0'],[120,1720,24,'#FFC845'],[520,1590,18,'#F08A5D']];
-const CEK={s5:3.65,s6:4.05,s8:.95};
+const CEK={s5:3.5,s6:3.9,s8:.95};
 window.seek=t=>{const w=WAKTU,ak=(a,b)=>t>=a&&t<b;
  /* 1: petugas muncul satu per satu */
  {const u=t,v=ak(-1,w.s2+.35);lihat(s1,v);if(v){judul(s1,u-.12,.11);const kel=eio(sg(t,w.s2-.15,w.s2+.35));s1.style.opacity=1;
@@ -48,7 +48,7 @@ window.seek=t=>{const w=WAKTU,ak=(a,b)=>t>=a&&t<b;
   let a;if(t<w.s6)a=lp(-.1,5.8,sg(t,w.s5,w.s6));else if(t<w.s7+.4)a=lp(6,12.35,sg(t,w.s6,w.s7));else a=12.5+(t-w.s8)*.95;a=Math.max(-.1,a);
   const s=keadaan(a);pasang(s);const out=eio(sg(t,w.s7-.05,w.s7+.35)),inn=eo(sg(t,w.s8-.05,w.s8+.4));const y=t<w.s8-.1?out*1500:(1-inn)*1500,pg=eio(sg(t,w.s9+.4,w.s9+.5));
   el('lay').style.transform=`translateY(${y}px)`;el('lay').style.opacity=1-pg;
-  A(ap,'.grup').forEach(g=>{const n=g.dataset.s,ur={s5:'s6',s6:'s7',s8:'s9'}[n],u=t-w[n],on=ak(w[n]-(n=='s5'?.1:0),w[ur]+(n=='s8'?.5:0));lihat(g,on);if(!on)return;judul(g,u-(n=='s8'?.22:-.05),.08);const c=g.querySelector('.cek'),d=sg(u,CEK[n],CEK[n]+.35);c.style.opacity=kl(d*2.5);c.style.transform=`translateY(${(1-bk(d))*-60}px)`});
+  A(ap,'.grup').forEach(g=>{const n=g.dataset.s,ur={s5:'s6',s6:'s7',s8:'s9'}[n],u=t-w[n],on=ak(w[n]-(n=='s5'?.1:0),w[ur]+(n=='s8'?.5:0));lihat(g,on);if(!on)return;judul(g,u-({s5:.4,s8:.22}[n]??-.05),.08);const c=g.querySelector('.cek'),d=sg(u,CEK[n],CEK[n]+.35);c.style.opacity=kl(d*2.5);c.style.transform=`translateY(${(1-bk(d))*-60}px)`});
   const d=sg(t,w.s8+1.2,w.s8+1.5),k=el('st8').firstElementChild;k.style.opacity=kl(d*3)*(1-pg);k.style.transform=`rotate(${-7+Math.sin(t*7)}deg) scale(${1.7-.7*bk(d)})`}}
  /* 7: kartu fokus */
  {const u=t-w.s7,D=w.s8-w.s7,v=ak(w.s7,w.s8+.35);lihat(s7,v);if(v){judul(s7,u-.1,.09);const x=eio(sg(u,D-.1,D+.3));s7.style.transform=`translateX(${-1150*x}px)`;
