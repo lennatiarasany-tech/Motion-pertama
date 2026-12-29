@@ -8,9 +8,10 @@
 - Visual acuan: visual/v3-adegan-1..9.png (sumber: visual/visual-v3.html); versi lama di visual/arsip-*
 - Kepadatan: satu objek utama per adegan, tanpa confetti/bintang/kapsul melayang
 - Adegan 4: 4a tiga paket tampil bareng -> saat VO "paket termurah", Starter membesar ke depan (4), Premium & Pro mundur dan blur
-- Harga: isi kartu adegan 4 sama dengan apotekdigital.com (Starter/Premium/Pro). Harga per bulan = harga tahunan dibagi 12 (Rp153.000/240.000/360.000), jadi ditulis "setara"
+- Harga (dari apotekdigital.com, dicek 29 Des 2026): tahunan Starter Rp5.100/hari (Rp1.836.000), Premium Rp8.000/hari (Rp2.880.000), Pro Rp12.000/hari (Rp4.320.000); bulanan Rp180.000 / Rp300.000 / Rp450.000
 - Coba gratis 14 hari
 - Tokoh: apotek kecil tersenyum, muncul di hampir semua adegan
 - Adegan 2: 2a apotek baru tertindih beban "Bayar aplikasi Rp belasan juta" -> 2 beban terlempar, apotek senyum
 - Adegan 3: 3a "Ekspektasi" (senang) -> 3b "Kok lemot…" (bosan menunggu) -> 3 "Malah error!" (panik); layar aplikasi ungu/abu tanpa merek
 - Tokoh owner: digambar sendiri (hijab biru, jas putih), dipakai di adegan 1 dan 3; tidak pakai emoji orang
+- Adegan 9: laptop terbuka menampilkan homepage apotekdigital.com (teks disalin dari situs), stempel FREE TRIAL 14 hari
