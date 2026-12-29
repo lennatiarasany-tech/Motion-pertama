@@ -10,3 +10,5 @@
 - Harga: isi kartu adegan 4 sama dengan apotekdigital.com (Starter/Premium/Pro). Harga per bulan = harga tahunan dibagi 12 (Rp153.000/240.000/360.000), jadi ditulis "setara"
 - Coba gratis 14 hari
 - Tokoh: apotek kecil tersenyum, muncul di hampir semua adegan
+- Adegan 2: 2a apotek baru tertindih beban "Bayar aplikasi Rp belasan juta" -> 2 beban terlempar, apotek senyum
+- Adegan 3: 3a "Ekspektasi" (aplikasi bagus, nota LUNAS) -> 3 "Kenyataannya" (fitur tidak tersedia). Layar aplikasi sengaja abu/ungu supaya tidak dikira Apotek Digital
