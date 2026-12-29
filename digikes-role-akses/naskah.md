@@ -5,8 +5,8 @@
 | 2 | Monitor berisi semua data terbuka, petugas ramai-ramai melihat | Tapi, masa semua orang bisa buka semua data? (kalimat usulan) | Tapi, masa semua orang bisa buka **semua data?** 😬 | 2,5 |
 | 3 | Layar biru-teal menyapu masuk | Nah, | Nah, sekarang... | 1 |
 | 4 | Gudang terang, laptop terbuka, akses menyebar ke kartu tiap peran | dengan Digikes Supplier, akses ke aplikasi bisa dibedakan sesuai dengan peran dan jobdesk-nya masing-masing, lho. | Akses **dibedakan** sesuai **jobdesk** | 5,5 |
-| 5 | Zoom ke layar aplikasi, buat role dan nyalakan menunya | Cukup buat role akses peran… | Langkah 1 dari 2: Role akses peran | 2,5 |
-| 6 | Buat akun, akun petugas lain ikut bermunculan | …dan buatkan akun masing-masing petugas untuk log in. | Langkah 2 dari 2: Akun tiap petugas | 3 |
+| 5 | Halaman Peran & Hak Akses: klik Peran Baru, isi "Petugas Gudang", nyalakan Dashboard Persediaan, Simpan, "Yeay, Berhasil!" | Cukup buat role akses peran… | Langkah 1 dari 2: Role akses peran | 2,5 |
+| 6 | Halaman Daftar Pengguna: klik Pengguna Baru, pilih peran, isi data Budi, Simpan, Budi muncul di daftar | …dan buatkan akun masing-masing petugas untuk log in. | Langkah 2 dari 2: Akun tiap petugas | 3 |
 | 7 | Kartu tiap petugas, menu tugasnya kebuka, sisanya terkunci | Jadi, para petugas lebih fokus dengan jobdesk-nya… | Petugas lebih **fokus jobdesk-nya** | 3 |
-| 8 | Petugas gudang klik Keuangan, muncul gembok | …dan tidak sembarang mengakses data di luar tanggung jawabnya. | Data di luar tugasnya nggak sembarang diakses | 3,5 |
+| 8 | Daftar hak akses Petugas Gudang: Dashboard Keuangan nonaktif, stiker "Data aman!" | …dan tidak sembarang mengakses data di luar tanggung jawabnya. | Data di luar tugasnya nggak sembarang diakses | 3,5 |
 | 9 | Logo Digikes, tombol diklik | Mudah, kan? Coba gratis aplikasinya sekarang, kunjungi digikes.id | Mudah, kan? / Coba Gratis Sekarang / digikes.id | 4,5 |

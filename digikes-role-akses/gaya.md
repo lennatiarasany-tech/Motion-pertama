@@ -6,4 +6,4 @@
 - Teks: judul besar masuk per kata, kata kunci diberi stabilo (merah saat gelap; mint/kuning saat terang).
 - Tanda tangan gerak: kursor klik + cincin oranye, kotak sorot oranye, pil centang hijau di bawah layar.
 - Pembeda video ini: 5 tokoh petugas PBF yang muncul terus sampai akhir.
-- Tampilan aplikasi di adegan 5, 6, 8 masih SEMENTARA; diganti mengikuti screen record dari user.
+- Tampilan aplikasi WAJIB sama persis dengan screen record user; hanya isi datanya yang boleh diganti (data contoh). Jangan mengarang layar yang tidak ada di rekaman.
