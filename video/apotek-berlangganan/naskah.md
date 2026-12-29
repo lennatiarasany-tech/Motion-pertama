@@ -15,3 +15,6 @@
 Perkiraan total: ±40 detik · 95 kata · 644 karakter
 
 Fakta (dari pemilik brand): bisa bayar bulanan/tahunan; migrasi data gratis semua paket. Harga tidak disebut di VO, cukup di layar.
+
+## Status video
+Versi animasi 41,5 dtk tanpa VO sudah jadi. Naskah siap render: naskah-elevenlabs.md. Logo di CTA dihapus dan judul dikecilkan atas permintaan user.
