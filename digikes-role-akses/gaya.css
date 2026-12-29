@@ -16,7 +16,7 @@ mark.m{background:var(--merah);color:#fff}mark.k{background:var(--kuning)}
 .b{color:var(--biru)}
 .langkah{display:inline-flex;align-items:center;gap:14px;background:var(--kuning);box-shadow:0 6px 0 #DDA323;border-radius:40px;height:62px;padding:0 26px 0 8px;font-size:33px;font-weight:700;margin-bottom:14px;letter-spacing:0}
 .langkah i{font-style:normal;background:var(--navy);color:var(--kuning);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:28px}
-.cek{left:60px;top:1386px;height:106px;border-radius:60px;background:#fff;box-shadow:0 14px 40px #1b3a6b30;display:flex;align-items:center;gap:24px;padding:0 38px 0 18px;font-size:42px;font-weight:500;white-space:nowrap}
+.cek{left:60px;top:1530px;z-index:3;height:106px;border-radius:60px;background:#fff;box-shadow:0 14px 40px #1b3a6b30;display:flex;align-items:center;gap:24px;padding:0 38px 0 18px;font-size:42px;font-weight:500;white-space:nowrap}
 .cek:before{content:'';width:70px;height:70px;border-radius:50%;background:var(--hijau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cpath d='M23 36l8 8 16-17' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .layar{left:-20px;width:1120px;top:600px;height:760px;border:22px solid var(--navy);border-left:0;border-right:0;background:#fff;box-shadow:0 26px 50px #1b3a6b30;overflow:hidden}
 .side{left:20px;top:0;bottom:0;width:390px;background:linear-gradient(100deg,#1D5DD2 55%,#2C69D8 75%,#1D5DD2)}
@@ -31,7 +31,7 @@ mark.m{background:var(--merah);color:#fff}mark.k{background:var(--kuning)}
 .tag{transform:translateX(-50%);background:#fff;border-radius:40px;padding:10px 26px;font-weight:700;font-size:33px;white-space:nowrap;box-shadow:0 8px 24px #0006}
 .chip{display:inline-flex;align-items:center;gap:10px;border-radius:30px;height:56px;padding:0 20px;font-size:28px;font-weight:500;margin:0 10px 0 0;background:#DDF5E7;color:#177245}
 .chip.x{background:#EDF0F4;color:#8894A3}
-.app{position:absolute;left:20px;top:0;width:1080px;height:716px;overflow:hidden;background:#fff}
+.app{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .app .dunia{position:absolute;left:0;top:0;width:1728px;height:1080px;transform-origin:0 0}
 .app .dunia *{position:absolute;white-space:nowrap}
 .app .tx{letter-spacing:.3px;font-weight:400;font-size:15.5px;line-height:20px;color:#2B2F38}
@@ -39,3 +39,8 @@ mark.m{background:var(--merah);color:#fff}mark.k{background:var(--kuning)}
 .app .fok{border-color:#5b9cf5;box-shadow:0 0 0 3.500px #b3d4fc}
 .g{position:absolute;inset:0}.g>*{position:absolute}
 .wd{display:inline-block}
+.app .lapt{left:-34px;top:-34px;width:1796px;height:1150px;background:#152B3C;border-radius:44px 44px 8px 8px;box-shadow:0 40px 90px #1b3a6b40}
+.app .lapt:after{content:'';position:absolute;left:891px;top:11px;width:13px;height:13px;border-radius:50%;background:#3d5468}
+.app .alas{left:-116px;top:1112px;width:1960px;height:52px;background:linear-gradient(#CDD5DF,#8F9AA9);border-radius:6px 6px 60px 60px;box-shadow:0 26px 50px #1b3a6b30}
+.app .alas i{left:830px;top:0;width:300px;height:18px;border-radius:0 0 18px 18px;background:#A9B3C0}
+.app .kaca{left:0;top:0;width:1728px;height:1080px;overflow:hidden;background:#fff}

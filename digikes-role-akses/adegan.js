@@ -28,15 +28,15 @@ f('s4','',gudang(0)+`<div class="jd">Akses <mark>dibedakan</mark><br>sesuai <mar
  +`<svg class="jalur" style="left:0;top:1010px" width="1080" height="200" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"><path d="M540 10C540 90 195 40 195 150M540 10V140M540 10C540 90 885 40 885 150"/></svg>`
  +`<div class="kr" style="left:40px;top:1156px;transform:rotate(-3deg)">${kr('sales','Sales',['Penjualan','Kontak','Laporan'],'#FFE0D1')}</div><div class="kr" style="left:390px;top:1130px">${kr('gudang','Gudang',['Persediaan','Pembelian'],'#D6E2F3')}</div><div class="kr" style="left:740px;top:1156px;transform:rotate(3deg)">${kr('keu','Keuangan',['Keuangan','Akuntansi','Laporan'],'#E2DDFA')}</div>`);
 /* ===== 5 ===== */
-f('s5','',terang+bintang([[56,250,32,'#3DBFB0'],[930,500,24,'#FFC845']])+J5+`<div class="layar"><div class="app" data-s="5"></div></div>`+C5);
+f('s5','',terang+bintang([[56,250,32,'#3DBFB0'],[930,500,24,'#FFC845']])+J5+`<div class="app" data-s="5"></div>`+C5);
 /* ===== 6 ===== */
-f('s6','',terang+bintang([[70,470,28,'#FFC845'],[960,290,28,'#3DBFB0']])+J6+`<div class="layar"><div class="app" data-s="6"></div></div>`+C6);
+f('s6','',terang+bintang([[70,470,28,'#FFC845'],[960,290,28,'#3DBFB0']])+J6+`<div class="app" data-s="6"></div>`+C6);
 /* ===== 7 ===== */
 const bar=(p,n,r,c,a,x,hi)=>`<div class="kartu" style="position:relative;height:268px;margin-bottom:26px;padding:26px 28px;${hi?'border:5px solid var(--hijau)':'border:5px solid #fff'}"><div style="display:flex;align-items:center;gap:22px">${muka(p,112,c)}<div style="flex:1"><b style="font-size:44px">${n}</b><div style="font-size:32px;color:#6B7D92">${r}</div></div></div><div style="margin-top:22px;white-space:nowrap">${a.map(k=>`<span class="chip">✓ ${k}</span>`).join('')}${x.map(k=>`<span class="chip x">${kunci(26,'#8894A3')}${k}</span>`).join('')}</div></div>`;
 f('s7','',terang+bintang([[930,610,30,'#3DBFB0'],[40,1240,26,'#FFC845']])+`<div class="jd">Petugas lebih<br><mark>fokus</mark> <mark class="k">jobdesk-nya</mark><small class="bawah">Yang kebuka cuma menu tugasnya 🎯</small></div>
  <div style="left:80px;width:850px;top:640px">${bar('gudang','Budi','Petugas Gudang','#D6E2F3',['Persediaan','Pembelian'],['Keuangan'],1)+bar('sales','Fajar','Sales','#FFE0D1',['Penjualan','Kontak'],['Akuntansi'])+bar('keu','Rina','Keuangan','#E2DDFA',['Keuangan','Akuntansi'],['Persediaan'])}</div>`);
 /* ===== 8 ===== */
-f('s8','',terang+bintang([[80,300,28,'#3DBFB0']])+J8+`<div class="layar"><div class="app" data-s="8"></div></div>`+S8+C8);
+f('s8','',terang+bintang([[80,300,28,'#3DBFB0']])+J8+`<div class="app" data-s="8"></div>`+S8+C8);
 /* ===== 9: penutup seri, WAJIB sama di semua video (mengikuti video omzet sales) ===== */
 const KEL='M14 0H56C82 8 99 48 100 100C48 99 8 82 0 48V14Q0 0 14 0Z';
 const kelopak=(c,sx,sy)=>`<g class="kel" data-s="${sx},${sy}" fill="${c}"><path d="${KEL}" transform="translate(-100 -100)"/></g>`;

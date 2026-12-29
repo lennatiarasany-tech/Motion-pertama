@@ -1,8 +1,0 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cuplikan aplikasi</title><link rel="stylesheet" href="gaya.css"></head><body style="background:#fff"><script src="alat.js"></script><script src="app.js"></script><script>
-document.body.innerHTML=`<div class="f">${terang}<div id="b" style="inset:0"></div><div class="grup" data-a="0" data-b="5.95">${J5+C5}</div><div class="grup" data-a="5.95" data-b="12.42">${J6+C6}</div><div class="grup" data-a="12.42" data-b="99">${J8+C8}</div><div class="layar"><div class="app"></div></div><div id="stk">${S8}</div></div>`;
-const pasang=App(document.querySelector('.app'));document.querySelectorAll('.grup,#stk').forEach(e=>e.style.inset=0);document.querySelectorAll('.grup>*,#stk>*').forEach(e=>e.style.position='absolute');
-const CEK=[4.8,11.1,13.6];const DUR=15.2;
-window.seek=t=>{pasang(keadaan(t));document.querySelector('#b').innerHTML=bintang([[60,260+14*Math.sin(t),30,'#3DBFB0'],[940,500-12*Math.sin(t*1.2),24,'#FFC845'],[900,1640+16*Math.sin(t*.9),26,'#3DBFB0'],[120,1720-14*Math.sin(t*1.1),22,'#FFC845']]).replaceAll('position:static','');document.querySelectorAll('#b svg').forEach(e=>e.style.position='absolute');
-document.querySelectorAll('.grup').forEach((g,i)=>{const a=+g.dataset.a,b=+g.dataset.b;g.style.visibility=t>=a&&t<b?'':'hidden';const j=g.querySelector('.jd'),c=g.querySelector('.cek');const k=eo(sg(t,a,a+.4));j.style.opacity=k;j.style.transform=`translateY(${(1-k)*50}px)`;const d=sg(t,CEK[i],CEK[i]+.35);c.style.opacity=kl(d*2);c.style.transform=`translateY(${(1-bk(d))*-60}px)`});
-const d=sg(t,13.7,14.05),s=document.querySelector('.stk');s.style.opacity=kl(d*3);s.style.transform=`rotate(-7deg) scale(${1.6-.6*bk(d)})`};seek(0);
-</script></body></html>

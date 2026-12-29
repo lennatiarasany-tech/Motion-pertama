@@ -8,3 +8,4 @@
 - Pembeda video ini: 5 tokoh petugas PBF yang muncul terus sampai akhir.
 - Tampilan aplikasi WAJIB sama persis dengan screen record user; hanya isi datanya yang boleh diganti (data contoh). Jangan mengarang layar yang tidak ada di rekaman.
 - Penutup (adegan 9) WAJIB sama di semua video seri: kelopak mekar -> logo -> tombol "Coba Digikes Supplier" -> digikes.id/software-pbf.
+- Kamera aplikasi: laptop UTUH dulu, lalu mendekat bersama bingkai laptopnya. Hanya mendekat/menjauh, jangan geser-geser. Baris penting terangkat dan membesar.
