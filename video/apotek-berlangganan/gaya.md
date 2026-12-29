@@ -7,5 +7,6 @@
 - Tanda tangan gerak: geser kamera menyamping dengan blur antar adegan
 - Visual acuan: visual/v3-adegan-1..9.png (sumber: visual/visual-v3.html); versi lama di visual/arsip-*
 - Kepadatan: satu objek utama per adegan, tanpa confetti/bintang/kapsul melayang
-- Harga (apotekdigital.com, paket tahunan): Starter Rp5.100/hari, Premium Rp8.000/hari, Pro Rp12.000/hari; coba gratis 14 hari
+- Harga: isi kartu adegan 4 sama dengan apotekdigital.com (Starter/Premium/Pro). Harga per bulan = harga tahunan dibagi 12 (Rp153.000/240.000/360.000), jadi ditulis "setara"
+- Coba gratis 14 hari
 - Tokoh: apotek kecil tersenyum, muncul di hampir semua adegan
