@@ -7,3 +7,4 @@
 - Tanda tangan gerak: kursor klik + cincin oranye, kotak sorot oranye, pil centang hijau di bawah layar.
 - Pembeda video ini: 5 tokoh petugas PBF yang muncul terus sampai akhir.
 - Tampilan aplikasi WAJIB sama persis dengan screen record user; hanya isi datanya yang boleh diganti (data contoh). Jangan mengarang layar yang tidak ada di rekaman.
+- Penutup (adegan 9) WAJIB sama di semua video seri: kelopak mekar -> logo -> tombol "Coba Digikes Supplier" -> digikes.id/software-pbf.

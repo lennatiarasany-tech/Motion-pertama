@@ -37,7 +37,10 @@ f('s7','',terang+bintang([[930,610,30,'#3DBFB0'],[40,1240,26,'#FFC845']])+`<div 
  <div style="left:80px;width:850px;top:640px">${bar('gudang','Budi','Petugas Gudang','#D6E2F3',['Persediaan','Pembelian'],['Keuangan'],1)+bar('sales','Fajar','Sales','#FFE0D1',['Penjualan','Kontak'],['Akuntansi'])+bar('keu','Rina','Keuangan','#E2DDFA',['Keuangan','Akuntansi'],['Persediaan'])}</div>`);
 /* ===== 8 ===== */
 f('s8','',terang+bintang([[80,300,28,'#3DBFB0']])+J8+`<div class="layar"><div class="app" data-s="8"></div></div>`+S8+C8);
-/* ===== 9 ===== */
-f('s9','',terang.split('<div style="inset:0;background:linear-gradient(#5b')[0]+bintang([[210,540,20,'#FFC845'],[90,560,34,'#3DBFB0'],[930,470,26,'#FFC845'],[230,1500,22,'#FFC845'],[850,1420,22,'#3DBFB0']])
- +`<div class="jd ct" style="top:380px;font-size:96px"><mark class="k">Mudah, kan?</mark></div><img src="assets/gambar/logo-digikes.png" style="left:130px;top:660px;width:820px">
- <div style="left:170px;top:990px;width:740px;height:150px;border-radius:80px;border:3px solid #1467DB66"></div><div class="btn" style="left:184px;top:1004px;width:712px;height:122px;border-radius:70px;font-size:52px;box-shadow:0 18px 40px #1467DB55">Coba Gratis Sekarang</div><div style="left:0;right:0;top:1190px;text-align:center;font-size:72px;font-weight:700;color:var(--teal)">digikes.id</div>`+kursor(840,1085,1));
+/* ===== 9: penutup seri, WAJIB sama di semua video (mengikuti video omzet sales) ===== */
+const KEL='M14 0H56C82 8 99 48 100 100C48 99 8 82 0 48V14Q0 0 14 0Z';
+const kelopak=(c,sx,sy)=>`<g class="kel" data-s="${sx},${sy}" fill="${c}"><path d="${KEL}" transform="translate(-100 -100)"/></g>`;
+f('s9','',`<div style="inset:0;background:radial-gradient(circle at 960px 500px,#D2EBEE 0,#D4ECEFcc 170px,#D4ECEF00 440px),radial-gradient(circle at 150px 1590px,#E4EBF9 0,#E5ECF9cc 200px,#E5ECF900 460px),linear-gradient(#E6F0FB,#F0F5FD 45%,#F8F9FD 65%,#fff)"></div>`
+ +bintang([[280,324,20,'#FFC845'],[770,290,34,'#FFC845'],[66,534,28,'#3DBFB0'],[220,1033,20,'#FFC845'],[341,1153,24,'#FFC845'],[675,1328,20,'#10A597']])
+ +`<svg class="bunga" style="left:0;top:0;opacity:0" width="1080" height="1920">${kelopak('#5CAA73',1,1)+kelopak('#4CA299',-1,1)+kelopak('#2F63D1',1,-1)+kelopak('#2B58AA',-1,-1)}</svg>`
+ +`<img src="assets/gambar/logo-digikes.png" style="left:130px;top:620px;width:820px"><div class="ring" style="left:158px;top:999px;width:764px;height:150px;border-radius:80px;border:4px solid #1467DB55"></div><div class="btn" style="left:170px;top:1010px;width:740px;height:128px;border-radius:70px;font-size:54px;background:#1067DA;box-shadow:0 18px 40px #1467DB44">Coba Digikes Supplier</div><div class="alamat" style="left:0;right:0;top:1200px;text-align:center;font-size:60px;font-weight:700;line-height:70px;color:var(--teal)">digikes.id/software-pbf</div>`);

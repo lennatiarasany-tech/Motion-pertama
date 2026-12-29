@@ -20,9 +20,7 @@ const o1=A(s1,':scope>svg'),t1=A(s1,':scope>.tag'),o2=A(s2,':scope>svg'),mon=A(s
 const kr4=A(s4,'.kr'),rot4=[-3,0,3],k7=A(s7,'.kartu'),muka7=k7.map(k=>A(k,'.chip'));
 /* adegan 7 & 9 memakai latar terang yang sama; latar 7 dibuang supaya kartu meluncur di dunia yang sama */
 A(s7,':scope>div').slice(0,2).forEach(e=>e.remove());s7.style.background='none';A(s7,':scope>svg').forEach(e=>e.remove());
-const i9={jd:s9.querySelector('.jd'),logo:s9.querySelector('img'),ring:A(s9,':scope>div').find(e=>e.style.border.includes('3px')),btn:s9.querySelector('.btn'),url:A(s9,':scope>div').find(e=>e.textContent=='digikes.id'),kur:A(s9,':scope>svg').pop()};
-const RN=(i,a=1)=>{const x=Math.sin(i*127.1+a*31.7)*43758.5;return x-Math.floor(x)};
-const kfWarna=['#1467DB','#10A597','#FFC845','#F08A5D','#34B06E'];const kf=document.createElement('div');kf.className='g';s9.insertBefore(kf,s9.children[1]);
+const q9=c=>s9.querySelector(c),bt9=A(s9,':scope>svg:not(.bunga)');
 const BT=[[60,255,30,'#3DBFB0'],[945,505,24,'#FFC845'],[905,1640,28,'#3DBFB0'],[120,1720,24,'#FFC845'],[520,1590,18,'#F08A5D']];
 const CEK={s5:2.55,s6:3.35,s8:.75};
 window.seek=t=>{const w=WAKTU,ak=(a,b)=>t>=a&&t<b;
@@ -48,21 +46,22 @@ window.seek=t=>{const w=WAKTU,ak=(a,b)=>t>=a&&t<b;
  /* 5,6,8: aplikasi */
  {const v=ak(w.s5-.45,w.s9+.5);lihat(ap,v);if(v){el('bt').innerHTML=bintang(BT.map(([x,y,s,c],i)=>[x+10*Math.sin(t*.8+i),y+18*Math.sin(t*1.1+i*2),s*(1+.25*Math.sin(t*3+i)),c]));
   let a;if(t<w.s6)a=lp(.3,5.8,sg(t,w.s5,w.s6));else if(t<w.s7+.4)a=lp(6,12.35,sg(t,w.s6,w.s7));else a=12.5+(t-w.s8)*.95;a=Math.max(.3,a);
-  const s=keadaan(a);pasang(s);const out=eio(sg(t,w.s7-.05,w.s7+.35)),inn=eo(sg(t,w.s8-.05,w.s8+.4));const y=t<w.s8-.1?out*1500:(1-inn)*1500,pg=eio(sg(t,w.s9-.1,w.s9+.35));
+  const s=keadaan(a);pasang(s);const out=eio(sg(t,w.s7-.05,w.s7+.35)),inn=eo(sg(t,w.s8-.05,w.s8+.4));const y=t<w.s8-.1?out*1500:(1-inn)*1500,pg=eio(sg(t,w.s9+.4,w.s9+.5));
   el('lay').style.transform=`translateY(${y}px)`;el('lay').style.opacity=1-pg;
-  A(ap,'.grup').forEach(g=>{const n=g.dataset.s,ur={s5:'s6',s6:'s7',s8:'s9'}[n],u=t-w[n],on=ak(w[n]-(n=='s5'?.1:0),w[ur]);lihat(g,on);if(!on)return;judul(g,u-(n=='s8'?.22:-.05),.08);const c=g.querySelector('.cek'),d=sg(u,CEK[n],CEK[n]+.35);c.style.opacity=kl(d*2.5);c.style.transform=`translateY(${(1-bk(d))*-60}px)`});
+  A(ap,'.grup').forEach(g=>{const n=g.dataset.s,ur={s5:'s6',s6:'s7',s8:'s9'}[n],u=t-w[n],on=ak(w[n]-(n=='s5'?.1:0),w[ur]+(n=='s8'?.5:0));lihat(g,on);if(!on)return;judul(g,u-(n=='s8'?.22:-.05),.08);const c=g.querySelector('.cek'),d=sg(u,CEK[n],CEK[n]+.35);c.style.opacity=kl(d*2.5);c.style.transform=`translateY(${(1-bk(d))*-60}px)`});
   const d=sg(t,w.s8+1.35,w.s8+1.65),k=el('st8').firstElementChild;k.style.opacity=kl(d*3)*(1-pg);k.style.transform=`rotate(${-7+Math.sin(t*7)}deg) scale(${1.7-.7*bk(d)})`}}
  /* 7: kartu fokus */
  {const u=t-w.s7,D=w.s8-w.s7,v=ak(w.s7,w.s8+.35);lihat(s7,v);if(v){judul(s7,u-.1,.09);const x=eio(sg(u,D-.1,D+.3));s7.style.transform=`translateX(${-1150*x}px)`;
   k7.forEach((k,i)=>{const q=sg(u,.15+i*.2,.6+i*.2);k.style.opacity=kl(q*4);k.style.transform=`translateX(${(1-bk(q))*900}px) translateY(${Math.sin(u*2+i)*3}px)`;const nyala=u>.95+i*.3;k.style.borderColor=nyala?'#34B06E':'#fff';muka7[i].forEach((c,j)=>pop(c,sg(u,.55+i*.24+j*.14,.8+i*.24+j*.14)));A(k,'.chip').forEach(c=>c.style.transformOrigin='0 50%')});kedip(s7,t)}}
- /* 9: penutup */
- {const u=t-w.s9,v=ak(w.s9,99);lihat(s9,v);if(v){s9.style.zIndex=6;s9.style.opacity=eo(sg(u,0,.35));judul(s9,u-.15,.12);
-  const m=eo(sg(u,.85,1.35));i9.logo.style.clipPath=`inset(-5% ${100-m*105}% -5% 0)`;i9.logo.style.transform=`scale(${.92+.08*bk(sg(u,.85,1.4))})`;
-  const b=sg(u,1.5,1.9),kl9=sg(u,2.55,2.75),tek=Math.sin(Math.PI*kl9);i9.btn.style.opacity=kl(b*3);i9.btn.style.transform=`scale(${(.6+.4*bk(b))*(1-.06*tek)*(1+.012*Math.sin(u*5))})`;
-  const p=u>1.9?((u-1.9)%1.1)/1.1:0;i9.ring.style.opacity=b*(1-p);i9.ring.style.transform=`scale(${1+.07*p},${1+.28*p})`;
-  pop(i9.url,sg(u,2.9,3.25));const kq=eio(sg(u,1.75,2.5));i9.kur.style.opacity=kl(sg(u,1.75,1.9));i9.kur.style.transform=`translate(${(1-kq)*160}px,${(1-kq)*520}px) scale(${1-.12*tek})`;A(i9.kur,'circle').forEach((c,i)=>{const r=sg(u,2.6,3.1);c.setAttribute('r',20+r*(60+i*30));c.setAttribute('opacity',r>0?1-r:0)});
-  A(s9,':scope>svg').slice(0,-1).forEach((e,i)=>e.style.transform=`translateY(${Math.sin(u*1.2+i*2)*16}px) scale(${1+.25*Math.sin(u*3+i)})`);
-  const c=u-2.62;kf.innerHTML=c>0&&c<1.9?Array.from({length:42},(_,i)=>{const an=RN(i)*6.283,sp=350+RN(i,2)*650,q=1-Math.exp(-2.6*c);return `<div style="left:${540+Math.cos(an)*sp*q*.8}px;top:${1065+Math.sin(an)*sp*q*.75+360*c*c}px;width:${12+RN(i,3)*12}px;height:${8+RN(i,4)*10}px;border-radius:3px;background:${kfWarna[i%5]};transform:rotate(${c*400*(RN(i,5)-.5)+i*40}deg);opacity:${1-sg(c,1.1,1.85)}"></div>`}).join(''):''}}
+ /* 9: penutup seri */
+ {const u=t-w.s9,v=ak(w.s9,99);lihat(s9,v);if(v){s9.style.zIndex=6;const c=eio(sg(u,0,.45));s9.style.clipPath=c<1?`circle(${c*1150}px at 540px 960px)`:'none';
+  bt9.forEach((e,i)=>{const k=.5+.5*Math.sin(u*2.6+i*1.7);e.style.opacity=k;e.style.transform=`rotate(${u*25}deg) scale(${.5+.6*k})`});
+  const m=eio(sg(u,1.2,1.6)),g=lp(1,.42,m),x=lp(540,221.500,m),y=lp(760,710,m),ganti=sg(u,1.75,1.9);q9('.bunga').style.opacity=1-ganti;
+  A(s9,'.kel').forEach((e,i)=>{const [sx,sy]=e.dataset.s.split(',').map(Number),k=sg(u,.45+i*.13,.85+i*.13),s=k>0?1.55*g*(1+2.6*Math.pow(k-1,3)+1.6*Math.pow(k-1,2)):0;e.setAttribute('transform',`translate(${x-sx*6*g} ${y-sy*6*g}) scale(${s*sx} ${s*sy})`)});
+  /* tulisan "digikes" dulu, ikon asli menyusul saat kelopak berganti */
+  const k=eo(sg(u,1.5,1.78)),L=q9('img');L.style.opacity=k;L.style.clipPath=ganti<=0?'inset(0 0 0 175px)':'none';L.style.transform=`translateX(${(1-k)*40}px)`;
+  const b=sg(u,2.25,2.6),p=u>2.9?((u-2.9)%1.15)/1.15:0;q9('.btn').style.opacity=kl(b*4);q9('.btn').style.transform=`scale(${(.3+.7*bk(b))*(1+.012*Math.sin(u*4))})`;q9('.ring').style.opacity=b*(1-p);q9('.ring').style.transform=`scale(${1+.05*p},${1+.22*p})`;
+  const n=eo(sg(u,2.75,3.05));q9('.alamat').style.opacity=n;q9('.alamat').style.transform=`translateY(${(1-n)*24}px)`}}
 };
 window.DUR=WAKTU.habis;seek(+new URLSearchParams(location.search).get('t')||0);
 </script></body></html>

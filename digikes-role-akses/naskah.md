@@ -9,4 +9,4 @@
 | 6 | Halaman Daftar Pengguna: klik Pengguna Baru, pilih peran, isi data Budi, Simpan, Budi muncul di daftar | …dan buatkan akun masing-masing petugas untuk log in. | Langkah 2 dari 2: Akun tiap petugas | 3 |
 | 7 | Kartu tiap petugas, menu tugasnya kebuka, sisanya terkunci | Jadi, para petugas lebih fokus dengan jobdesk-nya… | Petugas lebih **fokus jobdesk-nya** | 3 |
 | 8 | Daftar hak akses Petugas Gudang: Dashboard Keuangan nonaktif, stiker "Data aman!" | …dan tidak sembarang mengakses data di luar tanggung jawabnya. | Data di luar tugasnya nggak sembarang diakses | 3,5 |
-| 9 | Logo Digikes, tombol diklik | Mudah, kan? Coba gratis aplikasinya sekarang, kunjungi digikes.id | Mudah, kan? / Coba Gratis Sekarang / digikes.id | 4,5 |
+| 9 | Penutup seri: kelopak logo mekar, jadi logo Digikes, tombol dan alamat web muncul | Mudah, kan? Coba gratis aplikasinya sekarang! Kunjungi digikes.id | Coba Digikes Supplier / digikes.id/software-pbf | 4,5 |
