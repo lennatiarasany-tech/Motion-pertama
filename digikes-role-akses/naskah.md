@@ -1,8 +1,8 @@
-# Naskah: Role Akses Digikes Supplier (±28 detik)
+# Naskah v2: Role Akses Digikes Supplier (±29 detik, dengan adegan masalah)
 | # | Visual | VO | Teks di layar | Detik |
 |---|---|---|---|---|
-| 1 | Gudang gelap, 5 petugas muncul satu per satu dengan nama perannya | Semua petugas PBF mempunyai peran… | Semua petugas PBF punya **peran** masing-masing | 2,5 |
-| 2 | Kartu petugas dilempar ke meja, tiap kartu berisi tugasnya | …dan tanggung jawabnya masing-masing. | Punya **tanggung jawab** yang beda-beda | 3 |
+| 1 | Gudang gelap, 5 petugas muncul bersama label peran + tugasnya | Semua petugas PBF mempunyai peran dan tanggung jawabnya masing-masing. | Semua petugas PBF punya **peran** & **tanggung jawab** sendiri | 4 |
+| 2 | Monitor berisi semua data terbuka, petugas ramai-ramai melihat | Tapi, masa semua orang bisa buka semua data? (kalimat usulan) | Tapi, masa semua orang bisa buka **semua data?** 😬 | 2,5 |
 | 3 | Layar biru-teal menyapu masuk | Nah, | Nah, sekarang... | 1 |
 | 4 | Gudang terang, laptop terbuka, akses menyebar ke kartu tiap peran | dengan Digikes Supplier, akses ke aplikasi bisa dibedakan sesuai dengan peran dan jobdesk-nya masing-masing, lho. | Akses **dibedakan** sesuai **jobdesk** | 5,5 |
 | 5 | Zoom ke layar aplikasi, buat role dan nyalakan menunya | Cukup buat role akses peran… | Langkah 1 dari 2: Role akses peran | 2,5 |
