@@ -5,5 +5,7 @@
 - Font: Plus Jakarta Sans 500-800, rapat
 - Teks: judul kiri atas, kata kunci di stabilo biru; kata muncul satu per satu dari blur
 - Tanda tangan gerak: geser kamera menyamping dengan blur antar adegan
-- Visual acuan: visual/v2-adegan-1..9.png (sumber: visual/visual-v2.html); versi awal di visual/arsip-v1/
+- Visual acuan: visual/v3-adegan-1..9.png (sumber: visual/visual-v3.html); versi lama di visual/arsip-*
+- Kepadatan: satu objek utama per adegan, tanpa confetti/bintang/kapsul melayang
+- Harga (apotekdigital.com, paket tahunan): Starter Rp5.100/hari, Premium Rp8.000/hari, Pro Rp12.000/hari; coba gratis 14 hari
 - Tokoh: apotek kecil tersenyum, muncul di hampir semua adegan
