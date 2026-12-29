@@ -32,7 +32,7 @@ window.seek=t=>{const w=WAKTU,ak=(a,b)=>t>=a&&t<b;
   [5,1,4,2,3].forEach((n,i)=>{const e=o1[n],m=.05+i*.26,k=sg(u,m-(i?0:.25),m+.42);const y=(1-bk(k))*520+Math.sin(u*2.1+n)*5+kel*160;e.style.transform=`translateY(${y}px)`;e.style.opacity=kl(k*5);
    const tg=t1[n-1];pop(tg,sg(u,m+.3,m+.62),'translateX(-50%)');tg.style.marginTop=Math.sin(u*1.8+n*2)*6+'px'});kedip(s1,u)}}
  /* 2: masalah */
- {const u=t-w.s2,v=ak(w.s2,w.s3+.5);lihat(s2,v);if(v){s2.style.opacity=1;o2[0].style.transform=`scale(${1.12+.03*u})`;o2[0].style.opacity=eo(sg(u,-.01,.25));judul(s2,u-.05,.1);
+ {const u=t-w.s2,v=ak(w.s2,w.s3+.5);lihat(s2,v);if(v){s2.style.opacity=1;s2.style.background='none';s2.children[1].style.opacity=eo(sg(u,-.01,.25));o2[0].style.transform=`scale(${1.12+.03*u})`;o2[0].style.opacity=eo(sg(u,-.01,.25));judul(s2,u-.05,.1);
   const k=bk(sg(u,.05,.5)),g=1+.018*u;mon.style.transform=`translateY(${(1-k)*-900}px) scale(${g})`;kaki.style.transform=`translateY(${(1-k)*-900}px)`;
   dt2.forEach((e,i)=>pop(e,sg(u,.55+i*.2,.9+i*.2)));o2.slice(1).forEach((e,i)=>{const kk=eo(sg(u,.1+i*.1,.55+i*.1));e.style.transform=`translate(${Math.sin(u*2.3+i*2)*7}px,${(1-kk)*620+Math.sin(u*3+i)*5}px)`});
   const st=s2.querySelector('.stk'),d=sg(u,1.5,1.8);st.style.opacity=kl(d*3);st.style.transform=`rotate(${5+Math.sin(u*9)*1.2*(d)}deg) scale(${1.7-.7*bk(d)})`}}
