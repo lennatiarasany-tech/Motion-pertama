@@ -1,4 +1,4 @@
-# Naskah v2: Role Akses Digikes Supplier (±29 detik, dengan adegan masalah)
+# Naskah v2: Role Akses Digikes Supplier (±31 detik; versi siap tempel ada di naskah-vo.txt)
 | # | Visual | VO | Teks di layar | Detik |
 |---|---|---|---|---|
 | 1 | Gudang gelap, 5 petugas muncul bersama label peran + tugasnya | Semua petugas PBF mempunyai peran dan tanggung jawabnya masing-masing. | Semua petugas PBF punya **peran** & **tanggung jawab** sendiri | 4 |

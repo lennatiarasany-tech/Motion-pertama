@@ -37,3 +37,5 @@ mark.m{background:var(--merah);color:#fff}mark.k{background:var(--kuning)}
 .app .tx{letter-spacing:.3px;font-weight:400;font-size:15.5px;line-height:20px;color:#2B2F38}
 .app .in{border:1.3px solid #C9CDD3;border-radius:10px;height:37px;background:#fff}
 .app .fok{border-color:#5b9cf5;box-shadow:0 0 0 3.500px #b3d4fc}
+.g{position:absolute;inset:0}.g>*{position:absolute}
+.wd{display:inline-block}

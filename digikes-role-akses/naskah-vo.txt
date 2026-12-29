@@ -1,0 +1,32 @@
+NASKAH VO - ROLE AKSES DIGIKES SUPPLIER
+Target durasi: 28-31 detik
+
+=== TEMPEL INI KE ELEVENLABS (dari sini) ===
+
+Semua petugas pe be ef mempunyai peran dan tanggung jawabnya masing-masing.
+
+Tapi, masa semua orang bisa buka semua data?
+
+Nah, dengan Digikes Supplier, akses ke aplikasi bisa dibedakan sesuai dengan peran dan jobdesk-nya masing-masing, lho!
+
+Cukup buat role akses peran, dan buatkan akun masing-masing petugas untuk log in.
+
+Jadi, para petugas lebih fokus dengan jobdesk-nya, dan tidak sembarang mengakses data di luar tanggung jawabnya.
+
+Mudah, kan? Coba gratis aplikasinya sekarang! Kunjungi digikes titik i de.
+
+=== (sampai sini) ===
+
+PENGATURAN
+- Model: Eleven Multilingual v2 (stabil untuk bahasa Indonesia)
+- Suara: yang sama dengan video Digikes sebelumnya. Kalau belum ada: perempuan, ramah, santai.
+- Stability 45-50 | Similarity 75 | Style 0-15 | Speed 1.0
+- Hasil di atas 32 detik: naikkan Speed ke 1.05. Di bawah 27 detik: turunkan ke 0.95.
+- Unduh MP3, tanpa musik latar, satu file utuh.
+
+CEK SEBELUM DIKIRIM
+- "pe be ef" terbaca P-B-F, bukan satu kata.
+- "role" terbaca "rol". Kalau salah, tulis: rol
+- "jobdesk-nya" jelas. Kalau salah, tulis: jobdesk nya
+- "log in" terbaca "log in". Kalau salah, tulis: login
+- "digikes titik i de" terdengar seperti alamat website digikes.id
