@@ -50,14 +50,17 @@ P.append('<h1 id="a8n" style="top:215px;font-size:200px;letter-spacing:-10px;lin
 # 9
 lp=laptop(90,665,.92).replace('<div style="position:absolute;left:72px;top:0;','<div id="a9l" style="transform-origin:50% 100%;position:absolute;left:72px;top:0;').replace('<div style="position:relative;width:792px;height:496px;border-radius:12px;overflow:hidden">','<div style="position:relative;width:792px;height:496px;border-radius:12px;overflow:hidden"><div id="a9d" style="position:absolute;inset:0;background:#0f1626;z-index:9"></div>')
 P.append(H(300,80,'Berlangganan|Apotek Digital,','ga takut rugi!')+sv(f'<g id="a9o">{B(920,350)}</g>')+I('a9p',lp)
-+'<div class="stamp" id="a9s" style="left:735px;top:305px;font-size:64px;line-height:1;background:#28a45f;padding:18px 30px 24px;transform:rotate(6deg);box-shadow:0 16px 36px #28a45f55;z-index:6">FREE<br>TRIAL<div style="font-size:36px;margin-top:8px">14 hari</div></div><div class="sub" id="a9k" style="top:1275px;left:110px;font-size:44px;z-index:5">Coba sekarang, kunjungi:</div><div class="btn" id="a9t" style="top:1350px;left:104px;width:820px;height:146px;font-size:58px;line-height:138px;padding-left:66px;z-index:5;overflow:hidden">apotekdigital.com<div id="a9r" style="position:absolute;left:640px;top:0;width:160px;height:160px;border-radius:50%;background:#fff"></div></div>'+I('a9h',hand(715,1420,190)))
++'<div class="stamp" id="a9s" style="left:815px;top:478px;font-size:60px;line-height:1;background:#28a45f;padding:18px 30px 24px;transform:rotate(6deg);box-shadow:0 16px 36px #28a45f55;z-index:6">FREE<br>TRIAL<div style="font-size:36px;margin-top:8px">14 hari</div></div><div class="sub" id="a9k" style="top:1275px;left:110px;font-size:44px;z-index:5">Coba sekarang, kunjungi:</div><div class="btn" id="a9t" style="top:1350px;left:104px;width:820px;height:146px;font-size:58px;line-height:138px;padding-left:66px;z-index:5;overflow:hidden">apotekdigital.com<div id="a9r" style="position:absolute;left:690px;top:0;width:160px;height:160px;border-radius:50%;background:#fff"></div></div>'+I('a9h',hand(800,1425,190)))
 body=''.join(f'<section class="f sc" id="c{i+1}">{x}</section>' for i,x in enumerate(P))
 d=svg('');defs=d[d.index('<defs>'):d.index('</defs>')+7]
 css=css.replace('.f:before{content:"";','.nof{').replace('.f{position:relative;','.fx{position:relative;').replace('.f>*{position:absolute}','.sc>*{position:absolute}')
 css+='''
 #stage{background:#fdfeff;font-family:J,"Noto Color Emoji";color:#1c2b39}#kisi{position:absolute;inset:-200px;background:linear-gradient(#e9f0f8 3px,transparent 3px) 0 0/92px 92px,linear-gradient(90deg,#e9f0f8 3px,transparent 3px) 0 0/92px 92px}
 .sc{position:absolute;left:0;top:0;width:1080px;height:1920px;will-change:transform}.w{display:inline-block;font-style:normal}.sc mark{transform-origin:0 50%}
-.ly{position:absolute;inset:0}.sc .ck{will-change:transform}'''
+.ly{position:absolute;inset:0}.sc .ck{will-change:transform}
+/* semua tulisan utama di tengah */
+.sc h1,.sc #a6c,.sc #a9k{left:0!important;width:1080px;text-align:center}.sc mark{margin-left:0;transform-origin:50% 50%}.sc #a1c .hd{text-align:center}
+.sc #a5c,.sc #a7s{left:0!important;right:0;margin:auto;width:max-content}.sc #a9t{left:130px!important;padding-left:0!important;text-align:center}'''
 body=f'<svg width="0" height="0" style="position:absolute"><defs>{defs[6:-7]}<filter id="mbx" x="-15%" y="0" width="130%" height="100%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></defs></svg><div id="kisi"></div>'+body
 doc='<!--@TITLE Kenapa harus berlangganan? · Apotek Digital-->\n<!--@RASIO 9:16-->\n<!--@HEAD-->\n<style>\n'+css+'\n</style>\n<!--@BODY-->\n'+body+'\n<!--@SCRIPT-->\n'+open(S+'/gerak.js').read()
 assert 'class="sorot2"' in doc and 'sorot1' in doc
