@@ -11,4 +11,5 @@
 - Coba gratis 14 hari
 - Tokoh: apotek kecil tersenyum, muncul di hampir semua adegan
 - Adegan 2: 2a apotek baru tertindih beban "Bayar aplikasi Rp belasan juta" -> 2 beban terlempar, apotek senyum
-- Adegan 3: 3a "Ekspektasi" (aplikasi bagus, nota LUNAS) -> 3 "Kenyataannya" (fitur tidak tersedia). Layar aplikasi sengaja abu/ungu supaya tidak dikira Apotek Digital
+- Adegan 3: 3a "Ekspektasi" (senang) -> 3b "Kok lemot…" (bosan menunggu) -> 3 "Malah error!" (panik); layar aplikasi ungu/abu tanpa merek
+- Tokoh owner: digambar sendiri (hijab biru, jas putih), dipakai di adegan 1 dan 3; tidak pakai emoji orang
