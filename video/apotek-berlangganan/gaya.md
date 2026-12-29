@@ -5,4 +5,5 @@
 - Font: Plus Jakarta Sans 500-800, rapat
 - Teks: judul kiri atas, kata kunci di stabilo biru; kata muncul satu per satu dari blur
 - Tanda tangan gerak: geser kamera menyamping dengan blur antar adegan
-- Visual acuan: visual/adegan-1..9.png (sumber: visual/visual.html)
+- Visual acuan: visual/v2-adegan-1..9.png (sumber: visual/visual-v2.html); versi awal di visual/arsip-v1/
+- Tokoh: apotek kecil tersenyum, muncul di hampir semua adegan
