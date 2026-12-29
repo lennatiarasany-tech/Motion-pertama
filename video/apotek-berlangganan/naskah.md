@@ -17,4 +17,4 @@ Perkiraan total: ±40 detik · 95 kata · 644 karakter
 Fakta (dari pemilik brand): bisa bayar bulanan/tahunan; migrasi data gratis semua paket. Harga tidak disebut di VO, cukup di layar.
 
 ## Status video
-Versi animasi 41,5 dtk tanpa VO sudah jadi. Naskah siap render: naskah-elevenlabs.md. Logo di CTA dihapus dan judul dikecilkan atas permintaan user.
+Versi final 45,7 dtk dengan VO user (assets/audio/vo-penuh.mp3) sudah jadi: apotek-berlangganan-final.mp4. Waktu adegan mengikuti kata di VO. Logo di CTA dihapus dan judul dikecilkan atas permintaan user.

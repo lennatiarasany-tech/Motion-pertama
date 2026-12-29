@@ -1,10 +1,13 @@
 /* ===== WAKTU: ubah durasi tiap adegan di sini (detik). Setelah VO ada, samakan dengan panjang kalimatnya. ===== */
 const WAKTU = {
-  durasi: [2.4, 3.9, 5.6, 4.8, 4.5, 4.4, 4.9, 4.6, 6.4],
+  /* VO penuh (satu file) mulai di detik ini; semua angka di bawah diturunkan dari waktu kata di VO */
+  vo: .15,
+  durasi: [1.70, 3.07, 6.48, 5.92, 4.43, 4.55, 5.78, 4.94, 8.80],
   /* momen di dalam adegan, dihitung dari awal adegan */
-  a2: {jatuh: .45, lempar: 2.05}, a3: {lunas: 1.3, lemot: 2.65, error: 4.05}, a4: {besar: 1.75, ketuk: 3.75},
-  a5: {ga: 2.0, stempel: 3.25}, a6: {kunci: .55, putar: 1.45, teks: 2.5}, a7: {b: 1.35, c: 2.2, stempel: 3.15},
-  a8: {toko: 1.7, teks: 2.8}, a9: {laptop: .75, trial: 2.75, web: 3.75, ketuk: 4.95}
+  a2: {jatuh: .42, lempar: 1.4, judul: 1.9}, a3: {judul: 1.15, nota: 1.15, lunas: 2.6, lemot: 3.75, error: 5.2},
+  a4: {besar: 2.0, bulanan: 3.54, tahunan: 4.75, ketuk: 5.3}, a5: {ga: 1.6, stempel: 3.25}, a6: {kunci: .85, putar: 1.75, teks: 2.55},
+  a7: {a: .12, b: 1.2, c: 2.9, stempel: 4.35}, a8: {hitung: .85, judul: .72, pin: 1.2, toko: 2.2, teks: 3.45},
+  a9: {judul: 1.45, laptop: 1.05, trial: 4.05, web: 5.35, ketuk: 7.1}
 };
 const MULAI = []; WAKTU.durasi.reduce((a, d, i) => (MULAI[i] = a, a + d), 0);
 const DUR = WAKTU.durasi.reduce((a, b) => a + b, 0), PINDAH = .5;
@@ -44,7 +47,7 @@ t => { /* 1 · kenapa harus berlangganan */
   pop('a1q', t, .75); pop('a1r', t, 1.0); id('a1q').style.rotate = 10 * Math.sin(t * 5) + 'deg'; id('a1r').style.rotate = -12 * Math.sin(t * 4.4) + 'deg';
   const kd = Math.abs(t - 1.25) < .06 || Math.abs(t - 2.1) < .06 ? .1 : 1; $$('#a1o .mata').forEach(e => { e.style.transformOrigin = '0px -6px'; e.style.scale = '1 ' + kd; }); },
 t => { /* 2 · apotek baru & beban */
-  const J = WAKTU.a2.jatuh, L = WAKTU.a2.lempar; kata(hd(2), t, .05, .1, 1.35);
+  const J = WAKTU.a2.jatuh, L = WAKTU.a2.lempar; kata(hd(2), t, .05, .1, WAKTU.a2.judul);
   const j = E.in(seg(t, J - .4, J)), l = E.out(seg(t, L, L + .6)), kena = t >= J, bebas = t >= L;
   const gy = kena && !bebas ? 8 * Math.sin((t - J) * 34) * .35 : 0;
   const wx = lerp(540, 290, l), wy = (kena ? 912 : lerp(-420, 912, j)) + (bebas ? lerp(0, -135, l) - 60 * Math.sin(l * Math.PI) : 0) + gy;
@@ -58,7 +61,7 @@ t => { /* 2 · apotek baru & beban */
   const d = seg(t, J, J + .55); $$('.db').forEach((e, i) => o(e, {x: (i < 2 ? -1 : 1) * d * 110, y: -d * 40, s: .4 + 1.1 * d, op: d > 0 && d < 1 ? 1 - d : 0}));
   id('c2').style.setProperty('--gx', getar(t, J, .4, 16) + 'px'); },
 t => { /* 3 · ekspektasi, lemot, error */
-  const Z = WAKTU.a3, a = t < Z.lemot, b = t >= Z.lemot && t < Z.error, c = t >= Z.error; kata(hd(3), t, .05, .1, .75);
+  const Z = WAKTU.a3, a = t < Z.lemot, b = t >= Z.lemot && t < Z.error, c = t >= Z.error; kata(hd(3), t, .05, .1, Z.judul);
   naik('a3m', t, .1, 260); const g = getar(t, Z.error, .6, 22); if (t > .8) o('a3m', {x: g});
   o('a3a', {op: a ? 1 : 0}); o('a3b', {op: b ? 1 : 0}); o('a3c', {op: c ? 1 : 0});
   $$('.bt').forEach((e, i) => o(e, {sx: 1, sy: Math.max(.02, E.back(seg(t, .55 + i * .08, 1.05 + i * .08)))}));
@@ -72,14 +75,15 @@ t => { /* 3 · ekspektasi, lemot, error */
   o(org[1], {sx: 1, sy: lerp(1.08, 1, ks), r: 1.6 * Math.sin(t * 2.4), y: 0}); const kj = E.pegas(seg(t, Z.error, Z.error + .6)); o(org[2], {sx: lerp(.9, 1, kj), sy: lerp(1.16, 1, kj), r: 1.4 * Math.sin(t * 26) * (1 - .5 * seg(t, Z.error, Z.error + 1.3)), y: 0});
   const lir = E.io(seg(u, .45, .62)) - E.io(seg(u, .95, 1.1)); $$('.pupil').forEach(e => o(e, {x: lerp(-8, 5, lir), y: lerp(-1, 4, lir)}));
   $$('.tetes').forEach((e, i) => { const k = (t * 1.5 + i * .37) % 1; o(e, {y: k * 46, op: 1 - k * k}); });
-  naik('a3n', t, .5, 240); cap('a3l', t, Z.lunas); if (t > 1.2) o('a3n', {x: 0, y: 0}); id('a3n').style.rotate = getar(t, Z.error, .7, 4) + 'deg'; },
+  naik('a3n', t, Z.nota, 240); cap('a3l', t, Z.lunas); if (t > Z.nota + .6) o('a3n', {x: 0, y: 0}); id('a3n').style.rotate = getar(t, Z.error, .7, 4) + 'deg'; },
 t => { /* 4 · semua paket, lalu Starter membesar */
   const Z = WAKTU.a4, k = E.io(seg(t, Z.besar, Z.besar + .55)); kata(hd(4), t, .05, .1, Z.besar + .05);
   ['a4a','a4b','a4c'].forEach((e, i) => { const m = E.out(seg(t, .15 + i * .14, .7 + i * .14)); o(e, {x: (1 - m) * 700, y: i ? k * 420 * i : 0, s: 1 - (i ? .12 * k : -.02 * Math.sin(seg(t, Z.besar - .2, Z.besar) * Math.PI)), op: Math.min(1, m * 2) * (i ? 1 - k : 1 - seg(t, Z.besar + .02, Z.besar + .16)), b: i ? k * 12 : 0}); });
   const n = id('a4k'), z = E.back(seg(t, Z.besar, Z.besar + .6)); n.style.clipPath = k < 1 ? `inset(${-(k * 20)}px ${-(k * 20)}px ${(1 - k) * 860}px ${-(k * 20)}px round 52px)` : 'none';
   o(n, {s: lerp(.98, 1.07, z), op: seg(t, Z.besar, Z.besar + .12)});
   $$('.ck', n).forEach((e, i) => { const m = E.out(seg(t, Z.besar + .35 + i * .075, Z.besar + .62 + i * .075)); o(e, {x: (1 - m) * 50, op: m}); });
-  o('a4l', {x: (1 - k) * -500, op: .55 * k}); o('a4r', {x: (1 - k) * 500, op: .55 * k}); ketuk('a4h', t, Z.ketuk, 'a4t'); },
+  o('a4l', {x: (1 - k) * -500, op: .55 * k}); o('a4r', {x: (1 - k) * 500, op: .55 * k}); const s1 = $('#a4k .sorot1'), s2 = $('#a4k .sorot2'); [[s1, Z.bulanan], [s2, Z.tahunan]].forEach(([e, a]) => { const m = seg(t, a - .05, a + .75), q = Math.sin(m * Math.PI); e.style.transformOrigin = '0 50%'; const h = Math.min(1, q * 1.6); o(e, {s: 1 + (e === s1 ? .16 : .06) * h}); if (e === s2) e.style.color = `rgb(${lerp(28, 43, h)},${lerp(43, 98, h)},${lerp(57, 217, h)})`; });
+  ketuk('a4h', t, Z.ketuk, 'a4t'); },
 t => { /* 5 · kamu yang tentukan */
   const Z = WAKTU.a5; kata(hd(5), t, .05, .1, .3); let k = E.back(seg(t, .3, .85)); o('a5a', {x: (1 - k) * -1050}); k = E.back(seg(t, Z.ga, Z.ga + .55)); o('a5b', {x: (1 - k) * 1050});
   o('a5s', {y: t < Z.ga ? -Math.abs(Math.sin(Math.max(0, t - .6) * 5.4)) * 42 : 0, ...napas(t)}); o('a5t', {r: 5 * Math.sin(t * 5), y: 0, ...napas(t, 1)}); cap('a5c', t, Z.stempel); },
@@ -89,15 +93,15 @@ t => { /* 6 · kunci menyalakan layar */
   const m = E.back(seg(t, Z.kunci, Z.kunci + .55)), q = E.io(seg(t, Z.putar, Z.putar + .35)), z = E.io(seg(t, Z.putar + .5, Z.putar + .85));
   o('a6k', {x: (1 - m) * -1100, y: (1 - m) * 200 + 5 * Math.sin(t * 3), r: 22 * q - 22 * z}); kata(id('a6c'), t, Z.teks, .09); },
 t => { /* 7 · semua dapat */
-  const Z = WAKTU.a7; kata(hd(7), t, .05, .09, .35); [['a7a', .3], ['a7b', Z.b], ['a7c', Z.c]].forEach(([e, a], i) => { const k = E.back(seg(t, a, a + .5)); o(e, {x: (1 - k) * (i % 2 ? -1050 : 1050)}); });
-  o('a7i', {s: pg(t, .6) * (1 + .04 * Math.sin(t * 5)), r: 4 * Math.sin(t * 3)}); o('a7j', {r: -4 * Math.sin(t * 4)}); const k = E.back(seg(t, Z.b + .4, Z.b + .85)); o('a7k', {x: (1 - k) * -90, y: (1 - k) * -40, s: Math.max(.01, k)});
+  const Z = WAKTU.a7; kata(hd(7), t, .05, .09, .35); [['a7a', Z.a], ['a7b', Z.b], ['a7c', Z.c]].forEach(([e, a], i) => { const k = E.back(seg(t, a, a + .5)); o(e, {x: (1 - k) * (i % 2 ? -1050 : 1050)}); });
+  o('a7i', {s: pg(t, Z.a + .3) * (1 + .04 * Math.sin(t * 5)), r: 4 * Math.sin(t * 3)}); o('a7j', {r: -4 * Math.sin(t * 4)}); const k = E.back(seg(t, Z.b + .4, Z.b + .85)); o('a7k', {x: (1 - k) * -90, y: (1 - k) * -40, s: Math.max(.01, k)});
   pop('a7l', t, Z.c + .3); cap('a7s', t, Z.stempel); },
 t => { /* 8 · 2000+ apotek */
-  const Z = WAKTU.a8, k = E.out(seg(t, .05, 1.25)); id('a8a').textContent = k >= 1 ? '2000+' : String(Math.round(k * 2000)); pop('a8n', t, -.1, .4); o('a8o', {op: seg(t, Z.toko, Z.toko + .3)}); if (t > 1.2) o('a8n', {s: 1 + .06 * Math.sin(seg(t, 1.25, 1.55) * Math.PI)});
-  kata(hd(8), t, .5, .1); naik('a8m', t, .3, 120); $$('.pin').forEach((e, i) => { const m = E.out(seg(t, .8 + i * .1, 1.15 + i * .1)); o(e, {y: (1 - m) * -120, op: m, s: 1 + .05 * Math.sin(t * 5 + i)}); });
+  const Z = WAKTU.a8, k = E.out(seg(t, .05, Z.hitung)); id('a8a').textContent = k >= 1 ? '2000+' : String(Math.round(k * 2000)); pop('a8n', t, -.1, .4); o('a8o', {op: seg(t, Z.toko, Z.toko + .3)}); if (t > Z.hitung) o('a8n', {s: 1 + .06 * Math.sin(seg(t, Z.hitung, Z.hitung + .3) * Math.PI)});
+  kata(hd(8), t, Z.judul, .1); naik('a8m', t, .3, 120); $$('.pin').forEach((e, i) => { const m = E.out(seg(t, Z.pin + i * .09, Z.pin + .35 + i * .09)); o(e, {y: (1 - m) * -120, op: m, s: 1 + .05 * Math.sin(t * 5 + i)}); });
   const g = E.back(seg(t, Z.toko, Z.toko + .5)), h = E.back(seg(t, Z.teks, Z.teks + .5)), z = Math.max(.001, g * .72 + .28 * h), nn = napas(t); o('a8s', {y: loncat(t, Z.teks + .1, .45, 60), sx: z * nn.sx, sy: z * nn.sy}); kata(id('a8c'), t, Z.teks, .12); },
 t => { /* 9 · ajakan */
-  const Z = WAKTU.a9; kata(hd(9), t, .1, .12, .8); o('a9o', {s: pg(t, Z.laptop - .1)});
+  const Z = WAKTU.a9; kata(hd(9), t, .1, .2, Z.judul); o('a9o', {s: pg(t, Z.laptop - .1)});
   naik('a9p', t, Z.laptop - .3, 220, .45); const k = E.io(seg(t, Z.laptop, Z.laptop + .7)); id('a9l').style.transform = `perspective(1800px) rotateX(${lerp(-88, 0, k)}deg)`; o('a9d', {op: 1 - seg(t, Z.laptop + .6, Z.laptop + .85)});
   cap('a9s', t, Z.trial); if (t > Z.trial + .6) o('a9s', {s: 1 + .035 * Math.sin((t - Z.trial) * 5)});
   naik('a9k', t, Z.web - .15, 60, .4); const b = E.back(seg(t, Z.web, Z.web + .5)); ketuk('a9h', t, Z.ketuk, null); const p = Math.sin(seg(t, Z.ketuk - .08, Z.ketuk + .22) * Math.PI);
@@ -107,14 +111,14 @@ t => { /* 9 · ajakan */
 const sfx = (n, i, at, vol) => ({src: `assets/audio/sfx-${n}.wav`, at: +(MULAI[i - 1] + at).toFixed(3), vol});
 const SCENE = {
   dur: DUR, sub: {gaya: 'mati'},
-  audio: {vo: [], music: null, sfx: [
+  audio: {vo: [{src: 'assets/audio/vo-penuh.mp3', at: WAKTU.vo, vol: 1}], music: null, sfx: [
     ...MULAI.slice(1).map((m, i) => sfx('whoosh', i + 2, -.25, .35)),
     sfx('pop', 1, .75, .4), sfx('thud', 2, WAKTU.a2.jatuh - .02, .8), sfx('boing', 2, WAKTU.a2.lempar, .4),
     sfx('stempel', 3, WAKTU.a3.lunas + .2, .5), sfx('tik', 3, WAKTU.a3.lemot + .1, .35), sfx('tik', 3, WAKTU.a3.lemot + .52, .35), sfx('tik', 3, WAKTU.a3.lemot + .94, .35), sfx('error', 3, WAKTU.a3.error, .45),
     sfx('pop', 4, .3, .3), sfx('pop', 4, .44, .3), sfx('pop', 4, .58, .3), sfx('ding', 4, WAKTU.a4.besar + .2, .45), sfx('klik', 4, WAKTU.a4.ketuk, .5),
     sfx('pop', 5, .5, .35), sfx('pop', 5, WAKTU.a5.ga + .2, .35), sfx('stempel', 5, WAKTU.a5.stempel + .2, .55),
     sfx('klik', 6, WAKTU.a6.putar + .25, .5), sfx('ding', 6, WAKTU.a6.putar + .4, .5), sfx('pop', 7, .5, .3), sfx('pop', 7, WAKTU.a7.b + .2, .3), sfx('pop', 7, WAKTU.a7.c + .2, .3), sfx('stempel', 7, WAKTU.a7.stempel + .2, .55),
-    sfx('ding', 8, 1.25, .5), sfx('pop', 8, WAKTU.a8.toko + .1, .35), sfx('stempel', 9, WAKTU.a9.trial + .2, .55), sfx('klik', 9, WAKTU.a9.ketuk, .6), sfx('ding', 9, WAKTU.a9.ketuk + .15, .5)]},
+    sfx('ding', 8, WAKTU.a8.hitung, .5), sfx('pop', 8, WAKTU.a8.toko + .1, .35), sfx('stempel', 9, WAKTU.a9.trial + .2, .55), sfx('klik', 9, WAKTU.a9.ketuk, .6), sfx('ding', 9, WAKTU.a9.ketuk + .15, .5)]},
   frame(t) {
     let geser = 0;
     MULAI.forEach((m, i) => { const el = id('c' + (i + 1)), akhir = m + WAKTU.durasi[i], h = PINDAH / 2, kin = i ? seg(t, m - h, m + h) : 1, kout = i < 8 ? seg(t, akhir - h, akhir + h) : 0;

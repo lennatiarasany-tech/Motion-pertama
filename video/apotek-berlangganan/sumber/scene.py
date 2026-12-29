@@ -30,7 +30,7 @@ P.append(H(215,90,'Ga takut rugi','jutaan rupiah')+I('a3m',mon(tab('a3a',gd)+tab
 +'<div id="a3t" style="left:110px;top:1165px;width:500px;height:420px;border-radius:52px;overflow:hidden">'+tile('a3h',ow('senang'),'#cdeedb')+tile('a3i',own_l,'#ffe8b8')+tile('a3j',ow('error'),'#ffcfc7')+'</div>'
 +I('a3n',nota.replace('<div style="display:inline-block;border:8px','<div id="a3l" style="display:inline-block;border:8px')))
 # 4
-kb=kartu(0,130,True).replace('style="left:130px','style="z-index:3;box-shadow:0 40px 100px #2b62d966;transform-origin:50% 0;top:480px;left:130px').replace('<li>','<li class="ck">').replace('class="cb"','class="cb" id="a4t"')
+kb=kartu(0,130,True).replace('style="left:130px','style="z-index:3;box-shadow:0 40px 100px #2b62d966;transform-origin:50% 0;top:480px;left:130px').replace('<li>','<li class="ck">').replace('class="cb"','class="cb" id="a4t"').replace('class="bl"','class="bl sorot1"').replace('</s>Rp1.836.000 / tahun','</s><span class="sorot2" style="display:inline-block">Rp1.836.000 / tahun</span>')
 P.append(H(215,88,'Coba dulu dari','paket termurah')+I('a4l',jauh(kartu(1,-560)))+I('a4r',jauh(kartu(2,820)))+I('a4a',baris(0,470))+I('a4b',baris(1,830))+I('a4c',baris(2,1190))+I('a4k',kb)+I('a4h',hand(800,1650,200)))
 # 5
 vsx=lambda i,y,bg,b,t,ill:I(i,vs3(y,bg,b,t,ill))
@@ -60,4 +60,5 @@ css+='''
 .ly{position:absolute;inset:0}.sc .ck{will-change:transform}'''
 body=f'<svg width="0" height="0" style="position:absolute"><defs>{defs[6:-7]}<filter id="mbx" x="-15%" y="0" width="130%" height="100%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></defs></svg><div id="kisi"></div>'+body
 doc='<!--@TITLE Kenapa harus berlangganan? · Apotek Digital-->\n<!--@RASIO 9:16-->\n<!--@HEAD-->\n<style>\n'+css+'\n</style>\n<!--@BODY-->\n'+body+'\n<!--@SCRIPT-->\n'+open(S+'/gerak.js').read()
+assert 'class="sorot2"' in doc and 'sorot1' in doc
 open('scene.html','w').write(doc.replace('../assets/','assets/'))
