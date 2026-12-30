@@ -23,7 +23,7 @@ function tanaman(x,y,s=1){grp(x,y,s,0,()=>{[[-60,-190,-.5],[0,-240,0],[60,-190,.
 function kamera(z,fx,fy,f,r=0){c.save();c.translate(W/2,H/2);c.rotate(r);c.scale(z,z);c.translate(-fx,-fy);f();c.restore()}
 function vinyet(a=.35,w='10,16,30'){const g=c.createRadialGradient(540,900,560,540,960,1240);g.addColorStop(0,`rgba(${w},0)`);g.addColorStop(1,`rgba(${w},${a})`);c.fillStyle=g;c.fillRect(0,0,W,H)}
 /* teks overlay: putih tebal bergaris gelap, muncul memantul. baris=[[{t,w}],...] */
-function overlay(baris,y,ukuran,k,r=0){if(k<=0)return;c.save();c.translate(488,y);c.rotate(r);const s=back(clamp(k));c.scale(s,s);c.globalAlpha=clamp(k*3);
+function overlay(baris,y,ukuran,k,r=0){if(k<=0)return;c.save();c.translate(540,y);c.rotate(r);const s=back(clamp(k));c.scale(s,s);c.globalAlpha=clamp(k*3);
   c.font=`900 ${ukuran}px Nun,"Noto Color Emoji"`;c.textBaseline='middle';c.textAlign='left';c.lineJoin='round';
   baris.forEach((b,i)=>{const w=b.reduce((a,p)=>a+c.measureText(p.t).width,0);let x=-w/2;const yy=(i-(baris.length-1)/2)*ukuran*1.16;
     b.forEach(p=>{if(!p.emo){c.strokeStyle=INK;c.lineWidth=ukuran*.3;c.strokeText(p.t,x,yy+5)}x+=c.measureText(p.t).width});x=-w/2;b.forEach(p=>{c.fillStyle=p.w||'#fff';if(p.balik){const w1=c.measureText(p.t).width;c.save();c.translate(x+w1,0);c.scale(-1,1);c.fillText(p.t,0,yy);c.restore()}else c.fillText(p.t,x,yy);x+=c.measureText(p.t).width})});c.restore()}
