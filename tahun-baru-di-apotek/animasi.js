@@ -1,27 +1,5 @@
-/* ===================== ATUR DURASI DI SINI (detik) =====================
-   Ganti angkanya, simpan, lalu jalankan: bash render.sh */
-const DURASI_1_PESTA      = 8.0;  // 20.00 keluarga, kerabat, pameran | apotek
-const DURASI_2_MELAYANI   = 9.2;  // 21.00 bakar-bakaran | tiga pembeli
-const DURASI_3_JENDELA    = 8.0;  // 22.00 kembang api   | ngitung kembalian
-const DURASI_4_BAKAR      = 6.5;  // 23.30 selfie        | bakar sosis di apotek
-const DURASI_5_HITUNG     = 2.4;  // 3-2-1
-const DURASI_6_MAKAN      = 7.4;  // 00.00 kembang api   | makan-makan di apotek
-const DURASI_7_TELAT      = 3.2;  // 01.30 sudah tidur   | baru pulang
-const DURASI_8_PAGI       = 6.0;  // 08.00 masih tidur   | berangkat lagi
-const DURASI_9_KALENDER   = 6.5;  // kalender tanpa tanggal merah + ajakan
-
-/* NARASI per adegan: [mulai, selesai, teks], detik dihitung dari awal adegan */
-const NARASI=[
- [[.2,1.7,'Semua orang lagi pesta.'],[1.9,3.5,'Ada yang kumpul keluarga,'],[3.7,5.3,'kumpul sama kerabat,'],[5.5,7.6,'atau jalan-jalan ke pameran.']],
- [[.2,1.7,'Sedangkan petugas apotek…'],[1.9,2.8,'ya di apotek.'],[3,4,'Tetap melayani.']],
- [[.2,1.4,'Di luar, kembang api'],[1.5,3.1,'mulai menyala bersahutan.'],[3.4,4.7,'Aku nonton juga kok.'],[4.9,5.8,'Dari jendela.'],[6,7.7,'Sambil ngitung kembalian.']],
- [[.2,1,'Ya sudah.'],[1.1,3,'Kalau nggak bisa ikut pestanya,'],[3.1,4.9,'pestanya kita bawa ke apotek!']],
- [],
- [[1.8,3.7,'Kami juga makan-makan di apotek.'],[3.9,5.4,'Biar berasa tahun barunya.'],[5.7,6.9,'Sama-sama seru.']],
- [[.4,2,'Sampe telat pulang…']],
- [[.2,1.6,'Besoknya sudah 2027.'],[1.8,3.6,'Tahun baru, semangat baru…'],[3.9,5.7,'shift-nya tetap yang lama.']],
- [[.2,1.7,'Soalnya di kalender kami…'],[1.9,3.7,'nggak ada tanggal merah.']]];
-/* ====================================================================== */
+/* Waktu adegan dan narasi mengikuti VO: lihat waktu.js (dibuat susun_vo.py).
+   Mau menambah atau mengurangi jeda? Ubah JEDA di susun_vo.py lalu jalankan: bash render.sh */
 const LA=800,TINGGI=955; /* garis lantai & tinggi tiap panel */
 
 /* ---------- panel & tulisan tetap ---------- */
@@ -169,18 +147,19 @@ function kalender(x,y,w,merah,d){const k=w/600;grp(x,y,k,0,()=>{for(let i=0;i<7;
 function a7(d){apotek({atas:'#ffe3ad',bawah:'#fff2d4',lantai:'#d9b27c'});kalender(80,225,530,MERAH_ORANG_LAIN,d);org(2,{x:840,y:LA+60,s:.84,t:d,kepala:Math.sin(d*6)*.06,f:{mata:'senang',mulut:'lebar',putar:-.3},t1:[-215,-560,-1],t2:[215,-600,1]});konfeti(d,14,5)}
 function b7(d){const m=d>2.6,z=lerp(1,1.07,io(seg(d,2.4,3.2)));kam(z,500,478,()=>{apotek();rak(730,150,420,4,90);kalender(60,185,620,[],d-1.4);tokoh({x:860,y:LA+130,s:.94,t:m?0:d,kepala:m?0:-.06,f:{mata:m?'kosong':'sayu',lihat:[0,0],panda:.9,mulut:m?'datar':'ombak',alis:.6,alisY:m?12:4,putar:m?0:-.8,pipi:.6,kedip:d>4.5&&d<4.62?1:0},t1:[-130,-160,1],t2:[138,-150,-1]})})}
 /* ---------- narasi berjalan: kata aktif kuning ---------- */
-function narasi(i,d){for(const[a,b,x]of NARASI[i]){const nx=NARASI[i].find(q=>q[0]>a);if(d<a||d>=(nx?nx[0]:b+.35))continue;const w=x.split(' '),tot=w.reduce((p,q)=>p+q.length+2,0);let u=a,ak=-1;w.forEach((q,n)=>{if(d>=u)ak=n;u+=(b-a)*(q.length+2)/tot});if(d>b+.1)ak=-1;
+function narasi(i,kini){for(let n=0;n<NARASI[i].length;n++){const k=NARASI[i][n],a=k[0][1]-.06,nx=NARASI[i][n+1],b=k[k.length-1][2];if(kini<a||kini>=Math.min(b+.45,nx?nx[0][1]-.06:1e9))continue;const w=k.map(q=>q[0]);let ak=-1;k.forEach((q,n)=>{if(kini>=q[1]-.04)ak=n});if(kini>b+.15)ak=-1;const d=kini;
   c.save();c.font='900 72px Nun';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';const sp=c.measureText(' ').width*1.4,l=w.map(q=>c.measureText(q).width),t=l.reduce((p,q)=>p+q,0)+sp*(w.length-1),m=seg(d,a,a+.14);
   grp(540,846,Math.min(1,940/t)*(.85+.15*back(m)),0,()=>{c.globalAlpha=clamp(m*3);for(const g of[1,0]){let X=-t/2;w.forEach((q,n)=>{grp(X+l[n]/2,0,n===ak?1.07:1,0,()=>{if(g){c.strokeStyle=INK;c.lineWidth=24;c.strokeText(q,0,5)}else{c.fillStyle=n===ak?'#ffd54f':'#fff';c.fillText(q,0,0)}});X+=l[n]+sp})}});c.restore();return}}
 
 /* ---------- pengatur waktu ---------- */
-const DS=[DURASI_1_PESTA,DURASI_2_MELAYANI,DURASI_3_JENDELA,DURASI_4_BAKAR,DURASI_5_HITUNG,DURASI_6_MAKAN,DURASI_7_TELAT,DURASI_8_PAGI,DURASI_9_KALENDER],RC=[8,9.2,8,6.5,2.4,7.4,3.2,6,6.5],DUR=DS.reduce((a,b)=>a+b,0);
+const DUR=ADEGAN[8].mulai+ADEGAN[8].lama;
+function rancang(p,e){for(let k=1;k<p.length;k++)if(e<=p[k][0]||k===p.length-1)return lerp(p[k-1][1],p[k][1],seg(e,p[k-1][0],p[k][0]))}
 const JAM=['20.00','21.00','22.00','23.30','23.59','00.00','01.30','08.00','08.00'],EMO=['😐','💊','🎆','🔥','⏳','🎉','🥱','💼'];
-function gambar(t){TT=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;let i=0,a=0;while(i<8&&t>=a+DS[i]-1e-6)a+=DS[i++];const d=clamp((t-a)/DS[i])*RC[i];
+function gambar(t){TT=t;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;let i=8;while(i&&t<ADEGAN[i].mulai-1e-6)i--;const d=rancang(ADEGAN[i].peta,Math.max(0,t-ADEGAN[i].mulai));
   const [fa,fb]=[[a1x,b1],[a1,b1b],[a22,x=>b2(x-1.45)],[a3,b3],[a5,b5],[x=>a5(x,1),x=>b5(x,1)],[x=>a6(x,1),x=>b6(x,1)],[a6,b6],[a7,b7]][i];panel(0,()=>fa(d));panel(965,()=>fb(d));
   if(i<8){label(i>5?120:175,'Orang lain',i>5?'😴':'🎉','#ffd54f');label(1062,'Petugas apotek',EMO[i],'#a9f0c0')}
   else{label(150,'Kalender orang lain','🎉','#ffd54f');label(1062,'Kalender petugas apotek','🥲','#a9f0c0')}
-  jamTengah(JAM[i],i<5?'31 Des 2026':'1 Jan 2027',i===4||i===8?1:d,i===5?'#ffd54f':'#fff');narasi(i,d);
+  jamTengah(JAM[i],i<5?'31 Des 2026':'1 Jan 2027',i===4||i===8?1:d,i===5?'#ffd54f':'#fff');narasi(i,t);
   if(i===8)overlay([[{t:'Tag temanmu yang jaga'}],[{t:'malam tahun baru',w:'#ffd54f'},{t:' 🥲',emo:1}]],832,58,seg(d,4.2,4.45));
   if(i===4){const n=Math.min(2,Math.floor(d/.8)),q=d-n*.8;grp(540,960,1.5-.5*out(seg(q,0,.2)),0,()=>{O(0,0,190,190,WL[n],INK,14);c.font='900 300px Nun';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=36;c.strokeText(3-n,0,18);c.fillStyle='#fff';c.fillText(3-n,0,12)})}
   if(i===5){if(d<1.7)overlay([[{t:'Selamat Tahun Baru!'}]],846,84,seg(d,.15,.4)*(1-seg(d,1.55,1.7)),-.02);const f=1-seg(d,0,.25);if(f){c.globalAlpha=f;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=1}}}
